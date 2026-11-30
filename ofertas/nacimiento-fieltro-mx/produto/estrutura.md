@@ -4,7 +4,7 @@ Regra do Rafael: o material NÃO é gerado pela agência. Ele é gerado no chat 
 
 ## Produto principal (faixa MX$100)
 Nome: Nacimiento completo de fieltro: 30 figuras con molde a tamaño real
-Idioma: espanhol latino neutro (tú). Tamanho de página: Carta (EUA/México, 21,6 x 27,9 cm), que é o papel comum no México.
+Idioma: espanhol latino neutro (tú). Tamanho de página: A4 (21 x 29,7 cm), decisão do Rafael em 2026-11-30 ("a maioria vai imprimir em A4"). Conteúdo dentro de uma área segura de 200 x 265 mm pra também imprimir em Carta a 100% sem cortar.
 
 ### Abertura (4 páginas)
 1. Capa
