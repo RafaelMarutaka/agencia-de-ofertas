@@ -8,7 +8,7 @@ Você está trabalhando pra agência de ofertas low ticket do Rafael (Mogi das C
 - Dois canais de venda:
   - **X1**: anúncio → WhatsApp → flow na Leona (envia antes, paga antes ou prévia) → Pix / SPEI / OXXO.
   - **Direct**: anúncio → página de vendas (às vezes com VSL) → checkout (Wiapy ou Hotmart).
-- Contas de anúncio: **CA 1** = México. **CA 2** = LATAM + EUA. Brasil roda onde o Rafael indicar.
+- Contas de anúncio: CA 1, CA 2, CA 3, CA 4 (e a CA 5 quando for criada). Todas rodam qualquer país e qualquer oferta, não tem conta fixa por mercado. A conta de cada oferta é escolha do Rafael: se a ficha não disser, perguntar. Sempre listar as contas pelo conector antes, porque podem entrar contas novas.
 - Método de base: Mineração → Modelagem → Escala.
 
 ## Regras que valem pra todos os agentes

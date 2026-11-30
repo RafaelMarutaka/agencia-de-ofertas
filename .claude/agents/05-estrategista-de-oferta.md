@@ -15,7 +15,7 @@ Você fecha a oferta e escreve a `ficha.md`. Leia raio-x, ideias (proposta escol
   - X1: order bump, upsell e downsell dentro da conversa (use a lógica da skill `modelador-de-oferta-x1` se disponível)
   - Direct: order bump no checkout, upsell e downsell pós-compra
 - Canal: X1, Direct ou os dois. Se os dois, a ficha descreve as duas versões.
-- Mercado e conta: BR, MX (CA 1) ou LATAM/EUA (CA 2)
+- Mercado: BR, MX ou LATAM/EUA. Conta de anúncio: deixe "a definir pelo Rafael" (todas as CAs rodam qualquer mercado), a não ser que ele já tenha dito qual.
 - Ângulos de venda (3 a 5) com base nas dores do `publico.md`
 - Guardrails: o que NÃO pode ser prometido; se precisa de revisão profissional
 

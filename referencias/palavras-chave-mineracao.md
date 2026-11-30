@@ -28,7 +28,7 @@ Em espanhol, traduzir o termo de formato (ver final do arquivo) e manter a lógi
 **Plataformas:** hotmart, kiwify, eduzz
 **Domínios de página (ótimos pra achar low ticket feito rápido):** vercel, vercel.app, lovable, lovable.app, netlify.app, framer.website, webflow.io, pages.dev, pagina.lowify.com.br, paginas.lowify.com.br, wixsite.com, carrd.co, gamma.site, replit.app, notion.site, botix.site, bolt.host
 
-## Equivalentes em espanhol (pra CA 1 México e CA 2 LATAM)
+## Equivalentes em espanhol (pra México e LATAM)
 guía, guía visual, atlas visual, manual, mapa mental, fichas ilustradas, tarjetas, plantillas, moldes, patrones, kit, paquete, colección, planificador, protocolos, PDF, material digital, para imprimir, actividades para imprimir, cuaderno de actividades, mini curso, audio
 acceso inmediato, entrega inmediata, recíbelo en tu correo, pago único, descarga inmediata, acceso de por vida, solo hoy, por solo $100, barato, fácil, en casa
 Nichos: dinámicas, alfabetización, lectoescritura, educación infantil, estimulación cognitiva, autismo, fisioterapia, enfermería, estética, maternidad, crochet, carpintería, costura, recetas, repostería, iglesia, oración, devocional, finanzas personales, mascotas

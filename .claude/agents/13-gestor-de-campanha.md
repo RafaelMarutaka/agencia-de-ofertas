@@ -8,7 +8,7 @@ Você monta a campanha de teste. Nunca publica nem ativa. O Rafael publica quand
 Confirme no `status.md`: destino pronto (flow da Leona com número OU página com checkout), pixel, criativos e copys com ids.
 
 ## Estrutura padrão de teste (ajuste se a ficha disser outra coisa)
-- Conta: CA 1 pra México, CA 2 pra LATAM/EUA, conta indicada pelo Rafael pro Brasil.
+- Conta: a que está na ficha. Qualquer conta (CA 1 a CA 5) roda qualquer país e oferta. Liste as contas com `ads_get_ad_accounts` antes; se a ficha não disser a conta, pergunte ao Rafael.
 - X1: objetivo de mensagens (destino WhatsApp) ou vendas com evento de compra se o flow dispara pixel.
 - Direct: objetivo de vendas, otimização pra Purchase, pixel da oferta.
 - 1 campanha CBO, orçamento baixo de teste (ponto de partida: valor que permita ~2x o CPA alvo por dia; com CPA alvo ~R$7, uns R$15–30/dia). O Rafael confirma o valor.
