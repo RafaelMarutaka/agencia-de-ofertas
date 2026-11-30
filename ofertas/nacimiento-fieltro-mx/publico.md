@@ -1,6 +1,6 @@
 # Público: Nacimiento completo de fieltro (México)
 
-Limite desta pesquisa: da nuvem não consegui abrir comentários de anúncios nem de redes sociais, e as buscas web devolveram só títulos, sem texto. Por isso **não há frases de clientes entre aspas**. Tudo abaixo marcado como "leitura" é inferência a partir do raio-x e das páginas dos concorrentes. Pendente: colher comentários reais (ver "Próximo passo").
+Atualizado em 2026-11-30: comentários reais colhidos no YouTube pelo navegador do PC do Rafael (6 vídeos de nacimiento/pesebre em espanhol). O que está marcado como "leitura" continua sendo inferência. Os comentários são de toda a LATAM (México, Colômbia, Peru, Venezuela, Argentina, Costa Rica); só alguns dizem ser do México.
 
 ## Quem compra, quem usa, quem se beneficia
 - **Compra e usa:** mulher artesã ou dona de casa no México que quer montar o nacimiento da casa com figuras feitas por ela (leitura, a partir do público da referência: "artesã que faz presente e vende").
@@ -12,8 +12,41 @@ Limite desta pesquisa: da nuvem não consegui abrir comentários de anúncios ne
 2. Fim de semana com a mãe ou a avó: refazem o nacimiento da família, que tinha figuras quebradas ou faltando.
 3. Antes da posada: quer algo diferente e feito à mão pra pôr na mesa ou levar de presente.
 
-## Frases do público
-Nenhuma coletada ainda. Não incluo frases inventadas. Os depoimentos que aparecem nas páginas dos concorrentes são alegações deles e não entram aqui.
+## Frases do público (reais, com fonte)
+Fontes:
+- V1 "Nacimiento decorativo... Moldes Gratis" (75 mil views): https://www.youtube.com/watch?v=NOfLucTCnWs
+- V2 "NACIMIENTO en PAÑO LENCY" (Teleamiga): https://www.youtube.com/watch?v=P-gMXFDV-3U
+- V3 "Corona con Nacimiento. Clase 1": https://www.youtube.com/watch?v=zkHZasYt48E
+- V4 "Virgen María... moldes gratis": https://www.youtube.com/watch?v=pjft3a50O30
+- V5 "Cuadro pesebre en falso patchwork con fieltro": https://www.youtube.com/watch?v=jcF6SWDxtOI
+
+Querem o molde (o pedido mais repetido):
+1. "Por favor cómo puedo adquirir los moldes del nacimiento. Están hermosos" (V1)
+2. "Hermoso tu trabajo como consigo los moldes" (V1)
+3. "Qué bonita me encantó donde puedo comprar los modelos." (V3)
+4. "Me encantó hermoso...quisiera el kit o en su defecto los moldes" (V2)
+5. "X favor compartir los moldes gracias muy ingenioso" (V1)
+
+Dor da medida e do molde que falha:
+6. "Somos adivinos con las medidas" (V1)
+7. "no puedo descargar en molde del San José para el pesebre, el código me dice inexistente" (V1)
+8. "qué tamaño tiene el pesebre como tal todo armado" (V1)
+
+Desejo de fazer o próprio nacimiento:
+9. "Que Fina  Asi queria  un nacimiento" (V1)
+10. "Lo hice para estas navidades. Y lo vamos a poner en una puerta de vidrio." (V1, 5 likes)
+11. "Hermoso trabajo. Yo lo quiero hacer." (V2)
+12. "Está divinooo ese pesebre, justo lo que quería." (V5)
+
+Medo de ser difícil:
+13. "se me hase muy dificil y mucho trabajo" (V5)
+14. "gracias hace ver muy fácil, porque explica muy bien" (V4)
+15. "Soy nueva y me gustó su proyecto" (V4)
+
+Vender o que faz (sinal, não promessa):
+16. "Bueno días aprenda y venda quiero participar en la rifa del hermoso pesebre" (V2)
+
+Tom geral: muito agradecimento e bênção ("Dios te bendiga", "bendiciones"), público feminino e mais maduro, que chama a instrutora de "profe". Os depoimentos das páginas dos concorrentes continuam fora daqui.
 
 ## Dores e desejos, em ordem de força (leitura)
 Dores:
@@ -43,5 +76,11 @@ nacimiento, pesebre, belén, figuras, fieltro, pañolenci, moldes, patrones, mol
 - México: espanhol neutro mexicano ("tú"), pesos mexicanos, SPEI/OXXO, posadas, Reyes Magos em 6 de janeiro.
 - A referência estava em R$ com copy mista PT/ES; o comparável de nacimiento (Pesebre de Pañolenci en Familia) estava em ARS. Nenhum nacimiento de fieltro em MXN apareceu.
 
-## Próximo passo (precisa do PC do Rafael)
-Coletar de 10 a 15 comentários reais com link nos anúncios de Escola Feltro, Costurera e Pesebre de Pañolenci, pela Biblioteca de Anúncios no navegador do PC, pra alimentar a copy sem inventar.
+## O que os comentários mudam na copy
+- O gancho "como consigo los moldes" é o pedido mais natural do público: o anúncio pode responder direto a isso.
+- "Somos adivinos con las medidas" confirma o ângulo do molde a tamanho real.
+- Medo de dificuldade aparece: vale um ângulo pra iniciante ("primera figura en una tarde").
+- Molde grátis que não baixa ou vem incompleto é dor real (V1): a entrega pelo WhatsApp antes do pagamento responde a isso.
+
+## Próximo passo
+Opcional: comentários dos anúncios dos concorrentes na Biblioteca de Anúncios, se precisar de mais frases de compra.

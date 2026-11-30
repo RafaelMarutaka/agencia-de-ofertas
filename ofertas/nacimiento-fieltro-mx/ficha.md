@@ -1,6 +1,6 @@
 # Ficha da oferta
 
-Status: aguardando aprovação do Rafael
+Status: aprovada (2026-11-30, com os ajustes de preço, funil, conta e orçamento do Rafael)
 Última atualização: 2026-11-30
 
 ## Origem
@@ -13,11 +13,11 @@ Status: aguardando aprovação do Rafael
 - Frase da oferta (~16 palavras): 30 moldes de figuras del nacimiento en fieltro, a tamaño real, con guía ilustrada para armarlas.
 - Promessa central: ter os moldes e o passo a passo pra montar as 30 figuras do nacimiento em fieltro, imprimindo em casa.
 - Mecanismo (o que a pessoa faz com o material): escolhe a figura, imprime o molde em tamanho real, recorta o fieltro, costura e monta o nacimiento.
-- Entregável principal (unidade, quantidade, como chega): 30 moldes (Natividad, Reyes Magos, pastores, animais) com peças numeradas, cor de fieltro sugerida e ordem de montagem, em PDF. Chega pelo WhatsApp (X1), como link de download.
-- Bônus (máx. 3):
-  1. Guía para imprimir a tamaño real sin que se achique
-  2. Lista de materiales económicos y dónde conseguirlos
-  3. Mapa de cómo armar el nacimiento (orden y distribución)
+- Entregável principal (unidade, quantidade, como chega): 30 moldes (Natividad, pastores, animais, estrela, anjo) com peças numeradas, cor de fieltro sugerida e ordem de montagem, em PDF. Chega pelo WhatsApp (X1) antes do pagamento (envia antes).
+- Bônus (distribuídos nas faixas de preço, ver abaixo):
+  1. Guía para imprimir a tamaño real sin que se achique (base)
+  2. Reyes Magos y Candelaria, 10 moldes + lista de materiales económicos (MX$150)
+  3. Adornos navideños de fieltro, 40 moldes + mapa de cómo armar el nacimiento (MX$200)
 - Precisa de revisão profissional? Não. Cuidado só com a representação religiosa, que deve seguir o tradicional.
 
 ## Público
@@ -29,26 +29,18 @@ Status: aguardando aprovação do Rafael
 - Objeções principais: "não sei costurar", "dá tempo?", "tem de graça no YouTube".
 (Detalhes e limites em `publico.md`.)
 
-## Preço e escada (proposta, aguarda aprovação)
-- Preço: MX$99. É o piso que Escola Feltro e La Biblioteca de La Costurera anunciam; o ticket típico do Rafael no México é ~MX$100.
-- Âncora: valor de referência dos 3 bônus somados, só se for verdadeiro e calculado no material. Sem "de MX$X por MX$99" inventado.
-- Order bump: Reyes Magos y Candelaria, 10 moldes extras (ideia #10 do ideias.md).
-- Upsell: Adornos navideños de fieltro, 40 moldes pra árbol, puerta y mesa (ideia #06).
-- Downsell: Nacimiento básico, 12 figuras principais (Natividad), por menos do que o preço cheio, se recusar o principal.
-- CPA máximo: ~R$7.
-(Os preços do bump, upsell e downsell ainda não estão fechados.)
-
-## Canal e mercado
-- Canal: X1 (pedido do Rafael)
-- Tipo de funil X1 (envia antes / paga antes / prévia): recomendo **envia antes**, igual ao FUNIL MÉXICO - OTIMIZADO Atlas 120 (205158). Alternativa: prévia, mandando 2 moldes de amostra e a foto do nacimiento montado antes de cobrar.
-- Plataforma de checkout (Direct): não se aplica (X1 com Pix/SPEI/OXXO via XPag, aporte em faixas MXN)
-- Mercado e idioma: México, espanhol latino neutro (tú, ustedes)
-- Conta de anúncio: a definir pelo Rafael (CA 1 a CA 4 e a conta sem nome, todas BRL e ativas)
-- Pixel: a definir pelo Rafael (nunca reaproveitar o de outra oferta)
+## Preço e escada (aprovado pelo Rafael em 2026-11-30)
+Funil "envia antes" com aporte em faixas, como no FUNIL MÉXICO:
+- **MX$100 (base):** 30 moldes do nacimiento + guía para imprimir a tamaño real.
+- **MX$150:** tudo da base + Reyes Magos y Candelaria (10 moldes extras) + lista de materiales económicos.
+- **MX$200 (completo):** tudo da MX$150 + Adornos navideños de fieltro (40 moldes pra árbol, puerta y mesa) + mapa de cómo armar el nacimiento.
+- Âncora: a própria escada de faixas. Sem preço "de/por" inventado.
+- Order bump / upsell / downsell: cabem dentro das faixas (quem paga MX$100 recebe a oferta de completar pra MX$200). Abaixo de MX$100 não tem downsell, a não ser que o Rafael peça.
+- CPA máximo: ~R$7 (CLAUDE.md). Custo-alvo de campanha: metade do ticket (leitura da mensagem do Rafael; confirmar se é custo por resultado).
 
 ## Orçamento de produção
-- Orçamento de IA (créditos Higgsfield / Flow) pro teste: a definir pelo Rafael
-- Pode usar UGC com modelo potente? (sim/não, quantos): a definir pelo Rafael
+- Orçamento de IA: Higgsfield sem créditos. Usar Google Flow, sempre com estimativa e ok do Rafael antes de gerar. Se a qualidade não servir, Flow só pra cenas gerais, e ganchos fortes vêm de vídeos de referência do TikTok.
+- Campanha: R$100/dia, CBO, 1 campanha / 1 conjunto / 1 anúncio, tudo pausado.
 
 ## Ângulos de venda
 1. Montar o nacimiento da casa com figuras feitas por ela, em vez de comprar figuras prontas.
@@ -56,14 +48,16 @@ Status: aguardando aprovação do Rafael
 3. Dá tempo antes do Natal: uma figura por noite, 25 dias pela frente.
 4. Tradição em família: refazer o nacimiento com a mãe ou a avó.
 
+Regra do Rafael pros criativos: cada ângulo fala com uma fatia diferente de público (quem decora a casa, quem refaz o nacimiento da família, iniciante que tem medo de errar, quem quer presente feito à mão), pra testar qual fatia responde melhor.
+
 ## Guardrails
 - Não prometer: renda, venda das figuras, resultados garantidos, nem prazos de entrega físicos (é PDF). Nada de "ganhe dinheiro com nacimientos". Sem prova social inventada: o "+200 vendidas" e os depoimentos da referência não podem ser reutilizados.
 - Cuidados de política da Meta: conteúdo religioso é permitido, mas sem usar "você" apontando religião ou crença da pessoa. Não afirmar nada sobre a fé do público.
 
 ## Pendências
-- Rafael: aprovar preço (MX$99) e escada (bump Reyes Magos, upsell 40 adornos, downsell 12 figuras) e dizer se prefere funil "envia antes" ou "prévia".
-- Rafael: conta de anúncio, pixel e orçamento de IA / UGC.
-- Entregável: pela regra do Rafael, gerar no chat do plugin Arquiteto de Conteúdo/Entregável (modo work). Se for impossível abrir, preparar briefing pra ele colar.
+- Vários ângulos com estrutura 1-1-1: confirmar se é 1 anúncio por ângulo no mesmo conjunto ou um 1-1-1 por ângulo.
+- Confirmar se "metade do ticket" é custo-alvo por resultado na campanha.
+- Pixel/dataset de mensagens + CAPI na Leona: criar só com a confirmação da Parada 3.
+- Entregável: gerar no chat do plugin Arquiteto de Conteúdo/Entregável (modo work), pelo navegador do PC.
 - Confirmar o número de católicos no INEGI antes de usá-lo em copy.
-- Colher comentários reais de público (precisa do PC do Rafael).
-- Confirmar o template de flow: 205158 (Atlas 120 MX) ou 211297 (Moldes OXXO MX, mais parecido com esta oferta).
+- Escolher entre os templates 205158 e 211297 na hora de duplicar.
