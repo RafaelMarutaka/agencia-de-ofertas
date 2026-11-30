@@ -1,66 +1,211 @@
-# Agência de Ofertas
+<div align="center">
 
-Uma agência de 15 agentes no Claude Code que leva uma oferta low ticket da mineração até a campanha da Meta Ads em rascunho, para X1 (WhatsApp/Leona) e Direct (página + checkout).
+# 🏭 Agência de Ofertas
 
-## Como usar
-1. Suba esta pasta como repositório no seu GitHub (privado).
-2. No Claude Code, aba **Projetos** → **Novo projeto** → aponte pra esse repositório.
-3. Peça, por exemplo:
-   - `/nova-oferta minera atlas visual de fisioterapia pro México, X1 e Direct`
-   - `/nova-oferta https://link-do-concorrente`
-   - `/minerar devocional e oração, Brasil`
-4. Você só é chamado em 3 momentos:
-   - **Parada 1:** escolher uma das 3 melhores ideias
-   - **Parada 2:** aprovar a ficha da oferta (preço, escada, canal)
-   - **Parada 3:** autorizar o cadastro do produto e a criação do flow
-   A campanha sai sempre pausada. Você publica quando quiser.
+### 15 agentes de IA que levam uma oferta low ticket da mineração até a campanha no ar
 
-## A equipe
-| # | Agente | Faz | Salva em |
-|---|---|---|---|
-| 1 | minerador | caça ofertas na Biblioteca da Meta com a lista de palavras-chave | `_mineracao/` |
-| 2 | analista-de-oferta | raio-x da referência pelos 6 pilares | `raio-x.md` |
-| 3 | gerador-de-ideias | 10 propostas modeladas + top 3 | `ideias.md` |
-| 4 | pesquisador-de-publico | dores, desejos, linguagem real, objeções | `publico.md` |
-| 5 | estrategista-de-oferta | ficha: produto, preço, escada, canal, ângulos | `ficha.md` |
-| 6 | produtor-do-material | estrutura, amostras e mockups do produto | `produto/` |
-| 7 | copywriter-anuncio | ganchos, narração, texto principal | `copy-anuncios.md` |
-| 8 | copywriter-pagina | copy da página e VSL | `pagina-copy.md`, `vsl.md` |
-| 9 | construtor-de-pagina | página HTML pronta com pixel | `pagina/` |
-| 10 | cadastro-de-produto | produto, bump e upsell na Wiapy/Hotmart | `status.md` |
-| 11 | montador-x1 | flow na Leona a partir dos seus templates | `x1-mensagens.md` |
-| 12 | criativos | vídeos e imagens pelo método Bia Feldman | `criativos/` |
-| 13 | gestor-de-campanha | campanha de teste na Meta Ads, pausada | `campanha.md` |
-| 15 | pesquisador-organico | acha vídeos que estouraram no TikTok/Reels, baixa sem marca d'água e extrai os fundos que funcionam | `organico.md` |
-| 14 | revisor | confere tudo antes da entrega | `revisao.md` |
+**Mineração → Ideia → Ficha → Produto → Copy → Página → Checkout → WhatsApp → Criativos → Meta Ads**
 
-Ordem: 1 → 2 → 3 → (você escolhe) → 4 → 5 → (você aprova) → 6, 7, 8, 10, 11, 15 em paralelo → (você autoriza) → 9, 10, 11, 12 em paralelo → 13 → 14.
+<br>
 
-## Antes de usar, confira
-- **Conectores** ligados na sua conta: Meta Ads, Leona, Wiapy, Google Drive, ElevenLabs (voz dos criativos), Utmify, Higgsfield (opcional). Pro ChatGPT, o Google Flow e o TikTok, o agente usa o Brave logado na sua conta, e o yt-dlp (ou o Rafa Downloader) pra baixar sem marca d'água. Sem algum deles, o agente correspondente prepara tudo e te passa o passo a passo.
-- **Suas skills** (arquiteto-de-copy, arquiteto-vsl, gerador-de-criativos-bia-feldman, base-gerador-de-criativos, base-gerador-de-criativos-latam, modelador-de-oferta-x1) precisam estar disponíveis no Claude Code. Se não aparecerem nas threads do Projeto, copie as pastas delas pra `.claude/skills/` deste repositório.
-- **Templates da Leona** em `referencias/templates-leona.md`: confira se os ids continuam certos.
+![Claude Code](https://img.shields.io/badge/Claude_Code-Projetos-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Agentes](https://img.shields.io/badge/agentes-15-1f6feb?style=for-the-badge)
+![Canais](https://img.shields.io/badge/canais-X1_%2B_Direct-2ea043?style=for-the-badge)
+![Mercados](https://img.shields.io/badge/mercados-BR_·_MX_·_LATAM-f0b72f?style=for-the-badge)
+![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
 
-## Ferramentas extras recomendadas (instalar no Claude Code)
-| Repositório | Pra quê | Usado por | Instalar |
-|---|---|---|---|
-| blader/humanizer | 2ª passada anti "cara de IA" na copy | revisor, copywriters | `/plugin marketplace add blader/humanizer` e `/plugin install humanizer@humanizer` |
-| heygen-com/hyperframes | montar e legendar os criativos em vídeo (já é o motor das suas skills base-gerador-de-criativos) | criativos | `claude plugin marketplace add heygen-com/hyperframes` e `claude plugin install hyperframes@hyperframes` |
-| microsoft/playwright-cli | navegar sites gastando menos tokens (Biblioteca de Anúncios, páginas de concorrentes, testar a página no celular) | minerador, analista, construtor-de-pagina | `npm install -g @playwright/cli@latest` e `playwright-cli install --skills` |
-| googleworkspace/cli | opcional: mexer no Drive/Sheets por linha de comando (entregável no Drive, planilha de testes) | produtor-do-material | `npm install -g @googleworkspace/cli` + login OAuth |
+<br>
 
-Não incluí `addyosmani/agent-skills`: é pra engenharia de software (testes, deploy, code review), não ajuda na criação de oferta.
+```
+/nova-oferta atlas visual de fisioterapia pro México, X1 e Direct
+```
 
-## Referências
-- `referencias/palavras-chave-mineracao.md`: lista LowSpy (Fernando Oliveira PRO), com equivalentes em espanhol
-- `referencias/metodo-6-pilares.md`: aponta pro PDF do Gerador de Ideias PRO no seu Drive (material pago, fica fora do repositório público)
-- `referencias/escrita-humanizada.md`: roteiro anti "cara de IA"
-- `referencias/templates-leona.md`: templates de flow
-- `referencias/modelos-de-pagina.md`: suas 12 páginas de referência, o padrão de estrutura, CTAs, mockups e preços
-- `referencias/video-ia-economia.md`: Higgsfield e Google Flow com economia (estimativa de créditos antes de gerar, 720p, até 15 s por cena, cenas coringa, Seedance só pra UGC)
-- `referencias/imagens-chatgpt.md`: como gerar mockups e imagens no seu ChatGPT
+*Você manda uma linha. A agência minera, modela, escreve, monta, produz e deixa a campanha pausada esperando seu "publica".*
 
-Skills usadas nos criativos: `filmes-em-codigo` (fundos e cenas animadas) e as de criativos da Bia Feldman.
+</div>
 
-## Licença
-MIT (ver `LICENSE`), válida pro que é do Rafael. `referencias/palavras-chave-mineracao.md` é baseado em material de Fernando Oliveira PRO (LowSpy / LowticketPRO) e continua sendo dele; não entra na licença MIT.
+---
+
+## ⚡ Em 30 segundos
+
+| | |
+|---|---|
+| 🎯 **O que faz** | Pega um nicho ou o link de um concorrente e entrega a oferta pronta: produto, página, checkout, flow de WhatsApp, criativos e campanha. |
+| 🛣️ **Dois caminhos** | **X1**: anúncio → WhatsApp → flow na Leona → Pix/SPEI/OXXO<br>**Direct**: anúncio → página → checkout Wiapy/Hotmart |
+| 🙋 **Quanto você trabalha** | Responde 4 perguntas curtas. O resto roda sozinho, em paralelo. |
+| 🛡️ **O que nunca acontece sem você** | Publicar campanha, cadastrar produto, criar flow, gastar crédito de IA. |
+
+---
+
+## 🗺️ Como a esteira roda
+
+```mermaid
+flowchart LR
+    A([🔎 Minerador]) --> B([🧬 Analista]) --> C([💡 Gerador de ideias])
+    C --> P1{{"🙋 Parada 1<br/>escolhe a ideia"}}
+    P1 --> D([👥 Público]) --> E([📋 Estrategista])
+    E --> P2{{"🙋 Parada 2<br/>aprova a ficha"}}
+
+    P2 --> F([📦 Produto])
+    P2 --> G([✍️ Copy anúncio])
+    P2 --> H([📝 Copy página])
+    P2 --> O([🎵 Orgânico TikTok])
+    P2 --> I([💬 Mensagens X1])
+
+    F & G & H & I --> P3{{"🙋 Parada 3<br/>autoriza cadastro + flow"}}
+
+    P3 --> J([🧾 Cadastro Wiapy])
+    P3 --> K([🤖 Flow Leona])
+    P3 --> L([🌐 Página])
+    O & G --> M([🎬 Criativos])
+    M --> P4{{"🙋 Parada 4<br/>libera os créditos"}}
+
+    J & K & L & P4 --> N([📣 Campanha pausada]) --> R([✅ Revisor])
+
+    classDef stop fill:#f0b72f,stroke:#9a6700,color:#000
+    class P1,P2,P3,P4 stop
+```
+
+---
+
+## 🚀 Começando
+
+1. **Projetos** → **Novo projeto** no Claude Code
+2. Em **Contexto**, adicione este repositório
+3. Mande os prompts de configuração do [`PROMPTS.md`](PROMPTS.md) (1 a 4)
+4. Primeiro teste sem gastar nada: `/minerar devocional e oração, Brasil`
+
+### Comandos
+
+| Comando | O que faz |
+|---|---|
+| `/nova-oferta <nicho ou link>` | Esteira completa, da mineração à campanha pausada |
+| `/minerar <nicho>` | Só mineração (+ raio-x e 10 ideias se você pedir) |
+
+### As 4 paradas (e o que responder)
+
+| Parada | Quando | Responda |
+|:---:|---|---|
+| **1** 💡 | Saiu o top 3 de ideias | `Segue com a ideia número 2.` |
+| **2** 📋 | Ficha pronta (preço, escada, canal) | `Ficha aprovada, pode seguir.` |
+| **3** 🧾 | Antes de criar produto e flow | `Pode cadastrar o produto e criar o flow.` |
+| **4** 🎬 | Antes de gastar crédito de IA | `Pode gerar.` |
+
+> [!IMPORTANT]
+> A campanha **sempre** sai pausada. Só vai ao ar quando você escrever **"publica"**.
+
+---
+
+## 👥 O time
+
+<table>
+<tr><th colspan="3">🔎 Inteligência</th></tr>
+<tr><td><b>minerador</b></td><td>Caça ofertas na Biblioteca de Anúncios com 106 palavras-chave combinadas</td><td><code>_mineracao/</code></td></tr>
+<tr><td><b>analista-de-oferta</b></td><td>Raio-x da referência pelos 6 pilares</td><td><code>raio-x.md</code></td></tr>
+<tr><td><b>gerador-de-ideias</b></td><td>10 propostas modeladas + top 3</td><td><code>ideias.md</code></td></tr>
+<tr><td><b>pesquisador-de-publico</b></td><td>Dores, desejos, frases reais com fonte, objeções</td><td><code>publico.md</code></td></tr>
+<tr><td><b>pesquisador-organico</b></td><td>Vídeos que estouraram no TikTok/Reels e os fundos que funcionam</td><td><code>organico.md</code></td></tr>
+
+<tr><th colspan="3">📋 Estratégia</th></tr>
+<tr><td><b>estrategista-de-oferta</b></td><td>Ficha: promessa, entregável, preço, escada, canal, ângulos</td><td><code>ficha.md</code></td></tr>
+
+<tr><th colspan="3">✍️ Produção</th></tr>
+<tr><td><b>produtor-do-material</b></td><td>Estrutura, amostras e mockups (via ChatGPT)</td><td><code>produto/</code></td></tr>
+<tr><td><b>copywriter-anuncio</b></td><td>Ganchos, narração, texto principal</td><td><code>copy-anuncios.md</code></td></tr>
+<tr><td><b>copywriter-pagina</b></td><td>Copy da página no seu padrão + VSL</td><td><code>pagina-copy.md</code></td></tr>
+<tr><td><b>criativos</b></td><td>Vídeos Bia Feldman + filmes-em-codigo + Higgsfield/Flow</td><td><code>criativos/</code></td></tr>
+
+<tr><th colspan="3">🔧 Montagem</th></tr>
+<tr><td><b>construtor-de-pagina</b></td><td>Página HTML mobile first com pixel</td><td><code>pagina/</code></td></tr>
+<tr><td><b>cadastro-de-produto</b></td><td>Produto, bump e upsell na Wiapy/Hotmart</td><td><code>status.md</code></td></tr>
+<tr><td><b>montador-x1</b></td><td>Flow na Leona a partir dos seus templates</td><td><code>x1-mensagens.md</code></td></tr>
+
+<tr><th colspan="3">📣 Lançamento</th></tr>
+<tr><td><b>gestor-de-campanha</b></td><td>Campanha de teste na Meta Ads, tudo pausado</td><td><code>campanha.md</code></td></tr>
+<tr><td><b>revisor</b></td><td>Confere coerência, humanização, links, pixel e política da Meta</td><td><code>revisao.md</code></td></tr>
+</table>
+
+---
+
+## 🧱 Regras da casa
+
+| | Regra |
+|:---:|---|
+| ✍️ | Todo texto humanizado: zero travessão, nada de "não é só X, é Y" |
+| ⏸️ | Campanha sempre pausada até você mandar publicar |
+| 🧾 | Nada que gere cobrança real sem confirmação |
+| 💰 | Estimativa de créditos **antes** de qualquer geração de IA · 720p · até 15 s por cena |
+| 🎭 | Seedance e modelos potentes só pra UGC |
+| 🚫 | Nunca inventar depoimento, número de vendas ou prova social |
+| 🧬 | Modelar a lógica do concorrente, nunca copiar o material |
+| 🤖 | Leona: integração OpenAI da conta + `gpt-6-luna` |
+| 🌎 | Espanhol latino neutro (tú, ustedes), nunca da Espanha |
+
+---
+
+## 🗂️ Estrutura
+
+```
+agencia-de-ofertas/
+├── CLAUDE.md                 ← regras que todo agente segue
+├── PROMPTS.md                ← prompts prontos, na ordem
+├── .claude/
+│   ├── agents/               ← os 15 agentes
+│   └── skills/               ← /nova-oferta, /minerar + suas skills de copy e criativos
+├── referencias/              ← palavras-chave, método, modelos de página, Leona, economia de IA
+├── biblioteca-cenas/         ← cenas coringa reaproveitáveis por nicho
+└── ofertas/
+    ├── _modelo/              ← ficha.md e status.md em branco
+    └── <sua-oferta>/         ← tudo de cada oferta num lugar só
+```
+
+---
+
+<details>
+<summary><b>🔌 Conectores e ferramentas</b></summary>
+
+<br>
+
+**Conectores da conta:** Meta Ads · Leona · Wiapy · Google Drive · ElevenLabs · Utmify · Higgsfield (opcional)
+
+**Pelo Brave logado:** ChatGPT (imagens e mockups) · Google Flow · TikTok
+
+**Downloads:** yt-dlp ou Rafa Downloader (sem marca d'água)
+
+**Plugins recomendados:**
+
+| Repositório | Pra quê | Instalar |
+|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) | 2ª passada anti "cara de IA" | `/plugin marketplace add blader/humanizer` · `/plugin install humanizer@humanizer` |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | Montar e legendar os vídeos | `claude plugin marketplace add heygen-com/hyperframes` · `claude plugin install hyperframes@hyperframes` |
+| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Navegar gastando menos tokens | `npm install -g @playwright/cli@latest` · `playwright-cli install --skills` |
+| [googleworkspace/cli](https://github.com/googleworkspace/cli) | Opcional: Drive/Sheets por terminal | `npm install -g @googleworkspace/cli` |
+
+</details>
+
+<details>
+<summary><b>📚 Referências</b></summary>
+
+<br>
+
+| Arquivo | Conteúdo |
+|---|---|
+| `palavras-chave-mineracao.md` | 106 termos LowSpy + equivalentes em espanhol |
+| `metodo-6-pilares.md` | Aponta pro PDF do Gerador de Ideias PRO no Drive |
+| `modelos-de-pagina.md` | 12 páginas de referência, estrutura, CTAs, mockups e preços |
+| `escrita-humanizada.md` | Roteiro anti "cara de IA" em PT, ES e EN |
+| `templates-leona.md` | Templates de flow com ids |
+| `video-ia-economia.md` | Higgsfield e Flow gastando pouco + cenas coringa |
+| `imagens-chatgpt.md` | Prompts de mockup e imagem |
+
+</details>
+
+---
+
+<div align="center">
+
+**MIT** © 2026 Rafael Marutaka
+
+<sub>A lista de palavras-chave e o método dos 6 pilares são de Fernando Oliveira PRO (LowSpy / LowticketPRO) e não entram na licença.</sub>
+
+</div>
