@@ -50,8 +50,19 @@ Antes de montar uma página, escolher 1 ou 2 modelos daqui que combinam com o ni
 - "Pagamento único" com planos parcelados, ou overlay "compras ainda não abertas" com botão de compra ativo.
 - Depoimento com resultado de saúde ou renda.
 
-## Fontes (tipografia): a preencher
-Não deu pra ler o CSS dessas páginas remotamente. Na primeira página que o construtor-de-pagina montar:
-1. Abrir 3 modelos (vetilustrada, massoterapiachinesa, missaguia) no `playwright-cli` ou no Brave.
-2. Rodar no console: `[...new Set([...document.querySelectorAll('h1,h2,p,button,a')].map(e=>getComputedStyle(e).fontFamily))]` e pegar também as cores do botão principal e do fundo (`getComputedStyle(botao).backgroundColor`).
-3. Anotar aqui (fonte de título, fonte de texto, cor do botão, cor de destaque) e reutilizar.
+## Fontes e cores dos modelos
+Extraído em 2026-11-30 com `getComputedStyle` no navegador embutido do Claude, abrindo cada página (vetilustrada, massoterapiachinesa, missaguia). As três usam a mesma base de CSS (mesmos nomes de variável `--dark`, `--cream`, `--jade`, `--gold`), só trocando a paleta.
+
+**Tipografia (igual nas 3):** Poppins em tudo, auto-hospedada (`assets/poppins-400.woff2` e `poppins-700.woff2` com preload, sem Google Fonts), fallback `system-ui, -apple-system, sans-serif`.
+- Título (H1/H2/H3): Poppins 700, caixa alta. Palavra-chave do H1 num `<span>` com a cor de destaque, sem itálico.
+- Texto: Poppins 400. Negrito em Poppins 700.
+
+| Página | Fundo (body / hero) | Fundo das seções claras | Botão principal (CTA) | Botão secundário (Básico) | Destaque (palavra do H1, ênfases) | Dourado |
+|---|---|---|---|---|---|---|
+| vetilustrada | #0a1628 (seções escuras #16273f / #12233b) | #f3f7fc | gradiente laranja #ff9a2e → #e5640a, texto branco | sólido #0f1f33, texto branco | azul #1f7ad6 (escuro #0d4f9a) | #d4a24c |
+| massoterapiachinesa | #0d1512 (seções escuras #1d2b25 / #16211c) | #f4f7f3 | gradiente verde #22b08c → #0f6b55, texto branco | sólido #14201b, texto branco | verde #1e9e7e (escuro #0f6b55) | #d4a24c |
+| missaguia | vinho #681c2d no topo, #431220 no body | creme #fbf5e8 / #f6eddb / #eee0c5 | gradiente dourado #f1d594 → #dfb766, texto vinho #431220 | sólido vinho #752137, texto branco | dourado #f0d294 no H1 (fundo escuro), vinho #81273a nas ênfases sobre fundo claro | #e7c479 |
+
+**Pop-up "Espere!"**: vetilustrada usa gradiente azul #1f7ad6 → #0d4f9a no botão; massoterapia usa verde #1e9e7e → #0f6b55.
+
+**Como reutilizar:** fundo escuro do nicho no hero e nas seções de venda, seções claras (creme/quase branco) intercaladas, botão principal num gradiente que contrasta com o fundo (laranja no azul, verde claro no verde-carvão, dourado no vinho), botão do plano barato sólido e escuro, uma só cor de destaque pra palavra-chave do H1 e os realces.
