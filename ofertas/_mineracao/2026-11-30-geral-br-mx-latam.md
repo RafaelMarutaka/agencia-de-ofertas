@@ -47,3 +47,22 @@ Limites: a busca devolve os anúncios mais recentes, então "dias no ar" é o ma
 
 ## Contas de anúncio (listadas pelo conector)
 CA 1 (1514989140476558), CA 2 (1141837698578474), CA 3 (1455116642801339), CA 4 (2251271425770579) e uma conta sem nome (1497684607836755). Todas BRL e ativas. A conta de cada oferta o Rafael escolhe.
+
+## Links da Biblioteca de Anúncios (top 5)
+- **1. Mundo Smart**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1294623060400620) · [anúncio](https://www.facebook.com/ads/library/?id=1641259543651386)
+- **2. Hilora**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1237014502828005) · [anúncio](https://www.facebook.com/ads/library/?id=1017590918073791)
+- **3. Editora 2 em 1**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1426224403913140) · [anúncio mais antigo (8,7 dias)](https://www.facebook.com/ads/library/?id=1206884175343323)
+- **3. Pronto pra Imprimir**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1466920846506686) · [anúncio](https://www.facebook.com/ads/library/?id=1067249923040049)
+- **3. 5 Minutos com Deus**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1443798588822472) · [anúncio](https://www.facebook.com/ads/library/?id=1810343260182278)
+- **3. Cantinho dos Ebooks**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1531368820051938) · [anúncio](https://www.facebook.com/ads/library/?id=903557776180763)
+- **4. Facilitando a Leitura (sem número)**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1181351038399180) · [anúncio](https://www.facebook.com/ads/library/?id=1302172285426878)
+- **4. Facilitando a Leitura 1.0**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1231374750050326) · [anúncio](https://www.facebook.com/ads/library/?id=40291417907168088)
+- **4. Facilitando a Leitura 2.0**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1105579702647839) · [anúncio](https://www.facebook.com/ads/library/?id=1684981559886014)
+- **4. Facilitando a Leitura 3.0**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1047140601826857) · [anúncio](https://www.facebook.com/ads/library/?id=1409465151266354)
+- **4. Facilitando a Leitura 4.0**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1176379482221203) · [anúncio](https://www.facebook.com/ads/library/?id=1496924212355758)
+- **4. Universo Prático**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1018509338018753) · [anúncio mais antigo (12 dias)](https://www.facebook.com/ads/library/?id=1636244061583370)
+- **4. Ricardosmarket**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1464094766790103) · [anúncio](https://www.facebook.com/ads/library/?id=981669698006609)
+- **5. Ayla Kemel (Atlas de Psi)**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1285300948002006) · [anúncio](https://www.facebook.com/ads/library/?id=1702625861478139)
+- **5. Maria Cecília (Atlas de Psi)**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1378921725304470) · [anúncio](https://www.facebook.com/ads/library/?id=1061515596953537)
+- **5. Ramas de la Medicina (anestesia)**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1386098401263926) · [anúncio](https://www.facebook.com/ads/library/?id=1155155753941651)
+- **5. Academia Digital (ortodoncia)**: [página](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=1351540931369452) · [anúncio](https://www.facebook.com/ads/library/?id=1472352377610424)
