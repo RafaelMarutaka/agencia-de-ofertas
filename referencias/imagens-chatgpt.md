@@ -1,0 +1,27 @@
+# Gerar imagens no ChatGPT do Rafael
+
+Usado por: produtor-do-material (mockups), construtor-de-pagina (imagens da página), cadastro-de-produto (capa e imagem do checkout), criativos (cenas e fundos estáticos).
+
+## Como
+1. Abra o Brave (navegador do Rafael) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
+2. Abra uma conversa nova por oferta, chamada `<OFERTA> - imagens`, e reaproveite ela pra manter o estilo consistente.
+3. Mande um prompt por imagem, no formato abaixo. Baixe a imagem e salve com nome descritivo na pasta da oferta.
+
+## Prompt base
+"Crie uma imagem <formato: quadrada 1:1 | vertical 9:16 | horizontal 16:9>.
+Cena: <o que aparece, onde, luz>.
+Produto: <capa/material aberto/tablet com o PDF>, com o título '<nome exato do produto>' legível.
+Estilo: foto realista de produto, fundo <cor/ambiente do nicho>, sem marca d'água, sem logos de terceiros.
+Texto na imagem: <só se precisar, curto, em PT-BR/espanhol>."
+
+## Lista mínima por oferta
+- Capa do produto (frente)
+- Mockup "material aberto" mostrando uma unidade de amostra
+- Mockup em celular/tablet
+- Kit completo (produto + bônus)
+- Imagem do checkout (1:1) e banner do topo do checkout
+- 3 imagens 9:16 de cena de uso (pessoa do público usando o material) pra página e criativos estáticos
+
+## Cuidados
+- Sem rosto de pessoa real conhecida, sem marca de terceiros, sem "antes e depois" de corpo.
+- Conferir o texto da imagem: IA erra letra. Se errar, pedir correção ou colocar o texto depois no editor.

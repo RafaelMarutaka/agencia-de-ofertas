@@ -1,0 +1,50 @@
+# Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
+
+Usado por: criativos, produtor-do-material, pesquisador-organico (na parte de "como recriar").
+Só usar se o Rafael tiver assinatura ativa. Se não tiver crédito, cair pra filmes-em-codigo + imagens do ChatGPT.
+
+## Ferramentas
+- **Higgsfield**: conector `Higgsfield` (generate_video, generate_image, estimate_video_cost, balance, upscale_video). Ver saldo com `balance` no começo da oferta.
+- **Google Flow**: pelo Brave, logado na conta do Rafael (labs.google/flow). Sem conector: operar no navegador e baixar os arquivos.
+
+## REGRA Nº 1: estimativa de créditos ANTES de gerar, SEMPRE
+Antes de gerar qualquer cena, imagem de IA paga ou UGC, o agente monta a lista do lote e PARA:
+| Cena | Ferramenta/modelo | Resolução | Duração | Créditos estimados |
+|---|---|---|---|---|
+Total do lote: X créditos. Saldo atual: Y. Teto da oferta: Z.
+Mostra isso pro Rafael e espera o "pode gerar". Sem resposta, não gera. Vale pra Higgsfield (usar `estimate_video_cost` e `balance`) e pro Google Flow (calcular pelo preço de créditos da tela do Flow antes de clicar). Depois de gerar, anota o gasto real no `status.md` ao lado do estimado.
+
+## Regras de economia (valem sempre)
+1. **720p por padrão.** Nunca gerar em 1080p/4K direto. Se um clipe for aprovado e precisar de mais qualidade, fazer upscale só dele.
+2. **Duração por cena: até 15 s.** Escolher a duração que a cena precisa (b-roll e fundo costumam pedir 5 a 10 s; cena com ação contínua ou UGC até 15 s). Nunca passar de 15 s por cena. Um criativo longo é montado juntando cenas.
+3. **Estimar antes de gerar** (ver regra nº 1). Se passar do teto da oferta, propor cortes antes de pedir o ok.
+4. **Rascunho barato, final caro.** Testar prompt e enquadramento em imagem (ChatGPT ou modelo de imagem barato) ou no modelo de vídeo mais barato/rápido. Só depois que o enquadramento estiver certo, gerar a versão final.
+5. **1 variação por vez.** Nada de gerar 4 variações "pra ver". Ajusta o prompt e gera de novo.
+6. **Image-to-video em vez de text-to-video** sempre que der: gera a imagem certa primeiro (ChatGPT) e anima. Erra menos, gasta menos.
+7. **Nunca repetir uma geração pra "tentar de novo"** sem mudar o prompt.
+8. **Teto por oferta:** definido na ficha (campo "Orçamento de IA"). Se não tiver, perguntar antes do primeiro lote.
+
+## Quando usar modelo potente (ex.: Seedance 2.5)
+Só pra **UGC**: pessoa falando pra câmera, segurando/mostrando o material, reação, depoimento encenado. É onde modelo fraco entrega rosto e mão estranhos e o anúncio perde.
+Mesmo assim: 720p, até 15 s por fala, uma pessoa por clipe, prompt testado antes em imagem, e no máximo 2 UGCs por ângulo no teste. Só gera mais UGC depois que o criativo provar CPA.
+Todo o resto (fundo, ambiente, objeto, mãos, b-roll) vai em modelo barato.
+
+Nunca gerar pessoa real conhecida nem imitar criador específico. UGC encenado não pode ser apresentado como depoimento real de cliente.
+
+## Cenas coringa (gerar uma vez, reaproveitar sempre)
+A ideia: um banco de clipes curtos por nicho que serve pra vários criativos e várias ofertas do mesmo nicho. Gera uma vez, usa dezenas de vezes.
+
+Guardar em `biblioteca-cenas/<nicho>/` (fora da pasta da oferta, pra reaproveitar) com um `indice.md`: arquivo, descrição, duração, formato, prompt usado, onde já foi usado.
+
+Lista base por nicho (9:16, 720p, 5 a 15 s, sem texto na cena):
+- mãos folheando/abrindo o material impresso na mesa
+- celular ou tablet com o material na tela, rolando
+- ambiente do nicho vazio (consultório, sala de aula, ateliê, cozinha, igreja, oficina)
+- pessoa do público de costas ou só mãos trabalhando (sem rosto = barato e sem problema)
+- detalhe de ferramenta do nicho (fita métrica, tesoura e tecido, estetoscópio, lápis e caderno, bíblia aberta)
+- impressora soltando folhas / pilha de folhas impressas
+- fundo neutro em loop pra colocar texto por cima
+- transição/zoom em textura do nicho
+
+Antes de gerar cena nova, o agente de criativos procura no `biblioteca-cenas/` se já tem uma que serve.
+Cenas coringa podem vir dos padrões de fundo do `organico.md` (o que está estourando no TikTok).
