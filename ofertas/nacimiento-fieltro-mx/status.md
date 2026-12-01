@@ -22,3 +22,5 @@
 - Parada 3: criar flow na Leona (duplicar 205158) + pixel de mensagens com CAPI na CA 4.
 - Entregável (principal e bônus): Rafael faz. Criativos que mostram o material dependem das imagens dele.
 - 1-1-1 com 4 ângulos e o significado de "metade do ticket" (ver ficha).
+
+- 2026-12-01: Rafael mandou o entregável (32 pág.: capa, guia e 30 figuras; os Reyes Magos já estão dentro). Cópia em /mnt/project-files/ofertas/nacimiento-fieltro-mx/produto/. Pixel 'Nacimiento fieltro MX' criado na CA 4 (dataset 1910301710380722). Falta: o Rafael duplicar o 205158 na Leona (o MCP não duplica), o token CAPI na Leona e a definição dos bônus de $150/$200.
