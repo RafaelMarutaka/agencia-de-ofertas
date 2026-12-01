@@ -36,5 +36,11 @@ Você está trabalhando pra agência de ofertas low ticket do Rafael (Mogi das C
 - `gerador-de-criativos-bia-feldman` / `gerador-de-criativos-black-bia-feldman`, com `base-gerador-de-criativos` (BR) e `base-gerador-de-criativos-latam` (ES)
 Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e avisa no `status.md`.
 
+## Escritório virtual (aviso de status)
+O Rafael acompanha os agentes numa página local (escritório virtual no PC dele). Threads na nuvem não alcançam o servidor dele, então avisam por arquivo. Se as ferramentas do PC dele estiverem disponíveis nesta sessão (`device_commit_files`), cada agente:
+- **ao começar** o trabalho: grava `/mnt/project-files/escritorio-virtual/estado/<id-do-agente>.json` com `{"state":"working","task":"<o que está fazendo, até 60 caracteres>","t":<epoch em ms>}` e copia pro PC em `D:\ClaudeCode\Minerador De Oferta\escritorio-virtual\estado\<id-do-agente>.json`;
+- **ao terminar**: o mesmo arquivo com `{"state":"idle","t":<epoch em ms>}`.
+O `<id-do-agente>` é o nome do agente (ex.: `minerador`, `copywriter-anuncio`, `revisor`). Se o PC não estiver acessível, pular em silêncio: nunca travar nem atrasar o trabalho por causa disso. O texto de `task` segue a regra de humanizar e não leva dado sensível.
+
 ## Fluxo padrão
 Use a skill `/nova-oferta`. Ela coordena tudo. Pra só minerar, use `/minerar`.
