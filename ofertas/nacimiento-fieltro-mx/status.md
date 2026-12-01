@@ -7,7 +7,7 @@
 | Ideias | gerador-de-ideias | feito | ideias.md | Rafael escolheu a #01 |
 | Público | pesquisador-de-publico | feito | publico.md | 16 comentários reais do YouTube com link |
 | Ficha | estrategista-de-oferta | aprovada 2026-11-30 | ficha.md | |
-| Produto | produtor-do-material | estrutura + briefing prontos | produto/estrutura.md | geração no plugin Arquiteto: claude.ai no navegador do PC estava deslogado, briefing vai pro Rafael colar |
+| Produto | Rafael | com o Rafael | produto/estrutura.md | 2026-11-30: Rafael decidiu fazer o entregável ele mesmo. Versão do plugin (35 pág., A4) ficou no ChatGPT dele como referência |
 | Copy anúncio | copywriter-anuncio | feita (skill arquiteto-de-copy) | copy-anuncios.md | 4 ângulos x fatias + copy geral |
 | Copy página | copywriter-pagina | não se aplica | | canal só X1 |
 | Cadastro | cadastro-de-produto | não se aplica | | pagamento SPEI/OXXO na Leona |
@@ -20,5 +20,5 @@
 
 ## Pendências e decisões do Rafael
 - Parada 3: criar flow na Leona (duplicar 205158) + pixel de mensagens com CAPI na CA 4.
-- Gerar o entregável no plugin Arquiteto com o briefing de produto/estrutura.md.
+- Entregável (principal e bônus): Rafael faz. Criativos que mostram o material dependem das imagens dele.
 - 1-1-1 com 4 ângulos e o significado de "metade do ticket" (ver ficha).
