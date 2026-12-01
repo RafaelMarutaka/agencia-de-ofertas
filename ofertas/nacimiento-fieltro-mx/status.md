@@ -24,3 +24,11 @@
 - 1-1-1 com 4 ângulos e o significado de "metade do ticket" (ver ficha).
 
 - 2026-12-01: Rafael mandou o entregável (32 pág.: capa, guia e 30 figuras; os Reyes Magos já estão dentro). Cópia em /mnt/project-files/ofertas/nacimiento-fieltro-mx/produto/. Pixel 'Nacimiento fieltro MX' criado na CA 4 (dataset 1910301710380722). Falta: o Rafael duplicar o 205158 na Leona (o MCP não duplica), o token CAPI na Leona e a definição dos bônus de $150/$200.
+
+## 2026-12-01 (madrugada)
+- Google Flow: 11 clipes gerados (198 créditos), baixados e copiados pro PC em criativos\flow\ (todos conferidos).
+- ElevenLabs (voz Lucia, mexicana, eleven_v4): 4 narrações (47-53 s) + áudio de saudação + áudio de upsell. ~4.050 créditos.
+- Flow Leona 217048: faixas $100/$150/$200 com Kit de Posadas, Lista de compras, 40 adornos e Mapa; upsell "Nacimiento para la puerta" +$100 pra qualquer faixa; downsell = mesmo pacote +$50 (no bloco de IA, modelo gpt-6-luna); áudios inseridos na saudação e no upsell.
+- Fundos TikTok: 35 aprovados.
+- Pendente Rafael: 5 arquivos de bônus, trocar PDFs de trapos nos blocos de entrega e links ("El enlace aún no está listo."), confirmar beneficiário SPEI, produto Leona pro approved_sale.
+- Em andamento: montagem dos 4 criativos no PC.
