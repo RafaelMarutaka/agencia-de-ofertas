@@ -2,14 +2,14 @@
 
 # 🏭 Agência de Ofertas
 
-### 15 agentes de IA que levam uma oferta low ticket da mineração até a campanha no ar
+### 16 agentes de IA que levam uma oferta low ticket da mineração até a campanha no ar
 
 **Mineração → Ideia → Ficha → Produto → Copy → Página → Checkout → WhatsApp → Criativos → Meta Ads**
 
 <br>
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Projetos-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Agentes](https://img.shields.io/badge/agentes-15-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-16-1f6feb?style=for-the-badge)
 ![Canais](https://img.shields.io/badge/canais-X1_%2B_Direct-2ea043?style=for-the-badge)
 ![Mercados](https://img.shields.io/badge/mercados-BR_·_MX_·_LATAM-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -34,6 +34,24 @@
 | 🛣️ **Dois caminhos** | **X1**: anúncio → WhatsApp → flow na Leona → Pix/SPEI/OXXO<br>**Direct**: anúncio → página → checkout Wiapy/Hotmart |
 | 🙋 **Quanto você trabalha** | Responde 4 perguntas curtas. O resto roda sozinho, em paralelo. |
 | 🛡️ **O que nunca acontece sem você** | Publicar campanha, cadastrar produto, criar flow, gastar crédito de IA. |
+
+---
+
+## 🏢 O escritório
+
+<div align="center">
+<img src="docs/escritorio.png" alt="Escritório 3D da agência" width="900">
+</div>
+
+Os agentes trabalham num escritório 3D que você abre no navegador. Cada um tem a sua mesa, o CEO fica na sala de vidro, os balões mostram o que cada um está fazendo e as linhas azuis aparecem quando um passa trabalho pro outro. Verde é trabalhando, amarelo é esperando você.
+
+```bash
+python escritorio/servidor.py            # agentes rodando no seu PC
+python escritorio/servidor.py --github   # agentes rodando no Projeto (nuvem)
+```
+Abra **http://127.0.0.1:8765** · demonstração em **http://127.0.0.1:8765/?demo** · ou peça `/escritorio`.
+
+Pergunte ao **CEO** a qualquer momento: *"como tá?"*
 
 ---
 
@@ -81,6 +99,7 @@ flowchart LR
 |---|---|
 | `/nova-oferta <nicho ou link>` | Esteira completa, da mineração à campanha pausada |
 | `/minerar <nicho>` | Só mineração (+ raio-x e 10 ideias se você pedir) |
+| `/escritorio` | Abre o escritório 3D com os agentes ao vivo |
 
 ### As 4 paradas (e o que responder)
 
@@ -99,6 +118,9 @@ flowchart LR
 ## 👥 O time
 
 <table>
+<tr><th colspan="3">👔 Diretoria</th></tr>
+<tr><td><b>ceo</b></td><td>Coordena a esteira, cobra quem parou e te resume tudo em poucas linhas</td><td><code>eventos.jsonl</code></td></tr>
+
 <tr><th colspan="3">🔎 Inteligência</th></tr>
 <tr><td><b>minerador</b></td><td>Caça ofertas na Biblioteca de Anúncios com 106 palavras-chave combinadas</td><td><code>_mineracao/</code></td></tr>
 <tr><td><b>analista-de-oferta</b></td><td>Raio-x da referência pelos 6 pilares</td><td><code>raio-x.md</code></td></tr>
@@ -150,9 +172,10 @@ agencia-de-ofertas/
 ├── CLAUDE.md                 ← regras que todo agente segue
 ├── PROMPTS.md                ← prompts prontos, na ordem
 ├── .claude/
-│   ├── agents/               ← os 15 agentes
+│   ├── agents/               ← os 16 agentes (CEO + 15 especialistas)
 │   └── skills/               ← /nova-oferta, /minerar + suas skills de copy e criativos
 ├── referencias/              ← palavras-chave, método, modelos de página, Leona, economia de IA
+├── escritorio/               ← escritório 3D, servidor e registro de eventos
 ├── biblioteca-cenas/         ← cenas coringa reaproveitáveis por nicho
 └── ofertas/
     ├── _modelo/              ← ficha.md e status.md em branco
@@ -206,6 +229,6 @@ agencia-de-ofertas/
 
 **MIT** © 2026 Rafael Marutaka
 
-<sub>A lista de palavras-chave e o método dos 6 pilares são de Fernando Oliveira PRO (LowSpy / LowticketPRO) e não entram na licença.</sub>
+<sub>three.js (MIT) incluído em <code>escritorio/vendor</code>. A lista de palavras-chave e o método dos 6 pilares são de Fernando Oliveira PRO (LowSpy / LowticketPRO) e não entram na licença.</sub>
 
 </div>

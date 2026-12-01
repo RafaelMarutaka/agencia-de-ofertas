@@ -68,3 +68,16 @@ Na oferta [nome], gera mais 6 criativos baseados nos 2 anúncios com melhor CPA.
 ```
 Pega a oferta [nome], que está vendendo, e roda o gerador de ideias em cima dela pra achar a próxima oferta pro mesmo público. Me mostra o top 3.
 ```
+
+## Escritório 3D
+
+**Abrir o escritório (no Claude Code do seu PC)**
+```
+/escritorio
+```
+Ou no terminal, na pasta do repositório: `python escritorio/servidor.py --github` e abra http://127.0.0.1:8765
+
+**Status com o CEO**
+```
+Bom dia, CEO. Como tá tudo?
+```

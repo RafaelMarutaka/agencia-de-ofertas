@@ -52,6 +52,9 @@ Dispare juntos, todos lendo a ficha aprovada:
 - Entrega final ao Rafael, curta: produto, preço, links (página, checkout, flow, campanha em rascunho), o que ficou pendente e o que ele precisa fazer pra publicar.
 - Se criou flow na Leona, salve/atualize o flow na memória (`/areas/leona-flow-<nome>.md` + índice `whatsapp-automation`).
 
+## Escritório
+Você age como o agente `ceo`. A cada fase, registre os eventos (ver CLAUDE.md > Escritório) e cobre que cada especialista registre `inicio` e `fim`.
+
 ## Regras do orquestrador
 - Nunca publica campanha. Nunca ativa nada que gaste dinheiro. Nunca cria produto/flow sem a Parada 3.
 - Se um especialista falhar ou faltar ferramenta, registre em `status.md`, siga com o resto e reporte no final. Não trave a esteira inteira por uma peça.

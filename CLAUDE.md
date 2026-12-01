@@ -38,3 +38,14 @@ Se uma skill não estiver disponível nesta sessão, o agente segue as instruç�
 
 ## Fluxo padrão
 Use a skill `/nova-oferta`. Ela coordena tudo. Pra só minerar, use `/minerar`.
+
+## Escritório (registro de eventos)
+Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escritorio/`) e pro CEO acompanhar:
+- Ao começar: `python escritorio/evento.py <agente> inicio "<o que vai fazer>" --oferta <slug>`
+- Ao passar algo pra outro agente ou questionar o trabalho dele: `python escritorio/evento.py <agente> conversa "<mensagem>" --para <outro-agente> --oferta <slug>`
+- Ao parar esperando o Rafael: `... parada "<o que precisa dele>"`
+- Ao terminar: `... fim "<o que entregou e onde>"`
+- Se travar: `... erro "<o que deu errado>"`
+Mensagens curtas (até 1 frase), em português, sem dado sensível. Se o Python não estiver disponível, acrescente a linha JSON direto em `escritorio/eventos.jsonl`.
+Quando rodando no Projeto (nuvem), faça commit e push do `escritorio/eventos.jsonl` ao fim de cada fase, pra o escritório no PC enxergar.
+O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento.
