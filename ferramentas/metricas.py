@@ -751,7 +751,8 @@ def cmd_importar(a):
             st = norm(r.get("status") or "aprovada")
             st = {"approved": "aprovada", "paid": "aprovada", "pago": "aprovada", "aprovado": "aprovada", "pending": "pendente",
                   "pendente": "pendente", "refunded": "reembolsada", "reembolsado": "reembolsada", "chargeback": "chargeback",
-                  "cancelado": "cancelada", "canceled": "cancelada"}.get(st, st)
+                  "cancelado": "cancelada", "canceled": "cancelada", "exibido": "exibida", "shown": "exibida",
+                  "visto": "exibida", "viewed": "exibida"}.get(st, st)
             d = {"fonte": a.fonte or r.get("fonte") or "checkout", "pedido": str(r.get("pedido") or r.get("id")),
                  "item": r.get("item") or "principal", "oferta": oid, "data": data_local(r.get("data") or r.get("quando"), fuso),
                  "criado": r.get("criado") or None, "status": st, "metodo": r.get("metodo"), "plano": r.get("plano"),

@@ -20,6 +20,7 @@ caminho do PC de origem: fontes, ícones, estilos e paletas ficam dentro da skil
 Entradas (todas da pasta da oferta, nunca de memória):
 - **Ficha aprovada** `05-ficha/ficha.md`: título, nicho, comunicação, entrega, público, mecanismo, diferencial, planos e preços, 3 bônus. Os preços oficiais também estão em `oferta.json > planos`.
 - **GPS** `04-gps/gps.md`: as dores contadas e o banco de frases alimentam a seção de dores, o "pra quem é" e o FAQ (palavras do público, sem copiar citação inteira).
+- **Linguagem do público** (a mesma pesquisa do GPS, sem nova coleta): `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para tsl`. Use a expressão pra nomear a dor, explicar o mecanismo, demonstrar o uso ou esclarecer objeção; nunca como depoimento (`referencias/linguagem-do-publico.md`).
 - **Páginas reais do produto** `06-produto/amostras/` (e `final/`), produzidas e enviadas pelo Rafael: viram as prévias "por dentro". Imagem real primeiro; card desenhado (ilustrativo, sem fingir ser página do produto) só se não houver, com pendência registrada.
 - **Capa** `06-produto/capa/` (do Rafael) e **mockups** `06-produto/mockups/` (feitos pela agência a partir da capa real).
 - **Modelos de estilo e preço** que o Rafael gosta: `referencias/modelos-de-pagina.md` (escolha 1 ou 2 parecidos com o nicho; onde divergir desta skill, vale a skill).
@@ -34,7 +35,7 @@ Fluxo:
    Saída: `07-pagina/site/index.html` + `img/` + `prints/`. Antes do cadastro, use `--permitir-sem-link`.
 3. Registrar: `python ferramentas/oferta.py fase <id> pagina concluida` e, depois de publicar, `python ferramentas/oferta.py link <id> --nome pagina --url <url>`.
 
-**Refazer uma página existente** (ex.: "troca só a imagem do topo"): `python ferramentas/oferta.py versao <id> pagina --motivo "<pedido>"`, mude só o que foi pedido no `briefing.json` e rode a ponte de novo. Não rodar mineração, GPS nem criativos.
+**Refazer uma página existente** (ex.: "troca só a imagem do topo"): `python ferramentas/oferta.py versao <id> pagina --motivo "<pedido>"`, mude só o que foi pedido no `briefing.json` e rode a ponte de novo. Revisão de copy também consulta a linguagem do público (`--para tsl`). Não rodar mineração, GPS nem criativos.
 
 ## Entrada esperada (uso solto, fora da agência)
 

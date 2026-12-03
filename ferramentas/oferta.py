@@ -374,6 +374,12 @@ def escrever_indice_oferta(o):
         linhas += ["## Aprendizado", "", f"- não consegui ler o histórico de aprendizado: {e}", ""]
 
     try:
+        import jornada
+        linhas += jornada.secao_oferta_md(o)
+    except Exception as e:  # pragma: no cover
+        linhas += ["## Escada comercial", "", f"- não consegui ler a escada: {e}", ""]
+
+    try:
         import metricas
         st = metricas.resumo_status(o["id"])
         if st:
@@ -419,6 +425,9 @@ def resumo_para_indice(o):
             r["metricas"] = st
     except Exception:
         pass
+    pend = [x for x in (o.get("escada") or {}).get("sugestoes", []) if x.get("estado") == "pendente"]
+    if pend:
+        r["escada_pendente"] = [f"{x['id']} {x['texto']}"[:120] for x in pend]
     if p == "resultados" and not r["campanhas"] and info.get("estado") == "pendente":
         r.update(fase="Pacote pronto: subir a campanha", estado="aguardando_rafael", agente=RAFAEL,
                  bloqueio="criar a campanha no Gerenciador com 11-campanha/montagem-manual.md e mandar o ID")

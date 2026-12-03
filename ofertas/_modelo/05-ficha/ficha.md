@@ -48,6 +48,7 @@ A agência define o que a oferta vende; o Rafael produz o material à mão a par
 - Order bump:
 - Upsell:
 - Downsell:
+(Para cada item: quem compra, em que momento, pra fazer o quê, em que planos aparece e a evidência. Em aberto se faltar ideia convincente. Justificativas e sugestões pendentes: `05-ficha/jornada.md`, gerado por `python ferramentas/jornada.py analisar <id>`.)
 
 ## Público (resumo do GPS)
 - Quem compra / quem usa:
