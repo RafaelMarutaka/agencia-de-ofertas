@@ -34,6 +34,7 @@ class TestPesquisa(unittest.TestCase):
                             ignore=shutil.ignore_patterns("*.md") if pasta == "marketing" else None)
             shutil.copy(RAIZ / "conhecimento" / pasta / "_modelo.md", self.tmp / "conhecimento" / pasta / "_modelo.md")
         shutil.copy(RAIZ / "conhecimento" / "rotinas.json", self.tmp / "conhecimento" / "rotinas.json")
+        (self.tmp / "conhecimento" / "edicao-de-video" / "referencias.jsonl").unlink(missing_ok=True)
         self.raiz_antiga = pesquisa.RAIZ
         pesquisa.RAIZ = self.tmp
         self.inv = self.tmp / "lista.json"
@@ -73,11 +74,49 @@ class TestPesquisa(unittest.TestCase):
         self.assertEqual(c["nao_visto"], [[840, 1800]])
         rodar("vturb-bloco", "BBB", "--de", "14:00", "--ate", "30:00", "--qualidade", "media", "--texto", "audio")
         e = pesquisa.carregar_inventario()["episodios"]["BBB"]
-        self.assertEqual(e["status"], "concluido")
+        self.assertEqual(e["status"], "revisao_final")
+        self.assertIn("passada final", rodar("vturb-proximo")[1])
+        self.assertNotEqual(rodar("vturb-concluir", "BBB", "--notas", "marketing/x.md")[0], 0)  # sem ligações
+        self.assertEqual(rodar("vturb-concluir", "BBB", "--ligacoes", "min 3 x min 25: a promessa vale só com tráfego frio",
+                               "--notas", "marketing/x.md")[0], 0)
+        self.assertEqual(pesquisa.carregar_inventario()["episodios"]["BBB"]["status"], "concluido")
         r = pesquisa.resumo_vturb()
         self.assertEqual(r["qualidade_horas"], {"boa": 0.2, "media": 0.27})
         self.assertTrue(rodar("vturb-proximo")[1].startswith("AAA"))
         self.assertIn("Lacunas", (self.tmp / "conhecimento" / "vturb" / "COBERTURA.md").read_text())
+
+    def test_nao_conclui_episodio_com_trecho_nao_visto(self):
+        rodar("vturb-importar", str(self.inv))
+        rodar("vturb-bloco", "BBB", "--de", "0:00", "--ate", "10:00", "--qualidade", "boa", "--texto", "legenda-manual")
+        codigo, _ = rodar("vturb-concluir", "BBB", "--ligacoes", "x", "--notas", "y")
+        self.assertNotEqual(codigo, 0)
+        self.assertEqual(pesquisa.carregar_inventario()["episodios"]["BBB"]["status"], "em_andamento")
+
+    def test_rodizio_de_palavras_chave(self):
+        destino = self.tmp / "conhecimento" / "edicao-de-video" / "palavras-chave.json"
+        destino.write_text(json.dumps({"plataformas": ["x", "youtube"], "grupos": {
+            "a": {"termos": ["claude motion", "remotion"]}, "b": {"termos": ["claude vsl"]}}}), encoding="utf-8")
+        primeiros = pesquisa.proximos_termos(2)
+        self.assertEqual({t["grupo"] for t, p in primeiros}, {"a", "b"})
+        self.assertEqual({p for t, p in primeiros}, {"x", "youtube"})
+        for t, p in primeiros:
+            rodar("termo-usado", t["termo"], "--plataforma", p, "--achados", "10", "--novos", "1")
+        usados = {(t["termo"], p) for t, p in primeiros}
+        self.assertFalse(usados & {(t["termo"], p) for t, p in pesquisa.proximos_termos(2)})
+        self.assertIn("já está", rodar("termo-novo", "Claude Motion", "--grupo", "a")[1])
+        rodar("termo-novo", "claude edita vídeo", "--grupo", "pt", "--origem", "título")
+        self.assertIn("claude edita vídeo", [t["termo"] for t in pesquisa.todos_os_termos()[1]])
+
+    def test_referencias_dedupe_e_busca(self):
+        base = ["referencia", "--url", "https://www.youtube.com/watch?v=abc&si=xyz", "--titulo", "Legenda karaokê no Remotion",
+                "--autor", "criador pequeno", "--porte", "pequeno", "--tarefas", "legenda sincronizada"]
+        self.assertEqual(rodar(*base)[0], 0)
+        self.assertEqual(rodar("referencia", "--url", "https://youtube.com/watch?v=abc", "--examinada", "--efeito", "palavra acende", "--segundo", "0:04")[0], 1)
+        refs = pesquisa.ler_refs()
+        self.assertEqual(len(refs), 1)
+        self.assertTrue(refs[0]["examinada"])
+        self.assertIn("karaokê", rodar("buscar", "legenda sincronizada")[1])
+        self.assertIn("karaokê", rodar("referencias", "--buscar", "caption")[1])
 
     def test_cursor_dedup(self):
         self.assertEqual(rodar("visto", "x:fulano", "123")[0], 0)

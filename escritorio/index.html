@@ -305,7 +305,7 @@ function aplicar(est) {
     pqEl.innerHTML = `<div class="of"><b>Agora:</b> ${agora}`
       + `<br>VTurb: ${pq.vturb.horas_analisadas} h de ${pq.vturb.horas_total} h (${pq.vturb.pct}%)<div class="barra"><div style="width:${Math.min(100, pq.vturb.pct)}%"></div></div>`
       + `Fontes novas na semana: ${esc((pq.fontes_novas_semana || []).join(", ") || "nenhuma")}`
-      + `<br>Edição: ${pq.notas_edicao} notas${(pq.ultimas_edicao || []).length ? " · última: " + esc(pq.ultimas_edicao[pq.ultimas_edicao.length - 1]) : ""}`
+      + `<br>Edição: ${pq.notas_edicao} notas, ${pq.referencias_edicao || 0} referências (${pq.referencias_a_examinar || 0} a examinar)${(pq.ultimas_edicao || []).length ? " · última: " + esc(pq.ultimas_edicao[pq.ultimas_edicao.length - 1]) : ""}`
       + `<br>Pendências: ${(pq.pendencias || []).length}`
       + `<br><span style="color:var(--mut)">Última execução ok: ${esc((pq.ultima_execucao_ok || "nenhuma").slice(0, 16).replace("T", " "))} · próxima: ${esc((pq.proxima_execucao || "não agendada").slice(0, 16).replace("T", " "))}</span>${rot}</div>`;
   }

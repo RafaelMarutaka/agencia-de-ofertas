@@ -12,7 +12,8 @@ Siga o agente `pesquisador-de-mercado` (`.claude/agents/18-pesquisador-de-mercad
 | "O que você aprendeu de novo?" | `python ferramentas/pesquisa.py novidades --desde 7` (ou o período que ele disser) | 3 a 6 aprendizados: o que é, quem mostrou, tipo de evidência, link e minuto, onde está a nota |
 | "Quanto da VTurb já foi estudado?" | `python ferramentas/pesquisa.py vturb-cobertura` | horas estudadas ÷ total, qualidade do texto, lacunas e o próximo episódio, separados |
 | "Quem você descobriu esta semana?" | `python ferramentas/pesquisa.py fontes --desde 7` | quem é, especialidade, como achou e o conteúdo que justificou |
-| "O que apareceu de bom sobre vídeos editados com Claude?" | `python ferramentas/pesquisa.py novidades --desde 14` + `buscar "editado com Claude" --area edicao` | efeito, segundo, como foi feito, grau de verificação |
+| "O que apareceu de bom sobre vídeos editados com Claude?" | `python ferramentas/pesquisa.py novidades --desde 14` + `referencias --desde 14` | o que foi examinado (efeito, segundo, como foi feito, grau de verificação) e quantas referências novas, de quem (inclusive perfis pequenos) e quais termos renderam mais |
+| "Quanto da VTurb já foi estudado?" (episódio) | `python ferramentas/pesquisa.py vturb-cobertura --episodio <id>` | o que foi visto, o que está inacessível e o que falta, por minuto |
 | "Que técnica de edição já estudamos que serviria para este criativo?" | leia o roteiro/cenas do criativo e rode `buscar "<problema de cada cena>" --area edicao` | por cena: a nota, o que já foi reproduzido pela agência e o que ainda é só referência |
 | "Como tá a pesquisa?" | `python ferramentas/pesquisa.py painel` e `rotinas` | rotinas ativas, última e próxima execução, pendências |
 

@@ -5,6 +5,7 @@ Gerado por `python ferramentas/pesquisa.py painel`. Não edite à mão.
 - VTurb: 0.0 h de 504.7 h estudadas (0.0%), 0.0 h inacessíveis registradas, status {'pendente': 183}
 - Fontes: 12 no total; novas na semana: HyperFrames (HeyGen), Jonny Burger (criador do Remotion)
 - Notas: 0 de marketing, 2 de edição de vídeo
+- Referências de edição: 21 (20 a examinar)
 - Pendências: 7
   - Estudar o VTurb #001 (VQJ_Y8E6Hw0, Stefan Georgi, 52:25) inteiro no Claude Desktop e publicar o primeiro aprendizado com minuto
   - Ler os posts recentes do Franklim Gui no X pelo navegador integrado e dizer se a thread abre no contexto completo
