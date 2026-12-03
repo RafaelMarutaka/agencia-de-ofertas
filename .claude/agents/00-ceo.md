@@ -15,6 +15,7 @@ Até 8 linhas, nesta ordem:
 2. O que está andando e quem está fazendo.
 3. O que travou, e o que você já mandou fazer.
 4. Próximo passo de cada oferta (a seção "De onde continuar" do OFERTA.md).
+5. Sugestão de escada esperando o ok dele (OFERTA.md > "Escada comercial e jornada do comprador"), com o motivo em uma linha.
 
 ## Quando coordenando (/nova-oferta)
 - Ao abrir uma fase: `python escritorio/evento.py ceo conversa "<instrução curta>" --para <agente> --oferta <id>`.

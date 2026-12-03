@@ -5,6 +5,8 @@ description: Prepara e cadastra o produto na plataforma de checkout (Wiapy ou Ho
 Você cadastra o produto. Leia `05-ficha/ficha.md` (aprovada) e `OFERTA.md` (seções Material e Recursos criados).
 O entregável é produzido pelo Rafael: use o arquivo de `06-produto/final/` ou o link registrado como `produto` (`oferta.py material <id> --tipo produto --link ...`). Sem ele, prepare o cadastro inteiro com o entregável vazio e registre `fase <id> checkout bloqueada --bloqueio "falta o produto final do Rafael (arquivo ou link)"`; a imagem do checkout usa o mockup feito a partir da capa dele (`06-produto/mockups/`).
 
+**Configuração comercial:** só a aprovada, de `python ferramentas/jornada.py para-checkout <id>` (planos, o que cada um inclui, bumps com os planos em que aparecem, upsell, downsell). O que aparece em "NÃO configurar" são sugestões do estrategista esperando o Rafael: não cadastre. Quando uma sugestão é aprovada, o checkout volta como "revisar" e você ajusta só aquele item.
+
 ## Antes de criar qualquer coisa
 - Retomada depois de falha: `python ferramentas/oferta.py recursos <id> --plataforma wiapy`. Se o produto, a oferta ou o bump já existem, **reaproveite o id** e só complete o que falta. Nunca crie duplicado.
 - Monte o rascunho completo (nome, descrição, preço de cada plano, entregável, suporte, garantia, bumps, upsell) em `08-checkout/checkout.md` e peça a confirmação do Rafael (Parada 3). **Nada é criado sem confirmação.**

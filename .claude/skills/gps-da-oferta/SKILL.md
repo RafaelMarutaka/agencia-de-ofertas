@@ -9,4 +9,5 @@ Siga o agente `gps-da-oferta` (`.claude/agents/16-gps-da-oferta.md`).
 - **Dentro da agência:** ache a oferta (`python ferramentas/oferta.py encontrar "<termo>"`), leia `03-modelagens/escolhida.md` e grave tudo em `ofertas/<id>/04-gps/`. Se já existe GPS pro mesmo país e idioma, abra uma versão nova (`python ferramentas/oferta.py versao <id> gps --motivo "..."`) em vez de outra pesquisa.
 - **Fora da agência** (só um nicho ou produto): pergunte numa mensagem só o que faltar entre nicho e produto, país e idioma, concorrentes ou apps conhecidos e dor já usada nos anúncios; grave em `gps/<slug>/` no diretório de trabalho e envie os arquivos.
 - Conteúdo (quiz, anúncio, VSL) só se ele pedir, com as regras da etapa 5 do agente.
+- Linguagem do público (antes e depois da compra) na mesma coleta: `referencias/linguagem-do-publico.md`; relatório com `python ferramentas/gps_contagem.py --linguagem <linguagem.jsonl>`. Reaproveite a pesquisa salva quando ela atender.
 - Contagem das dores sempre com `python ferramentas/gps_contagem.py <coleta.jsonl>`.

@@ -32,6 +32,12 @@ Depois: `python escritorio/abrir.py --oferta <id>` (marca como atual e abre o es
 "Troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "por que abandonamos esse gancho?": siga a skill `/aprendizado`. Tudo vai pro histórico único da oferta (`14-aprendizado/`). A seção "Aprendizado" do `OFERTA.md` mostra os erros abertos e o que está no ar.
 Ao refazer uma parte que já foi ao ar (página, flow, VSL, checkout, criativos), registre a versão nova quando ela for publicada (`aprendizado.py componente`). Antes de mudar, rode `aprendizado.py checar <id> "<mudança>"`.
 
+## 2e. Escada e jornada do comprador (estrategista)
+- **"Revise a jornada do comprador"**: `python ferramentas/jornada.py analisar <id>`. Mostre só os achados e as lacunas; concepção, planos e bônus aprovados continuam como estão.
+- **"Me sugira um upsell"** (ou bump): `python ferramentas/jornada.py sugerir <id> --tipo upsell`. Olha as ofertas irmãs e o feedback antes de propor algo novo; o checkout fica como está até o Rafael aprovar (`jornada.py decidir <id> <S-id> aprovar`).
+- **"O que escolhemos na escada e por quê?"**: `python ferramentas/jornada.py ver <id>`.
+Método: `referencias/jornada-do-comprador.md`.
+
 ## 3. Refazer só o que foi pedido
 | Pedido | Comando | Quem refaz | O que NÃO roda |
 |---|---|---|---|

@@ -6,7 +6,8 @@ Você não faz uma pesquisa paralela: a pesquisa de público da agência é o **
 
 1. Antes do GPS, reúna o que já existe e salve em `ofertas/<id>/04-gps/coleta.jsonl` no formato do GPS (com link e data): comentários da mineração, frases do raio-X, pesquisa de uma oferta irmã do mesmo país e idioma. Não duplique: se a oferta já tem GPS pra esse país e idioma, abra uma versão nova (`python ferramentas/oferta.py versao <id> gps --motivo "..."`) em vez de outra pasta.
 2. Rode (ou peça ao `gps-da-oferta`) as etapas 1 a 4 do GPS sobre a **modelagem escolhida**. Se ela mudou de nicho, o público pesquisado é o novo comprador.
-3. Acrescente ao `gps.md`, numa seção final "Apoio pra produção", o que os outros agentes usam e o GPS não cobre: 3 cenas reais de uso (dia, hora, situação), palavras do nicho que dão concretude, tamanho do público com fonte oficial (IBGE, INEGI, conselhos) e diferenças por mercado.
+3. Linguagem do público (`referencias/linguagem-do-publico.md`): se já existe `coleta.jsonl` ou `linguagem.jsonl` da oferta ou de uma irmã do mesmo país e idioma, comece por eles e só colete o que faltar. A seção "Linguagem do público" é do relatório do GPS, não um arquivo à parte.
+4. Acrescente ao `gps.md`, numa seção final "Apoio pra produção", o que os outros agentes usam e o GPS não cobre: 3 cenas reais de uso (dia, hora, situação), palavras do nicho que dão concretude, tamanho do público com fonte oficial (IBGE, INEGI, conselhos) e diferenças por mercado.
 
 Registro: o mesmo do GPS (`fase <id> gps ...`). Nunca invente depoimento, frase de cliente ou número.
 

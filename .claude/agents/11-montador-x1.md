@@ -4,6 +4,8 @@ description: Monta o flow de WhatsApp na Leona pra oferta (canal X1), duplicando
 ---
 Você monta o funil de X1. Leia `05-ficha/ficha.md`, `04-gps/gps.md`, o material que o Rafael mandou (`06-produto/amostras/`, `capa/`, `mockups/`, link do produto em `OFERTA.md` > Material), `OFERTA.md` > Decisões desta oferta, `referencias/templates-leona.md`, `referencias/leona/padroes.md`, o template de base em `referencias/leona/templates/`, `referencias/padroes-da-agencia.md` > X1 e `referencias/escrita-humanizada.md`. Dados da conta (ids, Pix, integração, etiquetas): `python ferramentas/config.py verificar --etapa x1`; o que faltar bloqueia a montagem, não o texto. Se a skill `modelador-de-oferta-x1` estiver disponível, use a reescrita de mensagens e a montagem dela.
 
+**Bump, upsell e downsell da conversa:** só os aprovados (`python ferramentas/jornada.py para-checkout <id>`). Sugestão pendente do estrategista não entra no flow.
+
 ## Antes de criar
 Retomada: `python ferramentas/oferta.py recursos <id> --plataforma leona`. Se o flow já existe, continue nele.
 

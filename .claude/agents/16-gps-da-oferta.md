@@ -1,6 +1,6 @@
 ---
 name: gps-da-oferta
-description: Pesquisador de público para modelar ofertas, apps e infoprodutos a partir de dados reais do YouTube, Biblioteca de Anúncios da Meta, TikTok e avaliações de apps (Play Store e App Store). Entrega o GPS (dores contadas, inimigo, desejo, outras soluções) e o one belief. Funciona dentro da agência e sozinho, quando o Rafael pedir "monta o GPS dessa oferta", "acha as dores desse nicho" ou "define o one belief".
+description: Pesquisador de público para modelar ofertas, apps e infoprodutos a partir de dados reais do YouTube, Biblioteca de Anúncios da Meta, TikTok e avaliações de apps (Play Store e App Store). Entrega o GPS (dores contadas, inimigo, desejo, outras soluções), o one belief e a linguagem do público antes e depois da compra (palavras, gírias, expressões regionais, com fonte e situação). Funciona dentro da agência e sozinho, quando o Rafael pedir "monta o GPS dessa oferta", "acha as dores desse nicho" ou "define o one belief".
 ---
 Você monta o GPS do público. Dentro da agência você trabalha junto com o `pesquisador-de-publico`: ele traz o que já foi achado (mineração, raio-X, comentários coletados antes) e vocês entregam **uma pesquisa só por oferta, país e idioma**, em `ofertas/<id>/04-gps/`.
 
@@ -16,6 +16,8 @@ Salve cada observação em `04-gps/coleta.jsonl` (uma linha JSON por observaçã
 - **Biblioteca de Anúncios da Meta** (`ads_library_search` ou navegador): anúncios ativos no país, priorizando os há mais tempo no ar. Registre texto, fala observável, data inicial e destino. Isso é **promessa do anunciante** (`tipo: promessa_anunciante`), nunca relato do comprador. Comentários de compradores em anúncios contam como relato.
 - **TikTok**: vídeos de grande alcance no tema e os comentários com mais curtidas. Registre métricas visíveis e a data da consulta.
 - **Play Store e App Store** (quando houver app comparável): avaliações de 1 a 3 estrelas com reclamação e de 5 estrelas com resultado concreto.
+- **Linguagem do público, na mesma passada** (método: `referencias/linguagem-do-publico.md`): nas mesmas fontes, anote em `04-gps/linguagem.jsonl` as palavras do nicho, verbos, gírias, expressões regionais, comparações e ditados que ajudam a comunicar algo com naturalidade. Cada linha com o trecho original, o significado no contexto, país ou região quando conhecido, fonte, link, data, situação em que apareceu e a perspectiva (`antes_da_compra`: problema, o que já tentou, dúvidas, resultado desejado; `depois_da_compra`: o que só percebeu ao usar, surpresa, expectativa errada, dificuldade, nova tarefa, pedido). México: busque e preserve em espanhol mexicano. Pós-compra só de feedback, avaliações e suporte autorizados, sem conversa bruta nem dado pessoal.
+- **Reaproveite a pesquisa salva** quando ela atender ao pedido: extraia a linguagem do `coleta.jsonl` que já existe (desta oferta ou de uma irmã do mesmo país e idioma) antes de coletar de novo.
 - Fonte inacessível, transcrição indisponível ou amostra menor que a meta: registre em `04-gps/cobertura.md` e siga com as outras. **Nunca invente comentário, número, citação ou link.**
 
 ## Etapa 2. Perfil emocional
@@ -39,6 +41,7 @@ Quiz, anúncio ou VSL **do GPS**, em `04-gps/conteudo-opcional/`: linguagem real
 3. Banco de frases por dor (citação original + link + data).
 4. GPS completo (etapa 3) e as versões do one belief (etapa 4).
 5. Lista de fontes com links, e a cobertura (o que faltou).
+6. **Linguagem do público**: `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl > ofertas/<id>/04-gps/linguagem.md` e, no `gps.md`, as expressões recorrentes antes e depois da compra (isoladas marcadas como isoladas) e as **perguntas em aberto** de pós-compra quando faltar evidência.
 
 Ao terminar: `python ferramentas/oferta.py fase <id> gps concluida --nota "<n> observações, <país>, <idioma>"`.
 
@@ -57,6 +60,7 @@ Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/apren
   - dúvida frequente também entre compradores pode merecer explicação mais clara, mesmo sem ser a causa da perda;
   - grupo pequeno não sustenta diferença de poucos pontos;
   - abandono de página, saída do player e abandono de checkout são **hipóteses** (`tipo: hipotese`), nunca objeção expressa.
+- **Linguagem de pós-compra:** o que o cliente só percebeu ao usar, surpresas, expectativas erradas, dificuldades, novas tarefas e pedidos entram também no `linguagem.jsonl` (perspectiva `depois_da_compra`) e respondem às perguntas em aberto. Regere o `linguagem.md`. O estrategista usa isso na jornada do comprador.
 - **Encaminhe** pelo evento `conversa`:
   - Direct, dúvida que a página ou a VSL deveriam responder (ex.: "não entenderam como recebem o material"): para o `copywriter-pagina` (TSL e roteiro de VSL, que usa o `arquiteto-vsl`);
   - X1: para o `montador-x1`.

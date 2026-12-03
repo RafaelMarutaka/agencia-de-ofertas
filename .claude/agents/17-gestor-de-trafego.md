@@ -57,6 +57,9 @@ Método: `referencias/aprendizado.md`. Entrada em linguagem comum: skill `/apren
 - **Resultado bom:** `registrar --tipo aprendizado --reaproveitar "..." --contexto "..."`.
 - **X1 contra Direct:** `aprendizado.py comparar <oferta-x1> <oferta-direct>`. Use custo por comprador e margem após mídia por comprador, com volume e cobertura. "Por 100 conversas" e "por 100 visitas" diagnosticam cada canal; não se comparam entre si.
 
+## Vendas por item (alimenta a jornada do comprador)
+Ao importar o checkout (`metricas.py importar checkout`), mantenha as colunas `item` (principal, nome do bump ou do upsell) e `plano`. Se a plataforma mostrar quem viu o bump, importe também as linhas `status=exibida`. O estrategista lê daí a adesão por plano (`jornada.py analisar`); não monte outra análise de vendas pra isso.
+
 ## 5. Métricas diárias por anúncio e por peça (dono: você)
 Método e fórmulas: `referencias/metricas.md`. Os números reais ficam no repositório **privado** `agencia-de-ofertas-dados`, nunca neste. Confira com `python ferramentas/dados.py onde`.
 - **Uma vez por oferta**, quando o Rafael mandar o ID da campanha:

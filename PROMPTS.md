@@ -87,6 +87,27 @@ Anexe os arquivos na conversa ou coloque em `ofertas/<id>/06-produto/` (`capa/`,
 /oferta volta pra modelagem 4 no Atlas
 ```
 
+**Escada e jornada do comprador**
+```
+/oferta Atlas: revise a jornada do comprador
+```
+Preserva a concepção, os planos e os bônus aprovados e mostra só os achados e as lacunas (bônus sem momento de uso, bump que repete o que o plano já inclui, upsell em aberto).
+```
+/oferta Atlas: me sugira um upsell
+```
+Olha as ofertas irmãs e o feedback de quem comprou, diz a força da evidência e deixa o checkout como está até você aprovar ("aprova a S-xxxxxx").
+```
+/oferta Atlas: o que escolhemos na escada e por quê?
+```
+
+**Linguagem do público na copy**
+```
+/oferta Atlas: revisa a TSL usando a linguagem que o GPS achou
+```
+```
+/oferta Atlas: o que os clientes perceberam depois de comprar?
+```
+
 **Subir na Meta (você cria a campanha no Gerenciador)**
 ```
 /oferta Atlas: me mostra tudo que preciso para subir essa oferta na Meta

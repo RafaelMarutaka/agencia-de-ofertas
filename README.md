@@ -165,16 +165,16 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 <tr><td><b>minerador</b></td><td>Roda a skill minerador-de-oferta: Biblioteca + orgânico, uma oferta por linha, top 5</td><td><code>_mineracao/</code> · <code>01-referencia/</code></td></tr>
 <tr><td><b>analista-de-oferta</b></td><td>Raio-X da original: o que faz vender e o DNA a preservar</td><td><code>02-raio-x/</code></td></tr>
 <tr><td><b>gerador-de-ideias</b></td><td>10 modelagens (🟢 🟡 🔴) com planos, preços sugeridos e 3 bônus</td><td><code>03-modelagens/</code></td></tr>
-<tr><td><b>gps-da-oferta</b></td><td>GPS do público: coleta real, dores contadas, inimigo, desejo, one belief</td><td><code>04-gps/</code></td></tr>
+<tr><td><b>gps-da-oferta</b></td><td>GPS do público: coleta real, dores contadas, inimigo, desejo, one belief, e a linguagem do público antes e depois da compra (na mesma coleta)</td><td><code>04-gps/</code></td></tr>
 <tr><td><b>pesquisador-de-publico</b></td><td>Junta o que já foi achado e entrega uma pesquisa só por oferta, país e idioma</td><td><code>04-gps/</code></td></tr>
 <tr><td><b>pesquisador-organico</b></td><td>Vídeos que estouraram no TikTok/Reels e os fundos que funcionam</td><td><code>10-anuncios/organico.md</code></td></tr>
 
 <tr><th colspan="3">📋 Estratégia</th></tr>
-<tr><td><b>estrategista-de-oferta</b></td><td>Ficha: o que você vai produzir (formato, quantidade, planos, bônus), preços confirmados, escada, canal, números de mídia</td><td><code>05-ficha/</code></td></tr>
+<tr><td><b>estrategista-de-oferta</b></td><td>Ficha: o que você vai produzir (formato, quantidade, planos, bônus), preços confirmados, escada (com a jornada do comprador: quando cada bônus é usado, duplicidades, bump e upsell com evidência), canal, números de mídia</td><td><code>05-ficha/</code></td></tr>
 
 <tr><th colspan="3">✍️ Produção</th></tr>
 <tr><td><b>copywriter-anuncio</b></td><td>Ganchos, narração, texto principal</td><td><code>10-anuncios/copy-anuncios.md</code></td></tr>
-<tr><td><b>copywriter-pagina</b></td><td>Briefing da página no formato da skill pagina-low-ticket + VSL</td><td><code>07-pagina/briefing.json</code></td></tr>
+<tr><td><b>copywriter-pagina</b></td><td>Briefing da página no formato da skill pagina-low-ticket + VSL, com a linguagem real do público que o GPS salvou</td><td><code>07-pagina/briefing.json</code></td></tr>
 <tr><td><b>criativos</b></td><td>Vídeos Bia Feldman + filmes-em-codigo + Higgsfield/Flow; mockups e demonstrações com o seu material</td><td><code>10-anuncios/criativos/</code></td></tr>
 
 <tr><th colspan="3">🔧 Montagem</th></tr>
@@ -215,6 +215,24 @@ Método completo: `referencias/aprendizado.md`. Pra ver funcionando, há duas of
 python ferramentas/aprendizado.py historico <oferta> --desde-rodada
 ```
 Os outros comandos estão na skill `/aprendizado`.
+
+## 🗣️ Linguagem do público e jornada do comprador
+
+Duas melhorias dentro dos agentes que já existiam, sem etapa nova nem outra parada:
+
+| Melhoria | Quem faz | Quando entra |
+|---|---|---|
+| **Linguagem do público**: palavras, verbos, gírias, expressões regionais, comparações e ditados, com trecho original, significado, região, fonte e situação; recorrente x isolada; antes da compra (problema, o que tentou, dúvidas, desejo) e depois (o que só percebeu ao usar, surpresa, expectativa errada, dificuldade, nova tarefa) | `gps-da-oferta` (com o `pesquisador-de-publico`), na mesma coleta | GPS, e de novo depois do lançamento com feedback, avaliações e suporte autorizados |
+| **Usar essa linguagem na copy** | `copywriter-pagina` (TSL) e skill `arquiteto-vsl` (roteiro) | ao receber o briefing e em toda revisão de página ou roteiro, sem refazer a coleta |
+| **Jornada do comprador**: quando cada bônus é usado, o que cada plano já inclui, bump repetindo bônus, bump e upsell em aberto com evidência, ofertas irmãs, instrução que falta no produto, adesão por plano | `estrategista-de-oferta` | dentro da ficha, depois da modelagem escolhida; com a escada aprovada, vira sugestão que só vale com o seu ok |
+
+```bash
+python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para tsl   # ou --para vsl
+python ferramentas/jornada.py analisar <id>                  # "revise a jornada do comprador"
+python ferramentas/jornada.py sugerir <id> --tipo upsell     # "me sugira um upsell"
+python ferramentas/jornada.py ver <id>                       # o que escolhemos, por quê, o que está pendente
+```
+O Arquiteto de Modelagem continua criando as concepções e os bônus do Completo, sua escolha e a ficha aprovada continuam valendo, e o checkout só recebe o aprovado (`jornada.py para-checkout`). Métodos: `referencias/linguagem-do-publico.md` e `referencias/jornada-do-comprador.md`. Exemplo fictício: `exemplos/jornada/` (testes em `testes/test_jornada.py`).
 
 ## 📈 Métricas diárias por anúncio e por peça
 
