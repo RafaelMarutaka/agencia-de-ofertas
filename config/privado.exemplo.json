@@ -1,0 +1,96 @@
+{
+  "_leia": "Modelo da configuração privada. Copie pra privado/config.json (fica fora do git) e preencha. Nada daqui vai pro repositório público. Campo vazio = a agência pergunta ou pula só a etapa que depende dele (python ferramentas/config.py verificar).",
+  "operador": {
+    "nome": "",
+    "idioma_de_conversa": "pt-BR",
+    "fuso": "America/Sao_Paulo",
+    "navegador_logado": "Brave",
+    "_navegador": "Navegador com as contas logadas (ChatGPT, Google Flow, Meta). O navegador próprio do Claude vem primeiro; este só quando precisa de login. Nunca o Chrome, a não ser que o operador troque aqui."
+  },
+  "meta_ads": {
+    "contas": [
+      {"apelido": "CA 1", "id": "", "obs": ""}
+    ],
+    "paginas": [
+      {"nome": "", "id": ""}
+    ],
+    "pixels": [
+      {"nome": "", "id": "", "oferta": ""}
+    ],
+    "_regra": "Todas as contas rodam qualquer país e oferta. A conta de cada oferta é escolha do operador; sempre listar pelo conector antes."
+  },
+  "leona": {
+    "conta_id": "",
+    "integracao_openai_id": "",
+    "modelo_ia_padrao": "gpt-6-luna",
+    "modelo_ia_complexo": "gpt-6.1-sol",
+    "integracao_xpag_id": "",
+    "integracao_leona_pay_id": "",
+    "integracao_utmify_id": "",
+    "etiquetas": {
+      "PARTE 1": "",
+      "PARTE 2": "",
+      "TENTOU ENGANAR": "",
+      "NAO COMPROU": "",
+      "FINAL": ""
+    },
+    "templates": {
+      "principal_br": "",
+      "envia_antes": "",
+      "paga_antes": "",
+      "previa": "",
+      "teste_ab": "",
+      "mexico_base": "",
+      "mexico_otimizado": ""
+    },
+    "pix_br": {
+      "tipo_chave": "telefone",
+      "chave": "",
+      "nome_exibido": "",
+      "nome_completo_no_banco": "",
+      "_uso": "Vai nas mensagens de pagamento, no botão Pix e no prompt da IA validadora de comprovante."
+    },
+    "mexico": {
+      "beneficiario_spei_exibido": "",
+      "_obs": "No México o pagamento é SPEI/OXXO pela integração (XPag ou Leona Pay); confirma sozinho, não pede comprovante."
+    }
+  },
+  "checkout": {
+    "plataforma_padrao": "wiapy",
+    "email_suporte": "",
+    "garantia_dias": 7
+  },
+  "utmify": {
+    "usa": true,
+    "pixel_ids_por_oferta": {}
+  },
+  "elevenlabs": {
+    "vozes_preferidas": [
+      {"nome": "", "voice_id": "", "idioma": "pt-BR", "uso": "atendente de WhatsApp / narração"}
+    ],
+    "_regra": "Sem voz preferida, a skill de criativo escolhe pelo critério dela e diz qual escolheu."
+  },
+  "persona_atendente_padrao": {
+    "nome": "",
+    "_regra": "Nome da atendente nos flows (ex.: [NOME DA ATENDENTE]). Uma oferta pode trocar na ficha."
+  },
+  "google_drive": {
+    "pasta_entregaveis_id": "",
+    "pdf_metodo_6_pilares_id": "",
+    "backup_skills": {
+      "ativo": false,
+      "pasta_skills_id": "",
+      "pasta_plugins_id": "",
+      "doc_leia_primeiro_id": "",
+      "_regra": "Se ativo, ao instalar/editar skill: subir o .zip e anotar no doc com a data."
+    }
+  },
+  "escritorio": {
+    "pasta_estado_no_pc": "",
+    "_obs": "Opcional: pasta do PC onde o escritório virtual antigo lê o estado dos agentes (ex.: D:\\...\\escritorio-virtual\\estado)."
+  },
+  "repositorio_privado_ofertas": {
+    "url": "",
+    "_obs": "Opcional: repositório git PRIVADO montado em ofertas/ pra versionar e transportar as ofertas reais (ver referencias/portabilidade.md)."
+  }
+}

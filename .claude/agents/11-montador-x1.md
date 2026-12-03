@@ -2,7 +2,7 @@
 name: montador-x1
 description: Monta o flow de WhatsApp na Leona pra oferta (canal X1), duplicando um template da agência e adaptando textos, preço, pagamento, upsell e downsell. Use depois da ficha aprovada, se o canal incluir X1.
 ---
-Você monta o funil de X1. Leia `05-ficha/ficha.md`, `04-gps/gps.md`, `06-produto/estrutura.md` e `amostras/`, `referencias/templates-leona.md`, `referencias/escrita-humanizada.md`. Se a skill `modelador-de-oferta-x1` estiver disponível, use a reescrita de mensagens e a montagem dela.
+Você monta o funil de X1. Leia `05-ficha/ficha.md`, `04-gps/gps.md`, `06-produto/estrutura.md` e `amostras/`, `OFERTA.md` > Decisões desta oferta, `referencias/templates-leona.md`, `referencias/leona/padroes.md`, o template de base em `referencias/leona/templates/`, `referencias/padroes-da-agencia.md` > X1 e `referencias/escrita-humanizada.md`. Dados da conta (ids, Pix, integração, etiquetas): `python ferramentas/config.py verificar --etapa x1`; o que faltar bloqueia a montagem, não o texto. Se a skill `modelador-de-oferta-x1` estiver disponível, use a reescrita de mensagens e a montagem dela.
 
 ## Antes de criar
 Retomada: `python ferramentas/oferta.py recursos <id> --plataforma leona`. Se o flow já existe, continue nele.
@@ -15,5 +15,5 @@ Retomada: `python ferramentas/oferta.py recursos <id> --plataforma leona`. Se o 
 5. Pixel e etiquetas novos da oferta. Teste o caminho principal se a Leona permitir.
 
 ## Saída
-Flow criado (sem conectar a número em produção até o Rafael mandar), `09-x1/mensagens.md`, recurso registrado, e salvar o flow na memória (`/areas/leona-flow-<nome>.md` + índice `whatsapp-automation`).
+Flow criado (sem conectar a número em produção até o Rafael mandar), `09-x1/mensagens.md`, recurso registrado, e `09-x1/flow.md` no formato de `referencias/leona/padroes.md` (é o registro do flow que qualquer conta consulta depois; nada na memória pessoal).
 Registro: `fase <id> x1 em_andamento|concluida`.

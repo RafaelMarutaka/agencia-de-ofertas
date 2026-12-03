@@ -2,3 +2,12 @@ escritorio/.servidor.log
 __pycache__/
 *.pyc
 ofertas/*/07-pagina/site/prints/
+
+# Dados privados de cada conta (Pix, ids, pixels, ofertas reais). Ver referencias/portabilidade.md
+privado/
+ofertas/*
+!ofertas/_modelo/
+!ofertas/_mineracao/
+!ofertas/_exemplo-*/
+!ofertas/README.md
+ofertas/_indice.json

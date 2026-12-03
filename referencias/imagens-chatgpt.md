@@ -1,9 +1,11 @@
 # Gerar imagens no ChatGPT do Rafael
 
+Escopo: mockups do produto, imagens do checkout, do X1 e de apoio aos criativos. Imagens que vão DENTRO da página de vendas (mockup do hero, prévias, capas de bônus) seguem `.claude/skills/pagina-low-ticket/references/imagens-chatgpt.md`.
+
 Usado por: produtor-do-material (mockups), construtor-de-pagina (imagens da página), cadastro-de-produto (capa e imagem do checkout), criativos (cenas e fundos estáticos).
 
 ## Como
-1. Abra o Brave (navegador do Rafael) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
+1. Abra o navegador logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael, o Brave) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
 2. Abra uma conversa nova por oferta, chamada `<OFERTA> - imagens`, e reaproveite ela pra manter o estilo consistente.
 3. Mande um prompt por imagem, no formato abaixo. Baixe a imagem e salve com nome descritivo na pasta da oferta.
 

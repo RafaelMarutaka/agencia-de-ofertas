@@ -4,7 +4,7 @@ Tudo em português do Brasil (ver regra 7 do SKILL.md). Zero travessão.
 
 ## 1. Onde salvar
 
-- Mineração: `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no repositório (e uma cópia em `/mnt/project-files/mineracao/` quando rodar num projeto com pasta compartilhada).
+- Mineração: `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no repositório.
 - Referência escolhida: `ofertas/<id>/01-referencia/referencia.md` (modelo em `ofertas/_modelo/01-referencia/referencia.md`) + material recebido em `ofertas/<id>/01-referencia/fontes/`. A escolha também vai pro `oferta.json` via `python ferramentas/oferta.py escolha <id> referencia ...`.
 - Vídeos baixados: `ofertas/<id>/10-anuncios/referencias-organicas/` (fora do que vai pra anúncio).
 - Raio-X, modelagens, GPS e ficha NÃO são desta skill (ver `OFERTA.md` da oferta pra saber onde cada um fica).

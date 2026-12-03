@@ -69,3 +69,19 @@ class TestTrafego(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPaginaIdioma(unittest.TestCase):
+    def test_pagina_em_espanhol_nao_deixa_texto_fixo_em_portugues(self):
+        import json, subprocess, tempfile
+        raiz = Path(__file__).resolve().parent.parent
+        skill = raiz / ".claude/skills/pagina-low-ticket"
+        cfg = json.loads((skill / "exemplos/atlas-costura.json").read_text(encoding="utf-8"))
+        cfg["idioma"] = "es-MX"
+        d = Path(tempfile.mkdtemp())
+        (d / "b.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
+        subprocess.run([sys.executable, str(skill / "scripts/build.py"), str(d / "b.json"), str(d / "s")], check=True, capture_output=True)
+        html = (d / "s/index.html").read_text(encoding="utf-8")
+        self.assertIn('lang="es"', html)
+        for pt in ("PAGAMENTO ÚNICO", "GRÁTIS", "Fechar", "DEZEMBRO", "Pagamento seguro", "Todos os direitos"):
+            self.assertNotIn(pt, html, pt)

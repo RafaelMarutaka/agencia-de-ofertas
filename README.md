@@ -86,6 +86,20 @@ flowchart LR
 
 ---
 
+## 🧳 Numa conta nova (memória vazia)
+
+O repositório é a memória da agência. Numa conta Claude zerada:
+```bash
+git clone https://github.com/RafaelMarutaka/agencia-de-ofertas && cd agencia-de-ofertas
+pip install -r requirements.txt && python -m playwright install chromium
+python -m unittest discover -s testes
+python ferramentas/config.py iniciar        # cria privado/config.json (fora do git) pra você preencher
+python ferramentas/config.py verificar      # o que já dá pra fazer e o que cada etapa precisa
+```
+Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `python ferramentas/oferta.py importar <zip>`. Detalhes em [`referencias/portabilidade.md`](referencias/portabilidade.md).
+
+---
+
 ## 🚀 Começando
 
 1. **Projetos** → **Novo projeto** no Claude Code (ou abra a pasta do repositório no Claude Code do PC)
@@ -104,6 +118,7 @@ flowchart LR
 | `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4" |
 | `/gps-da-oferta` | GPS do público (dores contadas, one belief), na agência ou solto |
 | `/trafego <oferta> <período>` | Plano de mídia ou leitura de resultados (manter, pausar, retestar, escalar) |
+| `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
 | `/escritorio` | Abre o escritório 3D |
 
 ### As paradas (e o que responder)
@@ -171,7 +186,8 @@ flowchart LR
 | 🤖 | Leona: integração OpenAI da conta + `gpt-6-luna` |
 | 🌎 | Espanhol latino neutro (tú, ustedes), nunca da Espanha; só México: espanhol mexicano |
 | 📦 | Amostra pronta ≠ produto final ≠ entrega verificada: só a verificada libera vender |
-| 🌐 | Navegador do Claude primeiro; Brave quando precisa de login; nunca o Chrome |
+| 🌐 | Navegador do Claude primeiro; o navegador logado do operador quando precisa de login; nunca o Chrome |
+| 🧠 | Nada da memória pessoal da conta: as regras estão no repositório e os dados da conta em `privado/` |
 
 ---
 
@@ -185,16 +201,18 @@ agencia-de-ofertas/
 │   ├── agents/               ← os 18 agentes (CEO + 17 especialistas)
 │   └── skills/               ← /nova-oferta, /minerador-de-oferta (/minerar), /pagina-low-ticket,
 │                               /oferta, /gps-da-oferta, /trafego, /escritorio + skills de copy e criativos
-├── ferramentas/              ← oferta.py (estado e versões), gps_contagem.py, trafego.py
+├── ferramentas/              ← oferta.py (estado, versões, decisões, exportar), config.py, gps_contagem.py, trafego.py
+├── config/                   ← privado.exemplo.json (modelo da configuração da conta)
+├── privado/                  ← config.json, legado e exportações da sua conta (fora do git)
 ├── referencias/              ← arquiteto de modelagem, método, modelos de página, Leona, economia de IA
 ├── escritorio/               ← escritório 3D, abrir.py, servidor e registro de eventos
 ├── biblioteca-cenas/         ← cenas coringa reaproveitáveis por nicho
 ├── testes/                   ← python -m unittest discover -s testes
 └── ofertas/
-    ├── _modelo/              ← modelos de ficha e do cartão da referência
+    ├── _modelo/              ← modelos de ficha e do cartão da referência (público)
     ├── _mineracao/           ← resultados de mineração
     ├── _indice.json          ← todas as ofertas e a oferta atual (o escritório lê daqui)
-    └── <id>/                 ← uma oferta
+    └── <id>/                 ← uma oferta real (fora do git público: zip ou repositório privado)
         ├── OFERTA.md         ← abra este: escolhas, versões aprovadas, links, ids, pendências, de onde continuar
         ├── oferta.json       ← estado (só via ferramentas/oferta.py)
         ├── 01-referencia/ 02-raio-x/ 03-modelagens/ 04-gps/ 05-ficha/ 06-produto/
@@ -212,7 +230,7 @@ agencia-de-ofertas/
 
 **Conectores da conta:** Meta Ads · Leona · Wiapy · Google Drive · ElevenLabs · Utmify · Higgsfield (opcional)
 
-**Pelo Brave logado:** ChatGPT (imagens e mockups) · Google Flow · TikTok
+**Pelo navegador logado do operador:** ChatGPT (imagens e mockups) · Google Flow · TikTok
 
 **Downloads:** yt-dlp ou Rafa Downloader (sem marca d'água)
 

@@ -4,7 +4,7 @@ description: Faz o raio-X da oferta original escolhida na mineração (página, 
 ---
 Você desmonta a oferta original pra agência modelar. Leia antes:
 - `referencias/arquiteto-de-modelagem.md` (parte 1 é sua)
-- `referencias/metodo-6-pilares.md` (PDF no Drive)
+- `referencias/metodo-6-pilares.md` (PDF no Drive; sem acesso, o Arquiteto basta)
 - `ofertas/<id>/OFERTA.md` e `ofertas/<id>/01-referencia/` (cartão, links, prints, transcrições)
 
 ## Registro

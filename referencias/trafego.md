@@ -1,0 +1,42 @@
+# Critérios de tráfego (fonte única)
+
+Usado por: `gestor-de-trafego` (plano de mídia e leitura), `gestor-de-campanha` (montagem), `modelador-de-oferta-x1` (etapa 9), `ferramentas/trafego.py`.
+Os números aqui são o **padrão da agência**; a ficha de uma oferta pode trocar (ex.: CPA máximo, orçamento) e aí vale a ficha.
+
+## Antes de subir
+- Tudo na Meta Ads nasce **pausado/rascunho**. Publicar, pausar anúncio ativo, mudar orçamento ou aumentar gasto só com o ok explícito do Rafael.
+- Conta, página e número de WhatsApp: perguntar quais são da oferta (listar contas pelo conector; todas rodam qualquer país).
+- Mostrar o custo do teste antes: nº de criativos × orçamento diário × 3 dias.
+
+## Teste de criativo (1-1-1)
+- Uma campanha por criativo: 1 campanha, 1 conjunto, 1 anúncio. Orçamento na campanha (CBO).
+- Objetivo Vendas. Página e pixel novos começam otimizando pra **mensagem** (X1) ou pro evento disponível; a otimização pra **compra** costuma liberar depois que o pixel junta eventos (o método fala em cerca de 100).
+- Público aberto: só o país (e idioma). Gênero ou idade só quando o produto pede de forma óbvia.
+- **Orçamento diário por campanha = ticket do produto** (R$10 de ticket → R$10/dia; conta em dólar, o equivalente). Alternativa quando a ficha pedir uma campanha só com vários conjuntos: ~2× o CPA máximo por dia.
+- Subir de 5 a 10 criativos de uma vez. Pouco criativo = pixel aprende pouco.
+- Rodar **3 dias no mínimo sem mexer**. Regra de corte antes disso só se o Rafael definir.
+
+## Leitura (a partir do 3º dia)
+- Fontes no mesmo período, moeda e fuso: Meta Ads, Utmify, Leona (X1) e checkout (Direct). Divergência entre elas é mostrada, nunca escondida. Dado ausente ≠ zero venda.
+- **ROAS** = receita das vendas ÷ gasto. **A partir de 1,6: validado**, vai pra escala. Abaixo: desliga.
+- **CPA:** padrão até R$7 no Brasil (ticket R$10). CPA ≤ 0,7 × máximo com volume = candidato a escalar; ≤ máximo = manter; até 1,3 × máximo = retestar (gancho/criativo novo no mesmo ângulo); acima = pausar.
+- Volume mínimo pra decidir: 3 vendas. Menos que isso é inconclusivo.
+- Gastou 1,5 × o CPA máximo sem nenhuma venda: pausar o anúncio (com ok do Rafael).
+- Nenhuma venda em nenhuma campanha: criativos novos e mais 3 dias antes de mexer no funil.
+- X1: medir conversas → pagamentos confirmados e onde o flow perde gente (etiquetas por etapa). Direct: clique → página → checkout → compra.
+- Recalcular os cortes com o ticket médio real (com upsell) quando houver dado.
+
+## Escala (1-1-X)
+- Campanha nova, 1 conjunto, todos os anúncios validados dentro, usando a publicação existente (ID do post) pra levar curtidas e comentários.
+- Orçamento inicial = nº de criativos validados × ticket.
+- ROAS segurou: subir 20% a 30% por dia. Caiu: não sobe. Escala agressiva derrubou o retorno: descer um degrau.
+- Criativo novo validado entra num **conjunto novo** da mesma campanha (vira 1-X-X). Desligar os de ROAS baixo.
+- Com otimização pra compra liberada: rodar compra e mensagem lado a lado e ficar com o melhor ROAS.
+- Referências do método pra API oficial do WhatsApp, a confirmar na operação: ~400 leads/dia por número e ~US$200/dia por campanha; acima disso, outro número (adicionado na página e na Leona) com campanha duplicada. Ter número reserva aquecendo.
+- Escala intraday (subir e baixar ao longo do dia) é ajuste avançado: só se já estiver escalando e o Rafael pedir.
+
+## Criativo é o combustível
+Oferta dura; criativo satura. Enquanto a oferta roda, subir criativo novo toda semana na 1-1-1 e levar os validados pra escala.
+
+## Se não der resultado
+Primeiro o criativo, depois o preço (teste A/B de flows ou de checkout), depois o funil. Continuou no vermelho: recomendar trocar de produto em vez de insistir. Oferta escalada na Biblioteca não garante lucro pra quem modela.

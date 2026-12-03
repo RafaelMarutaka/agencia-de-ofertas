@@ -31,7 +31,7 @@ from pathlib import Path
 
 PRIORIDADE = ["checkout", "utmify", "leona", "meta"]
 REGRAS = {"min_vendas_para_decidir": 3, "gasto_sem_venda_pausa_em_x_cpa": 1.5, "escala_se_cpa_ate_x_cpa": 0.7,
-          "pausa_se_cpa_acima_x_cpa": 1.3}
+          "pausa_se_cpa_acima_x_cpa": 1.3, "roas_minimo": 1.6}  # padrão de referencias/trafego.md
 
 
 def fmt(v, moeda=""):
@@ -78,10 +78,17 @@ def decidir(item, eco, reg):
             return "pausar", f"gastou {fmt(gasto)} sem venda, acima de {reg['gasto_sem_venda_pausa_em_x_cpa']}x o CPA máximo"
         return "inconclusivo", "sem venda, mas ainda não gastou o bastante pra julgar"
     cpa = gasto / vendas
+    rec = receita_de(item, vendas, fonte)
+    roas = (rec / gasto) if (rec is not None and gasto) else None
     if vendas < reg["min_vendas_para_decidir"]:
         return "inconclusivo", f"{vendas} venda(s) é pouco volume (mínimo {reg['min_vendas_para_decidir']}); CPA {fmt(cpa)} ainda oscila"
     if not cpa_max:
-        return "inconclusivo", "a ficha não tem CPA máximo: defina antes de decidir"
+        if roas is not None:
+            return ("escalar", f"ROAS {roas:.2f} a partir de {reg['roas_minimo']}") if roas >= reg["roas_minimo"] else \
+                   ("pausar", f"ROAS {roas:.2f} abaixo de {reg['roas_minimo']}")
+        return "inconclusivo", "a ficha não tem CPA máximo nem há receita pra ROAS: defina antes de decidir"
+    if roas is not None and roas < reg["roas_minimo"] and cpa <= cpa_max:
+        return "retestar", f"CPA {fmt(cpa)} dentro do máximo, mas ROAS {roas:.2f} abaixo de {reg['roas_minimo']}"
     if cpa <= reg["escala_se_cpa_ate_x_cpa"] * cpa_max:
         return "escalar", f"CPA {fmt(cpa)} bem abaixo do máximo ({fmt(cpa_max)}) com {vendas} vendas"
     if cpa <= cpa_max:
@@ -126,7 +133,7 @@ def analisar(d):
     linhas = [f"# Resultados {d.get('oferta', '')}: {d['periodo']['inicio']} a {d['periodo']['fim']}", "",
               f"Moeda {m} · fuso {d.get('fuso', '')} · canal {d.get('canal', '')} · CPA máximo {fmt(eco.get('cpa_maximo'), m)}",
               "Cobertura: " + (", ".join(f"{k}: {v}" for k, v in (d.get("cobertura") or {}).items()) or "não informada"),
-              "Decisões abaixo são recomendações. Pausar anúncio ativo, mexer em orçamento ou aumentar gasto só com ok do Rafael.", "",
+              "Critérios: referencias/trafego.md. Decisões abaixo são recomendações. Pausar anúncio ativo, mexer em orçamento ou aumentar gasto só com ok do Rafael.", "",
               "| Nível | Item | Gasto | Vendas (fonte) | CPA | Receita | Margem | Decisão | Por quê |", "|---|---|---|---|---|---|---|---|---|"]
     tot = {"gasto": 0.0, "vendas": 0, "receita": 0.0, "sem_receita": False, "sem_vendas": False}
     divergencias, saida = [], []

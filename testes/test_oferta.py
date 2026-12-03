@@ -161,5 +161,61 @@ class TestFluxo(Base):
         self.assertTrue((antiga / "raio-x.md").exists())
 
 
+class TestPortabilidade(Base):
+    def test_decisao_fica_so_na_oferta_e_substitui_a_anterior(self):
+        self.run_cli("nova", "oferta-a")
+        self.run_cli("nova", "oferta-b")
+        self.run_cli("decisao", "oferta-a", "--tema", "CTA", "--valor", "Quero minhas fichas", "--motivo", "pedido")
+        self.run_cli("decisao", "oferta-a", "--tema", "cta", "--valor", "Quero o atlas agora")
+        a, b = self.o("oferta-a"), self.o("oferta-b")
+        ativas = [x for x in a["decisoes_oferta"] if not x.get("substituida")]
+        self.assertEqual([(x["tema"], x["valor"]) for x in ativas], [("cta", "Quero o atlas agora")])
+        self.assertNotIn("decisoes_oferta", b)
+        self.assertIn("Quero o atlas agora", (self.tmp / "ofertas/oferta-a/OFERTA.md").read_text())
+        self.assertNotIn("Quero o atlas", (self.tmp / "ofertas/oferta-b/OFERTA.md").read_text())
+
+    def test_exportar_e_importar_em_outra_raiz_preserva_historico(self):
+        self.run_cli("nova", "atlas-mx", "--nome", "Atlas")
+        self.run_cli("escolha", "atlas-mx", "modelagem", "4", "--titulo", "Guia")
+        self.run_cli("decisao", "atlas-mx", "--tema", "cta", "--valor", "Saiba mais")
+        (self.tmp / "ofertas/atlas-mx/07-pagina/site").mkdir(parents=True)
+        (self.tmp / "ofertas/atlas-mx/07-pagina/site/index.html").write_text("ok")
+        self.run_cli("versao", "atlas-mx", "pagina", "--motivo", "topo")
+        zipado = self.run_cli("exportar", "atlas-mx").strip()
+        # "outra conta": raiz nova, sem a oferta
+        outra = Path(tempfile.mkdtemp()); (outra / "ofertas").mkdir()
+        oferta.RAIZ = outra
+        try:
+            self.run_cli("importar", zipado)
+            o = self.o_em(outra, "atlas-mx")
+            self.assertEqual(o["decisoes"]["modelagem"]["numero"], 4)
+            self.assertEqual(o["partes"]["pagina"]["versao"], 2)
+            self.assertTrue((outra / "ofertas/atlas-mx/_versoes/pagina/v1/07-pagina/site/index.html").exists())
+            self.assertIn("oferta importada", (outra / "ofertas/atlas-mx/historico.md").read_text())
+            saida = self.run_cli("estado", "atlas-mx")
+            self.assertIn("cta", saida)
+            with self.assertRaises(SystemExit):
+                self.run_cli("importar", zipado)
+        finally:
+            oferta.RAIZ = self.tmp
+            shutil.rmtree(outra)
+
+    def test_flows_lista_os_recursos_de_todas_as_ofertas(self):
+        self.run_cli("nova", "a")
+        self.run_cli("recurso", "a", "--tipo", "flow", "--plataforma", "leona", "--id", "999", "--nome", "FUNIL A - BR")
+        saida = self.run_cli("flows")
+        self.assertIn("999\tFUNIL A - BR\toferta a", saida)
+
+    def test_idioma_pelo_mercado_e_escolha_limpa_bloqueio(self):
+        self.run_cli("nova", "x-mx", "--mercado", "MX")
+        self.assertEqual(self.o("x-mx")["idioma"], "es-MX")
+        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_rafael", "--bloqueio", "Qual das 10?", "--sem-evento")
+        self.run_cli("escolha", "x-mx", "modelagem", "4", "--titulo", "Guia")
+        self.assertEqual(self.o("x-mx")["partes"]["modelagem-escolhida"]["bloqueio"], "")
+
+    def o_em(self, raiz, oid):
+        return json.loads((raiz / "ofertas" / oid / "oferta.json").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

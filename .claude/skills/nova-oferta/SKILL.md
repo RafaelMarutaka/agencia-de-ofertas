@@ -56,7 +56,7 @@ Mineração → **escolha da referência (Rafael)** → raio-X → 10 modelagens
 
 ### Fase 6: Revisão e entrega
 - **revisor** confere o pacote (bloqueia publicação sem entrega verificada).
-- Entrega final curta: produto, preços, links (página, checkouts, flow, campanha em rascunho), o que está pendente e o que o Rafael faz pra publicar. Flow criado: salvar na memória (`/areas/leona-flow-<nome>.md` + índice `whatsapp-automation`).
+- Entrega final curta: produto, preços, links (página, checkouts, flow, campanha em rascunho), o que está pendente e o que o Rafael faz pra publicar. Flow criado: `09-x1/flow.md` da oferta + recurso registrado (ver `referencias/leona/padroes.md`); nada na memória da conta.
 
 ### Depois: acompanhamento
 Dias depois ("como tá a campanha do Atlas?"): **gestor-de-trafego** (`/trafego <id> <período>`). Publicar, pausar anúncio ativo, mudar orçamento ou aumentar gasto só com o ok explícito do Rafael.

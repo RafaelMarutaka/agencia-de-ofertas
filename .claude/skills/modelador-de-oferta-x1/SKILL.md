@@ -25,11 +25,14 @@ O vídeo que deu origem a este método recomenda clonar tudo, texto e entregáve
 
 ## Antes de começar
 
-Leia primeiro, na memória:
-- `/areas/whatsapp-automation.md`: índice dos flows da Leona, padrões e restrições da conta.
-- O arquivo do template que você vai usar como base (`/areas/leona-flow-...`).
-- `/topics/escrita-humanizada.md`: roteiro que vale pra toda mensagem que você escrever.
-- `/topics/business-framework.md`: ticket padrão, CPA máximo, contas de anúncio.
+Leia primeiro, no repositório da agência (tudo com caminho relativo à raiz; nada vem da memória da conta):
+- `referencias/leona/padroes.md`: restrições da conta (24 h da API oficial, sem Notificação, botões até 20 caracteres), esqueleto, IA de objeções e validadora, layout do canvas, onde registrar o flow. **Etapas 6 e 7.**
+- `referencias/templates-leona.md` e o arquivo do template de base em `referencias/leona/templates/`. **Etapa 7.**
+- `referencias/escrita-humanizada.md`: roteiro de toda mensagem que você escrever. **Etapa 6.**
+- `CLAUDE.md` (ticket padrão, CPA máximo, contas) e `referencias/padroes-da-agencia.md` (preferências padrão de X1 por mercado). **Etapa 5.**
+- `referencias/trafego.md`: teste, leitura e escala. **Etapa 9.**
+- Dados da conta (ids dos templates, integração OpenAI, Pix, etiquetas, pixels): `privado/config.json` (`python ferramentas/config.py pegar leona...`). Campo vazio: pergunte ao operador ou deixe a montagem bloqueada e siga com as mensagens.
+Fora do repositório (skill solta), siga só este arquivo e avise que as referências da agência não estão na sessão.
 
 Pergunte só o que faltar, de uma vez:
 1. **Material da oferta**: link do anúncio na Biblioteca, prints ou gravação de tela da conversa do concorrente, ou só o nicho (aí você minera).
@@ -133,7 +136,7 @@ Quase todo funil de X1 low ticket tem as mesmas duas partes: **apresentação** 
 
 O entregável é do Rafael. Com a ficha na mão, defina:
 - O que o produto precisa ter pra cumprir a mesma promessa, no mesmo formato e volume, ou melhor.
-- Se ele já tem algo pronto que serve, se dá pra adaptar, ou se precisa criar (ele tem agentes de criação de produto e blueprint; veja `/areas/ai-agents.md`).
+- Se ele já tem algo pronto que serve, se dá pra adaptar, ou se precisa criar (na agência, o agente `produtor-do-material` faz estrutura, amostras e mockups).
 - Os bônus, no mesmo espírito.
 
 Os números da oferta ("+1.500 moldes", "150 fichas") saem do produto real dele. Nunca prometa volume, item ou bônus que o material não tem.
@@ -144,7 +147,7 @@ Se o produto ainda não existe, não trave: siga com a ficha, a oferta e as mens
 
 O objetivo aqui é ticket médio, não só conversão. O lead já foi pago; quanto mais ele deixa no funil, mais folga no CPA.
 
-**Ticket principal.** A faixa usual é de R$10 a R$19,90, e o padrão dele é R$10. Não escolha o preço por opinião: proponha teste A/B com o mesmo funil duplicado e só o preço diferente (10, 14,90, 15,90, 19,90, 24,90). Use o roteador `[TEMPLATE] TESTE A/B DE FLOWS`, com um produto próprio em cada braço pra receita e vendas saírem separadas. O vencedor é o braço com mais **lucro**, mesmo que converta menos.
+**Ticket principal.** A faixa usual é de R$10 a R$19,90, e o padrão dele é R$10. Não escolha o preço por opinião: proponha teste A/B com o mesmo funil duplicado e só o preço diferente (10, 14,90, 15,90, 19,90, 24,90). Use o roteador TESTE A/B DE FLOWS (`referencias/leona/templates/mexico-e-teste-ab.md`), com um produto próprio em cada braço pra receita e vendas saírem separadas. O vencedor é o braço com mais **lucro**, mesmo que converta menos.
 
 **Escada de valores.** Só na oferta principal. Depois da entrega, em vez de um preço seco, a mensagem lista de 3 a 4 valores com nome (o anunciado como o menor) e convida a pessoa a pagar mais se gostou. Uma parte paga acima do mínimo. Os flows dele já fazem isso ("pague o que sentir no coração") com âncora ("as últimas pessoas mandaram R$X").
 
@@ -178,7 +181,7 @@ Marque como estimativa. Taxa real só depois de rodar.
 
 Reescreva tudo com palavras próprias, mensagem por mensagem, mantendo a **função** e o **tamanho** de cada uma da ficha.
 
-- Siga `/topics/escrita-humanizada.md`: palavra do nicho, ritmo irregular, oralidade de WhatsApp, zero travessão, negrito só em preço e prazo com *um asterisco*.
+- Siga `referencias/escrita-humanizada.md`: palavra do nicho, ritmo irregular, oralidade de WhatsApp, zero travessão, negrito só em preço e prazo com *um asterisco*.
 - Uma persona com nome (os flows dele usam uma atendente) e sempre a mesma voz do começo ao fim.
 - A pergunta de confirmação é curta e fechada ("Posso te enviar?", "Pode ser?"). É ela que a IA vai interpretar, então anote o texto exato.
 - No funil o preço aparece. O formato do arquivo só se a pessoa perguntar, a menos que ele dite o texto com o formato.
@@ -201,17 +204,17 @@ Antes de montar, mostre as mensagens em ordem pra ele aprovar. É mais barato aj
 
 Regras do conector da Leona antes de qualquer alteração: leia o contexto de edição de flows, depois o flow, depois o tipo de cada bloco que for criar, e o guia de conexões quando for ligar ramos. Recursos da conta (pixel, produto, etiquetas, integração de pagamento) sempre pela listagem, nunca de cabeça.
 
-**Escolha a base.** Não monte do zero se um template serve. Confirme nome e id no índice da memória e na lista de flows, porque mudam.
+**Escolha a base.** Não monte do zero se um template serve. Confirme nome e id em `privado/config.json > leona.templates` e na lista de flows do conector, porque mudam.
 
 | Funil do concorrente | Base do Rafael |
 |---|---|
-| Duas partes, enxuto, envia antes (o caso mais comum) | flow no padrão SIMPLES (ex.: Moldes de Costura SIMPLES ou Med Vet SIMPLES) |
-| Envia antes com mais gatilhos, variações de copy e objeções | `[TEMPLATE] FUNIL PRINCIPAL` ou `PRINCIPAL BLACK` |
-| Envia antes com order bump e upsell | `[TEMPLATE] FUNIL MÁXIMO - ENVIA ANTES` |
-| Cobra antes de entregar | `[TEMPLATE] FUNIL MÁXIMO - PAGA ANTES` |
-| Manda amostra grátis e vende o resto | `[TEMPLATE] FUNIL MÁXIMO - PRÉVIA` |
-| México, SPEI ou OXXO | `FUNIL NEUTRO MÉXICO` |
-| Comparar dois funis ou dois preços | `[TEMPLATE] TESTE A/B DE FLOWS` |
+| Duas partes, enxuto, envia antes (o caso mais comum) | Principal BR sem os gatilhos black, ou um funil SIMPLES de oferta anterior do operador |
+| Envia antes com mais gatilhos, variações de copy e objeções | FUNIL PRINCIPAL BR (Principal Black) |
+| Envia antes com order bump e upsell | FUNIL KITS - ENVIA ANTES |
+| Cobra antes de entregar | FUNIL KITS - PAGA ANTES |
+| Manda amostra grátis e vende o resto | FUNIL KITS - PRÉVIA |
+| México, SPEI ou OXXO | FUNIL MÉXICO - OTIMIZADO |
+| Comparar dois funis ou dois preços | TESTE A/B DE FLOWS |
 
 **Duplique, não edite o original.** O conector não duplica flow; a interface sim (Fluxos > ⋮ na linha do flow > Duplicar), pelo navegador que ele usa. Depois edite a cópia pelo conector. Nunca altere um flow que está rodando em anúncio ou em teste A/B sem ele mandar.
 
@@ -245,7 +248,7 @@ início
 - O prompt da IA de objeções cita a **pergunta exata** que o lead acabou de receber. Se a pergunta do template era "Pode ser?" e a nova é "Posso te enviar?", troque no prompt também, senão a IA classifica errado. Regra do prompt: resposta negativa devolve negativo, qualquer outra devolve positivo, dúvida recebe resposta curta e volta pra pergunta.
 - A IA de objeções precisa saber do produto novo (o que tem, pra quem serve, como recebe, quanto custa). Reescreva o contexto inteiro, não só o nome.
 - A falha da IA cai numa mensagem que devolve a pessoa pros botões, não no envio.
-- IA: integração OpenAI da conta com o modelo padrão dele. Modelo mais capaz só onde precisa (validador de comprovante).
+- IA: integração OpenAI da conta (`leona.integracao_openai_id`) com `gpt-6-luna`. `gpt-6.1-sol` só onde precisa (validador de comprovante).
 - Botão Pix: na API oficial, valor e nome do recebedor são obrigatórios. Os dados de Pix vêm do flow de base; confira, não digite de cabeça.
 - Venda aprovada: crie o produto na Leona com o nome da oferta e selecione no bloco, pra venda sair com nome e valor certos.
 - Pixel: pergunte qual pixel e qual página são dessa oferta. A cópia herda os do flow original.
@@ -261,9 +264,9 @@ início
 
 **Remarketing separado.** Alguns funis de referência usam um segundo flow só de cobrança, chamado por um bloco de Conexão de Fluxo. Se montar assim, o flow de destino precisa estar ativo pra aparecer na lista, e o bloco de conexão encerra o flow atual. Nos flows do Rafael a cobrança costuma ficar dentro do próprio flow; mantenha o padrão da base escolhida.
 
-**Organize o canvas** no padrão dele (colunas, linha principal no meio, IA e cobranças acima, recusas abaixo). Veja o layout descrito no arquivo do flow de base.
+**Organize o canvas** no padrão da agência (colunas de 320 px, linha principal no meio, IA e cobranças acima, recusas abaixo): `referencias/leona/padroes.md` > Layout.
 
-**Salve na memória.** Todo flow criado ou alterado vai pra `/areas/leona-flow-<nome>.md` (estrutura, textos, IA, etiquetas, conexões, ids) e entra no índice em `/areas/whatsapp-automation.md`. É pedido fixo dele.
+**Registre o flow na oferta (nunca na memória da conta).** Todo flow criado ou alterado vai pra `ofertas/<id>/09-x1/flow.md` (estrutura, textos, IA, etiquetas, conexões, ids, no formato de `referencias/leona/padroes.md`) e vira recurso da oferta: `python ferramentas/oferta.py recurso <id> --tipo flow --plataforma leona --id <flow_id> --nome "<nome>" --parte x1`. A lista de todos os flows sai de `python ferramentas/oferta.py flows`. É pedido fixo do Rafael: o registro serve pra consultar ou refazer o flow depois, em qualquer conta.
 
 ## Etapa 8. Testar o flow
 
@@ -275,34 +278,9 @@ Só entre aqui se ele pedir a campanha ou o plano dela. Tudo que você montar na
 
 A ideia é fazer o básico bem feito e isolar as variáveis, sem inventar estrutura.
 
-**Teste de criativo (1-1-1).**
-- Uma campanha por criativo: 1 campanha, 1 conjunto, 1 anúncio. Orçamento na campanha (CBO).
-- Objetivo de Vendas. Página e pixel novos começam otimizando pra **mensagem** (conversa iniciada); a otimização pra **compra** costuma liberar depois que o pixel junta eventos (o método fala em cerca de 100).
-- Público aberto: só o país. Gênero ou idade só quando o produto pede de forma óbvia.
-- Orçamento diário de cada campanha = ticket do produto (R$10 de ticket, R$10 por dia; conta em dólar, o equivalente).
-- Suba de 5 a 10 criativos de uma vez. Com pouco criativo o pixel aprende pouco.
-- Deixe rodar **3 dias no mínimo** sem mexer. Página nova não sabe quem compra, e desligar no primeiro dia por ansiedade mata o teste antes de ele dizer alguma coisa.
-- Mostre o custo antes: nº de criativos x ticket x 3 dias (10 criativos a R$10 = R$300). Ele não gosta de gastar muito sem retorno, então deixe ele escolher quantos sobem. Se ele quiser uma regra de corte antes dos 3 dias, quem define é ele.
+Os critérios de teste, leitura e escala (1-1-1, 3 dias, ROAS a partir de 1,6, CPA, 1-1-X, limites da API oficial) ficam numa fonte única: **`referencias/trafego.md`**. Siga aquele arquivo; na agência, quem planeja e lê é o `gestor-de-trafego` e quem monta é o `gestor-de-campanha`.
 
-**Leitura no terceiro dia.** A métrica é ROAS (receita das vendas do flow dividida pelo gasto da campanha; cruze Leona, Utmify e Gerenciador).
-- ROAS a partir de 1,6: criativo validado, vai pra escala.
-- Abaixo disso: desliga.
-- Nenhuma venda em nenhuma campanha: novos criativos e mais 3 dias, antes de mexer no funil.
-- Recalcule o corte com o ticket médio real e o CPA máximo dele quando houver dados.
-
-**Escala (1-1-X).**
-- Uma campanha nova, 1 conjunto, com todos os anúncios validados dentro. Use a publicação já existente (ID do post) em vez de criar anúncio novo, pra levar junto curtidas e comentários.
-- Orçamento inicial = nº de criativos validados x ticket (4 criativos, ticket de R$10: R$40 por dia).
-- Se o ROAS segura, sobe de 20% a 30% por dia. Caiu, não sobe.
-- Criativo novo validado entra na mesma campanha num **conjunto novo** (vira 1-X-X). Com o tempo a Meta concentra o gasto nos melhores; desligue os que ficarem com ROAS baixo.
-- Quando liberar otimização pra compra, rode uma campanha de compra e uma de mensagem lado a lado e fique com a de melhor ROAS. Compra costuma trazer lead mais caro que fecha mais; mensagem, lead barato que fecha menos. Varia por oferta.
-- Referências do método pra API oficial, a confirmar na operação dele: teto por volta de 400 leads por dia por número e cerca de US$200 por dia por campanha. Passou disso, é hora de outro número: adiciona o número na página e na Leona e duplica a campanha apontando pra ele. Vale ter número reserva aquecendo antes de precisar.
-- Mais campanhas e mais orçamento podem derrubar o ROAS. Se a escala agressiva piorar o retorno, recomende descer um degrau.
-- Subir e baixar orçamento ao longo do dia (escala intraday, reduzir à noite) é ajuste avançado. Só sugira se ele já estiver escalando e pedir.
-
-**Criativo é o combustível.** Oferta dura; criativo satura. Enquanto a oferta roda, o trabalho é subir criativo novo toda semana (o método fala em 2 ou 3 por dia) na 1-1-1 e levar os validados pra escala. Criativos saem da `gerador-de-criativos-bia-feldman` ou da `gerador-de-criativos-black-bia-feldman` (escolha pela regra da seção de copy e criativo), e copys de anúncio da `arquiteto-de-copy`.
-
-**Se não der resultado:** primeiro o criativo, depois o preço (teste A/B), depois o funil. Se continuar no vermelho, recomende trocar de produto em vez de insistir. Não trate como fracasso nem prometa que a próxima valida: oferta escalada na biblioteca não garante lucro pra quem modela.
+Resumo pra quando a skill rodar fora do repositório: uma campanha por criativo (1-1-1, CBO), orçamento diário = ticket, público aberto, 5 a 10 criativos, 3 dias sem mexer; ROAS ≥ 1,6 vai pra escala (campanha 1-1-X com os validados, +20 a 30%/dia enquanto segura); abaixo desliga. Sem venda nenhuma: criativos novos antes de mexer no funil.
 
 ## Entrega final
 

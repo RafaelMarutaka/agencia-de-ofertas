@@ -1,4 +1,6 @@
-# Imagens com o ChatGPT do Rafael
+# Imagens com o ChatGPT do Rafael (imagens DA PÁGINA)
+
+Este arquivo é a fonte pra imagens da página (mockup, prévias, capas de bônus). Mockups e imagens fora da página (checkout, X1, criativos) ficam em `referencias/imagens-chatgpt.md` do repositório.
 
 Todas as imagens da página saem do ChatGPT dele (gerador de imagem do próprio chat). Nada de
 banco de imagem, nada de IA paga por crédito sem ele pedir.
@@ -23,9 +25,9 @@ Se ele já autorizou nesta conversa pra essa página, siga.
 
 ## Como gerar
 
-1. Navegador: o do Rafael (Brave), porque o ChatGPT está logado lá e o navegador do Claude desktop
-   não tem login no ChatGPT (regra dele: navegador do Claude sempre que der, Brave quando precisa de
-   login, nunca o Chrome). Use a ferramenta que estiver conectada ao Brave dele nesta sessão.
+1. Navegador: o logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael,
+   o Brave), porque o ChatGPT está logado lá e o navegador do Claude desktop não tem login no ChatGPT
+   (regra da agência: navegador do Claude sempre que der, o logado quando precisa de login, nunca o Chrome).
 2. Abra `https://chatgpt.com/`, um chat novo por página (no modo Work, a caixa diz "Trabalhe com o
    ChatGPT"). Dá pra abrir uma aba por página e rodar as duas ao mesmo tempo.
 3. **Mande tudo num prompt só:** contexto (produto, público, cores em hex) + "gere N imagens
@@ -37,7 +39,7 @@ Se ele já autorizou nesta conversa pra essa página, siga.
    `<slug>-ficha-01.png`, `<slug>-bonus-01.png`…). As imagens da conversa são `blob:`; o script
    pega as únicas em ordem (a 1ª da lista é a 1ª imagem). Quando o ChatGPT gera 2 versões da
    mesma imagem, ele diz qual usar. Rode o JS com `await`. O arquivo vai pra Downloads do PC dele;
-   o Brave pode deixar como `<uuid>.tmp` sem renomear: o conteúdo é o PNG inteiro, pode usar.
+   o navegador pode deixar como `<uuid>.tmp` sem renomear: o conteúdo é o PNG inteiro, pode usar.
 5. Traga pro workspace: `device_request_folder_access` na pasta Downloads (só na primeira vez),
    depois `device_stage_files` com os arquivos. Eles aparecem em `/mnt/user-data/uploads/…`.
    Na agência, copie pra `ofertas/<id>/06-produto/mockups/` e use caminhos relativos no JSON

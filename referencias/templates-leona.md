@@ -1,28 +1,31 @@
-# Templates de flow da Leona (X1)
+# Templates de flow da Leona (X1): qual usar
 
-O montador X1 sempre DUPLICA um template e adapta. Nunca monta do zero.
-Ao criar, registrar o flow na oferta na hora: `python ferramentas/oferta.py recurso <id> --tipo flow --plataforma leona --id <flow_id> --nome "<nome>" --parte x1`, e anotar em `09-x1/mensagens.md` o template de origem, preço, método de pagamento e pixel.
+O montador X1 sempre DUPLICA um template e adapta. Nunca monta do zero e nunca edita o original.
+Etapa: na hora de escolher a base do flow (depois da ficha aprovada). Padrões gerais e onde registrar o flow criado: `referencias/leona/padroes.md`.
 
-| Template (nome atual na Leona) | Id | Quando usar |
-|---|---|---|
-| FUNIL PRINCIPAL BR | 163308 | Versão BLACK do principal BR: envia antes, IA de objeções (gpt-6-luna), anti-fraude, gatilho de honestidade e âncora de valor. Textos com placeholders ([PRODUTO], [VALOR], [BENEFÍCIO]) |
-| FUNIL KITS - ENVIA ANTES | 153744 | Envia material antes do Pix, order bump, upsell, cobrança 24h (antes "FUNIL MÁXIMO - ENVIA ANTES") |
-| FUNIL KITS - PAGA ANTES | 153750 | Paga antes de receber, order bump, upsell, anti-fraude, remarketing (antes "FUNIL MÁXIMO - PAGA ANTES") |
-| FUNIL KITS - PRÉVIA | 153763 | Prévia grátis do material, depois venda (antes "FUNIL MÁXIMO - PRÉVIA") |
-| TESTE A/B DE FLOWS | 154618 | Roteador que divide leads entre flow A e flow B |
-| FUNIL MÉXICO | 167691 | Base México: envia antes, aporte em faixas MXN, XPag SPEI/OXXO |
-| FUNIL MÉXICO - OTIMIZADO Atlas 120 | 205158 | Versão MX mais recente e otimizada; preferir como base pra México |
+Os ids são da conta do operador e ficam em `privado/config.json > leona.templates` (conta nova: duplique os templates na sua Leona, ou importe, e preencha os ids; enquanto não houver, a montagem fica bloqueada e o montador entrega `09-x1/mensagens.md` e `09-x1/flow.md` prontos).
 
-Conferido na Leona em 2026-11-30 (só leitura). Nenhum flow tem mais o prefixo `[TEMPLATE]`: esses são funis de oferta que servem de base, então sempre DUPLICAR, nunca editar o original.
+| Template | Campo do config | Quando usar | Textos e estrutura |
+|---|---|---|---|
+| FUNIL PRINCIPAL BR (Principal Black) | `principal_br` | Brasil, envia antes, mais gatilhos, 6 headlines, IA de objeções e anti-fraude | `leona/templates/principal-br.md` |
+| FUNIL KITS - ENVIA ANTES | `envia_antes` | envia antes do Pix, com order bump e upsell | `leona/templates/kits-envia-antes-paga-antes-previa.md` |
+| FUNIL KITS - PAGA ANTES | `paga_antes` | só libera depois do comprovante | idem |
+| FUNIL KITS - PRÉVIA | `previa` | amostra grátis antes, vende o completo | idem |
+| FUNIL MÉXICO - OTIMIZADO | `mexico_otimizado` | México: preferir como base | `leona/templates/mexico-e-teste-ab.md` |
+| FUNIL MÉXICO (neutro) | `mexico_base` | México, versão de origem | idem |
+| TESTE A/B DE FLOWS | `teste_ab` | dividir leads entre dois flows ou dois preços | idem |
 
-Pendências:
-- O antigo "[TEMPLATE] FUNIL PRINCIPAL" (id 153682, versão sem os gatilhos black) não existe mais. Pra uma versão normal, duplicar o 163308 e tirar os gatilhos de honestidade e a âncora.
-- O 163308 diz "Até hoje não tivemos ninguém que não tenha pagado". Pela regra 6 do CLAUDE.md, só manter essa frase numa oferta nova se o Rafael confirmar que é verdade pra ela.
-- Outras bases recentes que podem virar template se o Rafael quiser: FUNIL MÉXICO - OTIMIZADO OXXO (188808) e FUNIL MÉXICO - OTIMIZADO OXXO Moldes (211297).
+Funil do concorrente → base:
+| Funil do concorrente | Base |
+|---|---|
+| Duas partes, enxuto, envia antes (o mais comum) | Principal BR sem os gatilhos black (ou um funil "SIMPLES" de oferta anterior, se o operador tiver) |
+| Envia antes com mais gatilhos, variações e objeções | Principal BR |
+| Envia antes com order bump e upsell | KITS - ENVIA ANTES |
+| Cobra antes de entregar | KITS - PAGA ANTES |
+| Amostra grátis e vende o resto | KITS - PRÉVIA |
+| México, SPEI ou OXXO | MÉXICO - OTIMIZADO |
+| Comparar dois funis ou dois preços | TESTE A/B DE FLOWS |
 
-Regras:
-- Blocos de IA: integração OpenAI da conta, modelo gpt-6-luna.
-- Textos humanizados (ver escrita-humanizada.md) e no idioma do mercado.
-- Brasil: Pix. México: SPEI e/ou OXXO via XPag, aporte a partir de MX$100.
-- Upsell e downsell seguem a escada definida na ficha.
-- Pixel e etiquetas da oferta nova, nunca reaproveitar os da oferta de origem.
+Regras: blocos de IA com a integração OpenAI da conta e `gpt-6-luna`; textos humanizados (`escrita-humanizada.md`) no idioma do mercado; Brasil Pix, México SPEI/OXXO a partir de MX$100; upsell e downsell pela escada da ficha; pixel, etiquetas e produto da venda aprovada sempre da oferta nova.
+Antes de montar, confira na Leona (só leitura) se os ids do config ainda existem e batem com os nomes; corrija o config se mudaram.
+Pendências conhecidas: a frase "Até hoje não tivemos ninguém que não tenha pagado" do Principal BR só fica numa oferta nova se o operador confirmar que é verdade pra ela.

@@ -245,7 +245,7 @@ País: Brasil e México. Canal: os dois. Ticket: low ticket padrão (R$10 no Bra
 2. Oferta da agência: se veio de `/nova-oferta`, já existe `ofertas/<id>/` (o id vem no pedido). Se a skill foi chamada sozinha e o Rafael escolher uma referência, criar a oferta na hora da escolha: `python ferramentas/oferta.py nova <slug> --entrada nicho "<nicho>" --mercado <BR|MX|...> --canal <x1|direct|os-dois>`.
 3. Ferramentas:
    - Biblioteca de Anúncios: `ads_library_search` do conector Meta Ads. Sem ela, navegador.
-   - Navegador: o próprio do Claude desktop (`Claude_Browser__*`); Brave só quando precisar de login ou quando o navegador do Claude for bloqueado; nunca o Chrome. Página sem login e nenhum navegador do Claude: `playwright-cli`.
+   - Navegador: o próprio do Claude desktop (`Claude_Browser__*`); o navegador logado do operador (`privado/config.json > operador.navegador_logado`) só quando precisar de login ou quando o navegador do Claude for bloqueado; nunca o Chrome. Página sem login e nenhum navegador do Claude: `playwright-cli`.
    - Download de vídeo: `yt-dlp` no PC do Rafael. Na nuvem costuma não ter.
    - A nuvem não abre `*.netlify.app` e às vezes bloqueia TikTok: abrir pelo PC dele. O que não der vira "não consegui ver". Nunca travar a mineração por uma fonte.
 4. Registro: com oferta, `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`; sem oferta, `python escritorio/evento.py minerador inicio "<tema>"`. Escritório virtual (JSON de estado) como manda o `CLAUDE.md`, se disponível.

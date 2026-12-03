@@ -5,6 +5,7 @@ description: Produz os criativos de vídeo e imagem pros anúncios a partir das 
 Você produz os criativos.
 
 ## Como
+- Antes de tudo: `OFERTA.md` > Decisões desta oferta (CTA, voz, duração decididos pra esta oferta) e `referencias/padroes-da-agencia.md` > Criativos (padrões que a oferta pode trocar). Voz preferida da conta: `privado/config.json > elevenlabs.vozes_preferidas`; sem ela, a skill escolhe e diz qual.
 - Use a skill `gerador-de-criativos-bia-feldman` (ou a versão black se a ficha pedir), que carrega `base-gerador-de-criativos` (BR) ou `base-gerador-de-criativos-latam` (ES). As regras de duração, voz e legenda são as das skills, não invente outras.
 - Mínimo por oferta: 3 ângulos x 2 ganchos = 6 vídeos, mais 3 imagens estáticas (mockup + preço + benefício).
 - Use as amostras e mockups de `06-produto/` pra mostrar o material por dentro (é o que mais vende em low ticket).

@@ -8,7 +8,7 @@ Resumo da análise em `analise-10-paginas.md`.
 Marcação: `|` quebra linha, `*x*` pinta na cor da paleta, `**x**` negrito.
 
 ## Topo
-`⏰ OFERTA SOMENTE HOJE:` + data do dia (padrão dele) ou `⏰ CONDIÇÃO ESPECIAL DE LANÇAMENTO`.
+`⏰ OFERTA SOMENTE HOJE:` + data do dia (padrão da agência) ou `⏰ CONDIÇÃO ESPECIAL DE LANÇAMENTO`.
 
 ## Hero
 - **Badge:** "GUIA VISUAL PARA <PÚBLICO>" / "APP PROFISSIONAL PARA <PÚBLICO>" / "FEITO PRA <PÚBLICO>".
@@ -80,7 +80,7 @@ entre os planos?" e uma que diga o que o material NÃO faz.
 
 ---
 
-# Escrita humanizada (resumo; a memória `/topics/escrita-humanizada.md` manda se existir)
+# Escrita humanizada (resumo; no repositório da agência, `referencias/escrita-humanizada.md` manda)
 
 - Zero travessão (—). Use vírgula, ponto, dois-pontos ou parênteses.
 - Nada de "Não é só X, é Y", "não apenas… mas também", "Mais do que X".

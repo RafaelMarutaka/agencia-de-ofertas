@@ -5,7 +5,7 @@ Só usar se o Rafael tiver assinatura ativa. Se não tiver crédito, cair pra fi
 
 ## Ferramentas
 - **Higgsfield**: conector `Higgsfield` (generate_video, generate_image, estimate_video_cost, balance, upscale_video). Ver saldo com `balance` no começo da oferta.
-- **Google Flow**: pelo Brave, logado na conta do Rafael (labs.google/flow). Sem conector: operar no navegador e baixar os arquivos.
+- **Google Flow**: pelo navegador logado do operador (`privado/config.json > operador.navegador_logado`), na conta dele (labs.google/flow). Sem conector: operar no navegador e baixar os arquivos.
 
 ## REGRA Nº 1: estimativa de créditos ANTES de gerar, SEMPRE
 Antes de gerar qualquer cena, imagem de IA paga ou UGC, o agente monta a lista do lote e PARA:
