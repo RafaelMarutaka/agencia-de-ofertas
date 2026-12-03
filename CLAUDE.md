@@ -63,6 +63,16 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 12. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do Rafael alimentam galeria, demonstrações e prévia do X1; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 13. A regra do GPS (sem preço, sem "PDF", CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca o botão "Enviar mensagem" das campanhas X1 nem a copy da agência.
 
+## A main sempre atualizada (pedido do Rafael, 03/12/2026)
+Toda alteração no repositório (regra, agente, skill, ferramenta, conhecimento, escritório) termina na `main` no mesmo trabalho:
+1. Commit numa branch de trabalho e push.
+2. Abra o pull request pra `main` e faça o merge na hora. Não deixe commit parado em branch.
+3. Confira que `origin/main` tem os commits (`git log origin/main`).
+4. Se o merge der conflito, traga a `main` pra branch, resolva e faça o merge de novo.
+5. Se não tiver permissão pra fazer o merge, diga ao Rafael o link do pull request pra ele aceitar.
+
+Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador fazem commit e push direto nela.
+
 ## Onde as coisas ficam
 - Cada oferta tem um **id estável** e uma pasta `ofertas/<id>/`, criada só por `python ferramentas/oferta.py nova ...` (nunca copie pasta à mão, nunca renomeie: o nome comercial fica no `oferta.json`).
 - `ofertas/<id>/OFERTA.md` é o índice legível: referência, modelagem escolhida, versão aprovada de cada parte, arquivos, links ativos, ids criados, pendências e **de onde continuar**. É gerado a partir de `oferta.json`: não edite nenhum dos dois à mão, use `ferramentas/oferta.py`.
