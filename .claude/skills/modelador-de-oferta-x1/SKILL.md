@@ -136,7 +136,7 @@ Quase todo funil de X1 low ticket tem as mesmas duas partes: **apresentação** 
 
 O entregável é do Rafael. Com a ficha na mão, defina:
 - O que o produto precisa ter pra cumprir a mesma promessa, no mesmo formato e volume, ou melhor.
-- Se ele já tem algo pronto que serve, se dá pra adaptar, ou se precisa criar (na agência, o agente `produtor-do-material` faz estrutura, amostras e mockups).
+- Se ele já tem algo pronto que serve, se dá pra adaptar, ou se precisa criar. Quem produz é o Rafael, à mão: na agência, a especificação vai na ficha (seção "O que o Rafael vai produzir") e ele coloca capa, amostras e o arquivo ou link em `ofertas/<id>/06-produto/`. Mockups são feitos pelos agentes de página e criativos a partir do material real dele.
 - Os bônus, no mesmo espírito.
 
 Os números da oferta ("+1.500 moldes", "150 fichas") saem do produto real dele. Nunca prometa volume, item ou bônus que o material não tem.
@@ -274,11 +274,11 @@ Antes de apontar anúncio, peça pra ele passar pelo flow com o próprio número
 
 ## Etapa 9. Campanha de teste e de escala
 
-Só entre aqui se ele pedir a campanha ou o plano dela. Tudo que você montar na Meta fica em **rascunho**; só publica quando ele mandar. Pergunte qual conta de anúncio, página e número de WhatsApp são dessa oferta.
+Só entre aqui se ele pedir a campanha ou o plano dela. **Você não cria nada na Meta** (nem campanha, conjunto, anúncio ou rascunho pausado): o Rafael monta a campanha à mão no Gerenciador. Entregue o plano e o resumo de montagem (por anúncio: arquivo, texto principal, título, descrição, botão "Enviar mensagem" e destino WhatsApp). Na agência isso é o pacote `11-campanha/montagem-manual.md` do `gestor-de-trafego`. Pergunte qual conta de anúncio, página e número de WhatsApp são dessa oferta.
 
 A ideia é fazer o básico bem feito e isolar as variáveis, sem inventar estrutura.
 
-Os critérios de teste, leitura e escala (1-1-1, 3 dias, ROAS a partir de 1,6, CPA, 1-1-X, limites da API oficial) ficam numa fonte única: **`referencias/trafego.md`**. Siga aquele arquivo; na agência, quem planeja e lê é o `gestor-de-trafego` e quem monta é o `gestor-de-campanha`.
+Os critérios de teste, leitura e escala (1-1-1, 3 dias, ROAS a partir de 1,6, CPA, 1-1-X, limites da API oficial) ficam numa fonte única: **`referencias/trafego.md`**. Siga aquele arquivo; na agência, quem planeja, entrega o pacote de montagem e lê os resultados é o `gestor-de-trafego`, e quem cria a campanha é o Rafael.
 
 Resumo pra quando a skill rodar fora do repositório: uma campanha por criativo (1-1-1, CBO), orçamento diário = ticket, público aberto, 5 a 10 criativos, 3 dias sem mexer; ROAS ≥ 1,6 vai pra escala (campanha 1-1-X com os validados, +20 a 30%/dia enquanto segura); abaixo desliga. Sem venda nenhuma: criativos novos antes de mexer no funil.
 
@@ -289,7 +289,7 @@ Feche com um resumo curto:
 2. Oferta: ticket, escada, downsell, upsell, ticket médio estimado e CPA máximo.
 3. Flow: nome, id, de qual base veio.
 4. Pendências dele: anexar arquivos, conferir pixel e página, ativar o flow, criar criativo e copy do anúncio.
-5. Plano de campanha, se pedido: quantos criativos, orçamento por dia, custo total do teste e data da leitura.
+5. Plano de campanha, se pedido: quantos criativos, orçamento por dia, custo total do teste, data da leitura e o resumo pra ele montar no Gerenciador.
 6. Próximo teste sugerido (preço ou upsell).
 
 ## Cuidados
@@ -297,5 +297,5 @@ Feche com um resumo curto:
 - Não use arquivo, imagem, áudio nem texto literal do concorrente, mesmo que ele peça pra ir mais rápido.
 - Não invente volume, prova social, depoimento, escassez ou garantia.
 - Não fale com o concorrente nem com lead real por conta própria.
-- Não publique campanha nem altere flow em produção sem ele mandar.
+- Não crie nada na Meta (a campanha é montada por ele) e não altere flow em produção sem ele mandar.
 - Não prometa resultado. Taxas e valores citados aqui são referência de teste.

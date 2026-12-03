@@ -2,14 +2,16 @@
 
 # 🏭 Agência de Ofertas
 
-### 18 agentes de IA que levam uma oferta low ticket da mineração até a campanha no ar, e acompanham o tráfego depois
+### 16 agentes de IA que levam uma oferta low ticket da mineração até o pacote pronto pra você subir na Meta, e analisam o tráfego depois
 
-**Mineração → Referência → Raio-X → 10 modelagens → GPS → Ficha → Produto → Página ou X1 → Criativos → Meta Ads → Tráfego**
+**Mineração → Referência → Raio-X → 10 modelagens → GPS → Ficha → Página ou X1 → Criativos → Revisão → Pacote de montagem → Análise**
+
+*Você produz o entregável e cria a campanha no Gerenciador. O resto é da agência.*
 
 <br>
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Projetos-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Agentes](https://img.shields.io/badge/agentes-18-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-16-1f6feb?style=for-the-badge)
 ![Canais](https://img.shields.io/badge/canais-X1_%2B_Direct-2ea043?style=for-the-badge)
 ![Mercados](https://img.shields.io/badge/mercados-BR_·_MX_·_LATAM-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -20,7 +22,7 @@
 /nova-oferta atlas visual de fisioterapia pro México, X1 e Direct
 ```
 
-*Você manda uma linha. O escritório abre no navegador, a agência minera, para pra você escolher a referência e a modelagem, escreve, monta, produz e deixa a campanha pausada esperando seu "publica". Dias depois você volta e refaz só o que quiser.*
+*Você manda uma linha. O escritório abre no navegador, a agência minera, para pra você escolher a referência e a modelagem, fecha a ficha do que você vai produzir, monta página ou X1, checkout e criativos e termina com um resumo, anúncio por anúncio, pra você criar a campanha no Gerenciador. Depois você manda o ID e ela analisa.*
 
 </div>
 
@@ -30,11 +32,12 @@
 
 | | |
 |---|---|
-| 🎯 **O que faz** | Pega um nicho ou o link de um concorrente e entrega a oferta pronta: produto, página, checkout, flow de WhatsApp, criativos e campanha. |
+| 🎯 **O que faz** | Pega um nicho ou o link de um concorrente e entrega a oferta pronta: especificação do produto, página, checkout, flow de WhatsApp, criativos e o pacote de montagem da campanha. |
+| ✋ **O que é seu** | **O entregável** (a ficha diz exatamente o que produzir; você põe os arquivos em `06-produto/` ou manda o link) e **a campanha na Meta** (você cria no Gerenciador com `11-campanha/montagem-manual.md`). |
 | 🛣️ **Dois caminhos** | **X1**: anúncio → WhatsApp → flow na Leona → Pix/SPEI/OXXO<br>**Direct**: anúncio → página → checkout Wiapy/Hotmart |
-| 🙋 **Quanto você trabalha** | Escolhe a oferta original, escolhe 1 das 10 modelagens, aprova a ficha e autoriza cadastro e créditos. O resto roda sozinho. |
+| 🙋 **Quanto você trabalha** | Escolhe a oferta original, escolhe 1 das 10 modelagens, aprova a ficha, produz o material, autoriza cadastro e créditos e cria a campanha. A agência não espera seu material pra seguir. |
 | 🔁 **Voltar depois** | Cada oferta tem um id e um `OFERTA.md` que diz o que foi escolhido, o que está aprovado, os links ativos e de onde continuar. |
-| 🛡️ **O que nunca acontece sem você** | Publicar campanha, cadastrar produto, criar flow, gastar crédito de IA. |
+| 🛡️ **O que a agência nunca faz** | Criar, duplicar ou editar campanha, conjunto, anúncio ou rascunho na Meta; inventar página interna como amostra do seu produto. Cadastro, flow e crédito de IA só com o seu ok. |
 
 ---
 
@@ -67,21 +70,26 @@ flowchart LR
     P2 --> D([🧭 GPS do público]) --> E([📋 Estrategista])
     E --> P3{{"🙋 3. aprova a ficha"}}
 
-    P3 --> F([📦 Produto<br/>amostra → final → verificado])
+    P3 -.-> F[["✋ Você produz o material<br/>capa · amostras · final"]]
     P3 --> G([✍️ Copy anúncio])
     P3 --> H([📝 Copy página])
     P3 --> O([🎵 Orgânico])
     P3 --> I([💬 Mensagens X1])
     P3 --> T([📊 Gestor de tráfego<br/>plano de mídia])
 
-    F & H & I --> P4{{"🙋 4. autoriza cadastro + flow"}}
+    H & I --> P4{{"🙋 4. autoriza cadastro + flow"}}
     P4 --> J([🧾 Checkout]) & K([🤖 Flow Leona]) & L([🌐 Página<br/>pagina-low-ticket])
     O & G --> M([🎬 Criativos]) --> P5{{"🙋 5. libera créditos"}}
+    F -. mockups e amostras reais .-> L & M & K
 
-    T & J & K & L & P5 --> N([📣 Campanha pausada]) --> R([✅ Revisor]) --> T2([📊 Tráfego<br/>lê resultados])
+    J & K & L & P5 --> R([✅ Revisor]) --> N([📦 Pacote de montagem<br/>11-campanha/montagem-manual.md])
+    T --> N
+    N --> P6[["✋ Você cria a campanha<br/>no Gerenciador e manda o ID"]] --> T2([📊 Tráfego<br/>lê resultados])
 
     classDef stop fill:#f0b72f,stroke:#9a6700,color:#000
+    classDef voce fill:#d2f4ea,stroke:#1a7f64,color:#000
     class P1,P2,P3,P4,P5 stop
+    class F,P6 voce
 ```
 
 ---
@@ -115,9 +123,9 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | `/nova-oferta <nicho \| link \| material>` | Abre o escritório, registra a oferta e roda a esteira |
 | `/nova-oferta continua a oferta <nome>` | Acha a oferta salva e retoma da pendência certa |
 | `/minerar <nicho>` = `/minerador-de-oferta` | Só mineração (mesma implementação), top 5 e parada pra escolher |
-| `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4" |
+| `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o PDF, usa essa capa e essas três páginas", "me mostra tudo que preciso pra subir na Meta" |
 | `/gps-da-oferta` | GPS do público (dores contadas, one belief), na agência ou solto |
-| `/trafego <oferta> <período>` | Plano de mídia ou leitura de resultados (manter, pausar, retestar, escalar) |
+| `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID") |
 | `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
 | `/escritorio` | Abre o escritório 3D |
 
@@ -131,8 +139,16 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | **4** 🧾 | Antes de criar produto e flow | `Pode cadastrar o produto e criar o flow.` |
 | **5** 🎬 | Antes de gastar crédito de IA | `Pode gerar.` |
 
+### O que é seu (e como devolver pra agência)
+
+| Você | Onde / como | Frase pra agência |
+|---|---|---|
+| Produz o entregável a partir da ficha aprovada (em paralelo, nada espera por ele) | arquivos em `ofertas/<id>/06-produto/` (`capa/`, `amostras/`, `final/`, `bonus/`) ou um link | `Já fiz o PDF, usa essa capa e essas três páginas na página de vendas.` · `O produto está pronto, usa esse link.` |
+| Cria a campanha no Gerenciador de Anúncios | `ofertas/<id>/11-campanha/montagem-manual.md`: por anúncio, o arquivo, a copy, o botão e pra onde o clique leva (com UTMs) | `Me mostra tudo que preciso para subir essa oferta na Meta.` |
+| Manda o ID pra análise | — | `Já subi a campanha, esse é o ID 120... Analisa os últimos três dias.` |
+
 > [!IMPORTANT]
-> A campanha **sempre** sai pausada. Só vai ao ar quando você escrever **"publica"**. Pausar anúncio ativo e mexer em orçamento também só com o seu ok.
+> A agência **não cria nada na Meta**: nem campanha, nem conjunto, nem anúncio, nem rascunho pausado. Publicar, pausar, escalar e mexer em orçamento é você quem faz. O gestor de tráfego lê os resultados e recomenda.
 
 ---
 
@@ -151,23 +167,21 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 <tr><td><b>pesquisador-organico</b></td><td>Vídeos que estouraram no TikTok/Reels e os fundos que funcionam</td><td><code>10-anuncios/organico.md</code></td></tr>
 
 <tr><th colspan="3">📋 Estratégia</th></tr>
-<tr><td><b>estrategista-de-oferta</b></td><td>Ficha: preços confirmados, 3 bônus, escada, canal, números de mídia</td><td><code>05-ficha/</code></td></tr>
+<tr><td><b>estrategista-de-oferta</b></td><td>Ficha: o que você vai produzir (formato, quantidade, planos, bônus), preços confirmados, escada, canal, números de mídia</td><td><code>05-ficha/</code></td></tr>
 
 <tr><th colspan="3">✍️ Produção</th></tr>
-<tr><td><b>produtor-do-material</b></td><td>Amostras, produto final, mockups e a entrega verificada</td><td><code>06-produto/</code></td></tr>
 <tr><td><b>copywriter-anuncio</b></td><td>Ganchos, narração, texto principal</td><td><code>10-anuncios/copy-anuncios.md</code></td></tr>
 <tr><td><b>copywriter-pagina</b></td><td>Briefing da página no formato da skill pagina-low-ticket + VSL</td><td><code>07-pagina/briefing.json</code></td></tr>
-<tr><td><b>criativos</b></td><td>Vídeos Bia Feldman + filmes-em-codigo + Higgsfield/Flow</td><td><code>10-anuncios/criativos/</code></td></tr>
+<tr><td><b>criativos</b></td><td>Vídeos Bia Feldman + filmes-em-codigo + Higgsfield/Flow; mockups e demonstrações com o seu material</td><td><code>10-anuncios/criativos/</code></td></tr>
 
 <tr><th colspan="3">🔧 Montagem</th></tr>
-<tr><td><b>construtor-de-pagina</b></td><td>Gera e confere a página (celular, desktop, botão de cada plano) com pixel</td><td><code>07-pagina/site/</code></td></tr>
+<tr><td><b>construtor-de-pagina</b></td><td>Gera e confere a página (celular, desktop, botão de cada plano) com pixel; mockup e galeria com a sua capa e as suas páginas</td><td><code>07-pagina/site/</code> · <code>06-produto/mockups/</code></td></tr>
 <tr><td><b>cadastro-de-produto</b></td><td>Produto, bump e upsell na Wiapy/Hotmart, ids registrados</td><td><code>08-checkout/</code></td></tr>
 <tr><td><b>montador-x1</b></td><td>Flow na Leona a partir dos seus templates</td><td><code>09-x1/</code></td></tr>
 
 <tr><th colspan="3">📣 Lançamento e tráfego</th></tr>
-<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia antes; depois lê Meta, Utmify, Leona e checkout e diz o que manter, pausar, retestar ou escalar</td><td><code>11-campanha/plano-de-midia.md</code> · <code>13-resultados/</code></td></tr>
-<tr><td><b>gestor-de-campanha</b></td><td>Monta o plano na Meta Ads, tudo pausado</td><td><code>11-campanha/campanha.md</code></td></tr>
-<tr><td><b>revisor</b></td><td>Coerência, humanização, links, pixel, entrega verificada e política da Meta</td><td><code>12-revisao/</code></td></tr>
+<tr><td><b>revisor</b></td><td>Coerência, humanização, links, pixel, uso honesto do seu material, entrega verificada e política da Meta</td><td><code>12-revisao/</code></td></tr>
+<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona e checkout e diz o que manter, pausar, retestar ou escalar</td><td><code>11-campanha/</code> · <code>13-resultados/</code></td></tr>
 </table>
 
 ---
@@ -177,7 +191,8 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | | Regra |
 |:---:|---|
 | ✍️ | Todo texto humanizado: zero travessão, nada de "não é só X, é Y" |
-| ⏸️ | Campanha sempre pausada até você mandar publicar |
+| ✋ | Entregável e campanha na Meta são seus: a agência especifica, prepara o pacote e analisa, mas não cria nada no Gerenciador |
+| 🖼️ | Mockup, galeria e demonstração só com o material real que você mandou; nunca página interna inventada |
 | 🧾 | Nada que gere cobrança real sem confirmação |
 | 💰 | Estimativa de créditos **antes** de qualquer geração de IA · 720p · até 15 s por cena |
 | 🎭 | Seedance e modelos potentes só pra UGC |
@@ -185,7 +200,7 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | 🧬 | Modelar a lógica do concorrente, nunca copiar o material |
 | 🤖 | Leona: integração OpenAI da conta + `gpt-6-luna` |
 | 🌎 | Espanhol latino neutro (tú, ustedes), nunca da Espanha; só México: espanhol mexicano |
-| 📦 | Amostra pronta ≠ produto final ≠ entrega verificada: só a verificada libera vender |
+| 📦 | Amostra pronta ≠ produto final ≠ entrega verificada: só a verificada libera vender (ativar a campanha) |
 | 🌐 | Navegador do Claude primeiro; o navegador logado do operador quando precisa de login; nunca o Chrome |
 | 🧠 | Nada da memória pessoal da conta: as regras estão no repositório e os dados da conta em `privado/` |
 
@@ -198,10 +213,11 @@ agencia-de-ofertas/
 ├── CLAUDE.md                 ← regras que todo agente segue
 ├── PROMPTS.md                ← prompts prontos, na ordem
 ├── .claude/
-│   ├── agents/               ← os 18 agentes (CEO + 17 especialistas)
+│   ├── agents/               ← os 16 agentes (CEO + 15 especialistas)
 │   └── skills/               ← /nova-oferta, /minerador-de-oferta (/minerar), /pagina-low-ticket,
 │                               /oferta, /gps-da-oferta, /trafego, /escritorio + skills de copy e criativos
-├── ferramentas/              ← oferta.py (estado, versões, decisões, exportar), config.py, gps_contagem.py, trafego.py
+├── ferramentas/              ← oferta.py (estado, versões, material, vínculo da campanha, exportar), montagem.py (pacote da Meta),
+│                               config.py, gps_contagem.py, trafego.py
 ├── config/                   ← privado.exemplo.json (modelo da configuração da conta)
 ├── privado/                  ← config.json, legado e exportações da sua conta (fora do git)
 ├── referencias/              ← arquiteto de modelagem, método, modelos de página, Leona, economia de IA
@@ -213,10 +229,13 @@ agencia-de-ofertas/
     ├── _mineracao/           ← resultados de mineração
     ├── _indice.json          ← todas as ofertas e a oferta atual (o escritório lê daqui)
     └── <id>/                 ← uma oferta real (fora do git público: zip ou repositório privado)
-        ├── OFERTA.md         ← abra este: escolhas, versões aprovadas, links, ids, pendências, de onde continuar
+        ├── OFERTA.md         ← abra este: escolhas, versões, material que falta, pacote, campanha vinculada, de onde continuar
         ├── oferta.json       ← estado (só via ferramentas/oferta.py)
-        ├── 01-referencia/ 02-raio-x/ 03-modelagens/ 04-gps/ 05-ficha/ 06-produto/
-        ├── 07-pagina/ 08-checkout/ 09-x1/ 10-anuncios/ 11-campanha/ 12-revisao/ 13-resultados/
+        ├── 01-referencia/ 02-raio-x/ 03-modelagens/ 04-gps/ 05-ficha/
+        ├── 06-produto/       ← SEU material: capa/ amostras/ final/ bonus/ outros/ (+ mockups/ da agência)
+        ├── 07-pagina/ 08-checkout/ 09-x1/ 10-anuncios/
+        ├── 11-campanha/      ← plano-de-midia.md, anuncios.json e montagem-manual.md (o pacote pra você subir)
+        ├── 12-revisao/ 13-resultados/
         ├── _versoes/         ← versões anteriores de cada parte
         └── historico.md
 ```
@@ -230,7 +249,9 @@ agencia-de-ofertas/
 
 **Conectores da conta:** Meta Ads · Leona · Wiapy · Google Drive · ElevenLabs · Utmify · Higgsfield (opcional)
 
-**Pelo navegador logado do operador:** ChatGPT (imagens e mockups) · Google Flow · TikTok
+**Meta Ads:** só Biblioteca de Anúncios (mineração, GPS) e leitura de resultados; nada é criado na conta.
+
+**Pelo navegador logado do operador:** ChatGPT (mockups a partir do seu material) · Google Flow · TikTok
 
 **Downloads:** yt-dlp ou Rafa Downloader (sem marca d'água)
 
@@ -259,7 +280,8 @@ agencia-de-ofertas/
 | `escrita-humanizada.md` | Roteiro anti "cara de IA" em PT, ES e EN |
 | `templates-leona.md` | Templates de flow com ids |
 | `video-ia-economia.md` | Higgsfield e Flow gastando pouco + cenas coringa |
-| `imagens-chatgpt.md` | Prompts de mockup e imagem |
+| `imagens-chatgpt.md` | Prompts de mockup (a partir da sua capa e das suas páginas) e imagem |
+| `trafego.md` | Teste 1-1-1, pacote de montagem, UTMs, leitura e escala |
 
 </details>
 

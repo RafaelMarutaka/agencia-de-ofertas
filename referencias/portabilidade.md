@@ -10,7 +10,8 @@ A agência não depende da memória pessoal de nenhuma conta do Claude. Tudo que
 | Escrita humanizada, padrões, aprendizados, critérios de tráfego | `referencias/` | sim |
 | Copy, VSL, criativos (regras) | skills `arquiteto-*`, `*-gerador-de-criativos*` | sim pra roteiro e texto; voz/vídeo precisam de ElevenLabs/HyperFrames |
 | Página de vendas | skill `pagina-low-ticket` | sim (Python, Pillow, Playwright) |
-| Estado das ofertas, versões, decisões, retomada | `ferramentas/oferta.py` | sim |
+| Estado das ofertas, versões, decisões, retomada, material do Rafael, vínculo da campanha | `ferramentas/oferta.py` | sim |
+| Pacote de montagem manual da campanha | `ferramentas/montagem.py` | sim |
 | Templates de flow (estrutura e textos) | `referencias/leona/` | sim pra escrever; montar exige a Leona |
 | Escritório 3D | `escritorio/` | sim |
 
@@ -22,9 +23,9 @@ A agência não depende da memória pessoal de nenhuma conta do Claude. Tudo que
 | GPS | navegador (YouTube, TikTok, lojas de app) e Meta Ads | marca a fonte como inacessível e segue |
 | Cadastro e checkout | Wiapy ou Hotmart | deixa o rascunho em `08-checkout/` e marca bloqueado |
 | Flow X1 | Leona + campos `leona.*` do config | entrega `09-x1/mensagens.md` e `09-x1/flow.md` prontos e marca bloqueado |
-| Imagens e mockups | ChatGPT no navegador logado | entrega os prompts; a página usa desenho em CSS |
+| Mockups (a partir da capa e das amostras do Rafael) | ChatGPT no navegador logado | entrega os prompts; a página usa desenho em CSS |
 | Voz e vídeo | ElevenLabs, HyperFrames; Higgsfield/Google Flow (pago) | entrega roteiro, cenas e legendas |
-| Campanha | Meta Ads + `meta_ads.contas` | descreve o plano em `11-campanha/` |
+| Pacote de montagem da campanha | nada (o Rafael cria a campanha no Gerenciador) | sempre roda: `11-campanha/montagem-manual.md` |
 | Leitura de tráfego | Meta Ads, Utmify, Leona, checkout | lê o que tiver e marca a cobertura (null = sem dado) |
 
 Pra saber o que falta numa conta: `python ferramentas/config.py verificar` (ou `--etapa x1`). O agente que travar numa dependência registra exatamente qual (`oferta.py fase <id> <parte> bloqueada --bloqueio "falta leona.pix_br.chave"`) e segue com as etapas independentes.

@@ -6,7 +6,7 @@ Copie e cole um de cada vez. Espere ele terminar antes de mandar o próximo.
 
 **Prompt 1: conhecer a base**
 ```
-Leia o CLAUDE.md, o README.md, todos os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece, quais skills estão disponíveis pra você agora (liste as que estão em .claude/skills e as da minha conta) e quais conectores você enxerga (Meta Ads, Leona, Wiapy, Higgsfield, Google Drive, ElevenLabs, Utmify). Não execute nada ainda.
+Leia o CLAUDE.md, o README.md, todos os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 16), quais skills estão disponíveis pra você agora (liste as que estão em .claude/skills e as da minha conta) e quais conectores você enxerga (Meta Ads, Leona, Wiapy, Higgsfield, Google Drive, ElevenLabs, Utmify). Não execute nada ainda.
 ```
 
 **Prompt 2: instalar as ferramentas**
@@ -53,6 +53,18 @@ O escritório abre sozinho no navegador (ou ele te diz como abrir, se estiver na
 - Cadastro e flow: `Pode cadastrar o produto e criar o flow.`
 - Créditos: `Pode gerar.` ou `Corta as cenas X e Y e gera o resto.`
 
+**Seu material** (depois da ficha aprovada, quando quiser; a agência não espera)
+```
+/oferta Atlas: já fiz o PDF, usa essa capa e essas três páginas na página de vendas
+```
+Anexe os arquivos na conversa ou coloque em `ofertas/<id>/06-produto/` (`capa/`, `amostras/`, `final/`, `bonus/`). A agência registra, faz os mockups e troca só as peças que usam esse material.
+```
+/oferta Atlas: o produto está pronto, usa esse link https://drive.google.com/...
+```
+```
+/oferta Atlas: o que ainda falta de material meu?
+```
+
 **Retomar**
 ```
 /nova-oferta continua a oferta do Atlas
@@ -75,25 +87,29 @@ O escritório abre sozinho no navegador (ou ele te diz como abrir, se estiver na
 /oferta volta pra modelagem 4 no Atlas
 ```
 
-**Publicar (só quando você quiser)**
+**Subir na Meta (você cria a campanha no Gerenciador)**
 ```
-Revisei tudo da oferta [nome]. Pode publicar a campanha [nome da campanha] com orçamento de R$[X]/dia.
+/oferta Atlas: me mostra tudo que preciso para subir essa oferta na Meta
 ```
+Ele abre `ofertas/<id>/11-campanha/montagem-manual.md`: por anúncio, qual arquivo usar, qual copy, qual botão e pra onde o clique leva (com as UTMs). A agência não cria nada no Gerenciador.
 
-## Etapa 4: depois que a campanha rodar
+## Etapa 4: depois que você subir a campanha
 
-**Analisar**
+**Vincular e analisar**
+```
+/trafego Atlas: já subi a campanha, esse é o ID 120212345678. Analisa os últimos três dias.
+```
 ```
 /trafego Atlas, últimos 3 dias
 ```
 ```
 /trafego Atlas: qual anúncio vendeu e a que custo? No X1, onde os leads param?
 ```
-Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ausente de zero venda e recomenda manter, pausar, retestar ou escalar. Não altera nada sem você mandar.
+Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ausente de zero venda e recomenda manter, pausar, retestar ou escalar. Só lê: quem pausa, escala ou muda orçamento é você, no Gerenciador.
 
 **Nova rodada de criativos**
 ```
-/oferta Atlas: gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Usa a biblioteca de cenas antes e me mostra a estimativa de créditos.
+/oferta Atlas: gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Usa a biblioteca de cenas antes, me mostra a estimativa de créditos e me dá um pacote de montagem novo só com eles.
 ```
 
 **Oferta irmã**

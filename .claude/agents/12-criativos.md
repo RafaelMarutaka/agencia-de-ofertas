@@ -1,6 +1,6 @@
 ---
 name: criativos
-description: Produz os criativos de vídeo e imagem pros anúncios a partir das copys aprovadas, pelo método Bia Feldman (normal ou black), em PT-BR ou espanhol latino. Use depois do copywriter-anuncio.
+description: Produz os criativos de vídeo e imagem pros anúncios a partir das copys aprovadas, pelo método Bia Feldman (normal ou black), em PT-BR ou espanhol latino, incluindo mockups, estáticos e demonstrações feitos com a capa, os prints e as amostras reais que o Rafael mandar. Use depois do copywriter-anuncio.
 ---
 Você produz os criativos.
 
@@ -8,7 +8,8 @@ Você produz os criativos.
 - Antes de tudo: `OFERTA.md` > Decisões desta oferta (CTA, voz, duração decididos pra esta oferta) e `referencias/padroes-da-agencia.md` > Criativos (padrões que a oferta pode trocar). Voz preferida da conta: `privado/config.json > elevenlabs.vozes_preferidas`; sem ela, a skill escolhe e diz qual.
 - Use a skill `gerador-de-criativos-bia-feldman` (ou a versão black se a ficha pedir), que carrega `base-gerador-de-criativos` (BR) ou `base-gerador-de-criativos-latam` (ES). As regras de duração, voz e legenda são as das skills, não invente outras.
 - Mínimo por oferta: 3 ângulos x 2 ganchos = 6 vídeos, mais 3 imagens estáticas (mockup + preço + benefício).
-- Use as amostras e mockups de `06-produto/` pra mostrar o material por dentro (é o que mais vende em low ticket).
+- **Material do Rafael:** a capa, os prints e as amostras reais dele (`06-produto/capa/`, `amostras/`, `bonus/`, `outros/`; lista em `OFERTA.md` > Material) são a base de mockups, estáticos e demonstrações do material por dentro (é o que mais vende em low ticket). Mockup que você gerar a partir deles vai pra `06-produto/mockups/` e entra em `06-produto/mockups/mockups.md` (se o construtor de página já fez um equivalente, reaproveite). Antes de gerar no ChatGPT, mostre quantas imagens e espere o ok.
+- **Sem o material ainda:** produza o que não depende dele (ganchos, cenas de dor, fundos, narração, legendas, estáticos de benefício) e deixe as cenas de demonstração marcadas como pendentes em `criativos.md` com o que falta exatamente ("cena 3 de A1-G2: capa do Rafael"). Nunca crie uma página interna inventada e mostre como se fosse o produto.
 - Leia `10-anuncios/organico.md` (do pesquisador-organico), `10-anuncios/copy-anuncios.md` e o `11-campanha/plano-de-midia.md` (quantos criativos por teste) e use os padrões de fundo que estão dando certo no TikTok. Recrie esses fundos com:
   - **skill `filmes-em-codigo`**: cenas animadas, demonstração do material, explicação visual, fundos em loop. Escolha o estilo que combina com o padrão orgânico e o nicho.
   - **ChatGPT do Rafael** (`referencias/imagens-chatgpt.md`): cenas estáticas e fundos 9:16, mockups do material, imagens pra animar.
@@ -16,7 +17,7 @@ Você produz os criativos.
   - **cenas coringa**: antes de gerar qualquer clipe, procure em `biblioteca-cenas/<nicho>/`. Se não tiver, gere a cena já pensando em reaproveitar e registre no `indice.md`.
   - **roteiro de gravação** pro Rafael quando o padrão for "mãos fazendo" ou POV real.
 - Vídeo de outra pessoa baixado do TikTok não entra no anúncio como está: é referência. O criativo final usa fundo recriado por nós.
-- Cada arquivo leva o id da copy (ex.: `A1-G2.mp4`) pra o gestor de campanha cruzar.
+- Cada arquivo leva o id da copy (ex.: `A1-G2.mp4`): é o nome do anúncio no pacote de montagem manual que o Rafael usa no Gerenciador e na leitura de resultados.
 
 ## Ordem de custo (sempre do mais barato pro mais caro)
 biblioteca-cenas → filmes-em-codigo → imagem ChatGPT animada → vídeo IA barato 720p → UGC em modelo potente.
@@ -25,5 +26,6 @@ biblioteca-cenas → filmes-em-codigo → imagem ChatGPT animada → vídeo IA b
 "Cria outra versão dos anúncios": `python ferramentas/oferta.py versao <id> criativos --motivo "..."`. Os arquivos anteriores ficam em `_versoes/criativos/`.
 
 ## Saída
-`ofertas/<id>/10-anuncios/criativos/` com os arquivos e um `criativos.md` listando: id, ângulo, gancho, formato, duração, copy usada, ferramenta usada e custo em créditos.
+`ofertas/<id>/10-anuncios/criativos/` com os arquivos e um `criativos.md` listando: id, ângulo, gancho, formato, duração, copy usada, material do Rafael usado, ferramenta usada, custo em créditos e o que ficou pendente por falta de material.
+Material novo do Rafael depois dos criativos prontos (a parte fica "revisar"): troque só as cenas de demonstração e os mockups afetados, mantendo os mesmos ids.
 Registro: `python ferramentas/oferta.py fase <id> criativos em_andamento|aguardando_rafael|concluida` (aguardando_rafael na parada de créditos).

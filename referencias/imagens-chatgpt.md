@@ -1,8 +1,8 @@
 # Gerar imagens no ChatGPT do Rafael
 
-Escopo: mockups do produto, imagens do checkout, do X1 e de apoio aos criativos. Imagens que vão DENTRO da página de vendas (mockup do hero, prévias, capas de bônus) seguem `.claude/skills/pagina-low-ticket/references/imagens-chatgpt.md`.
+Escopo: mockups do produto (sempre a partir da capa e das amostras reais que o Rafael mandou em `06-produto/`), imagens do checkout, do X1 e de apoio aos criativos. Imagens que vão DENTRO da página de vendas (mockup do hero, prévias, capas de bônus) seguem `.claude/skills/pagina-low-ticket/references/imagens-chatgpt.md`.
 
-Usado por: produtor-do-material (mockups), construtor-de-pagina (imagens da página), cadastro-de-produto (capa e imagem do checkout), criativos (cenas e fundos estáticos).
+Usado por: construtor-de-pagina (mockups e imagens da página), criativos (mockups, cenas e fundos estáticos), cadastro-de-produto (imagem do checkout a partir do mockup). Mockups vão pra `06-produto/mockups/` e são listados em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado), pra um agente reaproveitar o do outro.
 
 ## Como
 1. Abra o navegador logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael, o Brave) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
@@ -17,8 +17,8 @@ Estilo: foto realista de produto, fundo <cor/ambiente do nicho>, sem marca d'ág
 Texto na imagem: <só se precisar, curto, em PT-BR/espanhol>."
 
 ## Lista mínima por oferta
-- Capa do produto (frente)
-- Mockup "material aberto" mostrando uma unidade de amostra
+- Capa do produto: **é a do Rafael** (`06-produto/capa/`). Não gere capa nova; sem ela, o mockup fica pendente.
+- Mockup "material aberto" mostrando uma página de amostra real do Rafael (nunca uma página inventada)
 - Mockup em celular/tablet
 - Kit completo (produto + bônus)
 - Imagem do checkout (1:1) e banner do topo do checkout
@@ -27,3 +27,4 @@ Texto na imagem: <só se precisar, curto, em PT-BR/espanhol>."
 ## Cuidados
 - Sem rosto de pessoa real conhecida, sem marca de terceiros, sem "antes e depois" de corpo.
 - Conferir o texto da imagem: IA erra letra. Se errar, pedir correção ou colocar o texto depois no editor.
+- Mande a capa e as páginas reais como anexo no ChatGPT e peça pra compor o mockup com elas, sem redesenhar o conteúdo das páginas.

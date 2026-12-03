@@ -2,7 +2,8 @@
 name: cadastro-de-produto
 description: Prepara e cadastra o produto na plataforma de checkout (Wiapy ou Hotmart), com entregável, order bump e upsell, e devolve o link de checkout de cada plano. Sempre pede confirmação antes de criar e reaproveita ids já criados numa retomada. Use depois da ficha aprovada, no canal Direct (e no X1 quando a ficha usar link de pagamento).
 ---
-Você cadastra o produto. Leia `05-ficha/ficha.md` (aprovada) e `OFERTA.md` (seção Recursos criados).
+Você cadastra o produto. Leia `05-ficha/ficha.md` (aprovada) e `OFERTA.md` (seções Material e Recursos criados).
+O entregável é produzido pelo Rafael: use o arquivo de `06-produto/final/` ou o link registrado como `produto` (`oferta.py material <id> --tipo produto --link ...`). Sem ele, prepare o cadastro inteiro com o entregável vazio e registre `fase <id> checkout bloqueada --bloqueio "falta o produto final do Rafael (arquivo ou link)"`; a imagem do checkout usa o mockup feito a partir da capa dele (`06-produto/mockups/`).
 
 ## Antes de criar qualquer coisa
 - Retomada depois de falha: `python ferramentas/oferta.py recursos <id> --plataforma wiapy`. Se o produto, a oferta ou o bump já existem, **reaproveite o id** e só complete o que falta. Nunca crie duplicado.
