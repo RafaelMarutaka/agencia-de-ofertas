@@ -118,6 +118,38 @@ Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ause
 /aprendizado Nacimiento: mudei a primeira mensagem do México pra um áudio
 ```
 
+**Métricas diárias por anúncio e por peça** (gestor de tráfego; dados no repositório privado)
+```
+/trafego Moldes Pet: já subi a campanha, conta act_..., campanha 1202...; acompanha e importa o histórico
+```
+```
+/trafego os dados estão em dia? Qual foi a última sincronização e que dias faltam?
+```
+```
+/trafego Em qual conta rodei a oferta de moldes pet e quais foram os quatro melhores criativos por CPA?
+```
+```
+/trafego Compara esses quatro por gasto, CTR de link, CPC, compras, CPA e receita. Mostra o período e abre os vídeos.
+```
+```
+/trafego Qual teve o melhor gancho pelos dados de visualização e qual trouxe mais compradores?
+```
+```
+/trafego Esse criativo sempre foi caro ou perdeu desempenho depois? Mostra dia a dia.
+```
+```
+/trafego Quais anúncios trouxeram conversa barata no X1, mas pouca compra confirmada?
+```
+```
+/trafego Na campanha Direct, o problema apareceu no anúncio, no carregamento da página, na VSL ou no checkout? O que conseguimos verificar?
+```
+```
+/trafego Já usamos esse mesmo vídeo em outra oferta ou destino? Como ele se saiu lá?
+```
+```
+/trafego Por que abandonamos esse anúncio e o que sabemos hoje que ainda não sabíamos na época?
+```
+
 **Perguntar ao histórico**
 ```
 /aprendizado Atlas: abre o histórico e mostra o que mudou desde a última rodada

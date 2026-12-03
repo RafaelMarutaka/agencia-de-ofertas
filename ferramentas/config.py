@@ -43,6 +43,10 @@ NECESSIDADES = {
                  "sem_eles": "sem canal: perguntar uma vez ao Rafael e deixar o alerta no PAINEL.md; sem navegador: registrar pendência e processar o que já está em conhecimento/"},
     "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "Leona", "Wiapy/Hotmart"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
+    "metricas": {"campos": ["meta_ads.token", "dados.pasta"], "conectores": ["API da Meta (token de leitura ads_read)",
+                                                                              "repositório privado agencia-de-ofertas-dados"],
+                 "sem_eles": "sem token: importar a exportação CSV do Gerenciador (entrada/meta/); sem repositório privado: "
+                             "os dados ficam só nesta máquina (python ferramentas/dados.py onde)"},
 }
 
 

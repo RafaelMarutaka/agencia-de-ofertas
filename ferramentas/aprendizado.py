@@ -750,6 +750,13 @@ def cmd_explicar(a):
     regs = _ler_aplicado(oid)
     an = a.anuncio
     print(f"{an} em {oid}")
+    try:
+        import metricas
+        if any(an.lower() in (l.get("anuncio_nome") or "").lower() or an == l.get("anuncio_id")
+               for l in metricas.linhas_meta(oid)):
+            print(f"  (dia a dia desde o primeiro dia: python ferramentas/metricas.py historia \"{an}\")")
+    except Exception:
+        pass
     for v in [r for r in regs if r["tipo"] == "veiculacao" and r["anuncio"] == an]:
         c = v.get("criativo") or {}
         print(f"- {v['desde']} a {v.get('ate') or 'hoje'}: → {v['destino']} {v.get('destino_versao') or ''}".rstrip()
@@ -1060,6 +1067,18 @@ def candidatos(oid):
                         "observar": f"a fração que chega lá ({g['denominador']}) e a conversão em comprador por {('visita' if g['denominador'] == 'visitas' else 'play')}",
                         "esforco": "médio (edição/página)", "verba": "a do teste padrão (nº de variações × ticket × 3 dias)",
                         "busca": busca, "data": data_de(r)})
+    try:  # métricas diárias: dado atrasado ou sincronização falhando vira "recuperar uma informação"
+        import metricas
+        st = metricas.resumo_status(oid)
+        if st and (st.get("falha") or st.get("dias_pendentes", 0) > 1):
+            out.append({"prio": 2, "tipo": "recuperar uma informação", "oferta": oid, "canal": info(oid)["canal"],
+                        "evidencia": f"métricas diárias: {st['dias_pendentes']} dia(s) sem dado"
+                        + (f"; última tentativa falhou: {st['falha'][:80]}" if st.get("falha") else ""),
+                        "link": "python ferramentas/metricas.py status --oferta " + oid,
+                        "acao": "sincronizar a Meta (token ou exportação CSV em entrada/meta/) e as vendas antes de decidir verba",
+                        "observar": "status sem dias pendentes", "esforco": "baixo", "verba": "nenhuma", "busca": "", "data": hoje()})
+    except Exception:
+        pass
     for r in base.values():
         if r["tipo"] == "aprendizado" and r.get("reaproveitar"):
             canal = f"{r.get('canal') or ''}{'/' + r['destino'] if r.get('destino') and r.get('destino') != r.get('canal') else ''}"

@@ -62,5 +62,7 @@ Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/apren
   - X1: para o `montador-x1`.
   Registre no histórico: `aprendizado.py registrar <id> --tipo aprendizado|limitacao --titulo "..." --evidencia "04-gps/objecoes.md: ..."`.
 
+- **Ao lado dos números:** o gestor mostra com `metricas.py x1-conversas` e `funil` onde o caminho perde. Leve as objeções do mesmo período e dos mesmos anúncios quando houver vínculo. A objeção explica a perda só como hipótese, com o tamanho de cada grupo.
+
 ## Pesquisa de mercado (consulta)
 Consulte métodos de investigação de público já estudados (ex.: "pesquisa de público", "dores em comentários"). Frase pública citada no GPS continua ligada à fonte real dela, nunca à nota. Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

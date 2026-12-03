@@ -44,4 +44,9 @@ Só quando o Rafael pedir. Método: `referencias/aprendizado.md` > 7.
    - o que observar depois;
    - esforço ou verba quando houver base.
    A melhor resposta pode ser corrigir um erro, recuperar uma informação, repetir algo que funcionou ou testar uma hipótese. Não force teste A/B. Medição quebrada vem antes de concluir que o gancho trouxe público ruim.
-5. Entre ofertas: `aprendizado.py buscar "<assunto>"`, e `transferir --de x1 --para direct` (ou o contrário) com o que muda entre os contextos. Ofertas `_exemplo-*` não sustentam decisão.
+5. Some os números diários (`referencias/metricas.md`):
+   - `metricas.py ranking --oferta <id>` (com a evidência de cada posição);
+   - `diario <anúncio>` (quando e em qual métrica a mudança apareceu);
+   - `abandono <anúncio>` (o que sabemos hoje que não sabíamos);
+   - `metricas.py status` (dado atrasado vira "recuperar uma informação" antes de qualquer decisão de verba).
+6. Entre ofertas: `aprendizado.py buscar "<assunto>"`, e `transferir --de x1 --para direct` (ou o contrário) com o que muda entre os contextos. Ofertas `_exemplo-*` não sustentam decisão.

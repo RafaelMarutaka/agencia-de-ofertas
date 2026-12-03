@@ -39,7 +39,11 @@ Pra saber o que falta numa conta: `python ferramentas/config.py verificar` (ou `
 `ofertas/<id>/` também fica fora do git público (dados de cliente, preços, links). Cada pasta é autocontida: `oferta.json`, `OFERTA.md`, `historico.md`, `_versoes/` e todos os arquivos das partes.
 Pra levar uma oferta pra outra conta ou outro PC:
 - **Zip:** `python ferramentas/oferta.py exportar <id>` → `privado/exportacoes/<id>-<data>.zip`; na outra máquina, com o repo clonado: `python ferramentas/oferta.py importar <zip>` e `python ferramentas/oferta.py estado <id>`.
-- **Repositório privado (recomendado pra uso contínuo):** crie um repo git PRIVADO só pras ofertas e clone dentro de `ofertas/` (o `.gitignore` do repo público já ignora o conteúdo). Commit e push ao fim de cada fase; na outra conta, clone o público e depois o privado dentro de `ofertas/`.
+- **Repositório privado (o jeito em uso):** `RafaelMarutaka/agencia-de-ofertas-dados`, clonado AO LADO deste (`../agencia-de-ofertas-dados`). Guarda as métricas diárias, os IDs operacionais, o histórico financeiro e uma cópia das pastas das ofertas reais.
+  - `python ferramentas/dados.py salvar` copia as ofertas, faz commit e push;
+  - numa sessão ou conta nova: clone os dois repositórios lado a lado e rode `python ferramentas/dados.py restaurar`;
+  - `python ferramentas/dados.py onde` diz se está tudo guardado de vez.
+  Ver `referencias/metricas.md` > 1.
 - Junto vai o `privado/config.json` da conta, se a outra conta for operar as mesmas plataformas (copie por um canal privado; nunca pelo repo público).
 
 ## Legado (ofertas de antes do repositório)

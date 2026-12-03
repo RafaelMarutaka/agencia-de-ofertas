@@ -17,7 +17,13 @@
     "pixels": [
       {"nome": "", "id": "", "oferta": ""}
     ],
-    "_regra": "Todas as contas rodam qualquer país e oferta. A conta de cada oferta é escolha do operador; sempre listar pelo conector antes."
+    "_regra": "Todas as contas rodam qualquer país e oferta. A conta de cada oferta é escolha do operador; sempre listar pelo conector antes.",
+    "token": "",
+    "_token": "Token de LEITURA (ads_read) de um usuário do sistema do Business Manager, só pra metricas.py sincronizar. Também vale a variável META_ACCESS_TOKEN. Nunca no repositório."
+  },
+  "dados": {
+    "pasta": "",
+    "_pasta": "Onde ficam as métricas reais e a cópia das ofertas (repositório PRIVADO RafaelMarutaka/agencia-de-ofertas-dados). Vazio = ../agencia-de-ofertas-dados se existir. Ver ferramentas/dados.py."
   },
   "leona": {
     "conta_id": "",
