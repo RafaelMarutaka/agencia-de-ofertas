@@ -63,13 +63,24 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 12. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do Rafael alimentam galeria, demonstrações e prévia do X1; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 13. A regra do GPS (sem preço, sem "PDF", CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca o botão "Enviar mensagem" das campanhas X1 nem a copy da agência.
 
-## A main sempre atualizada (pedido do Rafael, 03/12/2026)
-Toda alteração no repositório (regra, agente, skill, ferramenta, conhecimento, escritório) termina na `main` no mesmo trabalho:
+## Toda mudança do Rafael vai pro repositório e pra main (pedido do Rafael, 03/12/2026)
+Vale em qualquer conta e em qualquer sessão (Claude Desktop, nuvem, Projeto). O repositório é a única memória da agência: a outra conta que clonar tem que ver a mudança.
+
+**O que entra.** Quando o Rafael mudar alguma coisa na conversa, a mudança é gravada no repositório no mesmo trabalho:
+- regra ou preferência ("a partir de agora...");
+- jeito de um agente ou de uma skill trabalhar;
+- frequência de rotina, termo de busca, fonte;
+- ferramenta, escritório.
+
+Nunca na memória da conta, nunca só na conversa. Regra geral passa pela skill `/aprender`. Decisão de uma oferta só vai por `oferta.py decisao`, que fica em `ofertas/<id>/`, fora do git público.
+
+**Como chega na `main`.** Toda alteração no repositório (regra, agente, skill, ferramenta, conhecimento, escritório) termina na `main` no mesmo trabalho:
 1. Commit numa branch de trabalho e push.
 2. Abra o pull request pra `main` e faça o merge na hora. Não deixe commit parado em branch.
 3. Confira que `origin/main` tem os commits (`git log origin/main`).
 4. Se o merge der conflito, traga a `main` pra branch, resolva e faça o merge de novo.
 5. Se não tiver permissão pra fazer o merge, diga ao Rafael o link do pull request pra ele aceitar.
+6. No fim, diga ao Rafael em uma linha o que mudou e que já está na `main`.
 
 Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador fazem commit e push direto nela.
 

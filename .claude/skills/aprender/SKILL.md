@@ -25,4 +25,5 @@ description: Registra uma regra nova ou mudada de forma portátil (no repositór
 4. **Registre** uma linha em `referencias/registro-de-regras.md` (data, regra, antes, agora, arquivo, pedido).
 5. Dado privado (chave, id, telefone, nome de pessoa) nunca vai pro repositório: vai em `privado/config.json` (`python ferramentas/config.py iniciar` se não existir).
 6. Não salve nada disso na memória pessoal da conta: o objetivo é que outra conta, clonando o repositório, aplique a mesma regra.
-7. Resposta: uma linha dizendo onde ficou e a partir de quando vale.
+7. **Leve pra `main`** como o `CLAUDE.md` manda: commit, push, pull request e merge na hora. Depois confira que `origin/main` tem a mudança. Sem permissão de merge, passe o link do pull request ao Rafael.
+8. Resposta: uma linha dizendo onde ficou, a partir de quando vale e que já está na `main`.
