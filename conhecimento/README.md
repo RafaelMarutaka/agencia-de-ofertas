@@ -16,6 +16,8 @@ A busca usa o campo `tarefas:` do cabeçalho de cada nota, o título e o texto, 
 |---|---|
 | `marketing/` | Uma nota por ideia: procedimento, contexto, evidência (opinião, experiência relatada, demonstração ou teste com dados), resultado, limitações, divergências e aplicação. Cabeçalho com tema, mercado, canal e etapa da oferta |
 | `edicao-de-video/` | Uma nota por técnica: efeito observado (com segundo), problema que resolve, ferramenta e método, insumos, grau de verificação, aplicação, limitações e fonte |
+| `edicao-de-video/palavras-chave.json` | Banco de buscas em rodízio (`pesquisa.py termos`): Claude em geral, Remotion, HyperFrames, ferramentas da comunidade, formatos de anúncio, problema de edição, PT, ES e hashtags. Cresce com o que aparece nas buscas |
+| `edicao-de-video/referencias.jsonl` | Todas as referências de edição com Claude, de qualquer tamanho (dedupe pelo link), "a examinar" ou "examinada", com o efeito e o segundo |
 | `provas/` | Provas pequenas da agência com material fictício (o que foi reproduzido de verdade) |
 | `propostas/` | Mudanças de regra sugeridas pela pesquisa, cada uma com plano de teste. Só viram regra com o ok do Rafael (skill `/aprender`) |
 | `fontes.json` | Quem é cada fonte: perfil original, mercado ou especialidade, como foi descoberta, o conteúdo concreto que justificou, se é acompanhada sempre ou foi um post só, e se a identidade foi confirmada |

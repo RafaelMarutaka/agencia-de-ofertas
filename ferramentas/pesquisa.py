@@ -16,7 +16,9 @@ Uso (na raiz do repositório):
   python ferramentas/pesquisa.py vturb-proximo                # episódio e minuto de onde continuar
   python ferramentas/pesquisa.py vturb-bloco <yt_id> --de 0:00 --ate 12:30 --qualidade boa --texto legenda-auto [--nota "..."]
   python ferramentas/pesquisa.py vturb-lacuna <yt_id> --de 40:00 --ate 42:10 --motivo "áudio cortado"
-  python ferramentas/pesquisa.py vturb-status <yt_id> concluido|bloqueado|pendente [--motivo "..."]
+  python ferramentas/pesquisa.py vturb-data <yt_id> [<yt_id> ...] --data 2026-10-21   # data de publicação (janela de 6 meses)
+  python ferramentas/pesquisa.py vturb-concluir <yt_id> --ligacoes "min 15 x min 80: ..." --notas "marketing/x.md; ..."
+  python ferramentas/pesquisa.py vturb-status <yt_id> bloqueado|pendente [--motivo "..."]
   python ferramentas/pesquisa.py vturb-cobertura [--episodio <yt_id>]
 
   python ferramentas/pesquisa.py fonte-nova <id> --nome "..." --url ... --area marketing|edicao --mercado BR \
@@ -28,6 +30,13 @@ Uso (na raiz do repositório):
   python ferramentas/pesquisa.py nota-nova --area edicao --titulo "..." --tarefas "mostrar ficha no celular; mockup de pdf"
   python ferramentas/pesquisa.py buscar "mostrar ficha no celular" [--area edicao]
   python ferramentas/pesquisa.py novidades [--desde 7]       # notas criadas ou atualizadas no período
+
+  python ferramentas/pesquisa.py termos [--extras 6]   # termos da execução, cada um com o link de busca de TODAS as plataformas
+  python ferramentas/pesquisa.py termo-usado "claude motion" --plataforma x --achados 30 --novos 4
+  python ferramentas/pesquisa.py termo-novo "claude edita meus vídeos" --grupo pt --origem "título de vídeo achado"
+  python ferramentas/pesquisa.py referencia --url ... --titulo ... --autor ... --plataforma youtube --porte pequeno \
+        --idioma pt --termo "..." --tarefas "..." [--efeito "..." --segundo "0:12" --examinada --nota edicao-de-video/x.md]
+  python ferramentas/pesquisa.py referencias [--buscar "legenda"] [--desde 7] [--a-examinar]
 
   python ferramentas/pesquisa.py navegador --fonte x:franklimgui --etapa "ler thread" --usado claude-desktop \
         --resultado ok|falhou|pendente [--bloqueio "..."] [--alternativa "..."]
@@ -101,6 +110,43 @@ def fuso():
 def agora():
     f = fuso()
     return datetime.now(f) if f else datetime.now().astimezone()
+
+
+def janela_meses():
+    return int(ler_json(raiz_conhecimento() / "rotinas.json", {}).get("janela_meses") or 6)
+
+
+def corte_da_janela(momento=None):
+    """Data mais antiga que ainda vale (hoje menos N meses). Antes disso o conteúdo está desatualizado."""
+    hoje = (momento or agora()).date()
+    m = hoje.month - janela_meses()
+    ano = hoje.year + (m - 1) // 12
+    mes = (m - 1) % 12 + 1
+    dia = min(hoje.day, [31, 29 if ano % 4 == 0 and (ano % 100 or ano % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mes - 1])
+    return hoje.replace(year=ano, month=mes, day=dia)
+
+
+def data_normal(txt):
+    """'20261103', '2026-11-03', '2026-11-03T10:00' → '2026-11-03'; vazio ou inválido → ''."""
+    t = str(txt or "").strip()
+    if re.fullmatch(r"\d{8}", t):
+        t = f"{t[:4]}-{t[4:6]}-{t[6:]}"
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", t)
+    if not m:
+        return ""
+    try:
+        datetime.fromisoformat(m.group(1))
+    except ValueError:
+        return ""
+    return m.group(1)
+
+
+def na_janela(data, momento=None):
+    """True dentro dos últimos N meses, False se mais antigo, None se a data não é conhecida."""
+    d = data_normal(data)
+    if not d:
+        return None
+    return datetime.fromisoformat(d).date() >= corte_da_janela(momento)
 
 
 def _campo_cron(txt, menor, maior):
@@ -375,7 +421,7 @@ def importar_vturb(itens, shorts=None, playlists=None, sem_transmissoes=False):
             continue
         titulo = it.get("title") or it.get("titulo") or ""
         dur = it.get("duration") or it.get("duracao_s")
-        data = it.get("upload_date") or it.get("data") or ""
+        data = data_normal(it.get("upload_date") or it.get("data") or it.get("timestamp_data") or "")
         if vid in eps:  # dedup por id do YouTube: só completa o que faltava
             e = eps[vid]
             e["titulo"] = e.get("titulo") or titulo
@@ -465,21 +511,34 @@ def cobertura_episodio(e):
 
 
 def proximo_episodio(inv=None):
+    """Próximo episódio a estudar, só entre os publicados nos últimos N meses (o mais antigo está desatualizado).
+    Termina o que está em andamento antes de abrir outro; entre os pendentes, do mais novo pro mais antigo."""
     inv = inv or carregar_inventario()
     eps = inv["episodios"]
-    andamento = [(k, e) for k, e in eps.items() if e["status"] == "em_andamento"]
+    vale = {k: e for k, e in eps.items() if na_janela(e.get("data")) and e.get("tipo") != "corte"}
+    andamento = [(k, e) for k, e in vale.items() if e["status"] == "revisao_final"]
+    andamento += [(k, e) for k, e in vale.items() if e["status"] == "em_andamento"]
     if andamento:
         return andamento[0]
-    pend = [(k, e) for k, e in eps.items() if e["status"] == "pendente" and e.get("tipo") != "corte"]
-    # do começo ao fim: do mais antigo pro mais novo (data; sem data, pela ordem inversa da aba de vídeos)
-    pend.sort(key=lambda kv: (kv[1].get("data") or "99999999", -(kv[1].get("ordem") or 0)))
+    pend = [(k, e) for k, e in vale.items() if e["status"] == "pendente"]
+    pend.sort(key=lambda kv: kv[1]["data"], reverse=True)
     return pend[0] if pend else (None, None)
 
 
 def cmd_vturb_proximo(a):
-    vid, e = proximo_episodio()
+    inv = carregar_inventario()
+    vid, e = proximo_episodio(inv)
     if not vid:
-        print("nenhum episódio pendente")
+        sem_data = [k for k, x in inv["episodios"].items() if na_janela(x.get("data")) is None]
+        if sem_data:
+            print(f"{len(sem_data)} episódios sem data de publicação: confirme as datas antes de estudar "
+                  f"(vídeos com mais de {janela_meses()} meses estão desatualizados e ficam de fora). "
+                  "Use 'pesquisa.py vturb-data <id> AAAA-MM-DD' ou reimporte com upload_date.")
+        else:
+            print(f"nenhum episódio pendente publicado nos últimos {janela_meses()} meses (desde {corte_da_janela()})")
+        return
+    if e["status"] == "revisao_final":
+        print(f"{vid} | {e['titulo']} | coberto inteiro: falta a passada final (ligar trechos distantes) e vturb-concluir")
         return
     print(f"{vid} | {e['titulo']} | {hms(e.get('duracao_s'))} | status {e['status']} | continuar em {hms(e.get('retomar_em'))}")
     print(e["link"] + (f"&t={int(e.get('retomar_em') or 0)}s" if e.get("retomar_em") else ""))
@@ -503,7 +562,7 @@ def cmd_vturb_bloco(a):
     e["blocos"].append({"de": de, "ate": ate, "qualidade": a.qualidade, "texto": a.texto, "nota": a.nota or "", "t": agora_iso()})
     e["retomar_em"] = max(e.get("retomar_em") or 0, ate)
     dur = e.get("duracao_s") or 0
-    e["status"] = "concluido" if dur and not cobertura_episodio(e)["nao_visto"] else "em_andamento"
+    e["status"] = "revisao_final" if dur and not cobertura_episodio(e)["nao_visto"] else "em_andamento"
     gravar_json(P()["inventario"], inv)
     gerar_painel()
     c = cobertura_episodio(e)
@@ -517,10 +576,45 @@ def cmd_vturb_lacuna(a):
     e["lacunas"].append({"de": de, "ate": ate, "motivo": a.motivo, "t": agora_iso()})
     e["retomar_em"] = max(e.get("retomar_em") or 0, ate)
     if e.get("duracao_s") and not cobertura_episodio(e)["nao_visto"]:
-        e["status"] = "concluido"
+        e["status"] = "revisao_final"
     gravar_json(P()["inventario"], inv)
     gerar_painel()
     print(f"{a.id}: trecho inacessível {hms(de)}-{hms(ate)} registrado ({a.motivo})")
+
+
+def cmd_vturb_data(a):
+    inv = carregar_inventario()
+    d = data_normal(a.data)
+    if not d:
+        sys.exit("data inválida: use AAAA-MM-DD")
+    for vid in a.ids:
+        _ep(inv, vid)["data"] = d
+    gravar_json(P()["inventario"], inv)
+    gerar_painel()
+    situacao = "dentro da janela" if na_janela(d) else f"fora da janela de {janela_meses()} meses (desatualizado, não entra na fila)"
+    print(f"{len(a.ids)} episódio(s) com data {d}: {situacao}")
+
+
+def cmd_vturb_concluir(a):
+    """Fecha o episódio: só depois de cobrir a duração inteira e da passada final que liga trechos distantes."""
+    inv = carregar_inventario()
+    e = _ep(inv, a.id)
+    c = cobertura_episodio(e)
+    if c["nao_visto"]:
+        faltam = ", ".join(f"{hms(x)}-{hms(y)}" for x, y in c["nao_visto"])
+        sys.exit(f"{a.id} ainda tem trecho não visto: {faltam}. Estude ou registre como lacuna antes de concluir.")
+    if not a.ligacoes.strip():
+        sys.exit("--ligacoes é obrigatório: o que um trecho muda em outro distante (ex.: 'min 15 promessa x min 80 condição') ou 'nenhuma ligação relevante'")
+    if not a.notas.strip():
+        sys.exit("--notas é obrigatório: as notas de conhecimento/ que saíram do episódio (ou 'nenhuma: só opinião sem aplicação')")
+    e["status"] = "concluido"
+    e["ligacoes"] = a.ligacoes
+    e["notas"] = [n.strip() for n in a.notas.split(";") if n.strip()]
+    e["concluido_em"] = agora_iso()
+    gravar_json(P()["inventario"], inv)
+    evento("fim", f"VTurb: episódio {e.get('numero') or a.id} estudado inteiro")
+    gerar_painel()
+    print(f"{a.id}: concluído ({c['pct']}% analisado, {hms(c['inacessivel_s'])} inacessível)")
 
 
 def cmd_vturb_status(a):
@@ -535,8 +629,10 @@ def cmd_vturb_status(a):
 
 
 def resumo_vturb(inv=None):
+    """Cobertura medida só sobre o que está na janela (publicado nos últimos N meses)."""
     inv = inv or carregar_inventario()
-    eps = inv["episodios"]
+    todos = inv["episodios"]
+    eps = {k: e for k, e in todos.items() if na_janela(e.get("data"))}
     total_s = sum(e.get("duracao_s") or 0 for e in eps.values())
     tot = {"analisado_s": 0, "inacessivel_s": 0, "qualidade_s": {}}
     por_status = {}
@@ -549,12 +645,17 @@ def resumo_vturb(inv=None):
             tot["qualidade_s"][q] = tot["qualidade_s"].get(q, 0) + s
     vid, prox = proximo_episodio(inv)
     return {
+        "janela_meses": janela_meses(), "desde": corte_da_janela().isoformat(),
         "episodios": len(eps), "horas_total": round(total_s / 3600, 1),
         "horas_analisadas": round(tot["analisado_s"] / 3600, 2),
         "pct": round(100 * tot["analisado_s"] / total_s, 2) if total_s else 0.0,
         "horas_inacessiveis": round(tot["inacessivel_s"] / 3600, 2),
         "qualidade_horas": {q: round(s / 3600, 2) for q, s in tot["qualidade_s"].items()},
-        "por_status": por_status, "shorts": inv.get("shorts"), "playlists": len(inv.get("playlists") or []),
+        "por_status": por_status,
+        "no_inventario": len(todos),
+        "desatualizados": sum(1 for e in todos.values() if na_janela(e.get("data")) is False),
+        "sem_data": sum(1 for e in todos.values() if na_janela(e.get("data")) is None),
+        "shorts": inv.get("shorts"), "playlists": len(inv.get("playlists") or []),
         "aba_transmissoes": inv.get("aba_transmissoes"),
         "proximo": {"id": vid, "titulo": prox["titulo"], "retomar_em": hms(prox.get("retomar_em"))} if vid else None,
     }
@@ -567,7 +668,9 @@ def escrever_cobertura():
         "# Cobertura do acervo VTurb", "",
         "Gerado por `python ferramentas/pesquisa.py vturb-cobertura`. Não edite à mão.", "",
         f"- Canal: {inv.get('canal')}",
-        f"- Vídeos longos no inventário: {r['episodios']} ({r['horas_total']} h)",
+        f"- Janela: só conteúdo publicado nos últimos {r['janela_meses']} meses (desde {r['desde']}); o mais antigo está desatualizado",
+        f"- Vídeos longos no inventário: {r['no_inventario']}; na janela: {r['episodios']} ({r['horas_total']} h); "
+        f"desatualizados: {r['desatualizados']}; sem data confirmada: {r['sem_data']}",
         f"- Shorts (cortes, fora da fila de estudo): {r['shorts'] if r['shorts'] is not None else 'não contado'}",
         f"- Playlists: {r['playlists']} | Aba de transmissões: {'não existe no canal' if r['aba_transmissoes'] is False else 'a verificar'}",
         "", "## Separado", "",
@@ -598,7 +701,9 @@ def cmd_vturb_cobertura(a):
                          ensure_ascii=False, indent=2))
         return
     r = escrever_cobertura()
-    print(f"VTurb: {r['horas_analisadas']} h de {r['horas_total']} h ({r['pct']}%) em {r['episodios']} vídeos longos; "
+    print(f"Janela: últimos {r['janela_meses']} meses (desde {r['desde']}). {r['no_inventario']} vídeos no inventário: "
+          f"{r['episodios']} na janela, {r['desatualizados']} desatualizados, {r['sem_data']} sem data confirmada")
+    print(f"VTurb: {r['horas_analisadas']} h de {r['horas_total']} h ({r['pct']}%) em {r['episodios']} vídeos longos da janela; "
           f"qualidade {r['qualidade_horas'] or '-'}; inacessível {r['horas_inacessiveis']} h; status {r['por_status']}")
     if r["proximo"]:
         print(f"próximo: {r['proximo']['id']} {r['proximo']['titulo']} (continuar em {r['proximo']['retomar_em']})")
@@ -735,6 +840,8 @@ def buscar(consulta, area=None, limite=8):
         # relevante = acerta o cabeçalho (tarefas, título, tema) e cobre pelo menos metade do que foi pedido
         if no_cabecalho and cobertos * 2 >= len(grupos):
             pontos += 4 * cobertos * cobertos  # prioriza nota que cobre a tarefa inteira
+            if na_janela(meta.get("publicado")) is False:
+                pontos -= 100  # fonte fora da janela: aparece por último, marcada como desatualizada
             resultados.append((pontos, cobertos, ar, p, meta))
     resultados.sort(key=lambda r: (-r[0], str(r[3])))
     return resultados[:limite]
@@ -742,18 +849,27 @@ def buscar(consulta, area=None, limite=8):
 
 def cmd_buscar(a):
     res = buscar(a.consulta, a.area)
-    if not res:
+    refs = buscar_refs(a.consulta, 5) if a.area in (None, "edicao") else []
+    if not res and not refs:
         print("nada na base sobre isso ainda (vale pedir pra rotina de edição ou de novidades procurar)")
         return
+    for r in refs if not res else []:
+        print(f"- [referência {'examinada' if r.get('examinada') else 'a examinar'}] {r.get('titulo')} ({r.get('autor')}) → {r['url']}")
     for pontos, cob, ar, p, meta in res:
         rel = p.relative_to(RAIZ)
-        print(f"- {meta.get('titulo')} ({ar}) → {rel}")
+        venc = na_janela(meta.get("publicado"))
+        selo = f" [DESATUALIZADA: fonte de {meta.get('publicado')}, mais de {janela_meses()} meses]" if venc is False else ""
+        print(f"- {meta.get('titulo')} ({ar}) → {rel}{selo}")
         if meta.get("tarefas"):
             print(f"    resolve: {meta['tarefas']}")
         if meta.get("verificacao"):
             print(f"    verificação: {meta['verificacao']}")
         if meta.get("fonte"):
             print(f"    fonte: {meta['fonte']}")
+    if res and refs:
+        print("referências ainda sem nota (olhe o exemplo antes de usar):")
+        for r in refs:
+            print(f"  - [{'examinada' if r.get('examinada') else 'a examinar'}] {r.get('titulo')} ({r.get('autor')}) → {r['url']}")
 
 
 def slug(txt):
@@ -790,6 +906,200 @@ def cmd_novidades(a):
                 print(f"    {meta['resumo']}")
     if not achou:
         print(f"nenhuma nota nova ou atualizada nos últimos {a.desde} dias")
+
+
+# ---------------------------------------------------------------- palavras-chave (rodízio) e referências de edição
+
+def arq_termos():
+    return raiz_conhecimento() / "edicao-de-video" / "palavras-chave.json"
+
+
+def arq_uso_termos():
+    return raiz_conhecimento() / "estado" / "termos.json"
+
+
+def arq_refs():
+    return raiz_conhecimento() / "edicao-de-video" / "referencias.jsonl"
+
+
+def todos_os_termos():
+    banco = ler_json(arq_termos(), {"grupos": {}})
+    saida = []
+    for grupo, info in banco.get("grupos", {}).items():
+        for t in info.get("termos", []):
+            saida.append({"termo": t, "grupo": grupo})
+    return banco, saida
+
+
+def plataformas_do_banco(banco):
+    plats = list(banco.get("plataformas", ["x", "youtube"]))
+    principal = banco.get("plataforma_principal")
+    if principal in plats:  # a principal vem primeiro em cada termo
+        plats.remove(principal)
+        plats.insert(0, principal)
+    return plats
+
+
+def proximos_termos(extras=None, momento=None):
+    """Termos da próxima execução; cada um é pesquisado em TODAS as plataformas.
+    Primeiro os prioritários (toda execução), depois os `extras` do banco usados há mais tempo, variando o grupo."""
+    banco, termos = todos_os_termos()
+    uso = ler_json(arq_uso_termos(), {})
+    extras = banco.get("extras_por_execucao", 6) if extras is None else extras
+    por_termo = {t["termo"]: t for t in termos}
+    escolhidos = [por_termo.get(t, {"termo": t, "grupo": "prioritario"}) for t in banco.get("prioritarios", [])]
+    ja = {t["termo"] for t in escolhidos}
+
+    def chave(t):  # a busca mais antiga em qualquer plataforma decide
+        datas = [u.get("ultima", "") for u in uso.get(t["termo"], {}).values()] or [""]
+        return (min(datas) if len(datas) == len(plataformas_do_banco(banco)) else "", t["termo"])
+
+    resto = sorted((t for t in termos if t["termo"] not in ja), key=chave)
+    grupos = set()
+    for volta in (True, False):
+        for t in resto:
+            if extras <= 0 or len(escolhidos) >= len(ja) + extras:
+                break
+            if t in escolhidos or (volta and t["grupo"] in grupos):
+                continue
+            escolhidos.append(t)
+            grupos.add(t["grupo"])
+    return [(t, plataformas_do_banco(banco)) for t in escolhidos]
+
+
+def _desde(ultima):
+    desde = (ultima or "")[:10] or corte_da_janela().isoformat()
+    if datetime.fromisoformat(desde).date() < corte_da_janela():
+        desde = corte_da_janela().isoformat()
+    return desde
+
+
+def link_de_busca(plataforma, termo, ultima=""):
+    """Link pronto da busca do termo na plataforma, só com o que é novo (desde a última busca, nunca antes da janela)."""
+    from urllib.parse import quote
+    desde = _desde(ultima)
+    frase = termo if termo.startswith("#") else f'"{termo}"'
+    q = quote(termo)
+    return {
+        "x": f"https://x.com/search?q={quote(frase + ' since:' + desde)}&f=live",
+        "youtube": f"https://www.youtube.com/results?search_query={q}&sp=CAI%253D",  # ordenado por data de envio
+        "tiktok": f"https://www.tiktok.com/search/video?q={q}",
+        "instagram": f"https://www.instagram.com/explore/search/keyword/?q={q}",
+        "github": f"https://github.com/search?q={quote(termo + ' pushed:>' + desde)}&type=repositories&s=updated&o=desc",
+        "reddit": f"https://www.reddit.com/search/?q={q}&sort=new&t=year",
+        "linkedin": f"https://www.linkedin.com/search/results/content/?keywords={q}&sortBy=%22date_posted%22",
+        "google": f"https://www.google.com/search?q={quote(frase + ' after:' + desde)}",
+    }.get(plataforma, f"https://www.google.com/search?q={quote(frase + ' site:' + plataforma)}"), desde
+
+
+def busca_x(termo, ultima=""):
+    link, desde = link_de_busca("x", termo, ultima)
+    frase = termo if termo.startswith("#") else f'"{termo}"'
+    return f"{frase} since:{desde}", link
+
+
+def cmd_termos(a):
+    uso = ler_json(arq_uso_termos(), {})
+    for t, plats in proximos_termos(a.extras):
+        print(f"- {t['termo']}  ({t['grupo']})")
+        for p in plats:
+            u = uso.get(t["termo"], {}).get(p, {})
+            link, desde = link_de_busca(p, t["termo"], u.get("ultima", ""))
+            print(f"    [{p}] desde {desde} · {u.get('novos_total', 0)} novas até hoje → {link}")
+    print("Depois de cada busca: pesquisa.py termo-usado \"<termo>\" --plataforma <p> --achados N --novos M")
+
+
+def cmd_termo_usado(a):
+    uso = ler_json(arq_uso_termos(), {})
+    u = uso.setdefault(a.termo, {}).setdefault(a.plataforma, {"vezes": 0, "novos_total": 0})
+    u["vezes"] += 1
+    u["ultima"] = agora_iso()
+    u["ultimos_achados"] = a.achados
+    u["novos_total"] = u.get("novos_total", 0) + a.novos
+    gravar_json(arq_uso_termos(), uso)
+    print(f"'{a.termo}' em {a.plataforma}: {a.achados} vistos, {a.novos} referências novas")
+
+
+def cmd_termo_novo(a):
+    banco = ler_json(arq_termos(), {"grupos": {}})
+    g = banco.setdefault("grupos", {}).setdefault(a.grupo, {"descricao": "", "termos": []})
+    existentes = {sem_acento(t) for info in banco["grupos"].values() for t in info.get("termos", [])}
+    if sem_acento(a.termo) in existentes:
+        print("termo já está no banco")
+        return
+    g["termos"].append(a.termo)
+    banco.setdefault("origem_dos_termos_novos", []).append({"termo": a.termo, "grupo": a.grupo, "origem": a.origem, "t": agora_iso()})
+    gravar_json(arq_termos(), banco)
+    print(f"termo novo em {a.grupo}: {a.termo}")
+
+
+def _url_normal(url):
+    u = re.sub(r"^https?://(www\.|m\.|mobile\.)?", "", url.strip()).rstrip("/")
+    u = re.sub(r"[?&](utm_[^&]+|si=[^&]+|s=\d+)", "", u)
+    return u.lower()
+
+
+def ler_refs(incluir_desatualizadas=False):
+    refs = ler_jsonl(arq_refs())
+    if incluir_desatualizadas:
+        return refs
+    return [r for r in refs if na_janela(r.get("publicado")) is not False]
+
+
+def cmd_referencia(a):
+    refs = ler_refs(incluir_desatualizadas=True)
+    alvo = _url_normal(a.url)
+    for r in refs:
+        if _url_normal(r["url"]) == alvo:
+            print("referência já registrada (dedupe pelo link): atualize a nota ou use --examinada pra marcar o exame")
+            if a.data:
+                r["publicado"] = data_normal(a.data) or r.get("publicado", "a confirmar")
+                if na_janela(r["publicado"]) is False:
+                    print(f"publicado em {r['publicado']}: desatualizada (mais de {janela_meses()} meses), sai das buscas")
+            if a.examinada and not r.get("examinada"):
+                r.update({"examinada": True, "efeito": a.efeito or r.get("efeito", ""), "segundo": a.segundo or r.get("segundo", ""),
+                          "nota": a.nota or r.get("nota", "")})
+                print("marcada como examinada")
+            Path(arq_refs()).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in refs), encoding="utf-8")
+            sys.exit(1)
+    publicado = data_normal(a.data)
+    if publicado and not na_janela(publicado):
+        print(f"publicado em {publicado}: mais de {janela_meses()} meses, está desatualizado. Não registrado.")
+        sys.exit(2)
+    ref = {"t": agora_iso(), "publicado": publicado or "a confirmar", "url": a.url, "titulo": a.titulo, "autor": a.autor, "plataforma": a.plataforma,
+           "porte": a.porte, "idioma": a.idioma, "termo": a.termo, "tarefas": a.tarefas, "efeito": a.efeito,
+           "segundo": a.segundo, "ferramenta": a.ferramenta, "examinada": a.examinada, "nota": a.nota}
+    anexar_jsonl(arq_refs(), ref)
+    print("referência registrada")
+
+
+def buscar_refs(consulta, limite=8):
+    grupos = [expandir(t) for t in tokens(consulta)]
+    if not grupos:
+        return []
+    saida = []
+    for r in ler_refs():
+        campos = set(tokens(" ".join(str(r.get(k, "")) for k in ("titulo", "tarefas", "efeito", "ferramenta", "termo"))))
+        cob = sum(1 for g in grupos if g & campos)
+        if cob and cob * 2 >= len(grupos):
+            saida.append((cob, r))
+    saida.sort(key=lambda x: (-x[0], not x[1].get("examinada"), x[1].get("titulo", "")))
+    return [r for _, r in saida[:limite]]
+
+
+def cmd_referencias(a):
+    refs = buscar_refs(a.buscar) if a.buscar else ler_refs()
+    if a.desde:
+        limite = agora() - timedelta(days=a.desde)
+        refs = [r for r in refs if (_quando(r.get("t")) or agora()) >= limite]
+    if a.a_examinar:
+        refs = [r for r in refs if not r.get("examinada")]
+    for r in refs:
+        marca = "examinada" if r.get("examinada") else "a examinar"
+        print(f"- {r.get('titulo') or r['url']} | {r.get('autor', '')} ({r.get('porte', '')}, {r.get('plataforma', '')}, {r.get('idioma', '')}) | {marca}")
+        print(f"    {r['url']} · publicado {r.get('publicado', 'a confirmar')}" + (f" · efeito: {r['efeito']} ({r.get('segundo', '')})" if r.get("efeito") else ""))
+    if not refs:
+        print("nenhuma referência")
 
 
 # ---------------------------------------------------------------- navegador, alertas, pendências
@@ -859,10 +1169,13 @@ def gerar_painel():
     proximas = sorted(r["proxima"] for r in rot.values() if r["proxima"])
     painel = {
         "atualizado": agora_iso(),
-        "vturb": {k: vt[k] for k in ("episodios", "horas_total", "horas_analisadas", "pct", "horas_inacessiveis", "por_status")},
+        "vturb": {k: vt[k] for k in ("episodios", "horas_total", "horas_analisadas", "pct", "horas_inacessiveis", "por_status",
+                                      "janela_meses", "desde", "no_inventario", "desatualizados", "sem_data")},
         "fontes_total": len(fontes), "fontes_novas_semana": novas,
         "notas_edicao": len(edicao), "ultimas_edicao": edicao[-3:],
         "notas_marketing": len(marketing),
+        "referencias_edicao": len(ler_refs()),
+        "referencias_a_examinar": sum(1 for r in ler_refs() if not r.get("examinada")),
         "pendencias": pend,
         "ultima_execucao_ok": max(oks) if oks else "",
         "proxima_execucao": proximas[0] if proximas else "",
@@ -871,10 +1184,13 @@ def gerar_painel():
     }
     gravar_json(P()["painel_json"], painel)
     linhas = ["# Painel do pesquisador de mercado", "", "Gerado por `python ferramentas/pesquisa.py painel`. Não edite à mão.", "",
+              f"- Janela da pesquisa: últimos {vt['janela_meses']} meses (desde {vt['desde']}); mais antigo que isso está desatualizado",
+              f"- VTurb na janela: {vt['episodios']} vídeos; {vt['desatualizados']} desatualizados e {vt['sem_data']} sem data confirmada",
               f"- VTurb: {vt['horas_analisadas']} h de {vt['horas_total']} h estudadas ({vt['pct']}%), "
               f"{vt['horas_inacessiveis']} h inacessíveis registradas, status {vt['por_status']}",
               f"- Fontes: {len(fontes)} no total; novas na semana: {', '.join(novas) or 'nenhuma'}",
               f"- Notas: {len(marketing)} de marketing, {len(edicao)} de edição de vídeo",
+              f"- Referências de edição: {painel['referencias_edicao']} ({painel['referencias_a_examinar']} a examinar)",
               f"- Pendências: {len(pend)}" + "".join(f"\n  - {x}" for x in pend),
               f"- Última execução ok: {painel['ultima_execucao_ok'] or 'nenhuma'} | próxima: {painel['proxima_execucao'] or 'sem previsão'}",
               "", "## Rotinas", ""]
@@ -916,8 +1232,12 @@ def main(argv=None):
     s.add_argument("--nota", default=""); s.set_defaults(f=cmd_vturb_bloco)
     s = sub.add_parser("vturb-lacuna"); s.add_argument("id"); s.add_argument("--de", required=True); s.add_argument("--ate", required=True)
     s.add_argument("--motivo", required=True); s.set_defaults(f=cmd_vturb_lacuna)
-    s = sub.add_parser("vturb-status"); s.add_argument("id"); s.add_argument("status", choices=["pendente", "em_andamento", "concluido", "bloqueado"])
+    s = sub.add_parser("vturb-status"); s.add_argument("id"); s.add_argument("status", choices=["pendente", "em_andamento", "revisao_final", "bloqueado"])
     s.add_argument("--motivo", default=""); s.set_defaults(f=cmd_vturb_status)
+    s = sub.add_parser("vturb-data"); s.add_argument("ids", nargs="+"); s.add_argument("--data", required=True)
+    s.set_defaults(f=cmd_vturb_data)
+    s = sub.add_parser("vturb-concluir"); s.add_argument("id"); s.add_argument("--ligacoes", default="")
+    s.add_argument("--notas", default=""); s.set_defaults(f=cmd_vturb_concluir)
     s = sub.add_parser("vturb-cobertura"); s.add_argument("--episodio"); s.set_defaults(f=cmd_vturb_cobertura)
 
     s = sub.add_parser("fonte-nova"); s.add_argument("id"); s.add_argument("--nome", required=True); s.add_argument("--url", default="")
@@ -937,6 +1257,22 @@ def main(argv=None):
     s.set_defaults(f=cmd_buscar)
     s = sub.add_parser("novidades"); s.add_argument("--desde", type=int, default=7); s.set_defaults(f=cmd_novidades)
 
+    s = sub.add_parser("termos"); s.add_argument("--extras", type=int, help="quantos termos do banco além dos prioritários")
+    s.set_defaults(f=cmd_termos)
+    s = sub.add_parser("termo-usado"); s.add_argument("termo"); s.add_argument("--plataforma", required=True)
+    s.add_argument("--achados", type=int, default=0); s.add_argument("--novos", type=int, default=0); s.set_defaults(f=cmd_termo_usado)
+    s = sub.add_parser("termo-novo"); s.add_argument("termo"); s.add_argument("--grupo", required=True)
+    s.add_argument("--origem", default=""); s.set_defaults(f=cmd_termo_novo)
+    s = sub.add_parser("referencia"); s.add_argument("--url", required=True); s.add_argument("--titulo", default="")
+    s.add_argument("--autor", default=""); s.add_argument("--plataforma", default="")
+    s.add_argument("--porte", choices=["pequeno", "medio", "grande", "?"], default="?"); s.add_argument("--idioma", default="")
+    s.add_argument("--termo", default=""); s.add_argument("--tarefas", default=""); s.add_argument("--efeito", default="")
+    s.add_argument("--segundo", default=""); s.add_argument("--ferramenta", default="")
+    s.add_argument("--examinada", action="store_true"); s.add_argument("--nota", default="")
+    s.add_argument("--data", default="", help="data de publicação (AAAA-MM-DD); mais antigo que a janela é recusado")
+    s.set_defaults(f=cmd_referencia)
+    s = sub.add_parser("referencias"); s.add_argument("--buscar"); s.add_argument("--desde", type=int)
+    s.add_argument("--a-examinar", action="store_true"); s.set_defaults(f=cmd_referencias)
     s = sub.add_parser("navegador"); s.add_argument("--fonte", required=True); s.add_argument("--etapa", required=True)
     s.add_argument("--usado", choices=["claude-desktop", "pessoal", "nenhum"], required=True)
     s.add_argument("--resultado", choices=["ok", "falhou", "pendente"], required=True)

@@ -1,14 +1,17 @@
 {
-  "atualizado": "2026-12-03T13:18:25-03:00",
+  "atualizado": "2026-12-03T13:28:29-03:00",
   "vturb": {
-    "episodios": 183,
-    "horas_total": 504.7,
+    "episodios": 0,
+    "horas_total": 0.0,
     "horas_analisadas": 0.0,
     "pct": 0.0,
     "horas_inacessiveis": 0.0,
-    "por_status": {
-      "pendente": 183
-    }
+    "por_status": {},
+    "janela_meses": 6,
+    "desde": "2026-06-03",
+    "no_inventario": 183,
+    "desatualizados": 0,
+    "sem_data": 183
   },
   "fontes_total": 12,
   "fontes_novas_semana": [
@@ -21,14 +24,18 @@
     "Mostrar uma ficha ou PDF dentro do celular, legível no feed"
   ],
   "notas_marketing": 0,
+  "referencias_edicao": 21,
+  "referencias_a_examinar": 20,
   "pendencias": [
-    "Estudar o VTurb #001 (VQJ_Y8E6Hw0, Stefan Georgi, 52:25) inteiro no Claude Desktop e publicar o primeiro aprendizado com minuto",
     "Ler os posts recentes do Franklim Gui no X pelo navegador integrado e dizer se a thread abre no contexto completo",
     "Localizar o podcast e os canais oficiais da Cartpanda e confirmar",
     "Confirmar os perfis oficiais da Bia Feldman e participações verificáveis",
     "Confirmar os 6 canais do YouTube (Luana Carolina, Kamily Rebs, Lona, Luiis, Arthur, Fael): quem é, nicho e o que vale estudar",
     "Listar o conteúdo das 4 playlists da VTurb e marcar os cortes de entrevistas já registradas",
-    "Ler o repositório remotion-dev/skills (skill remotion-captions) no GitHub: github.com bloqueado na sessão na nuvem"
+    "Ler o repositório remotion-dev/skills (skill remotion-captions) no GitHub: github.com bloqueado na sessão na nuvem",
+    "VTurb: confirmar a data de publicação dos vídeos (aba Vídeos, mais recentes primeiro) até passar de 6 meses; só os da janela entram na fila",
+    "VTurb: estudar inteiro o episódio mais recente da janela e publicar o primeiro aprendizado com minuto",
+    "Edição: confirmar a data de publicação das 20 referências 'a confirmar' (as com mais de 6 meses saem das buscas) e examinar as mais úteis"
   ],
   "ultima_execucao_ok": "2026-12-03T13:10:01-03:00",
   "proxima_execucao": "",

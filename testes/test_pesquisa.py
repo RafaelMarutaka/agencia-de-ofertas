@@ -34,14 +34,19 @@ class TestPesquisa(unittest.TestCase):
                             ignore=shutil.ignore_patterns("*.md") if pasta == "marketing" else None)
             shutil.copy(RAIZ / "conhecimento" / pasta / "_modelo.md", self.tmp / "conhecimento" / pasta / "_modelo.md")
         shutil.copy(RAIZ / "conhecimento" / "rotinas.json", self.tmp / "conhecimento" / "rotinas.json")
+        (self.tmp / "conhecimento" / "edicao-de-video" / "referencias.jsonl").unlink(missing_ok=True)
         self.raiz_antiga = pesquisa.RAIZ
         pesquisa.RAIZ = self.tmp
         self.inv = self.tmp / "lista.json"
+        from datetime import timedelta
+        hoje = pesquisa.agora().date()
+        d = lambda dias: (hoje - timedelta(days=dias)).strftime("%Y%m%d")
         self.inv.write_text(json.dumps([
-            {"id": "AAA", "title": "Escala com VSL | Fulano - Segredos da Escala #002", "duration": 3000, "ordem": 1},
-            {"id": "BBB", "title": "Copy que vende | Ciclano - Segredos da Escala #001", "duration": 1800, "ordem": 2},
-            {"id": "CCC", "title": "Funil X1 parte 1 | Beltrano - Segredos da Escala #003", "duration": 1200, "ordem": 0},
-            {"id": "DDD", "title": "Funil X1 parte 2 | Beltrano - Segredos da Escala #003", "duration": 1300, "ordem": 0},
+            {"id": "AAA", "title": "Escala com VSL | Fulano - Segredos da Escala #002", "duration": 3000, "upload_date": d(40)},
+            {"id": "BBB", "title": "Copy que vende | Ciclano - Segredos da Escala #001", "duration": 1800, "upload_date": d(10)},
+            {"id": "CCC", "title": "Funil X1 parte 1 | Beltrano - Segredos da Escala #003", "duration": 1200, "upload_date": d(300)},
+            {"id": "DDD", "title": "Funil X1 parte 2 | Beltrano - Segredos da Escala #003", "duration": 1300, "upload_date": d(300)},
+            {"id": "EEE", "title": "Sem data | Alguém - Segredos da Escala #004", "duration": 900},
         ]), encoding="utf-8")
 
     def tearDown(self):
@@ -49,14 +54,35 @@ class TestPesquisa(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_inventario_dedup_partes_e_fila_do_mais_antigo(self):
-        self.assertIn("4 novos", rodar("vturb-importar", str(self.inv), "--shorts", "10", "--sem-transmissoes")[1])
-        self.assertIn("0 novos, 4 no inventário", rodar("vturb-importar", str(self.inv))[1])
+        self.assertIn("5 novos", rodar("vturb-importar", str(self.inv), "--shorts", "10", "--sem-transmissoes")[1])
+        self.assertIn("0 novos, 5 no inventário", rodar("vturb-importar", str(self.inv))[1])
         eps = json.loads((self.tmp / "conhecimento" / "vturb" / "inventario.json").read_text())["episodios"]
         self.assertEqual(eps["CCC"]["tipo"], "parte")
         self.assertIn("DDD", eps["CCC"]["relacionados"])
         self.assertEqual(eps["AAA"]["convidado"], "Fulano")
-        # sem data, a ordem da aba (mais novo primeiro) define: o de maior ordem é o mais antigo
+        # janela de 6 meses: só AAA e BBB valem, do mais novo (BBB, 10 dias) pro mais antigo
         self.assertTrue(rodar("vturb-proximo")[1].startswith("BBB"))
+        r = pesquisa.resumo_vturb()
+        self.assertEqual((r["episodios"], r["desatualizados"], r["sem_data"]), (2, 2, 1))
+        self.assertEqual(r["horas_total"], round(4800 / 3600, 1))
+
+    def test_janela_de_seis_meses(self):
+        rodar("vturb-importar", str(self.inv))
+        for vid in ("AAA", "BBB"):
+            rodar("vturb-status", vid, "bloqueado")
+        saida = rodar("vturb-proximo")[1]
+        self.assertIn("sem data", saida)  # sobrou só o EEE, sem data, e os desatualizados ficam de fora
+        rodar("vturb-data", "EEE", "--data", "2020-01-01")
+        self.assertIn("nenhum episódio pendente", rodar("vturb-proximo")[1])
+        momento = datetime(2026, 12, 3, 12, 0, tzinfo=pesquisa.fuso())
+        self.assertEqual(pesquisa.corte_da_janela(momento).isoformat(), "2026-06-03")
+        self.assertFalse(pesquisa.na_janela("2026-06-02", momento))
+        self.assertTrue(pesquisa.na_janela("20260603", momento))
+        self.assertIsNone(pesquisa.na_janela("a confirmar", momento))
+        self.assertEqual(rodar("referencia", "--url", "https://x.com/a/status/1", "--data", "2020-05-01")[0], 2)
+        rodar("referencia", "--url", "https://x.com/a/status/2", "--titulo", "Legenda velha", "--tarefas", "legenda")
+        rodar("referencia", "--url", "https://x.com/a/status/2", "--data", "2020-05-01")
+        self.assertEqual(pesquisa.ler_refs(), [])
 
     def test_blocos_retomada_lacunas_e_cobertura(self):
         rodar("vturb-importar", str(self.inv))
@@ -73,11 +99,68 @@ class TestPesquisa(unittest.TestCase):
         self.assertEqual(c["nao_visto"], [[840, 1800]])
         rodar("vturb-bloco", "BBB", "--de", "14:00", "--ate", "30:00", "--qualidade", "media", "--texto", "audio")
         e = pesquisa.carregar_inventario()["episodios"]["BBB"]
-        self.assertEqual(e["status"], "concluido")
+        self.assertEqual(e["status"], "revisao_final")
+        self.assertIn("passada final", rodar("vturb-proximo")[1])
+        self.assertNotEqual(rodar("vturb-concluir", "BBB", "--notas", "marketing/x.md")[0], 0)  # sem ligações
+        self.assertEqual(rodar("vturb-concluir", "BBB", "--ligacoes", "min 3 x min 25: a promessa vale só com tráfego frio",
+                               "--notas", "marketing/x.md")[0], 0)
+        self.assertEqual(pesquisa.carregar_inventario()["episodios"]["BBB"]["status"], "concluido")
         r = pesquisa.resumo_vturb()
         self.assertEqual(r["qualidade_horas"], {"boa": 0.2, "media": 0.27})
         self.assertTrue(rodar("vturb-proximo")[1].startswith("AAA"))
         self.assertIn("Lacunas", (self.tmp / "conhecimento" / "vturb" / "COBERTURA.md").read_text())
+
+    def test_nao_conclui_episodio_com_trecho_nao_visto(self):
+        rodar("vturb-importar", str(self.inv))
+        rodar("vturb-bloco", "BBB", "--de", "0:00", "--ate", "10:00", "--qualidade", "boa", "--texto", "legenda-manual")
+        codigo, _ = rodar("vturb-concluir", "BBB", "--ligacoes", "x", "--notas", "y")
+        self.assertNotEqual(codigo, 0)
+        self.assertEqual(pesquisa.carregar_inventario()["episodios"]["BBB"]["status"], "em_andamento")
+
+    def test_mesmos_termos_em_todas_as_plataformas(self):
+        destino = self.tmp / "conhecimento" / "edicao-de-video" / "palavras-chave.json"
+        destino.write_text(json.dumps({"plataformas": ["youtube", "x", "tiktok"], "plataforma_principal": "x",
+                                       "prioritarios": ["claude video edit"], "extras_por_execucao": 2, "grupos": {
+            "a": {"termos": ["claude video edit", "claude motion", "remotion"]}, "b": {"termos": ["claude vsl", "vibe editing"]}}}),
+            encoding="utf-8")
+        busca = pesquisa.proximos_termos()
+        self.assertEqual(busca[0][0]["termo"], "claude video edit")  # prioritário em toda execução
+        self.assertEqual(len(busca), 3)
+        self.assertEqual({t["grupo"] for t, _ in busca[1:]}, {"a", "b"})  # extras variam o grupo
+        for t, plats in busca:
+            self.assertEqual(plats, ["x", "youtube", "tiktok"])  # todas as plataformas, X primeiro
+            for p in plats:
+                rodar("termo-usado", t["termo"], "--plataforma", p, "--achados", "5")
+        extras_antes = {t["termo"] for t, _ in busca[1:]}
+        busca2 = pesquisa.proximos_termos()
+        self.assertEqual(busca2[0][0]["termo"], "claude video edit")
+        self.assertFalse(extras_antes & {t["termo"] for t, _ in busca2[1:]})  # rodízio dos extras
+        self.assertIn("já está", rodar("termo-novo", "Claude Motion", "--grupo", "a")[1])
+        rodar("termo-novo", "claude edita vídeo", "--grupo", "pt", "--origem", "título")
+        self.assertIn("claude edita vídeo", [t["termo"] for t in pesquisa.todos_os_termos()[1]])
+
+    def test_links_de_busca_so_com_o_que_e_novo(self):
+        hoje = pesquisa.agora().date().isoformat()
+        q, url = pesquisa.busca_x("claude video edit", pesquisa.agora_iso())
+        self.assertIn(f'"claude video edit" since:{hoje}', q)
+        self.assertIn("f=live", url)
+        q, _ = pesquisa.busca_x("claude motion", "2020-01-01T00:00:00")
+        self.assertIn(pesquisa.corte_da_janela().isoformat(), q)  # nunca antes da janela de 6 meses
+        for p in ("youtube", "tiktok", "instagram", "github", "reddit", "linkedin", "google"):
+            link, desde = pesquisa.link_de_busca(p, "claude video edit")
+            self.assertIn("claude", link.lower())
+            self.assertEqual(desde, pesquisa.corte_da_janela().isoformat())
+
+    def test_referencias_dedupe_e_busca(self):
+        base = ["referencia", "--url", "https://www.youtube.com/watch?v=abc&si=xyz", "--titulo", "Legenda karaokê no Remotion",
+                "--autor", "criador pequeno", "--porte", "pequeno", "--tarefas", "legenda sincronizada"]
+        self.assertEqual(rodar(*base)[0], 0)
+        self.assertEqual(rodar("referencia", "--url", "https://youtube.com/watch?v=abc", "--examinada", "--efeito", "palavra acende", "--segundo", "0:04")[0], 1)
+        refs = pesquisa.ler_refs()
+        self.assertEqual(len(refs), 1)
+        self.assertTrue(refs[0]["examinada"])
+        self.assertIn("karaokê", rodar("buscar", "legenda sincronizada")[1])
+        self.assertIn("karaokê", rodar("referencias", "--buscar", "caption")[1])
 
     def test_cursor_dedup(self):
         self.assertEqual(rodar("visto", "x:fulano", "123")[0], 0)

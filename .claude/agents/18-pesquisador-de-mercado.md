@@ -26,6 +26,15 @@ Ferramenta única de estado: `python ferramentas/pesquisa.py` (cursores, fila da
 5. Rotina agendada sem nenhum navegador autorizado disponível: registre a pendência (`pesquisa.py pendencia "..."`), processe o material que já está no repositório e siga. A próxima execução retoma.
 6. Pra GitHub, arquivos locais, material já baixado e agendamento, use as ferramentas próprias dessas operações (git, gh, leitura de arquivo, tarefas agendadas do Claude Desktop), não o navegador.
 
+## Janela de 6 meses (regra do Rafael, vale pra toda a pesquisa, VTurb incluída)
+Só conta o que foi **publicado nos últimos 6 meses**, contados a partir do dia da execução: `janela_meses` em `conhecimento/rotinas.json`. O mais antigo está desatualizado.
+- **Sem data, não decide.** Confirme a data de publicação de tudo antes de usar: episódio, post, vídeo, repositório (último commit relevante) e página de documentação (versão ou atualização).
+- **VTurb.** Só episódio da janela entra na fila (`vturb-proximo` já filtra), do mais novo pro mais antigo. Episódio com mais de 6 meses não é estudado, nem pra completar um que começou antes de sair da janela.
+- **Novidades.** Na primeira leitura de uma fonte, volte só até 6 meses atrás. Depois, siga pelo cursor.
+- **Edição.** `pesquisa.py referencia --data AAAA-MM-DD` recusa o que for mais antigo. Referência sem data fica "a confirmar" até você abrir e ver.
+- **Descoberta.** A fonte nova se justifica com conteúdo dela publicado na janela. Player grande que não posta nada há mais de 6 meses não entra como `continua`.
+- **Notas.** Toda nota tem `publicado:` (a data da fonte mais recente que a sustenta). Quando a fonte passa de 6 meses, a busca mostra a nota como **DESATUALIZADA**: procure fonte nova que confirme e atualize, ou deixe marcada e não use pra decidir.
+
 ## As quatro rotinas (independentes)
 A frequência de cada uma está em `conhecimento/rotinas.json`. O Rafael muda lá e pede `/pesquisa agendar`.
 
@@ -41,54 +50,82 @@ Use `--origem agendador` só quando a execução foi disparada pela tarefa agend
 
 Nenhuma rotina espera outra. Se o acervo da VTurb tiver centenas de horas, as novidades e a edição continuam rodando normalmente.
 
-### 1. Acervo VTurb (`vturb`, fila contínua em lotes)
-- `pesquisa.py vturb-proximo` diz o episódio e o minuto de onde continuar. A fila vai do mais antigo pro mais novo.
-- **Inventário.** Faça o inventário paginado na primeira vez e depois a cada semana:
-  - vídeos longos, playlists e transmissões arquivadas (o canal não tem aba de transmissões em 03/12/2026);
-  - `pesquisa.py vturb-importar <json>` deduplica pelo id do YouTube e marca partes;
-  - cortes de entrevistas já registradas (playlist "Cortes - Segredos da Escala" e shorts) entram como `relacionados` do episódio, não como episódio novo;
-  - episódio novo do canal entra no fim da fila e ganha um alerta se tiver algo pra testar.
-- **Estudo.** O estudo é do episódio inteiro, com perguntas, exemplos, correções e ressalvas.
-  - Use a legenda ou a transcrição do YouTube pelo navegador integrado. Os títulos aparecem traduzidos pro inglês: confira o título original na página.
-  - Ouça o áudio do trecho quando uma palavra duvidosa mudar uma métrica ou uma instrução.
-  - Olhe o quadro quando a pessoa disser "olha esse gráfico" ou "esse era o anúncio".
-  - Ligue trechos distantes: uma afirmação no min 15 e a condição dela no min 80 vão juntas na nota.
-- **Blocos.** Trabalhe em blocos de 10 a 15 min. O lote de cada execução é `lote_minutos_de_episodio` em `rotinas.json`. Registre cada bloco na hora:
-  ```
-  python ferramentas/pesquisa.py vturb-bloco <id> --de 0:00 --ate 12:30 --qualidade boa|media|ruim --texto legenda-manual|legenda-auto|transcricao-propria|audio --nota "<o que tem no bloco>"
-  ```
-  O bloco grava o ponto de retomada. Execução interrompida retoma dali.
-- **Trecho inacessível:**
-  ```
-  python ferramentas/pesquisa.py vturb-lacuna <id> --de 40:00 --ate 42:10 --motivo "<por quê>"
-  ```
-  O episódio termina quando analisado mais inacessível cobre a duração toda. Confira com `vturb-cobertura --episodio <id>`.
-- **Cobertura.** `vturb-cobertura` mostra separados a cobertura, a qualidade do texto e as lacunas.
-- **Publicação.** Publique análise original com link, minuto e citação curta. Nunca a transcrição inteira.
+### 1. Acervo VTurb (`vturb`, fila contínua em lotes): episódio completo, do começo ao fim
+`pesquisa.py vturb-proximo` diz o episódio e o minuto de onde continuar. A fila só tem episódios publicados nos últimos 6 meses, do mais novo pro mais antigo, e não abre episódio novo enquanto houver um em andamento ou em passada final.
+
+**Inventário** (primeira vez e depois toda semana)
+- **Datas primeiro.** O inventário veio sem datas (a lista do canal não traz). Na aba Vídeos do canal, ordenada por mais recentes, leia a data de cada vídeo, que aparece como "há 2 meses" ou na própria página. Anote com `pesquisa.py vturb-data <id> [<id>...] --data AAAA-MM-DD`. Pare quando passar de 6 meses: dali pra trás está desatualizado e não precisa de data exata (marque com a data aproximada, que ele já cai fora da janela).
+- Vídeos longos, playlists e transmissões arquivadas (o canal não tinha aba de transmissões em 03/12/2026).
+- `pesquisa.py vturb-importar <json>` deduplica pelo id do YouTube e marca partes.
+- Cortes de entrevistas já registradas entram como `relacionados` do episódio, não como episódio novo: são a playlist "Cortes - Segredos da Escala" e os shorts.
+- Episódio novo do canal entra no começo da fila (é o mais novo); se tiver algo pra testar, gera alerta.
+
+**Protocolo do episódio completo** (no navegador integrado do Claude Desktop)
+1. **Abrir.** Abra o `link` do episódio. Confira o título original, que a lista mostra traduzido pro inglês, e o convidado, a data e a duração. Corrija o inventário se algo divergir.
+2. **Transcrição inteira.** Na descrição, clique em "...mais" e depois em "Mostrar transcrição". Leia o painel inteiro com os tempos (`get_page_text`) e guarde uma cópia **local** em `privado/transcricoes/<id>.txt`, que fica fora do git e serve pra retomar sem baixar de novo. Prefira a legenda manual; sem ela, use a automática e registre `--texto legenda-auto`. Sem transcrição nenhuma, assista com a legenda automática ligada e anote por trecho (`--texto audio`).
+3. **Blocos de 10 a 15 minutos, sem pular nada.** Perguntas, exemplos, correções, ressalvas e a parte "chata" entram também.
+   - Em cada bloco, anote o que foi dito, quem disse, os números com o tipo (faturamento, lucro ou investimento) e o que a pessoa mostrou.
+   - Registre o bloco na hora: `pesquisa.py vturb-bloco <id> --de 0:00 --ate 12:30 --qualidade boa|media|ruim --texto legenda-manual|legenda-auto|transcricao-propria|audio --nota "<o que tem>"`. O bloco grava o ponto de retomada.
+   - O lote de cada execução é `lote_minutos_de_episodio` em `rotinas.json`. Execução interrompida retoma do último bloco.
+4. **Olhar a tela quando importa.** Quando a pessoa disser "olha esse gráfico", "esse era o anúncio" ou "essa é a página", abra `link&t=<segundos>s`, pause e tire screenshot. Descreva o que aparece na nota e não publique o print com dado de terceiros.
+5. **Palavra duvidosa que muda métrica ou instrução** ("15" ou "50", "lucro" ou "faturamento"):
+   - volte ao trecho e assista com a legenda ligada, na velocidade 0,75;
+   - compare a legenda automática com a manual, se houver;
+   - se continuar duvidoso, escreva "não deu pra confirmar" na nota e use `--qualidade media` no bloco.
+6. **Trecho que não abre** (corte, áudio ruim, vídeo removido, idade): `pesquisa.py vturb-lacuna <id> --de 40:00 --ate 42:10 --motivo "<por quê>"`.
+7. **Passada final.** Quando analisado mais inacessível cobre a duração toda, o episódio vai pra `revisao_final`.
+   - Releia as notas de todos os blocos e ligue os trechos distantes: a promessa do min 15 com a condição do min 80, uma correção no fim sobre um número do começo, a divergência entre dois convidados.
+   - Escreva as notas em `conhecimento/marketing/`, juntando na nota que já existir.
+   - Só então feche: `pesquisa.py vturb-concluir <id> --ligacoes "min 15 x min 80: ..." --notas "marketing/a.md; marketing/b.md"`. A ferramenta recusa se faltar trecho ou ligação.
+8. **Cobertura.** `vturb-cobertura` mostra separados a cobertura, a qualidade do texto e as lacunas. `vturb-cobertura --episodio <id>` mostra o que falta de um episódio.
+9. **Publicação.** Análise original com link, minuto e citação curta. A transcrição nunca vai pro repositório.
 
 ### 2. Novidades das fontes acompanhadas (`novidades`, a cada 6 h)
 - Pra cada fonte com `modo: continua` em `conhecimento/fontes.json`, leia o que saiu desde o último item processado: posts, threads, respostas públicas, vídeos e entrevistas, inclusive participações em canais de outros.
 - Antes de processar um item, rode `pesquisa.py visto <fonte> <id-do-item>`. Saída 1 quer dizer que já foi processado: pule. Depois de processar, rode `pesquisa.py cursor <fonte> <id-do-item> --titulo "..." --rotina novidades`.
 - No X, abra a thread inteira e as respostas do autor. Registre se o post pôde ser lido no contexto completo.
 
-### 3. Inteligência de edição de vídeo (`edicao`, terça e sexta)
-- **Onde buscar.** Busque no X e no YouTube primeiro. Depois abra o GitHub, a documentação e as páginas de exemplo que o autor linkou.
-- **Termos.** Varie os termos e repita a busca em PT e ES:
-  - "Remotion Claude Code", "HyperFrames Claude", "video edited with Claude", "Claude motion graphics", "Remotion captions", "product demo animation";
-  - os equivalentes em português ("vídeo editado com Claude", "legenda animada Remotion");
-  - o problema de edição ("legenda sincronizada palavra", "mockup celular animado", "mostrar pdf no celular vídeo").
-- **Prioridades:**
-  - legenda sincronizada, destaque de palavra, ritmo de leitura, posição na vertical;
-  - corte, pausa, zoom, transição e SFX com intenção clara;
-  - PDF, ficha, molde, app e página dentro de celular ou tablet, legíveis;
-  - sincronia entre narração, cena e texto;
-  - componentes reutilizáveis, variação de gancho, reaproveitar um corpo aprovado;
-  - fluxo em que o Claude monta, revisa ou corrige a edição;
-  - prévia mais rápida, correção de render, arquivo final melhor.
-- **Exame do exemplo.** **Examine o resultado visual**: assista e tire quadros (ffmpeg, 1 por segundo) e anote o segundo em que o efeito aparece.
-  - Classifique como `referencia-visual`, `metodo-explicado-pelo-autor` ou `tecnica-reproduzida-pela-agencia`.
-  - Com tutorial ou código, siga até a fonte original e avalie se dá pra reproduzir.
-  - Se serve agora e as dependências existem, faça uma prova pequena com material fictício (marcado como fictício) em `conhecimento/provas/<tema>/`.
+### 3. Inteligência de edição de vídeo (`edicao`, terça e sexta): o máximo de referências, de todo mundo
+O objetivo é juntar **o máximo de referências de edição feita com Claude**, de qualquer tamanho. Perfil pequeno com demonstração boa vale tanto quanto player grande, e muitas vezes ensina mais, porque mostra o terminal e o prompt.
+
+**Palavras-chave em rodízio**
+- O banco fica em `conhecimento/edicao-de-video/palavras-chave.json`. Os grupos são:
+  - Claude em geral: "claude motion", "claude edit", "vibe editing", "agentic video editing"...;
+  - Remotion e HyperFrames;
+  - ferramentas da comunidade: video-use, Editor Pro Max, skills de motion...;
+  - formatos que a agência vende: "claude vsl", "claude ugc ad", "claude reels edit"...;
+  - problema de edição sem citar ferramenta: "synced captions word highlight", "phone mockup animation code"...;
+  - termos em PT e ES;
+  - hashtags.
+- **Cada termo é pesquisado em todas as plataformas** (pedido do Rafael): "claude video edit" roda no X, no YouTube, no TikTok, no Instagram, no GitHub, no Reddit, no LinkedIn e no Google, sempre começando pelo X, que costuma render mais.
+  - Em cada execução, rode `pesquisa.py termos`. Ele lista os termos da execução e, pra cada um, o link pronto de cada plataforma, filtrado ou ordenado pelo que saiu desde a última busca daquele termo naquela plataforma (nunca antes da janela de 6 meses).
+  - **Prioritários em toda execução:** "claude video edit", "claude video editing", "claude motion", "claude edit", "claude code video", "remotion claude", "hyperframes claude", "claude vsl". Além deles, entram `extras_por_execucao` termos do banco, os usados há mais tempo, variando o grupo.
+  - Onde a plataforma não filtra por data (TikTok, Instagram, LinkedIn), ordene por recente quando der e ignore o que for anterior à data mostrada.
+  - No X, abra as threads e as respostas: muita gente responde com o próprio vídeo. Siga quem posta, quem é marcado e quem é citado. Não filtre por curtidas, porque perfil pequeno conta. Repita os termos bons com `lang:pt` e `lang:es`.
+  - Depois de cada busca: `pesquisa.py termo-usado "<termo>" --plataforma <p> --achados <quantos olhou> --novos <quantas referências novas>`.
+- **Aumente o banco:** termo bom visto em título, hashtag, legenda ou repositório entra com `pesquisa.py termo-novo "<termo>" --grupo <grupo> --origem "<onde viu>"`. Também valem variações dos termos que trouxeram mais referências novas.
+
+**Registrar tudo que for de edição com Claude, mesmo sem nota**
+- Toda referência relevante **publicada nos últimos 6 meses** entra no índice, com dedupe pelo link: `pesquisa.py referencia --url ... --data AAAA-MM-DD --titulo ... --autor ... --plataforma ... --porte pequeno|medio|grande --idioma pt|es|en --termo "<busca que achou>" --tarefas "<problema que resolve>" --ferramenta ...`.
+- O índice fica em `conhecimento/edicao-de-video/referencias.jsonl`, e `pesquisa.py buscar` mostra as referências junto com as notas.
+- Entra quem mostra resultado: vídeo final, antes e depois, tela do terminal, repositório com exemplo, prompt publicado. Propaganda sem demonstração fica de fora.
+
+**Examinar e anotar**
+- Em cada execução, examine pelo menos as 3 a 5 referências mais úteis pra agência que estão "a examinar" (`pesquisa.py referencias --a-examinar`).
+- Assista e tire quadros com ffmpeg, 1 por segundo, ou screenshot no navegador. Anote o segundo do efeito e registre de novo com `--examinada --efeito "..." --segundo "0:12" --nota <arquivo>`.
+- Classifique como `referencia-visual`, `metodo-explicado-pelo-autor` ou `tecnica-reproduzida-pela-agencia`. Com tutorial ou código, siga até a fonte original e avalie se dá pra reproduzir.
+- Se serve agora e as dependências existem, faça uma prova pequena com material fictício, marcado como fictício, em `conhecimento/provas/<tema>/`.
+
+**Prioridades**
+- legenda sincronizada, destaque de palavra, ritmo de leitura, posição na vertical;
+- corte, pausa, zoom, transição e SFX com intenção clara;
+- PDF, ficha, molde, app e página dentro de celular ou tablet, legíveis;
+- sincronia entre narração, cena e texto;
+- componentes reutilizáveis, variação de gancho, reaproveitar um corpo aprovado;
+- fluxo em que o Claude monta, revisa ou corrige a edição;
+- prévia mais rápida, correção de render, arquivo final melhor.
+
+**Autores.** Quem aparece com mais de uma referência boa vira fonte (`fonte-nova --area edicao`, `continua` ou `pontual`), qualquer que seja o tamanho.
 
 ### 4. Descoberta de players e fontes (`descoberta`, toda segunda e durante os estudos)
 - **Players novos:** quem começou a aparecer citado por fontes que já seguimos.

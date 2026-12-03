@@ -4,6 +4,7 @@ tema:
 ferramenta: 
 verificacao: referencia-visual | metodo-explicado-pelo-autor | tecnica-reproduzida-pela-agencia
 fonte: 
+publicado: AAAA-MM-DD (data em que a fonte foi publicada; mais de 6 meses = desatualizada)
 criado: {hoje}
 atualizado: {hoje}
 resumo: 

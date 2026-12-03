@@ -5,6 +5,7 @@ mercado:
 canal: 
 etapa: 
 fonte: 
+publicado: AAAA-MM-DD (data em que a fonte foi publicada; mais de 6 meses = desatualizada)
 evidencia: opiniao | experiencia-relatada | demonstracao | teste-com-dados
 criado: {hoje}
 atualizado: {hoje}

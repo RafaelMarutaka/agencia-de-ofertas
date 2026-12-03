@@ -4,6 +4,7 @@ tema: produto na tela, mockup animado, demonstração
 ferramenta: HTML + Playwright + ffmpeg (prova da agência); HyperFrames Device Frame Stage; HyperFrames iOS 26 Liquid Glass
 verificacao: tecnica-reproduzida-pela-agencia
 fonte: https://hyperframes.heygen.com/catalog/components/device-frame-stage
+publicado: 2026-12-03 (prova da agência; documentação do HyperFrames lida na versão de 03/12/2026)
 criado: 2026-12-03
 atualizado: 2026-12-03
 resumo: Ficha dentro de um celular que sobe, rola devagar e aproxima um passo; fica legível em 360 px de largura se o texto tiver pelo menos uns 38 px num quadro de 1080.

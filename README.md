@@ -195,10 +195,12 @@ O `pesquisador-de-mercado` lê as fontes pelo **navegador integrado do Claude De
 
 | Rotina | Frequência | O que faz |
 |---|---|---|
-| Acervo VTurb | a cada 3 h, um lote de até 50 min | podcasts do mais antigo ao mais novo, inteiros, em blocos com minuto de retomada e cobertura por episódio |
+| Acervo VTurb | a cada 3 h, um lote de até 50 min | episódios dos últimos 6 meses, do mais novo pro mais antigo, inteiros, em blocos com minuto de retomada e cobertura por episódio |
 | Novidades das fontes | a cada 6 h | o que cada fonte acompanhada postou desde o último item lido |
 | Edição de vídeo | terça e sexta | X e YouTube, depois GitHub e documentação: Remotion, HyperFrames, vídeos editados com Claude; examina o resultado e faz prova pequena quando dá |
 | Descoberta | toda segunda e durante os estudos | players novos, players grandes e o que eles acabaram de postar |
+
+**Janela de 6 meses:** a pesquisa inteira, inclusive a VTurb, só usa conteúdo publicado nos últimos 6 meses (`janela_meses` em `conhecimento/rotinas.json`). O mais antigo está desatualizado: não entra na fila nem no índice, e nota cuja fonte passou disso aparece marcada como desatualizada.
 
 **Onde roda:** nas tarefas agendadas do Claude Desktop, no seu computador. Ele precisa estar ligado e com o app aberto; uma execução perdida roda quando o app abre de novo. Pra ligar, abra a pasta do repositório no Claude Desktop e peça `/pesquisa agendar`. Uma rotina só aparece como operacional no painel depois que uma execução disparada pelo próprio agendador termina.
 

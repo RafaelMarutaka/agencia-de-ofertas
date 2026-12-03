@@ -4,6 +4,7 @@ tema: legendas, recorte, sincronia de narração e texto
 ferramenta: HyperFrames (remove-background, componentes de legenda) com Claude Code; Remotion (@remotion/captions)
 verificacao: metodo-explicado-pelo-autor
 fonte: https://static.heygen.ai/hyperframes-oss/homepage/showcase/card/captions-v1.mp4
+publicado: a confirmar (vídeo da vitrine sem data; documentação lida na versão de 03/12/2026, com atualização semanal de 23/11/2026)
 criado: 2026-12-03
 atualizado: 2026-12-03
 resumo: Vitrine do HyperFrames com a legenda aparecendo palavra a palavra, título passando atrás da pessoa recortada e um som pra cada movimento; o método está na documentação, mas a agência ainda não reproduziu.
