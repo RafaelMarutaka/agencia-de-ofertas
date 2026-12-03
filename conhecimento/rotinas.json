@@ -40,5 +40,7 @@
       "prompt": "/pesquisa rotina descoberta",
       "foco": "players novos (quem começou a aparecer), players grandes (quem fatura ou escala muito e ainda não está na base) e conteúdo recém-postado por eles; também roda dentro das outras rotinas sempre que um estudo citar alguém"
     }
-  }
+  },
+  "canal_de_alerta": "notificacao-claude-desktop",
+  "_canal_de_alerta": "Escolhido pelo Rafael em 03/12/2026: notificação do Claude Desktop (chega no celular com o Remote Control). privado/config.json > pesquisa.canal_de_alerta, se preenchido, vale por cima deste."
 }

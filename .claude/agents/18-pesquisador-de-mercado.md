@@ -138,8 +138,7 @@ Mande um alerta quando achar algo que vale testar numa oferta, numa decisão ou 
 - link e minuto;
 - onde a nota ficou.
 
-O canal é `privado/config.json > pesquisa.canal_de_alerta`.
-- **Se estiver vazio:** pergunte **uma vez** ao Rafael qual canal ele quer e registre a resposta lá.
+O canal é a **notificação do Claude Desktop**, escolhida pelo Rafael em 03/12/2026 e registrada em `conhecimento/rotinas.json > canal_de_alerta`. Use a ferramenta de notificação do app; ela chega no celular quando o Remote Control está ligado. `privado/config.json > pesquisa.canal_de_alerta`, se preenchido, vale por cima. Não pergunte de novo.
 - **Antes de mandar:** rode `pesquisa.py alerta <chave> --checar`. Se o alerta já foi enviado, não repita.
 - **Depois de mandar:** rode `pesquisa.py alerta <chave> --texto "..." --canal <canal>`.
 
