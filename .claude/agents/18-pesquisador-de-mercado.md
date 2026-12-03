@@ -26,6 +26,15 @@ Ferramenta única de estado: `python ferramentas/pesquisa.py` (cursores, fila da
 5. Rotina agendada sem nenhum navegador autorizado disponível: registre a pendência (`pesquisa.py pendencia "..."`), processe o material que já está no repositório e siga. A próxima execução retoma.
 6. Pra GitHub, arquivos locais, material já baixado e agendamento, use as ferramentas próprias dessas operações (git, gh, leitura de arquivo, tarefas agendadas do Claude Desktop), não o navegador.
 
+## Janela de 6 meses (regra do Rafael, vale pra toda a pesquisa, VTurb incluída)
+Só conta o que foi **publicado nos últimos 6 meses**, contados a partir do dia da execução: `janela_meses` em `conhecimento/rotinas.json`. O mais antigo está desatualizado.
+- **Sem data, não decide.** Confirme a data de publicação de tudo antes de usar: episódio, post, vídeo, repositório (último commit relevante) e página de documentação (versão ou atualização).
+- **VTurb.** Só episódio da janela entra na fila (`vturb-proximo` já filtra), do mais novo pro mais antigo. Episódio com mais de 6 meses não é estudado, nem pra completar um que começou antes de sair da janela.
+- **Novidades.** Na primeira leitura de uma fonte, volte só até 6 meses atrás. Depois, siga pelo cursor.
+- **Edição.** `pesquisa.py referencia --data AAAA-MM-DD` recusa o que for mais antigo. Referência sem data fica "a confirmar" até você abrir e ver.
+- **Descoberta.** A fonte nova se justifica com conteúdo dela publicado na janela. Player grande que não posta nada há mais de 6 meses não entra como `continua`.
+- **Notas.** Toda nota tem `publicado:` (a data da fonte mais recente que a sustenta). Quando a fonte passa de 6 meses, a busca mostra a nota como **DESATUALIZADA**: procure fonte nova que confirme e atualize, ou deixe marcada e não use pra decidir.
+
 ## As quatro rotinas (independentes)
 A frequência de cada uma está em `conhecimento/rotinas.json`. O Rafael muda lá e pede `/pesquisa agendar`.
 
@@ -42,13 +51,14 @@ Use `--origem agendador` só quando a execução foi disparada pela tarefa agend
 Nenhuma rotina espera outra. Se o acervo da VTurb tiver centenas de horas, as novidades e a edição continuam rodando normalmente.
 
 ### 1. Acervo VTurb (`vturb`, fila contínua em lotes): episódio completo, do começo ao fim
-`pesquisa.py vturb-proximo` diz o episódio e o minuto de onde continuar. A fila vai do mais antigo pro mais novo e não abre episódio novo enquanto houver um em andamento ou em passada final.
+`pesquisa.py vturb-proximo` diz o episódio e o minuto de onde continuar. A fila só tem episódios publicados nos últimos 6 meses, do mais novo pro mais antigo, e não abre episódio novo enquanto houver um em andamento ou em passada final.
 
 **Inventário** (primeira vez e depois toda semana)
+- **Datas primeiro.** O inventário veio sem datas (a lista do canal não traz). Na aba Vídeos do canal, ordenada por mais recentes, leia a data de cada vídeo, que aparece como "há 2 meses" ou na própria página. Anote com `pesquisa.py vturb-data <id> [<id>...] --data AAAA-MM-DD`. Pare quando passar de 6 meses: dali pra trás está desatualizado e não precisa de data exata (marque com a data aproximada, que ele já cai fora da janela).
 - Vídeos longos, playlists e transmissões arquivadas (o canal não tinha aba de transmissões em 03/12/2026).
 - `pesquisa.py vturb-importar <json>` deduplica pelo id do YouTube e marca partes.
 - Cortes de entrevistas já registradas entram como `relacionados` do episódio, não como episódio novo: são a playlist "Cortes - Segredos da Escala" e os shorts.
-- Episódio novo do canal entra no fim da fila; se tiver algo pra testar, gera alerta.
+- Episódio novo do canal entra no começo da fila (é o mais novo); se tiver algo pra testar, gera alerta.
 
 **Protocolo do episódio completo** (no navegador integrado do Claude Desktop)
 1. **Abrir.** Abra o `link` do episódio. Confira o título original, que a lista mostra traduzido pro inglês, e o convidado, a data e a duração. Corrija o inventário se algo divergir.
@@ -92,7 +102,7 @@ O objetivo é juntar **o máximo de referências de edição feita com Claude**,
 - **Aumente o banco:** termo bom visto em título, hashtag, legenda ou repositório entra com `pesquisa.py termo-novo "<termo>" --grupo <grupo> --origem "<onde viu>"`. Também valem variações dos termos que trouxeram mais referências novas.
 
 **Registrar tudo que for de edição com Claude, mesmo sem nota**
-- Toda referência relevante entra no índice, com dedupe pelo link: `pesquisa.py referencia --url ... --titulo ... --autor ... --plataforma ... --porte pequeno|medio|grande --idioma pt|es|en --termo "<busca que achou>" --tarefas "<problema que resolve>" --ferramenta ...`.
+- Toda referência relevante **publicada nos últimos 6 meses** entra no índice, com dedupe pelo link: `pesquisa.py referencia --url ... --data AAAA-MM-DD --titulo ... --autor ... --plataforma ... --porte pequeno|medio|grande --idioma pt|es|en --termo "<busca que achou>" --tarefas "<problema que resolve>" --ferramenta ...`.
 - O índice fica em `conhecimento/edicao-de-video/referencias.jsonl`, e `pesquisa.py buscar` mostra as referências junto com as notas.
 - Entra quem mostra resultado: vídeo final, antes e depois, tela do terminal, repositório com exemplo, prompt publicado. Propaganda sem demonstração fica de fora.
 

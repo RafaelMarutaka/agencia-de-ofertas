@@ -2,7 +2,8 @@
   {
     "t": "2026-12-03T16:10:01+00:00",
     "texto": "Estudar o VTurb #001 (VQJ_Y8E6Hw0, Stefan Georgi, 52:25) inteiro no Claude Desktop e publicar o primeiro aprendizado com minuto",
-    "fonte": "vturb"
+    "fonte": "vturb",
+    "resolvida_em": "2026-12-03T13:28:29-03:00"
   },
   {
     "t": "2026-12-03T16:10:01+00:00",
@@ -33,5 +34,20 @@
     "t": "2026-12-03T16:10:01+00:00",
     "texto": "Ler o repositório remotion-dev/skills (skill remotion-captions) no GitHub: github.com bloqueado na sessão na nuvem",
     "fonte": "jonny-burger-remotion"
+  },
+  {
+    "t": "2026-12-03T13:28:29-03:00",
+    "texto": "VTurb: confirmar a data de publicação dos vídeos (aba Vídeos, mais recentes primeiro) até passar de 6 meses; só os da janela entram na fila",
+    "fonte": "vturb"
+  },
+  {
+    "t": "2026-12-03T13:28:29-03:00",
+    "texto": "VTurb: estudar inteiro o episódio mais recente da janela e publicar o primeiro aprendizado com minuto",
+    "fonte": "vturb"
+  },
+  {
+    "t": "2026-12-03T13:28:29-03:00",
+    "texto": "Edição: confirmar a data de publicação das 20 referências 'a confirmar' (as com mais de 6 meses saem das buscas) e examinar as mais úteis",
+    "fonte": "edicao"
   }
 ]

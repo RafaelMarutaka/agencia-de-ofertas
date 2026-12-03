@@ -2,6 +2,8 @@
   "_leia": "Frequência de cada rotina do pesquisador-de-mercado. Para mudar, edite aqui e peça '/pesquisa agendar' no Claude Desktop (ele atualiza as tarefas agendadas pra bater com este arquivo). As quatro rotinas são independentes: o acervo da VTurb nunca segura as outras.",
   "onde_roda": "Tarefas agendadas do Claude Desktop no computador do Rafael (o navegador integrado só existe lá). O computador precisa estar ligado e o Claude Desktop aberto; execução perdida roda na próxima vez que o app abrir. GitHub, arquivos e o que já foi baixado não dependem do navegador.",
   "fuso": "America/Sao_Paulo",
+  "janela_meses": 6,
+  "_janela": "Regra do Rafael (03/12/2026): a pesquisa inteira, VTurb incluída, só considera conteúdo publicado nos últimos 6 meses, contados a partir da data da execução. O mais antigo está desatualizado: não entra na fila, não vira referência e nota cuja fonte passou disso aparece marcada como desatualizada.",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
@@ -11,7 +13,7 @@
       "lote_minutos_de_episodio": 50,
       "ativa": true,
       "prompt": "/pesquisa rotina vturb",
-      "foco": "podcasts e entrevistas do mais antigo ao mais novo, inteiros, em blocos com ponto de retomada; episódio novo entra na fila"
+      "foco": "episódios publicados nos últimos 6 meses, do mais novo pro mais antigo, cada um inteiro, em blocos com ponto de retomada; episódio novo vai pro começo da fila"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",

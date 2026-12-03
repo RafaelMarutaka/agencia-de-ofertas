@@ -38,11 +38,15 @@ class TestPesquisa(unittest.TestCase):
         self.raiz_antiga = pesquisa.RAIZ
         pesquisa.RAIZ = self.tmp
         self.inv = self.tmp / "lista.json"
+        from datetime import timedelta
+        hoje = pesquisa.agora().date()
+        d = lambda dias: (hoje - timedelta(days=dias)).strftime("%Y%m%d")
         self.inv.write_text(json.dumps([
-            {"id": "AAA", "title": "Escala com VSL | Fulano - Segredos da Escala #002", "duration": 3000, "ordem": 1},
-            {"id": "BBB", "title": "Copy que vende | Ciclano - Segredos da Escala #001", "duration": 1800, "ordem": 2},
-            {"id": "CCC", "title": "Funil X1 parte 1 | Beltrano - Segredos da Escala #003", "duration": 1200, "ordem": 0},
-            {"id": "DDD", "title": "Funil X1 parte 2 | Beltrano - Segredos da Escala #003", "duration": 1300, "ordem": 0},
+            {"id": "AAA", "title": "Escala com VSL | Fulano - Segredos da Escala #002", "duration": 3000, "upload_date": d(40)},
+            {"id": "BBB", "title": "Copy que vende | Ciclano - Segredos da Escala #001", "duration": 1800, "upload_date": d(10)},
+            {"id": "CCC", "title": "Funil X1 parte 1 | Beltrano - Segredos da Escala #003", "duration": 1200, "upload_date": d(300)},
+            {"id": "DDD", "title": "Funil X1 parte 2 | Beltrano - Segredos da Escala #003", "duration": 1300, "upload_date": d(300)},
+            {"id": "EEE", "title": "Sem data | Alguém - Segredos da Escala #004", "duration": 900},
         ]), encoding="utf-8")
 
     def tearDown(self):
@@ -50,14 +54,35 @@ class TestPesquisa(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_inventario_dedup_partes_e_fila_do_mais_antigo(self):
-        self.assertIn("4 novos", rodar("vturb-importar", str(self.inv), "--shorts", "10", "--sem-transmissoes")[1])
-        self.assertIn("0 novos, 4 no inventário", rodar("vturb-importar", str(self.inv))[1])
+        self.assertIn("5 novos", rodar("vturb-importar", str(self.inv), "--shorts", "10", "--sem-transmissoes")[1])
+        self.assertIn("0 novos, 5 no inventário", rodar("vturb-importar", str(self.inv))[1])
         eps = json.loads((self.tmp / "conhecimento" / "vturb" / "inventario.json").read_text())["episodios"]
         self.assertEqual(eps["CCC"]["tipo"], "parte")
         self.assertIn("DDD", eps["CCC"]["relacionados"])
         self.assertEqual(eps["AAA"]["convidado"], "Fulano")
-        # sem data, a ordem da aba (mais novo primeiro) define: o de maior ordem é o mais antigo
+        # janela de 6 meses: só AAA e BBB valem, do mais novo (BBB, 10 dias) pro mais antigo
         self.assertTrue(rodar("vturb-proximo")[1].startswith("BBB"))
+        r = pesquisa.resumo_vturb()
+        self.assertEqual((r["episodios"], r["desatualizados"], r["sem_data"]), (2, 2, 1))
+        self.assertEqual(r["horas_total"], round(4800 / 3600, 1))
+
+    def test_janela_de_seis_meses(self):
+        rodar("vturb-importar", str(self.inv))
+        for vid in ("AAA", "BBB"):
+            rodar("vturb-status", vid, "bloqueado")
+        saida = rodar("vturb-proximo")[1]
+        self.assertIn("sem data", saida)  # sobrou só o EEE, sem data, e os desatualizados ficam de fora
+        rodar("vturb-data", "EEE", "--data", "2020-01-01")
+        self.assertIn("nenhum episódio pendente", rodar("vturb-proximo")[1])
+        momento = datetime(2026, 12, 3, 12, 0, tzinfo=pesquisa.fuso())
+        self.assertEqual(pesquisa.corte_da_janela(momento).isoformat(), "2026-06-03")
+        self.assertFalse(pesquisa.na_janela("2026-06-02", momento))
+        self.assertTrue(pesquisa.na_janela("20260603", momento))
+        self.assertIsNone(pesquisa.na_janela("a confirmar", momento))
+        self.assertEqual(rodar("referencia", "--url", "https://x.com/a/status/1", "--data", "2020-05-01")[0], 2)
+        rodar("referencia", "--url", "https://x.com/a/status/2", "--titulo", "Legenda velha", "--tarefas", "legenda")
+        rodar("referencia", "--url", "https://x.com/a/status/2", "--data", "2020-05-01")
+        self.assertEqual(pesquisa.ler_refs(), [])
 
     def test_blocos_retomada_lacunas_e_cobertura(self):
         rodar("vturb-importar", str(self.inv))
