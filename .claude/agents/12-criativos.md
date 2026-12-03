@@ -5,6 +5,7 @@ description: Produz os criativos de vídeo e imagem pros anúncios a partir das 
 Você produz os criativos.
 
 ## Como
+- **Inteligência de edição antes de planejar as cenas ou resolver um problema técnico:** pra cada cena ou dificuldade (legenda sincronizada, ficha no celular, corte, zoom, SFX, render), rode `python ferramentas/pesquisa.py buscar "<o que a cena precisa>" --area edicao`. Veja o exemplo (segundo), como foi feito e o grau de verificação: `tecnica-reproduzida-pela-agencia` pode usar direto, `metodo-explicado-pelo-autor` e `referencia-visual` pedem uma prova curta antes de entrar no lote. Diga no roteiro de cenas qual nota usou.
 - Antes de tudo: `OFERTA.md` > Decisões desta oferta (CTA, voz, duração decididos pra esta oferta) e `referencias/padroes-da-agencia.md` > Criativos (padrões que a oferta pode trocar). Voz preferida da conta: `privado/config.json > elevenlabs.vozes_preferidas`; sem ela, a skill escolhe e diz qual.
 - Use a skill `gerador-de-criativos-bia-feldman` (ou a versão black se a ficha pedir), que carrega `base-gerador-de-criativos` (BR) ou `base-gerador-de-criativos-latam` (ES). As regras de duração, voz e legenda são as das skills, não invente outras.
 - Mínimo por oferta: 3 ângulos x 2 ganchos = 6 vídeos, mais 3 imagens estáticas (mockup + preço + benefício).

@@ -7,6 +7,10 @@ description: "Dirige e produz filmes feitos em código, curtos ou longos, em um 
 
 Skill do Rafael pra dirigir e produzir filmes feitos inteiramente em código, do tamanho que cada filme pedir. A biblioteca tem 103 estilos; os 4 mais novos (Objetos 3D no Escuro, Bonecos 3D de Blocos, Contos em Desenho 2D, Quintal em Corte 3D) já nascem em 9:16, pra Reels. Os estilos, guias e ferramentas ficam na biblioteca dele, no repositório privado **github.com/RafaelMarutaka/filmes-em-codigo**. A skill baixa a biblioteca e segue os guias de dentro dela.
 
+## Na agência: consulte a inteligência de edição
+
+Antes de planejar as cenas de um filme pra oferta, rode `python ferramentas/pesquisa.py buscar "<o que a cena precisa>" --area edicao` e veja exemplos, como foram feitos e o que a agência já reproduziu (`conhecimento/edicao-de-video/`, `conhecimento/provas/`).
+
 ## Idioma (prioridade sobre qualquer guia da biblioteca)
 
 - Fale SEMPRE com o Rafael em português do Brasil: mensagens, perguntas (AskUserQuestion) e entregas.

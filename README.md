@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### 16 agentes de IA que levam uma oferta low ticket da mineração até o pacote pronto pra você subir na Meta, e analisam o tráfego depois
+### 17 agentes de IA que levam uma oferta low ticket da mineração até o pacote pronto pra você subir na Meta, analisam o tráfego depois e não param de estudar o mercado
 
 **Mineração → Referência → Raio-X → 10 modelagens → GPS → Ficha → Página ou X1 → Criativos → Revisão → Pacote de montagem → Análise**
 
@@ -11,7 +11,7 @@
 <br>
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Projetos-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Agentes](https://img.shields.io/badge/agentes-16-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-17-1f6feb?style=for-the-badge)
 ![Canais](https://img.shields.io/badge/canais-X1_%2B_Direct-2ea043?style=for-the-badge)
 ![Mercados](https://img.shields.io/badge/mercados-BR_·_MX_·_LATAM-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -128,6 +128,8 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID") |
 | `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
 | `/escritorio` | Abre o escritório 3D |
+| `/pesquisa <pergunta>` | Pesquisador de mercado: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição já estudamos que serviria pra este criativo?" |
+| `/pesquisa agendar` | (no Claude Desktop) cria as quatro tarefas agendadas da pesquisa com as frequências de `conhecimento/rotinas.json` |
 
 ### As paradas (e o que responder)
 
@@ -182,7 +184,29 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 <tr><th colspan="3">📣 Lançamento e tráfego</th></tr>
 <tr><td><b>revisor</b></td><td>Coerência, humanização, links, pixel, uso honesto do seu material, entrega verificada e política da Meta</td><td><code>12-revisao/</code></td></tr>
 <tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona e checkout e diz o que manter, pausar, retestar ou escalar</td><td><code>11-campanha/</code> · <code>13-resultados/</code></td></tr>
+
+<tr><th colspan="3">📚 Pesquisa de mercado (roda sozinho)</th></tr>
+<tr><td><b>pesquisador-de-mercado</b></td><td>Estuda quem faz bom trabalho em marketing digital e em vídeo editado com código e IA. Quatro rotinas agendadas no Claude Desktop: acervo da VTurb em lotes, novidades das fontes a cada 6 h, edição de vídeo terça e sexta, descoberta de players novos e grandes toda segunda. Guarda tudo com link e minuto e te avisa do que vale testar</td><td><code>conhecimento/</code></td></tr>
 </table>
+
+## 📚 Pesquisa de mercado
+
+O `pesquisador-de-mercado` lê as fontes pelo **navegador integrado do Claude Desktop**. Seu navegador pessoal só entra numa etapa que comprovadamente não abre no Claude Desktop, só pra ler aquela fonte e sem guardar dado de sessão. Ele roda em quatro rotinas independentes, com frequência em `conhecimento/rotinas.json`:
+
+| Rotina | Frequência | O que faz |
+|---|---|---|
+| Acervo VTurb | a cada 3 h, um lote de até 50 min | podcasts do mais antigo ao mais novo, inteiros, em blocos com minuto de retomada e cobertura por episódio |
+| Novidades das fontes | a cada 6 h | o que cada fonte acompanhada postou desde o último item lido |
+| Edição de vídeo | terça e sexta | X e YouTube, depois GitHub e documentação: Remotion, HyperFrames, vídeos editados com Claude; examina o resultado e faz prova pequena quando dá |
+| Descoberta | toda segunda e durante os estudos | players novos, players grandes e o que eles acabaram de postar |
+
+**Onde roda:** nas tarefas agendadas do Claude Desktop, no seu computador. Ele precisa estar ligado e com o app aberto; uma execução perdida roda quando o app abre de novo. Pra ligar, abra a pasta do repositório no Claude Desktop e peça `/pesquisa agendar`. Uma rotina só aparece como operacional no painel depois que uma execução disparada pelo próprio agendador termina.
+
+**Dependem do navegador:** YouTube (legenda e transcrição da VTurb e dos canais) e X (Franklim Gui e as buscas de edição). Não dependem dele: GitHub, documentação aberta, arquivos do repositório e o que já foi baixado.
+
+**Achar uma técnica pela tarefa:** `python ferramentas/pesquisa.py buscar "mostrar ficha no celular"`. Os criativos e as bases de edição fazem isso sozinhos antes de planejar as cenas.
+
+**Resumo e escritório:** o resumo está em `conhecimento/PAINEL.md`. No escritório, o painel "Pesquisa de mercado" mostra o que ele está fazendo, a cobertura da VTurb, as fontes novas, as notas de edição, as pendências e a última e a próxima execução.
 
 ---
 
@@ -213,13 +237,14 @@ agencia-de-ofertas/
 ├── CLAUDE.md                 ← regras que todo agente segue
 ├── PROMPTS.md                ← prompts prontos, na ordem
 ├── .claude/
-│   ├── agents/               ← os 16 agentes (CEO + 15 especialistas)
+│   ├── agents/               ← os 17 agentes (CEO + 16 especialistas)
 │   └── skills/               ← /nova-oferta, /minerador-de-oferta (/minerar), /pagina-low-ticket,
-│                               /oferta, /gps-da-oferta, /trafego, /escritorio + skills de copy e criativos
+│                               /oferta, /gps-da-oferta, /trafego, /pesquisa, /escritorio + skills de copy e criativos
 ├── ferramentas/              ← oferta.py (estado, versões, material, vínculo da campanha, exportar), montagem.py (pacote da Meta),
-│                               config.py, gps_contagem.py, trafego.py
+│                               config.py, gps_contagem.py, trafego.py, pesquisa.py (base de conhecimento e rotinas)
 ├── config/                   ← privado.exemplo.json (modelo da configuração da conta)
 ├── privado/                  ← config.json, legado e exportações da sua conta (fora do git)
+├── conhecimento/             ← o que a pesquisa aprendeu: marketing/, edicao-de-video/, provas/, propostas/, fontes, VTurb, rotinas, PAINEL.md
 ├── referencias/              ← arquiteto de modelagem, método, modelos de página, Leona, economia de IA
 ├── escritorio/               ← escritório 3D, abrir.py, servidor e registro de eventos
 ├── biblioteca-cenas/         ← cenas coringa reaproveitáveis por nicho

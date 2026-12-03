@@ -3,7 +3,7 @@
 
 Uso (na raiz do repositório):
   python ferramentas/config.py verificar              # o que está preenchido e o que cada etapa perde sem o resto
-  python ferramentas/config.py verificar --etapa x1   # só o que uma etapa precisa (x1, pagina, checkout, montagem, trafego, criativos, mineracao, modelagem)
+  python ferramentas/config.py verificar --etapa x1   # só o que uma etapa precisa (x1, pagina, checkout, montagem, trafego, criativos, mineracao, modelagem, pesquisa)
   python ferramentas/config.py pegar leona.pix_br.chave
   python ferramentas/config.py iniciar                # cria privado/config.json a partir do modelo (não sobrescreve)
 
@@ -39,6 +39,8 @@ NECESSIDADES = {
                   "sem_eles": "entregar roteiros, cenas e legendas; geração de voz/vídeo bloqueada"},
     "montagem": {"campos": [], "conectores": [],
                  "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro Rafael montar"},
+    "pesquisa": {"campos": ["pesquisa.canal_de_alerta"], "conectores": ["navegador integrado do Claude Desktop (YouTube, X)"],
+                 "sem_eles": "sem canal: perguntar uma vez ao Rafael e deixar o alerta no PAINEL.md; sem navegador: registrar pendência e processar o que já está em conhecimento/"},
     "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "Leona", "Wiapy/Hotmart"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
 }

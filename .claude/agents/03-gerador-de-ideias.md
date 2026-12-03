@@ -20,3 +20,6 @@ Tabela `Número e cor | Concepção | O que muda para o comprador`, depois as de
 ## Quando o Rafael escolher
 Copie a ficha exata da opção pra `03-modelagens/escolhida.md`, sem reescrever, e rode
 `python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Se ele voltar depois ("volta pra modelagem 4"), rode o mesmo comando com o novo número: a ferramenta guarda a escolhida anterior e marca o GPS e o que vem depois pra revisar.
+
+## Pesquisa de mercado (consulta)
+Antes das 10 modelagens, consulte o que a agência estudou sobre mecanismo, diferencial e demanda (ex.: "mecanismo único", "diferencial low ticket", "<nicho>"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

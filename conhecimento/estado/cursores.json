@@ -1,0 +1,21 @@
+{
+  "hyperframes": {
+    "vistos": [
+      "vitrine:captions-v1",
+      "catalogo:device-frame-stage"
+    ],
+    "ultimo_item": "catalogo:device-frame-stage",
+    "ultimo_titulo": "Device Frame Stage",
+    "ultima_leitura": "2026-12-03T16:10:00+00:00",
+    "rotina": "edicao"
+  },
+  "jonny-burger-remotion": {
+    "vistos": [
+      "blog:make-videos-programmatically-interactively-and-agentically"
+    ],
+    "ultimo_item": "blog:make-videos-programmatically-interactively-and-agentically",
+    "ultimo_titulo": "post 11/11/2026",
+    "ultima_leitura": "2026-12-03T16:10:00+00:00",
+    "rotina": "descoberta"
+  }
+}

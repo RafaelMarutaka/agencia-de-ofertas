@@ -78,7 +78,7 @@
     <div class="dica">Arraste pra girar · role pra aproximar · clique numa pessoa pra ver a ficha</div>
     <div class="painel">
       <h4>PAINEL</h4>
-      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/16</b></div>
+      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/17</b></div>
       <div class="l"><span>Esperando você</span><b id="pEspera">0</b></div>
       <div class="l"><span>Ofertas abertas</span><b id="pOfertas">0</b></div>
       <div class="bom-dia" id="pEstado">☀️ Bom dia, equipe</div>
@@ -89,6 +89,8 @@
     <div id="atual"><div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div></div>
     <h3>OFERTAS EM ANDAMENTO</h3>
     <div id="ofertas"><div class="vazio">Nenhuma oferta aberta ainda.</div></div>
+    <h3>PESQUISA DE MERCADO</h3>
+    <div id="pesquisa"><div class="vazio">Sem painel de pesquisa ainda. Rode /pesquisa.</div></div>
     <h3>O QUE TÁ ACONTECENDO</h3>
     <div id="feed"><div class="vazio">Sem eventos ainda. Rode /nova-oferta ou /minerar.</div></div>
   </aside>
@@ -112,6 +114,7 @@ const AREAS = {
   producao:   { nome: "Produção",      cor: 0xff7b72 },
   montagem:   { nome: "Montagem",      cor: 0x3fb950 },
   lancamento: { nome: "Lançamento",    cor: 0xffa657 },
+  pesquisa:   { nome: "Pesquisa de mercado", cor: 0x39c5bb },
 };
 const EQUIPE = [
   { id: "ceo", nome: "CEO", area: "ceo", pos: [-8.2, -5.2], papel: "Coordena a esteira, cobra os prazos e te resume o que está acontecendo." },
@@ -130,6 +133,7 @@ const EQUIPE = [
   { id: "montador-x1", nome: "Montador X1", area: "montagem", pos: [6.5, 2.6], papel: "Flow da Leona a partir dos seus templates." },
   { id: "revisor", nome: "Revisor", area: "lancamento", pos: [3, 5.8], papel: "Confere coerência, humanização, links, uso honesto do seu material e política da Meta." },
   { id: "gestor-de-trafego", nome: "Gestor de tráfego", area: "lancamento", pos: [5, 5.8], papel: "Planeja a mídia, entrega o pacote pra você montar a campanha no Gerenciador e, com o ID, lê os resultados (Meta, Utmify, Leona, checkout) e diz o que manter, pausar ou escalar." },
+  { id: "pesquisador-de-mercado", nome: "Pesquisador de mercado", area: "pesquisa", pos: [-7.5, 5.0], papel: "Estuda quem faz bom trabalho em marketing e em vídeo editado com código e IA (VTurb, fontes acompanhadas, Remotion, HyperFrames), guarda em conhecimento/ com link e minuto e te avisa do que vale testar." },
 ];
 
 // ---------- cena ----------
@@ -186,7 +190,7 @@ function mesa(x1, x2, z) {
   caixa(w, .12, 1.3, mat(0x6b4a2d), cx, .95, z - .85);
   for (const px of [x1 - .6, x2 + .6]) caixa(.12, .95, 1.1, mat(0x1d1d1f), px, .47, z - .85);
 }
-mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(-3, -3, 5.0); mesa(2.5, 6.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 5, 5.8);
+mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(-3, -3, 5.0); mesa(2.5, 6.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 5, 5.8); mesa(-7.5, -7.5, 5.0);
 
 // plantas
 for (const [x, z] of [[-11, -7], [11, -7], [-11, 8], [11, 8], [0.8, -7.2], [10.5, 3]]) {
@@ -294,6 +298,18 @@ function aplicar(est) {
   at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}${mat}${camp}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
     : '<div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div>';
 
+  const pq = est.pesquisa, pqEl = document.getElementById("pesquisa");
+  if (pq && pq.vturb) {
+    const ag = pessoas["pesquisador-de-mercado"], agora = ag && ag.estado === "trabalhando" ? esc(ag.msg || "trabalhando") : "parado";
+    const rot = Object.values(pq.rotinas || {}).map(r => `<div class="fase">${esc(r.nome)}: ${esc(r.situacao)}</div>`).join("");
+    pqEl.innerHTML = `<div class="of"><b>Agora:</b> ${agora}`
+      + `<br>VTurb: ${pq.vturb.horas_analisadas} h de ${pq.vturb.horas_total} h (${pq.vturb.pct}%)<div class="barra"><div style="width:${Math.min(100, pq.vturb.pct)}%"></div></div>`
+      + `Fontes novas na semana: ${esc((pq.fontes_novas_semana || []).join(", ") || "nenhuma")}`
+      + `<br>Edição: ${pq.notas_edicao} notas${(pq.ultimas_edicao || []).length ? " · última: " + esc(pq.ultimas_edicao[pq.ultimas_edicao.length - 1]) : ""}`
+      + `<br>Pendências: ${(pq.pendencias || []).length}`
+      + `<br><span style="color:var(--mut)">Última execução ok: ${esc((pq.ultima_execucao_ok || "nenhuma").slice(0, 16).replace("T", " "))} · próxima: ${esc((pq.proxima_execucao || "não agendada").slice(0, 16).replace("T", " "))}</span>${rot}</div>`;
+  }
+
   const feed = document.getElementById("feed");
   feed.innerHTML = (est.eventos || []).length ? est.eventos.slice(0, 40).map(ev => {
     const quem = NOMES[ev.agente] || ev.agente;
@@ -328,6 +344,8 @@ const DEMO = [
   ["ceo", "info", "Rafael mandou a capa e 3 páginas: página e criativos atualizando."],
   ["gestor-de-trafego", "conversa", "Plano: 6 campanhas 1-1-1, MX$100/dia cada. Pode revisar.", "revisor"],
   ["revisor", "fim", "Tudo coerente com a ficha. Pode fechar o pacote."],
+  ["pesquisador-de-mercado", "inicio", "VTurb #001: bloco 0:00-12:30 pela transcrição."],
+  ["pesquisador-de-mercado", "conversa", "Achei técnica pra mostrar a ficha no celular legível: busca 'mostrar ficha no celular'.", "criativos"],
   ["gestor-de-trafego", "parada", "Pacote de montagem pronto em 11-campanha/montagem-manual.md. Me manda o ID quando subir."],
 ];
 async function demo() {

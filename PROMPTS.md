@@ -6,7 +6,7 @@ Copie e cole um de cada vez. Espere ele terminar antes de mandar o próximo.
 
 **Prompt 1: conhecer a base**
 ```
-Leia o CLAUDE.md, o README.md, todos os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 16), quais skills estão disponíveis pra você agora (liste as que estão em .claude/skills e as da minha conta) e quais conectores você enxerga (Meta Ads, Leona, Wiapy, Higgsfield, Google Drive, ElevenLabs, Utmify). Não execute nada ainda.
+Leia o CLAUDE.md, o README.md, todos os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 17), quais skills estão disponíveis pra você agora (liste as que estão em .claude/skills e as da minha conta) e quais conectores você enxerga (Meta Ads, Leona, Wiapy, Higgsfield, Google Drive, ElevenLabs, Utmify). Não execute nada ainda.
 ```
 
 **Prompt 2: instalar as ferramentas**
@@ -120,6 +120,34 @@ Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ause
 **GPS solto**
 ```
 /gps-da-oferta acha as dores de quem cuida de idoso em casa, Brasil
+```
+
+## Pesquisa de mercado (roda sozinha)
+
+**Ligar as rotinas** (uma vez, no Claude Desktop, com a pasta do repositório aberta)
+```
+/pesquisa agendar
+```
+Ele cria quatro tarefas agendadas no Claude Desktop, com as frequências de `conhecimento/rotinas.json`: VTurb a cada 3 h, novidades a cada 6 h, edição terça e sexta, descoberta toda segunda. Depois confere qual já rodou pelo agendador. Pra mudar a frequência, edite o arquivo e peça de novo.
+
+**Perguntar**
+```
+/pesquisa O que você aprendeu de novo?
+```
+```
+/pesquisa Quanto da VTurb já foi estudado?
+```
+```
+/pesquisa Quem você descobriu esta semana?
+```
+```
+/pesquisa O que apareceu de bom sobre vídeos editados com Claude?
+```
+```
+/pesquisa Que técnica de edição já estudamos que serviria para este criativo? (cola o roteiro ou diz a oferta)
+```
+```
+/pesquisa roda agora a rotina de edição
 ```
 
 ## Escritório 3D

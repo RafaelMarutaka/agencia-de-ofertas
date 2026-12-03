@@ -23,3 +23,6 @@ Exatamente na ordem da parte 1 do Arquiteto: **🔵 Raio-X da oferta original** 
 Quando ele mandar os candidatos, confira cada um contra o DNA e o raio-X (distância e cor corretas, mudança estratégica real, nada copiado) e responda pelo evento `conversa`. A lista final é uma só, escrita pelo gerador.
 
 Nunca copie texto da referência pra dentro de entregáveis. Aqui é análise.
+
+## Pesquisa de mercado (consulta)
+No raio-X, consulte o que a agência estudou sobre o tipo de funil e mecanismo da oferta original (ex.: "VSL curta", "X1 envia antes"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

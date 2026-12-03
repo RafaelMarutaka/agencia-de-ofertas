@@ -34,8 +34,8 @@ AGENTES = [
     "ceo", "minerador", "analista-de-oferta", "gerador-de-ideias", "gps-da-oferta", "pesquisador-de-publico",
     "pesquisador-organico", "estrategista-de-oferta", "copywriter-anuncio",
     "copywriter-pagina", "criativos", "construtor-de-pagina", "cadastro-de-produto", "montador-x1",
-    "revisor", "gestor-de-trafego",
-]  # 16 agentes. Material e campanha na Meta são do Rafael (não aparecem como mesa)
+    "revisor", "gestor-de-trafego", "pesquisador-de-mercado",
+]  # 17 agentes. Material e campanha na Meta são do Rafael (não aparecem como mesa)
 
 
 def argumentos(argv):
@@ -145,6 +145,14 @@ def montar_estado(fonte):
     atual_id = indice.get("atual") or (eventos[-1].get("oferta") if eventos else "")
     atual = next((o for o in ofertas if o.get("id") == atual_id), None)
 
+    pesquisa = {}
+    bruto = fonte.ler("conhecimento/painel.json")
+    if bruto:
+        try:
+            pesquisa = json.loads(bruto)
+        except json.JSONDecodeError:
+            pesquisa = {}
+
     ultimas = [d for d in (_quando(e.get("t", "")) for e in eventos[-1:]) if d]
     ultimas += [d for d in (_quando(o.get("atualizada", "")) for o in ofertas) if d]
     ultima = max(ultimas) if ultimas else None
@@ -171,6 +179,7 @@ def montar_estado(fonte):
         "eventos": eventos[-60:][::-1],
         "ofertas": ofertas,
         "atual": atual,
+        "pesquisa": pesquisa,
         "ativos": sum(1 for a in agentes.values() if a["estado"] == "trabalhando"),
         "esperando": sum(1 for a in agentes.values() if a["estado"] == "esperando"),
     }

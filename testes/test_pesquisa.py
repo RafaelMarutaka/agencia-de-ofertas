@@ -1,0 +1,165 @@
+"""Testes da ferramenta do pesquisador-de-mercado (ferramentas/pesquisa.py), numa raiz temporária."""
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from datetime import datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "ferramentas"))
+import pesquisa  # noqa: E402
+
+
+def rodar(*args):
+    buf = io.StringIO()
+    codigo = 0
+    with redirect_stdout(buf):
+        try:
+            pesquisa.main(list(args))
+        except SystemExit as e:
+            codigo = e.code if isinstance(e.code, int) else 1
+    return codigo, buf.getvalue()
+
+
+class TestPesquisa(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "conhecimento").mkdir()
+        for pasta in ("marketing", "edicao-de-video"):
+            shutil.copytree(RAIZ / "conhecimento" / pasta, self.tmp / "conhecimento" / pasta,
+                            ignore=shutil.ignore_patterns("*.md") if pasta == "marketing" else None)
+            shutil.copy(RAIZ / "conhecimento" / pasta / "_modelo.md", self.tmp / "conhecimento" / pasta / "_modelo.md")
+        shutil.copy(RAIZ / "conhecimento" / "rotinas.json", self.tmp / "conhecimento" / "rotinas.json")
+        self.raiz_antiga = pesquisa.RAIZ
+        pesquisa.RAIZ = self.tmp
+        self.inv = self.tmp / "lista.json"
+        self.inv.write_text(json.dumps([
+            {"id": "AAA", "title": "Escala com VSL | Fulano - Segredos da Escala #002", "duration": 3000, "ordem": 1},
+            {"id": "BBB", "title": "Copy que vende | Ciclano - Segredos da Escala #001", "duration": 1800, "ordem": 2},
+            {"id": "CCC", "title": "Funil X1 parte 1 | Beltrano - Segredos da Escala #003", "duration": 1200, "ordem": 0},
+            {"id": "DDD", "title": "Funil X1 parte 2 | Beltrano - Segredos da Escala #003", "duration": 1300, "ordem": 0},
+        ]), encoding="utf-8")
+
+    def tearDown(self):
+        pesquisa.RAIZ = self.raiz_antiga
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_inventario_dedup_partes_e_fila_do_mais_antigo(self):
+        self.assertIn("4 novos", rodar("vturb-importar", str(self.inv), "--shorts", "10", "--sem-transmissoes")[1])
+        self.assertIn("0 novos, 4 no inventário", rodar("vturb-importar", str(self.inv))[1])
+        eps = json.loads((self.tmp / "conhecimento" / "vturb" / "inventario.json").read_text())["episodios"]
+        self.assertEqual(eps["CCC"]["tipo"], "parte")
+        self.assertIn("DDD", eps["CCC"]["relacionados"])
+        self.assertEqual(eps["AAA"]["convidado"], "Fulano")
+        # sem data, a ordem da aba (mais novo primeiro) define: o de maior ordem é o mais antigo
+        self.assertTrue(rodar("vturb-proximo")[1].startswith("BBB"))
+
+    def test_blocos_retomada_lacunas_e_cobertura(self):
+        rodar("vturb-importar", str(self.inv))
+        rodar("vturb-bloco", "BBB", "--de", "0:00", "--ate", "12:00", "--qualidade", "boa", "--texto", "legenda-auto")
+        self.assertIn("já registrado", rodar("vturb-bloco", "BBB", "--de", "0:00", "--ate", "12:00", "--qualidade", "boa", "--texto", "legenda-auto")[1])
+        saida = rodar("vturb-proximo")[1]
+        self.assertTrue(saida.startswith("BBB"))
+        self.assertIn("continuar em 12:00", saida)
+        self.assertIn("&t=720s", saida)
+        rodar("vturb-lacuna", "BBB", "--de", "12:00", "--ate", "14:00", "--motivo", "áudio cortado")
+        c = pesquisa.cobertura_episodio(pesquisa.carregar_inventario()["episodios"]["BBB"])
+        self.assertEqual(c["analisado_s"], 720)
+        self.assertEqual(c["inacessivel_s"], 120)
+        self.assertEqual(c["nao_visto"], [[840, 1800]])
+        rodar("vturb-bloco", "BBB", "--de", "14:00", "--ate", "30:00", "--qualidade", "media", "--texto", "audio")
+        e = pesquisa.carregar_inventario()["episodios"]["BBB"]
+        self.assertEqual(e["status"], "concluido")
+        r = pesquisa.resumo_vturb()
+        self.assertEqual(r["qualidade_horas"], {"boa": 0.2, "media": 0.27})
+        self.assertTrue(rodar("vturb-proximo")[1].startswith("AAA"))
+        self.assertIn("Lacunas", (self.tmp / "conhecimento" / "vturb" / "COBERTURA.md").read_text())
+
+    def test_cursor_dedup(self):
+        self.assertEqual(rodar("visto", "x:fulano", "123")[0], 0)
+        rodar("cursor", "x:fulano", "123", "--titulo", "thread")
+        self.assertEqual(rodar("visto", "x:fulano", "123")[0], 1)
+        self.assertIn("já processado", rodar("cursor", "x:fulano", "123")[1])
+
+    def test_fonte_nova_exige_justificativa_e_nao_duplica(self):
+        codigo, _ = rodar("fonte-nova", "fulano", "--nome", "Fulano", "--area", "marketing")
+        self.assertNotEqual(codigo, 0)
+        rodar("fonte-nova", "fulano", "--nome", "Fulano", "--area", "marketing", "--justificativa", "thread X https://x.com/f/1")
+        rodar("fonte-nova", "fulano", "--nome", "Fulano", "--area", "marketing", "--justificativa", "vídeo https://youtu.be/z min 3")
+        fontes = json.loads((self.tmp / "conhecimento" / "fontes.json").read_text())
+        self.assertEqual(len(fontes), 1)
+        self.assertEqual(len(fontes["fulano"]["conteudos_que_justificam"]), 2)
+        self.assertIn("Fulano", rodar("fontes", "--desde", "7")[1])
+
+    def test_busca_pela_tarefa_com_sinonimos(self):
+        self.assertIn("mostrar-ficha-pdf-no-celular", rodar("buscar", "mostrar ficha no celular")[1])
+        primeira = rodar("buscar", "como mostro o pdf no telefone", "--area", "edicao")[1].splitlines()[0]
+        self.assertIn("celular", primeira)
+        primeira = rodar("buscar", "legenda sincronizada")[1].splitlines()[0]
+        self.assertIn("Legenda", primeira)
+        self.assertIn("nada na base", rodar("buscar", "orçamento de escala")[1])
+
+    def test_nota_nova_nao_duplica(self):
+        saida = rodar("nota-nova", "--area", "marketing", "--titulo", "Pouco pagamento no X1", "--tarefas", "muita conversa e pouco pagamento")[1]
+        self.assertIn("pouco-pagamento-no-x1.md", saida)
+        self.assertIn("já existe", rodar("nota-nova", "--area", "marketing", "--titulo", "Pouco pagamento no X1")[1])
+        self.assertIn("Pouco pagamento", rodar("buscar", "conversa no whatsapp sem pagar")[1])
+        self.assertIn("Pouco pagamento", rodar("novidades", "--desde", "1")[1])
+
+    def test_alerta_nao_repete(self):
+        self.assertEqual(rodar("alerta", "vturb-001-gancho", "--texto", "Gancho X", "--canal", "teste")[0], 0)
+        self.assertEqual(rodar("alerta", "vturb-001-gancho", "--texto", "Gancho X")[0], 1)
+        self.assertEqual(rodar("alerta", "outro", "--checar")[0], 0)
+
+    def test_navegador_pessoal_exige_bloqueio(self):
+        self.assertNotEqual(rodar("navegador", "--fonte", "x:f", "--etapa", "thread", "--usado", "pessoal", "--resultado", "ok")[0], 0)
+        rodar("navegador", "--fonte", "x:f", "--etapa", "thread", "--usado", "pessoal", "--resultado", "ok",
+              "--bloqueio", "thread pede login no navegador integrado")
+        linhas = (self.tmp / "conhecimento" / "estado" / "navegador.jsonl").read_text().splitlines()
+        self.assertEqual(len(linhas), 1)
+        self.assertNotIn("cookie", linhas[0].lower())
+
+    def test_rotina_so_fica_operacional_pelo_agendador(self):
+        rodar("agendada", "novidades", "--tarefa", "Pesquisa: Novidades")
+        self.assertIn("esperando a primeira", pesquisa.estado_rotinas()["novidades"]["situacao"])
+        rodar("execucao", "novidades", "inicio", "--origem", "manual")
+        rodar("execucao", "novidades", "fim", "--origem", "manual")
+        self.assertNotEqual(pesquisa.estado_rotinas()["novidades"]["situacao"], "operacional")
+        rodar("execucao", "novidades", "inicio", "--origem", "agendador")
+        self.assertTrue(pesquisa.estado_rotinas()["novidades"]["em_andamento"])
+        rodar("execucao", "novidades", "fim", "--origem", "agendador")
+        est = pesquisa.estado_rotinas()["novidades"]
+        self.assertEqual(est["situacao"], "operacional")
+        self.assertTrue(est["proxima"])
+        self.assertEqual(pesquisa.estado_rotinas()["vturb"]["situacao"], "não agendada")
+        painel = json.loads((self.tmp / "conhecimento" / "painel.json").read_text())
+        self.assertEqual(painel["rotinas"]["novidades"]["situacao"], "operacional")
+
+    def test_cron(self):
+        z = pesquisa.fuso()
+        quinta = datetime(2026, 12, 3, 13, 0, tzinfo=z)
+        self.assertEqual(pesquisa.proxima_do_cron("17 10 * * 2,5", quinta).isoformat(), "2026-12-04T10:17:00-03:00")
+        self.assertEqual(pesquisa.proxima_do_cron("23 */6 * * *", quinta).isoformat(), "2026-12-03T18:23:00-03:00")
+        self.assertEqual(pesquisa.proxima_do_cron("43 9 * * 1", quinta).isoformat(), "2026-12-07T09:43:00-03:00")
+
+    def test_base_real_do_repositorio_esta_coerente(self):
+        pesquisa.RAIZ = self.raiz_antiga
+        inv = pesquisa.carregar_inventario()
+        self.assertGreaterEqual(len(inv["episodios"]), 183)
+        fontes = pesquisa.carregar_fontes()
+        for f in fontes.values():
+            self.assertTrue(f.get("conteudos_que_justificam"), f)
+        for ar, p in pesquisa.todas_as_notas():
+            meta, _ = pesquisa.ler_nota(p)
+            for campo in ("tarefas", "fonte", "criado", "atualizado"):
+                self.assertTrue(meta.get(campo), f"{p.name} sem {campo}")
+            if ar == "edicao":
+                self.assertIn(meta.get("verificacao"), ("referencia-visual", "metodo-explicado-pelo-autor", "tecnica-reproduzida-pela-agencia"))
+
+
+if __name__ == "__main__":
+    unittest.main()

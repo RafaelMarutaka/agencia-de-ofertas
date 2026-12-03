@@ -39,3 +39,6 @@ Depois da revisão, junte o que o Rafael vai usar no Gerenciador:
 
 ## Quem executa
 Você recomenda; o Rafael executa no Gerenciador (pausar, escalar, mudar orçamento, duplicar, subir criativo novo). Nada disso é feito pela agência, mesmo com o ok dele. Nova rodada de criativos pra escalar: peça ao `criativos` e gere um pacote novo (`anuncios.json` com os ids novos + `montagem.py`).
+
+## Pesquisa de mercado (consulta)
+No plano de mídia e na leitura, consulte hipóteses de teste com as condições em que foram observadas (ex.: "teste de criativo", "escala", "CPA"). Separe o que foi teste com dados do que foi opinião ao propor algo. Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.
