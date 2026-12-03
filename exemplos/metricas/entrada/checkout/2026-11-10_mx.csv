@@ -1,0 +1,17 @@
+pedido,quando,status,metodo,valor,taxa,reembolso,moeda,anuncio_id,vinculo,comprador,item,plano
+MX-0001,2026-11-04T15:10:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000001,leona,c001,principal,base
+MX-0002,2026-11-05T15:10:00-06:00,aprovada,spei,150,5.25,,MXN,120000000000001,leona,c002,principal,reyes
+MX-0003,2026-11-06T15:10:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000001,leona,c003,principal,base
+MX-0004,2026-11-08T15:10:00-06:00,aprovada,spei,200,7.0,,MXN,120000000000001,leona,c004,principal,completo
+MX-0005,2026-11-05T15:10:00-06:00,pendente,oxxo,150,15.25,,MXN,120000000000001,leona,c005,principal,reyes
+MX-0006,2026-11-07T15:10:00-06:00,pendente,oxxo,150,15.25,,MXN,120000000000001,leona,c006,principal,reyes
+MX-0007,2026-11-08T15:10:00-06:00,pendente,oxxo,150,15.25,,MXN,120000000000001,leona,c007,principal,reyes
+MX-0008,2026-11-03T15:10:00-06:00,aprovada,spei,150,5.25,,MXN,120000000000002,leona,c008,principal,reyes
+MX-0009,2026-11-04T15:10:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000002,leona,c009,principal,base
+MX-0010,2026-11-04T19:40:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000002,leona,c010,principal,base
+MX-0011,2026-11-05T15:10:00-06:00,aprovada,spei,150,5.25,,MXN,120000000000002,leona,c011,principal,reyes
+MX-0012,2026-11-06T15:10:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000002,leona,c012,principal,base
+MX-0013,2026-11-07T15:10:00-06:00,aprovada,spei,150,5.25,,MXN,120000000000002,leona,c013,principal,reyes
+MX-0014,2026-11-07T19:40:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000002,leona,c014,principal,base
+MX-0015,2026-11-08T15:10:00-06:00,aprovada,spei,100,3.5,,MXN,120000000000002,leona,c015,principal,base
+MX-0016,2026-11-09T15:10:00-06:00,aprovada,spei,150,5.25,,MXN,120000000000002,leona,c016,principal,reyes

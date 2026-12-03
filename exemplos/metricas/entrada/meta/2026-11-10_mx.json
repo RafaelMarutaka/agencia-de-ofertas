@@ -1,0 +1,1214 @@
+{
+ "coletado_em": "2026-11-10T12:00:00+00:00",
+ "conta": {
+  "id": "act_900000000000001",
+  "name": "Conta MX 01 (exemplo)",
+  "currency": "MXN",
+  "timezone_name": "America/Mexico_City"
+ },
+ "insights": [
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "42.86",
+   "impressions": "1100",
+   "reach": "902",
+   "clicks": "48",
+   "inline_link_clicks": "30",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "578"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "121"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "358"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "237"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "162"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "21"
+    },
+    {
+     "action_type": "video_view",
+     "value": "462"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000004",
+   "ad_name": "A4-IMG | foto do kit",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "15.00",
+   "impressions": "500",
+   "reach": "410",
+   "clicks": "6",
+   "inline_link_clicks": "4",
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "42.86",
+   "impressions": "1113",
+   "reach": "913",
+   "clicks": "50",
+   "inline_link_clicks": "31",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "584"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "122"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "362"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "239"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "164"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "82"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "22"
+    },
+    {
+     "action_type": "video_view",
+     "value": "467"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000004",
+   "ad_name": "A4-IMG | foto do kit",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "15.00",
+   "impressions": "500",
+   "reach": "410",
+   "clicks": "6",
+   "inline_link_clicks": "4",
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "42.86",
+   "impressions": "1126",
+   "reach": "923",
+   "clicks": "51",
+   "inline_link_clicks": "32",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "591"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "124"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "366"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "242"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "165"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "100"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "83"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "23"
+    },
+    {
+     "action_type": "video_view",
+     "value": "473"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000004",
+   "ad_name": "A4-IMG | foto do kit",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "15.00",
+   "impressions": "500",
+   "reach": "410",
+   "clicks": "6",
+   "inline_link_clicks": "4",
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "42.86",
+   "impressions": "1139",
+   "reach": "934",
+   "clicks": "48",
+   "inline_link_clicks": "30",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "598"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "125"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "371"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "245"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "167"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "102"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "84"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "21"
+    },
+    {
+     "action_type": "video_view",
+     "value": "478"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000004",
+   "ad_name": "A4-IMG | foto do kit",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "15.00",
+   "impressions": "500",
+   "reach": "410",
+   "clicks": "6",
+   "inline_link_clicks": "4",
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-07",
+   "date_stop": "2026-11-07",
+   "spend": "42.86",
+   "impressions": "1100",
+   "reach": "902",
+   "clicks": "50",
+   "inline_link_clicks": "31",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "578"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "121"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "358"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "237"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "162"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "22"
+    },
+    {
+     "action_type": "video_view",
+     "value": "462"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-07",
+   "date_stop": "2026-11-07",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-08",
+   "date_stop": "2026-11-08",
+   "spend": "42.86",
+   "impressions": "1113",
+   "reach": "913",
+   "clicks": "51",
+   "inline_link_clicks": "32",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "584"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "122"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "362"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "239"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "164"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "82"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "23"
+    },
+    {
+     "action_type": "video_view",
+     "value": "467"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-08",
+   "date_stop": "2026-11-08",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000001",
+   "ad_name": "A1-G1 | gancho ver por dentro",
+   "date_start": "2026-11-09",
+   "date_stop": "2026-11-09",
+   "spend": "42.86",
+   "impressions": "1126",
+   "reach": "923",
+   "clicks": "48",
+   "inline_link_clicks": "30",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "591"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "124"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "366"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "242"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "165"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "100"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "83"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "21"
+    },
+    {
+     "action_type": "video_view",
+     "value": "473"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000001",
+   "account_name": "Conta MX 01 (exemplo)",
+   "account_currency": "MXN",
+   "campaign_id": "238000000000001",
+   "campaign_name": "[NACIMIENTO-EX] [MX] [X1]",
+   "adset_id": "238100000000001",
+   "adset_name": "MX 25-55 aberto",
+   "ad_id": "120000000000002",
+   "ad_name": "A2-G1 | nacimiento pronto",
+   "date_start": "2026-11-09",
+   "date_stop": "2026-11-09",
+   "spend": "42.86",
+   "impressions": "1099",
+   "reach": "901",
+   "clicks": "35",
+   "inline_link_clicks": "22",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "426"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "99"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "247"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "158"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "106"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "64"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "51"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "onsite_conversion.messaging_conversation_started_7d",
+     "value": "11"
+    },
+    {
+     "action_type": "video_view",
+     "value": "341"
+    }
+   ]
+  }
+ ],
+ "anuncios": [
+  {
+   "id": "120000000000001",
+   "creative": {
+    "id": "880000000000001",
+    "object_type": "VIDEO",
+    "video_id": "7001"
+   }
+  },
+  {
+   "id": "120000000000002",
+   "creative": {
+    "id": "880000000000002",
+    "object_type": "VIDEO",
+    "video_id": "7002"
+   }
+  },
+  {
+   "id": "120000000000003",
+   "creative": {
+    "id": "880000000000003",
+    "object_type": "VIDEO",
+    "asset_feed_spec": {
+     "videos": [
+      {
+       "video_id": "7001"
+      },
+      {
+       "video_id": "7002"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "120000000000004",
+   "creative": {
+    "id": "880000000000004",
+    "object_type": "PHOTO",
+    "image_hash": "img-mx-kit"
+   }
+  }
+ ]
+}

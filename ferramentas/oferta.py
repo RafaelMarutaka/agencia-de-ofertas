@@ -373,6 +373,19 @@ def escrever_indice_oferta(o):
     except Exception as e:  # pragma: no cover
         linhas += ["## Aprendizado", "", f"- não consegui ler o histórico de aprendizado: {e}", ""]
 
+    try:
+        import metricas
+        st = metricas.resumo_status(o["id"])
+        if st:
+            linhas += ["## Métricas diárias (dados no armazenamento privado)", "",
+                       f"- Última sincronização boa da Meta: {st['ultima_sync'] or 'nunca'}"
+                       + (f" · cobre {st['cobre'][0]} a {st['cobre'][1]}" if st.get("cobre") else ""),
+                       f"- Dias pendentes: {st['dias_pendentes']} · dias a reconsultar (janela de atribuição e confirmação): {st['reconsultar']}"
+                       + (f" · última tentativa falhou: {st['falha'][:120]}" if st.get("falha") else ""),
+                       f"- Perguntas: `python ferramentas/metricas.py ranking --oferta {o['id']}`, `historia <anúncio>`, `diario <anúncio>`", ""]
+    except Exception as e:  # pragma: no cover
+        linhas += ["## Métricas diárias", "", f"- não consegui ler as métricas: {e}", ""]
+
     linhas += ["## Histórico recente (completo em `historico.md`)", ""]
     linhas += [f"- {h['quando'][:16].replace('T', ' ')} · {h['o_que']}" for h in o.get("historico", [])[-12:]] or ["- vazio"]
     (pasta(o["id"]) / "OFERTA.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
@@ -397,6 +410,13 @@ def resumo_para_indice(o):
         if ap:
             r["aprendizado"] = {"registros": ap["registros"], "erros_abertos": ap["erros_abertos"], "erros": ap["erros"][:3],
                                 "ultimo": ap["ultimos"][-1] if ap["ultimos"] else "", "no_ar": ap["no_ar"][:6]}
+    except Exception:
+        pass
+    try:
+        import metricas
+        st = metricas.resumo_status(o["id"])
+        if st:
+            r["metricas"] = st
     except Exception:
         pass
     if p == "resultados" and not r["campanhas"] and info.get("estado") == "pendente":

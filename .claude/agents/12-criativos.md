@@ -31,6 +31,15 @@ Método: `referencias/aprendizado.md` > 5.
   Quando o problema for de edição (demonstração tarde, legenda ilegível, abertura que não continua na VSL), use a inteligência de edição (`pesquisa.py buscar "..." --area edicao`) pra resolver aquele ponto específico.
 - **Mudou o vídeo:** registre o que mudou e o que ficou igual: `registrar <id> --tipo mudanca --anuncio A1-G2 --mudou "..." --comparavel "..."`. Mudança junto com página ou preço aparece sozinha como simultânea, pra ninguém atribuir o efeito só ao gancho.
 
+## Leitura da peça (uma vez por versão do arquivo)
+Método: `referencias/metricas.md` > 9. A métrica diária sabe qual vídeo cada anúncio usou pelo hash do arquivo e pelos IDs de vídeo da Meta.
+- Arquivo novo ou versão nova: `python ferramentas/metricas.py peca registrar --arquivo 10-anuncios/criativos/A1-G2.mp4 --oferta <id> --versao v2 [--meta-video-id <id do vídeo na conta>]`. Mesmo arquivo em outra conta: repita com o outro `--meta-video-id`; a peça continua a mesma.
+- Assista e anote **uma vez**:
+  `metricas.py peca ler <P-...> --primeiro-frame "..." --primeira-frase "..." --gancho demonstracao|preco-resultado|dor|curiosidade|prova --produto-s 2 --demonstracao-s 4 --cta "..." --cta-s 20 --marco "0:08=mostra a página por dentro"`.
+  A leitura vale para todos os anúncios que usam a peça. Corrigir só com `--corrigir`; a anterior fica guardada.
+- Anúncio com mais de uma peça (dinâmico, carrossel): `metricas.py anuncio <id> --peca P-a --peca P-b`. O resultado fica no anúncio e não é dividido entre as peças.
+- Antes de propor um gancho novo: `metricas.py gancho --oferta <id> --por peca` (gancho e retenção do vídeo do anúncio × compradores) e `metricas.py reuso <peça>`.
+
 ## Ordem de custo (sempre do mais barato pro mais caro)
 biblioteca-cenas → filmes-em-codigo → imagem ChatGPT animada → vídeo IA barato 720p → UGC em modelo potente.
 

@@ -204,4 +204,5 @@ Ninguém trata nota como regra: regra só muda pela proposta aprovada.
 O histórico de aprendizado das ofertas (`referencias/aprendizado.md`) às vezes deixa uma pergunta que uma referência externa ajuda a investigar. Exemplos: "poucos chegam à demonstração da VSL em 1:35", "a amostra no fim da página é vista por 20%".
 - Quando o CEO, o gestor ou o Rafael perguntarem, procure primeiro no que já está em `conhecimento/`. Use `pesquisa.py buscar "<dúvida>"`, com `--area edicao` pra problema de vídeo.
 - Na rotina seguinte, use a dúvida como foco de busca, com os mesmos termos em todas as plataformas.
+- Dúvidas que vêm das métricas diárias (`referencias/metricas.md`) entram do mesmo jeito. Exemplos: "o gancho segura 40% nos 3 s e não vende", "o CPM subiu com CTR estável".
 - A resposta vai como hipótese com a condição em que foi observada. Ela nunca substitui o nosso dado nem vira regra.

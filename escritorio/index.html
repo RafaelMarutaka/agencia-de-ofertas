@@ -290,15 +290,18 @@ function aplicar(est) {
   of.innerHTML = (est.ofertas || []).length ? est.ofertas.map(o => {
     const pct = o.total ? Math.round(o.feitas / o.total * 100) : 0;
     const er = o.aprendizado && o.aprendizado.erros_abertos ? ` <span class="bloq" title="erros abertos no histórico de aprendizado">⚠ ${o.aprendizado.erros_abertos}</span>` : "";
-    return `<div class="of"><b>${esc(o.nome || o.id || o.slug)}</b> <span style="color:var(--mut)">${o.feitas}/${o.total}</span>${er}<div class="fase">${esc(o.fase || "")}${o.agente ? " · " + esc(NOMES[o.agente] || o.agente) : ""}</div><div class="barra"><div style="width:${pct}%"></div></div></div>`;
+    const mt = o.metricas ? (o.metricas.falha || o.metricas.dias_pendentes > 1 ? ` <span class="bloq" title="métricas diárias atrasadas">📉 ${o.metricas.dias_pendentes} dia(s)</span>` : ` <span style="color:var(--mut)" title="métricas diárias em dia">📈</span>`) : "";
+    return `<div class="of"><b>${esc(o.nome || o.id || o.slug)}</b> <span style="color:var(--mut)">${o.feitas}/${o.total}</span>${er}${mt}<div class="fase">${esc(o.fase || "")}${o.agente ? " · " + esc(NOMES[o.agente] || o.agente) : ""}</div><div class="barra"><div style="width:${pct}%"></div></div></div>`;
   }).join("") : '<div class="vazio">Nenhuma oferta aberta ainda.</div>';
   const at = document.getElementById("atual"), a = est.atual;
   const ESTADO_TXT = { pendente: "pendente", em_andamento: "em andamento", aguardando_rafael: "esperando você", bloqueada: "bloqueada", desatualizada: "revisar", concluida: "concluída", aprovada: "aprovada" };
   const mat = a && a.material_falta ? (a.material_falta.length ? `<br>Seu material: falta ${esc(a.material_falta.join(", ").toLowerCase())}` : "<br>Seu material: tudo recebido") : "";
   const camp = a && a.campanhas ? (a.campanhas.length ? `<br>Campanha (sua): ${esc(a.campanhas.join(", "))}` : "") : "";
   const ap = a && a.aprendizado;
+  const mt = a && a.metricas;
+  const met = mt ? `<br>Métricas diárias: última sincronização ${esc((mt.ultima_sync || "nunca").slice(0, 16).replace("T", " "))}${mt.cobre ? ` · cobre ${esc(mt.cobre[0])} a ${esc(mt.cobre[1])}` : ""}${mt.dias_pendentes ? ` · <span class="bloq">${mt.dias_pendentes} dia(s) pendente(s)</span>` : " · em dia"}${mt.falha ? `<br><span class="bloq">Última tentativa falhou: ${esc(mt.falha.slice(0, 90))}</span>` : ""}` : "";
   const apr = ap ? `<br>Aprendizado: ${ap.registros} registro(s)${ap.erros_abertos ? ` · <span class="bloq">${ap.erros_abertos} erro(s) aberto(s): ${esc(ap.erros.join("; "))}</span>` : " · nenhum erro aberto"}${ap.ultimo ? `<br><span style="color:var(--mut)">Último: ${esc(ap.ultimo)}</span>` : ""}` : "";
-  at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}${mat}${camp}${apr}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
+  at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}${mat}${camp}${apr}${met}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
     : '<div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div>';
 
   const pq = est.pesquisa, pqEl = document.getElementById("pesquisa");
@@ -363,7 +366,7 @@ async function demo() {
     evs.unshift({ t, agente, tipo, msg, para, oferta: "atlas-fisio-mx" });
     ag[agente] = { estado: { inicio: "trabalhando", fim: "livre", parada: "esperando" }[tipo] || ag[agente].estado, oferta: "atlas-fisio-mx", msg };
     const vals = Object.values(ag);
-    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", total: 16, feitas: Math.min(16, Math.floor(i / 1.2)) }], atual: { id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", agente: agente, estado: "em_andamento", atualizada: t, campanhas: [], material_falta: i < 15 ? ["Capa", "Páginas de amostra reais", "Produto final (arquivo ou link)"] : ["Produto final (arquivo ou link)"], aprendizado: { registros: 4, erros_abertos: i > 10 ? 1 : 0, erros: ["A-0004 botão do Premium abria o checkout do Básico (aberto)"], ultimo: "A-0004 erro: botão do Premium abria o checkout do Básico" } },
+    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", total: 16, feitas: Math.min(16, Math.floor(i / 1.2)) }], atual: { id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", agente: agente, estado: "em_andamento", atualizada: t, campanhas: [], material_falta: i < 15 ? ["Capa", "Páginas de amostra reais", "Produto final (arquivo ou link)"] : ["Produto final (arquivo ou link)"], aprendizado: { registros: 4, erros_abertos: i > 10 ? 1 : 0, erros: ["A-0004 botão do Premium abria o checkout do Básico (aberto)"], ultimo: "A-0004 erro: botão do Premium abria o checkout do Básico" }, metricas: { ultima_sync: "2026-12-03T07:10:00", cobre: ["2026-11-03", "2026-12-02"], dias_pendentes: 0, reconsultar: 7, falha: null } },
       ativos: vals.filter(v => v.estado === "trabalhando").length, esperando: vals.filter(v => v.estado === "esperando").length });
     await new Promise(r => setTimeout(r, 2600));
   }

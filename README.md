@@ -125,7 +125,7 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | `/minerar <nicho>` = `/minerador-de-oferta` | Só mineração (mesma implementação), top 5 e parada pra escolher |
 | `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o PDF, usa essa capa e essas três páginas", "me mostra tudo que preciso pra subir na Meta" |
 | `/gps-da-oferta` | GPS do público (dores contadas, one belief), na agência ou solto |
-| `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID") |
+| `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID"). Também as métricas diárias: "os 4 melhores criativos por CPA", "esse criativo sempre foi caro? dia a dia", "por que abandonamos esse anúncio?", "os dados estão em dia?" |
 | `/aprendizado <frase ou pergunta>` | Histórico de aprendizado da oferta (X1, TSL e VSL): "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "em que minuto a VSL mostra o produto e quantos chegaram lá?", "já tivemos esse erro?", "o que vale fazer agora?" |
 | `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
 | `/escritorio` | Abre o escritório 3D |
@@ -184,7 +184,7 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 
 <tr><th colspan="3">📣 Lançamento e tráfego</th></tr>
 <tr><td><b>revisor</b></td><td>Coerência, humanização, links, pixel, uso honesto do seu material, entrega verificada e política da Meta</td><td><code>12-revisao/</code></td></tr>
-<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona, player e checkout e diz o que manter, pausar, retestar ou escalar. Dono do histórico de aprendizado de cada oferta: mudanças, erros, leituras e decisões</td><td><code>11-campanha/</code> · <code>13-resultados/</code> · <code>14-aprendizado/</code></td></tr>
+<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona, player e checkout e diz o que manter, pausar, retestar ou escalar. Dono do histórico de aprendizado de cada oferta (mudanças, erros, leituras e decisões) e das métricas diárias por anúncio e por peça</td><td><code>11-campanha/</code> · <code>13-resultados/</code> · <code>14-aprendizado/</code></td></tr>
 
 <tr><th colspan="3">📚 Pesquisa de mercado (roda sozinho)</th></tr>
 <tr><td><b>pesquisador-de-mercado</b></td><td>Estuda quem faz bom trabalho em marketing digital e em vídeo editado com código e IA. Quatro rotinas agendadas no Claude Desktop: acervo da VTurb em lotes, novidades das fontes a cada 6 h, edição de vídeo terça e sexta, descoberta de players novos e grandes toda segunda. Guarda tudo com link e minuto e te avisa do que vale testar</td><td><code>conhecimento/</code></td></tr>
@@ -215,6 +215,39 @@ Método completo: `referencias/aprendizado.md`. Pra ver funcionando, há duas of
 python ferramentas/aprendizado.py historico <oferta> --desde-rodada
 ```
 Os outros comandos estão na skill `/aprendizado`.
+
+## 📈 Métricas diárias por anúncio e por peça
+
+A agência guarda **um registro por dia, anúncio e fonte** com contagens e valores: gasto, impressões, cliques no link, vídeo, conversas, páginas, checkouts, compras e receita. Junto vai o contexto:
+- conta, campanha, conjunto, anúncio, criativo e peça;
+- oferta, mercado, moeda e fuso;
+- destino e versão do flow, da TSL, da VSL ou do checkout no ar naquele dia.
+
+Importar de novo não duplica. Compra atrasada, OXXO confirmado e reembolso entram como **revisão** com o antes e o depois, e a versão antiga fica guardada. Assim dá pra responder:
+- "qual é o resultado hoje?";
+- "o que sabíamos quando decidimos parar esse criativo?".
+
+**Os números reais não ficam aqui.** Ficam no repositório **privado** `RafaelMarutaka/agencia-de-ofertas-dados`, clonado ao lado deste. Aqui ficam só a implementação, os modelos e os exemplos fictícios de `exemplos/metricas/`.
+
+| Você quer | Comando (`python ferramentas/metricas.py ...`) |
+|---|---|
+| Começar a acompanhar a campanha que você criou | `acompanhar <oferta> --conta act_... --campanha <ID> --mercado --moeda --fuso --canal --destino --objetivo --cpa-alvo` |
+| Atualizar (todo dia; reconsulta os dias que ainda mudam) | `sincronizar` e depois `python ferramentas/dados.py salvar` |
+| Ver se está em dia | `status` (também no índice da oferta e no escritório: 📈 em dia, 📉 dias pendentes) |
+| Em qual conta rodou / melhores criativos | `contas --oferta X`, `ranking --oferta X [--por peca] [--criterio cpa] [--conta --pais --canal]` |
+| Comparar, gancho, dia a dia, história do anúncio | `comparar <ids>`, `gancho --oferta X`, `diario <anúncio>`, `historia <anúncio>` |
+| X1 com conversa barata e pouca compra / onde o Direct perde | `x1-conversas --oferta X`, `funil --oferta X` |
+| O mesmo vídeo em outras ofertas / por que paramos | `reuso <peça ou anúncio>`, `abandono <anúncio>` |
+
+Os rankings sempre dizem o critério, o período, o gasto e o volume. Um primeiro lugar com uma compra ganha o aviso "pouca evidência". Anúncio com gasto e zero compra aparece com o gasto e o CPA "sem valor". Método e fórmulas: [`referencias/metricas.md`](referencias/metricas.md).
+
+Pra ver funcionando com dados fictícios:
+```bash
+python exemplos/metricas/montar_demo.py /tmp/dados-demo
+```
+```bash
+python ferramentas/metricas.py --dados /tmp/dados-demo ranking --oferta guia
+```
 
 ## 📚 Pesquisa de mercado
 
@@ -271,9 +304,12 @@ agencia-de-ofertas/
 │                               /oferta, /gps-da-oferta, /trafego, /aprendizado, /pesquisa, /escritorio + skills de copy e criativos
 ├── ferramentas/              ← oferta.py (estado, versões, material, vínculo da campanha, exportar), montagem.py (pacote da Meta),
 │                               config.py, gps_contagem.py (dores e objeções), trafego.py (leitura por unidade de entrada),
-│                               aprendizado.py (histórico de mudanças, erros e decisões), pesquisa.py (base de conhecimento e rotinas)
+│                               aprendizado.py (histórico de mudanças, erros e decisões), pesquisa.py (base de conhecimento e rotinas),
+│                               metricas.py (métricas diárias por anúncio e peça), dados.py (repositório privado dos dados reais)
+├── exemplos/metricas/        ← exportações fictícias (Meta API e CSV, Leona, checkout, player) e montar_demo.py
 ├── config/                   ← privado.exemplo.json (modelo da configuração da conta)
 ├── privado/                  ← config.json, legado e exportações da sua conta (fora do git)
+│   (../agencia-de-ofertas-dados ← repositório PRIVADO ao lado deste: métricas reais e cópia das ofertas reais)
 ├── conhecimento/             ← o que a pesquisa aprendeu: marketing/, edicao-de-video/, provas/, propostas/, fontes, VTurb, rotinas, PAINEL.md
 ├── referencias/              ← arquiteto de modelagem, método, modelos de página, Leona, economia de IA
 ├── escritorio/               ← escritório 3D, abrir.py, servidor e registro de eventos

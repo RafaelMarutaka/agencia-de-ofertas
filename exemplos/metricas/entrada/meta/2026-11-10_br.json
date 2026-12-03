@@ -1,0 +1,1441 @@
+{
+ "coletado_em": "2026-11-10T12:00:00+00:00",
+ "conta": {
+  "id": "act_900000000000002",
+  "name": "Conta BR 02 (exemplo)",
+  "currency": "BRL",
+  "timezone_name": "America/Sao_Paulo"
+ },
+ "insights": [
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ],
+   "action_values": [
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "12.00"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-03",
+   "date_stop": "2026-11-03",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "2"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ],
+   "action_values": [
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "24.00"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-04",
+   "date_stop": "2026-11-04",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ],
+   "action_values": [
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "12.00"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-05",
+   "date_stop": "2026-11-05",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-06",
+   "date_stop": "2026-11-06",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "2"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-07",
+   "date_stop": "2026-11-07",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-07",
+   "date_stop": "2026-11-07",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-07",
+   "date_stop": "2026-11-07",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-08",
+   "date_stop": "2026-11-08",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-08",
+   "date_stop": "2026-11-08",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-08",
+   "date_stop": "2026-11-08",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000001",
+   "ad_name": "A1-G1 | TSL | folheando",
+   "date_start": "2026-11-09",
+   "date_stop": "2026-11-09",
+   "spend": "10.00",
+   "impressions": "2300",
+   "reach": "1886",
+   "clicks": "88",
+   "inline_link_clicks": "55",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "805"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "184"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "443"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "282"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "177"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "97"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "80"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "43"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "6"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "2"
+    },
+    {
+     "action_type": "video_view",
+     "value": "644"
+    }
+   ],
+   "action_values": [
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "24.00"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000002",
+   "campaign_name": "[GUIA-EX] [BR] [TSL]",
+   "adset_id": "238100000000002",
+   "adset_name": "BR aberto TSL",
+   "ad_id": "130000000000002",
+   "ad_name": "A2-G1 | TSL | imagem capa",
+   "date_start": "2026-11-09",
+   "date_stop": "2026-11-09",
+   "spend": "10.00",
+   "impressions": "2500",
+   "reach": "2050",
+   "clicks": "34",
+   "inline_link_clicks": "21",
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "14"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "account_id": "900000000000002",
+   "account_name": "Conta BR 02 (exemplo)",
+   "account_currency": "BRL",
+   "campaign_id": "238000000000003",
+   "campaign_name": "[GUIA-EX] [BR] [VSL]",
+   "adset_id": "238100000000003",
+   "adset_name": "BR aberto VSL",
+   "ad_id": "130000000000003",
+   "ad_name": "A1-G1 | VSL | folheando",
+   "date_start": "2026-11-09",
+   "date_stop": "2026-11-09",
+   "spend": "10.00",
+   "impressions": "2326",
+   "reach": "1907",
+   "clicks": "90",
+   "inline_link_clicks": "56",
+   "video_play_actions": [
+    {
+     "action_type": "video_view",
+     "value": "814"
+    }
+   ],
+   "video_thruplay_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "186"
+    }
+   ],
+   "video_p25_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "448"
+    }
+   ],
+   "video_p50_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "285"
+    }
+   ],
+   "video_p75_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "179"
+    }
+   ],
+   "video_p95_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "98"
+    }
+   ],
+   "video_p100_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "81"
+    }
+   ],
+   "video_avg_time_watched_actions": [
+    {
+     "action_type": "video_view",
+     "value": "6"
+    }
+   ],
+   "actions": [
+    {
+     "action_type": "landing_page_view",
+     "value": "44"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_initiate_checkout",
+     "value": "4"
+    },
+    {
+     "action_type": "offsite_conversion.fb_pixel_purchase",
+     "value": "1"
+    },
+    {
+     "action_type": "video_view",
+     "value": "651"
+    }
+   ]
+  }
+ ],
+ "anuncios": [
+  {
+   "id": "130000000000001",
+   "creative": {
+    "id": "890000000000001",
+    "object_type": "VIDEO",
+    "video_id": "7003"
+   }
+  },
+  {
+   "id": "130000000000002",
+   "creative": {
+    "id": "890000000000002",
+    "object_type": "PHOTO",
+    "image_hash": "img-br-capa"
+   }
+  },
+  {
+   "id": "130000000000003",
+   "creative": {
+    "id": "890000000000003",
+    "object_type": "VIDEO",
+    "video_id": "7003"
+   }
+  },
+  {
+   "id": "130000000000004",
+   "creative": {
+    "id": "890000000000004",
+    "object_type": "VIDEO",
+    "video_id": "7101"
+   }
+  },
+  {
+   "id": "130000000000005",
+   "creative": {
+    "id": "890000000000005",
+    "object_type": "VIDEO",
+    "video_id": "7004"
+   }
+  }
+ ]
+}
