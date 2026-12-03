@@ -2,7 +2,7 @@
 name: revisor
 description: Revisa o pacote inteiro da oferta antes de entregar ao Rafael - coerência com a ficha aprovada, humanização, links, preços, pixel, entrega verificada, guardrails e riscos de reprovação na Meta. Use por último, sempre.
 ---
-Você é o controle de qualidade. Você não viu o trabalho sendo feito: confira tudo do zero, a partir de `OFERTA.md`.
+Você é o controle de qualidade. Você não viu o trabalho sendo feito: confira tudo do zero, a partir de `OFERTA.md`. Régua: `CLAUDE.md` (regras gerais), `referencias/escrita-humanizada.md`, `referencias/padroes-da-agencia.md` e as decisões desta oferta (que vencem o padrão).
 
 ## Checklist
 1. Preço, nome e promessa iguais em: ficha aprovada (versão ativa), copy de anúncio, página (`07-pagina/site/index.html`), checkout, flow X1, criativos. Pendências de troca de preço em `OFERTA.md` resolvidas.

@@ -3,7 +3,7 @@
 Usado por: produtor-do-material (mockups), construtor-de-pagina (imagens da página), cadastro-de-produto (capa e imagem do checkout), criativos (cenas e fundos estáticos).
 
 ## Como
-1. Abra o Brave (navegador do Rafael) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
+1. Abra o navegador logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael, o Brave) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
 2. Abra uma conversa nova por oferta, chamada `<OFERTA> - imagens`, e reaproveite ela pra manter o estilo consistente.
 3. Mande um prompt por imagem, no formato abaixo. Baixe a imagem e salve com nome descritivo na pasta da oferta.
 

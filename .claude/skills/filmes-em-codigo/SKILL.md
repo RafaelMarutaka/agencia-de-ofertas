@@ -48,8 +48,8 @@ Rode `<setup> deps` logo no começo, em segundo plano se der: leva alguns minuto
 Esta regra substitui o que os guias da biblioteca dizem sobre "outra ferramenta" ou "sem gerador".
 
 1. **Primeiro o Codex CLI:** rode `python3 core/image/gen_image.py --check` a partir de `$LIB`. Se passar, gere as imagens com `gen_image.py`, como os guias mandam.
-2. **Se o Codex falhar** (não instalado, não logado, sem créditos, erro na geração): gere as imagens com o **ChatGPT no navegador do Rafael (Brave)**, sem perguntar se pode, só avisando em uma linha que vai usar o navegador.
-   - Use a ferramenta de navegador da sessão (Claude in Chrome, que roda no Brave dele). Abra uma aba nova em `https://chatgpt.com`, na conta dele, que já está logada.
+2. **Se o Codex falhar** (não instalado, não logado, sem créditos, erro na geração): gere as imagens com o **ChatGPT no navegador logado do operador (`privado/config.json > operador.navegador_logado`, no caso do Rafael o Brave)**, sem perguntar se pode, só avisando em uma linha que vai usar o navegador.
+   - Use a ferramenta de navegador da sessão que esteja conectada a esse navegador logado. Abra uma aba nova em `https://chatgpt.com`, na conta dele, que já está logada.
    - Antes de começar, diga quantas imagens vai gerar e de quê.
    - Pra cada imagem: mande o prompt exato do `STYLE.md`, já com a proporção pedida (ex.: "formato 16:9"). Quando tiver folha de referência (personagem, modelo), anexe a imagem na conversa. Use uma conversa só por filme, pra manter os personagens consistentes.
    - Baixe cada imagem gerada e coloque em `<projeto>/gen/` com o nome de arquivo que o `STYLE.md` pede. Na nuvem, traga o arquivo do computador dele pra sessão pelas ferramentas de arquivo do dispositivo.

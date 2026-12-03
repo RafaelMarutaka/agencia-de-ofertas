@@ -23,7 +23,7 @@ Valem pra narração, Texto principal, Título, Descrição e copy geral, em qua
 4. As regras 1 a 3 só caem se o operador pedir explicitamente, naquele pedido, pra incluir preço, formato ou um bônus específico.
 5. **Pesquisa de público antes de toda rodada** de copy nova (seção 4).
 6. **Duração padrão da falada: 45s.** Mínimo de 30s nesta versão (agressividade precisa de tempo pra montar a cena). Opções: 30, 45, 60, 75, 90, 120 ou outro número inteiro ≥ 30.
-7. **Humanizar:** aplicar o roteiro anti-cara-de-IA do Rafael (escrita humanizada) quando estiver disponível na memória.
+7. **Humanizar:** aplicar o roteiro anti-cara-de-IA `referencias/escrita-humanizada.md` do repositório (a agressividade BLACK fica no ataque e na tensão, não em vocabulário de IA nem em travessão).
 
 ---
 

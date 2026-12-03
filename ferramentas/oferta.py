@@ -24,6 +24,11 @@ Tudo roda na raiz do repositório. Exemplos:
   python ferramentas/oferta.py lista
   python ferramentas/oferta.py migrar ofertas/<pasta-antiga> # cria oferta.json pra oferta no formato antigo
   python ferramentas/oferta.py indice                         # regera OFERTA.md de todas e o _indice.json
+  python ferramentas/oferta.py decisao atlas-fisio-mx --tema cta --valor "Quero minhas fichas" --motivo "pedido do Rafael"
+  python ferramentas/oferta.py decisoes atlas-fisio-mx        # decisões que valem só nesta oferta
+  python ferramentas/oferta.py flows                          # todos os flows da Leona registrados nas ofertas
+  python ferramentas/oferta.py exportar atlas-fisio-mx        # zip da pasta inteira (histórico e versões) pra levar a outra conta
+  python ferramentas/oferta.py importar privado/exportacoes/atlas-fisio-mx-2026-12-03.zip
 """
 import argparse
 import json
@@ -31,6 +36,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -206,6 +212,12 @@ def escrever_indice_oferta(o):
         if m else "ainda não escolhida"))
     linhas.append("")
 
+    dec = [x for x in o.get("decisoes_oferta", []) if not x.get("substituida")]
+    linhas += ["## Decisões desta oferta (valem só aqui; não viram padrão)", ""]
+    linhas += [f"- **{x['tema']}**: {x['valor']}" + (f" · motivo: {x['motivo']}" if x.get("motivo") else "") + f" ({x['quando'][:10]})"
+               for x in dec] or ["- nenhuma (vale o padrão de referencias/padroes-da-agencia.md e a ficha)"]
+    linhas.append("")
+
     linhas += ["## Partes", "", "| Parte | Situação | Versão ativa | Aprovada | Arquivos | Dono | Obs. |", "|---|---|---|---|---|---|---|"]
     for nome in ORDEM:
         info = o["partes"][nome]
@@ -354,6 +366,12 @@ def encontrar(termo):
     # pastas no formato antigo ainda sem oferta.json
     antigas = [p.name for p in pasta_ofertas().iterdir() if p.is_dir() and not p.name.startswith("_")
                and not (p / "oferta.json").exists() and any(w in sem_acento(p.name) for w in palavras or [t])]
+    legado = RAIZ / "privado" / "legado" / "ofertas-antigas.md"
+    if legado.exists():
+        for bloco in legado.read_text(encoding="utf-8").split("\n## ")[1:]:
+            titulo = bloco.splitlines()[0]
+            if any(w in sem_acento(bloco) for w in palavras or [t]):
+                antigas.append(f"legado: {titulo} (privado/legado/ofertas-antigas.md)")
     return [x[2] for x in achados], antigas
 
 
@@ -363,7 +381,10 @@ def cmd_encontrar(a):
         r = resumo_para_indice(o)
         print(f"{o['id']}\t{o.get('nome', '')}\tfase: {r['fase']} ({ROTULO.get(r['estado'], r['estado'])})\tatualizada {o.get('atualizada', '')[:10]}")
     for n in antigas:
-        print(f"{n}\t(formato antigo: rode 'migrar ofertas/{n}')")
+        if n.startswith("legado: "):
+            print(f"{n}\t(oferta de antes do repositório: crie com 'nova' e use o legado como referência da oferta)")
+        else:
+            print(f"{n}\t(formato antigo: rode 'migrar ofertas/{n}')")
     if not achados and not antigas:
         print("nada encontrado")
         sys.exit(1)
@@ -683,6 +704,76 @@ def cmd_migrar(a):
     print(f"{oid} migrada. Arquivos antigos continuam nos mesmos caminhos.")
 
 
+def cmd_decisao(a):
+    o = carregar(a.id)
+    lista = o.setdefault("decisoes_oferta", [])
+    tema = a.tema.strip().lower()
+    for x in lista:
+        if x["tema"] == tema and not x.get("substituida"):
+            x["substituida"] = agora()
+    lista.append({"tema": tema, "valor": a.valor, "motivo": a.motivo or "", "quando": agora()})
+    salvar(o, f"decisão da oferta: {tema} = {a.valor}")
+    print(f"{o['id']}: {tema} = {a.valor} (só nesta oferta)")
+
+
+def cmd_decisoes(a):
+    o = carregar(a.id)
+    ativas = [x for x in o.get("decisoes_oferta", []) if not x.get("substituida")]
+    for x in ativas:
+        print(f"{x['tema']}\t{x['valor']}\t{x.get('motivo', '')}\t{x['quando'][:10]}")
+    if not ativas:
+        print("nenhuma decisão específica: vale o padrão da agência e a ficha")
+
+
+def cmd_flows(a):
+    achou = False
+    for o in todas():
+        for r in o.get("recursos", []):
+            if r.get("tipo") == "flow":
+                achou = True
+                doc = pasta(o["id"]) / "09-x1" / "flow.md"
+                print(f"{r.get('id')}\t{r.get('nome', '')}\toferta {o['id']}\t{doc.relative_to(RAIZ) if doc.exists() else 'sem 09-x1/flow.md'}")
+    legado = RAIZ / "privado" / "legado" / "flows-leona.md"
+    if legado.exists():
+        print(f"(flows de antes do repositório: {legado.relative_to(RAIZ)})")
+    if not achou and not legado.exists():
+        print("nenhum flow registrado")
+
+
+def cmd_exportar(a):
+    o = carregar(a.id)
+    destino_dir = RAIZ / "privado" / "exportacoes"
+    destino_dir.mkdir(parents=True, exist_ok=True)
+    arq = Path(a.saida) if a.saida else destino_dir / f"{o['id']}-{agora()[:10]}.zip"
+    base = pasta(o["id"])
+    with zipfile.ZipFile(arq, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(base.rglob("*")):
+            if f.is_file() and "prints" not in f.parts:
+                z.write(f, Path(o["id"]) / f.relative_to(base))
+    print(arq)
+
+
+def cmd_importar(a):
+    arq = Path(a.zip)
+    with zipfile.ZipFile(arq) as z:
+        nomes = z.namelist()
+        raiz_zip = {n.split("/")[0] for n in nomes}
+        if len(raiz_zip) != 1:
+            raise SystemExit("zip inválido: esperava uma pasta de oferta só")
+        oid = raiz_zip.pop()
+        if f"{oid}/oferta.json" not in nomes:
+            raise SystemExit("zip sem oferta.json")
+        if pasta(oid).exists() and not a.substituir:
+            raise SystemExit(f"ofertas/{oid} já existe. Use --substituir pra trocar pela versão do zip.")
+        for n in nomes:
+            if n.startswith("/") or ".." in Path(n).parts:
+                raise SystemExit(f"caminho inseguro no zip: {n}")
+        z.extractall(pasta_ofertas())
+    o = carregar(oid)
+    salvar(o, f"oferta importada de {arq.name}")
+    print(f"{oid} importada. Continue com: python ferramentas/oferta.py estado {oid}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -731,6 +822,12 @@ def main(argv=None):
     s = sp.add_parser("lista"); s.set_defaults(f=cmd_lista)
     s = sp.add_parser("indice"); s.set_defaults(f=cmd_indice)
     s = sp.add_parser("migrar"); s.add_argument("pasta"); s.set_defaults(f=cmd_migrar)
+    s = sp.add_parser("decisao"); s.add_argument("id"); s.add_argument("--tema", required=True); s.add_argument("--valor", required=True)
+    s.add_argument("--motivo"); s.set_defaults(f=cmd_decisao)
+    s = sp.add_parser("decisoes"); s.add_argument("id"); s.set_defaults(f=cmd_decisoes)
+    s = sp.add_parser("flows"); s.set_defaults(f=cmd_flows)
+    s = sp.add_parser("exportar"); s.add_argument("id"); s.add_argument("--saida"); s.set_defaults(f=cmd_exportar)
+    s = sp.add_parser("importar"); s.add_argument("zip"); s.add_argument("--substituir", action="store_true"); s.set_defaults(f=cmd_importar)
 
     a = ap.parse_args(argv)
     a.f(a)

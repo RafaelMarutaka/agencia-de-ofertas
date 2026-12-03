@@ -39,7 +39,7 @@ Vale só quando a skill é chamada sem nenhum texto junto. Qualquer texto junto,
 2. Nunca falar o preço do produto no anúncio (nem comparação que entregue o valor). O anúncio vende o clique: dizer que **assistir à apresentação é gratuito** pode. Preço só no bloco de oferta da VSL. Valor de referência da apresentação ("poderia custar R$47") só se o operador confirmar que é real.
 3. No anúncio, só o produto principal; nada de bônus, order bump ou upsell. Na VSL, bônus e garantia reais entram no bloco de oferta.
 4. Pesquisa de público real antes de toda rodada de copy nova (inclusive "faz mais 3"; na repetição, buscar dores e ângulos novos). Nunca fingir pesquisa; sem acesso, avisar numa linha e seguir com o material do operador.
-5. Humanizar todo texto (seção 12). Se o roteiro "escrita-humanizada" do Rafael estiver na memória, ele manda.
+5. Humanizar todo texto (seção 12). No repositório da agência, `referencias/escrita-humanizada.md` manda sobre a seção 12.
 6. Destino padrão do anúncio: página da VSL, botão "Saiba mais". Destino X1/WhatsApp: CTA do botão real ("Enviar mensagem"), sem prometer vídeo que não existe.
 
 **Produção:** criativos só 1080x1920 (9:16), legenda sempre (o hook precisa funcionar no mudo), sem música de fundo (efeito sonoro pontual pode), sem barra de progresso (criativo e VSL). Demonstração gravada de verdade. Se o operador for produzir o vídeo pela `gerador-de-criativos-bia-feldman` ou pela `gerador-de-criativos-black-bia-feldman`, a produção segue aquela skill; aqui sai copy + direção.

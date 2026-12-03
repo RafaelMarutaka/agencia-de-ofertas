@@ -313,7 +313,7 @@ Igual à Bia, com um ajuste de tom:
 ## 5.1 Imagens do ChatGPT (sempre)
 
 No modo montar do zero e no criativo de IA, todo criativo leva imagens geradas no ChatGPT pra ajudar na criação. Na base isso é opcional; aqui o Rafael pediu que sempre entre.
-- Prompt, os dois caminhos (Codex CLI logado no ChatGPT dele ou ChatGPT no Brave) e conferência: siga a seção "Imagens complementares" da base.
+- Prompt, os dois caminhos (Codex CLI logado no ChatGPT dele ou ChatGPT no navegador logado) e conferência: siga a seção "Imagens complementares" da base.
 - Gere pelo menos a cena do hábito em flagrante e a cena do futuro de cada criativo, a cena de abertura da ficha quando nenhum clipe entrega aquela ação, e o que mais o roteiro pedir. Faça tudo numa leva só, pra todos os criativos.
 - No criativo de IA, gere também a imagem de referência do personagem (seção 10).
 - Na LATAM, gente, casa e objetos com cara do país escolhido.
@@ -410,15 +410,15 @@ Mostre copy, ficha e roteiro de cenas juntos, na mesma aprovação dos roteiros,
 - total sem refaz, total com folga de refaz (~1,5x) e quanto isso come do saldo ou do plano dele, se der pra ver;
 - onde dá pra economizar (reaproveitar cena, trocar precisão por fundo), se der.
 
-**4A. Gerar no Google Flow, no Brave dele.**
-- Leia a skill `chrome-browser` antes do primeiro passo, use o Brave e abra uma aba nova em labs.google/fx/tools/flow (se o endereço tiver mudado, ache o oficial do Google Labs).
+**4A. Gerar no Google Flow, no navegador logado dele.**
+- Leia a skill do navegador que estiver conectado antes do primeiro passo, use o navegador logado do operador (`privado/config.json > operador.navegador_logado`, no caso do Rafael o Brave) e abra uma aba nova em labs.google/fx/tools/flow (se o endereço tiver mudado, ache o oficial do Google Labs).
 - Se pedir login, pare e peça pra ele entrar. Não digite senha. Sem crédito ou sem acesso: avise e pergunte se segue com as imagens do ChatGPT animadas na edição.
 - Gere cena por cena e escolha a melhor variação. Defeito (mão, rosto mudando, personagem trocado, objeto derretendo, texto inventado) = gera de novo. Duas tentativas ruins: simplifique o prompt e tente mais uma. Se ainda falhar, troque a cena por imagem do ChatGPT e avise.
 - Baixe os clipes escolhidos na maior qualidade que o Flow oferecer, sem criar link público. Eles caem em Downloads: liste a pasta, pegue os mais novos pelo horário e faça o stage pro workspace.
 - Não mexa em configuração nem plano da conta dele.
 
-**4B. Gerar no Higgsfield, no Brave dele, gastando o mínimo de crédito.**
-- Leia a skill `chrome-browser` antes do primeiro passo, use o Brave e abra uma aba nova em higgsfield.ai. Se pedir login, pare e peça pra ele entrar. Não digite senha, não mude plano, não compre crédito nem pacote e não ligue recarga automática.
+**4B. Gerar no Higgsfield, no navegador logado dele, gastando o mínimo de crédito.**
+- Leia a skill do navegador que estiver conectado antes do primeiro passo, use o navegador logado do operador (`privado/config.json > operador.navegador_logado`, no caso do Rafael o Brave) e abra uma aba nova em higgsfield.ai. Se pedir login, pare e peça pra ele entrar. Não digite senha, não mude plano, não compre crédito nem pacote e não ligue recarga automática.
 - **Áudio nunca sai do Higgsfield.** Voz e narração sempre no ElevenLabs, como a base manda. Gere os clipes sem som (desligue o áudio nativo quando o modelo tiver essa opção, porque com som custa mais).
 - **Modelo pela marcação da cena:**
   - **Fundo** → o modelo mais barato que entregue a cena sem defeito. Padrão: Kling 3.0, 720p, 5s, sem som. Não suba pra 1080p: com legenda por cima não faz diferença e custa mais.

@@ -118,12 +118,12 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 1. Mapear o briefing (`references/mapa-briefing.md`).
 2. Decidir cores, estilo, seções e ordem (acima). Diga ao Rafael em 1 linha o que escolheu e por quê.
 3. Escrever o JSON. Copy pela `references/copy.md` + escrita humanizada (no repositório da agência,
-   `referencias/escrita-humanizada.md`; fora dele, a memória `/topics/escrita-humanizada.md`, se existir). Moldes: `exemplos/atlas-costura.json`
+   `referencias/escrita-humanizada.md`; fora dele, o resumo no fim de `references/copy.md`). Moldes: `exemplos/atlas-costura.json`
    (atelie, claro, método antes das prévias) e `exemplos/guia-mig-mag.json` (oficina, escuro).
 4. **Imagens no ChatGPT do Rafael** (`references/imagens-chatgpt.md`): mockup do produto,
    4 a 6 páginas internas e as capas dos bônus. Mostre a estimativa (quantas imagens, conta no
-   limite do plano dele, ~1 min cada) e espere o ok. Gere no ChatGPT logado do Rafael (Brave, porque
-   precisa da sessão dele; nunca o Chrome), baixe com
+   limite do plano dele, ~1 min cada) e espere o ok. Gere no ChatGPT do navegador logado do operador
+   (`privado/config.json > operador.navegador_logado`; precisa da sessão dele), baixe com
    `scripts/baixar_chatgpt.js`, traga da pasta Downloads com `device_stage_files` e ponha os
    caminhos no JSON. O build converte pro formato mais leve (WebP quase sempre) e salva em `img/`.
    Se ele preferir sem imagens, o script desenha tudo em CSS.
@@ -150,7 +150,7 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 - **"De R$" honesto:** Básico + soma dos valores dos bônus (padrão R$ 27,00 cada).
 - **Pop-up do Básico:** Completo ~R$ 10 mais barato (29,90 → 19,90; 24,90 → 17,90), com link próprio.
 - **Garantia** padrão 30 dias; troque `garantia.dias` se o checkout usar 7.
-- **Faixa do topo:** `"data_de_hoje": true` mostra a data do dia (padrão dele).
+- **Faixa do topo:** `"data_de_hoje": true` mostra a data do dia (padrão da agência).
 - Não prometer entregável fora do briefing. Nicho técnico/saúde: FAQ diz o que não substitui.
 - Imagens: caminho local (do ChatGPT) vira `img/*.webp` otimizado; URL externa passa direto.
   Sem imagem, o script desenha mockup, capas dos bônus e selo em CSS/SVG.
