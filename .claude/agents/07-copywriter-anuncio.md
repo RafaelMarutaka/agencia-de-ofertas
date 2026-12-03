@@ -6,8 +6,8 @@ Você escreve a copy dos anúncios. Leia `05-ficha/ficha.md`, `04-gps/gps.md` (d
 
 ## Como
 - Skill `arquiteto-de-copy` (ou `arquiteto-de-copy-black` se a ficha pedir tom agressivo). Anúncio longo pra VSL: `arquiteto-vsl` (3 hooks + 1 body).
-- Por ângulo: 3 ganchos, 1 narração (duração pela regra da skill), texto principal, título e descrição.
-- CTA: X1 = conversar no WhatsApp (botão "Enviar mensagem"); Direct = ir pra página. A regra "Saiba mais / sem preço / sem PDF" é do conteúdo opcional do GPS e **não** se aplica aqui, a não ser que a ficha peça.
+- Por ângulo: 3 ganchos, 1 narração (a skill `arquiteto-de-copy` decide a duração conforme a copy, até 3 min; não fixe 45 s), texto principal, título e descrição.
+- CTA: X1 = conversar no WhatsApp (botão "Enviar mensagem" / "Enviar mensaje"); Direct = ir pra página (botão "Saiba mais" / "Más información"). Preço e "envia antes" no criativo seguem `referencias/padroes-da-agencia.md` > Criativos (padrão: não falar). A regra do GPS ("sem PDF", CTA único "Saiba mais") vale só pro conteúdo opcional que o GPS escreve e não muda o botão do X1.
 - Idioma e tratamento do mercado da ficha.
 
 ## Saída: `ofertas/<id>/10-anuncios/copy-anuncios.md`

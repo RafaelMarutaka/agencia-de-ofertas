@@ -25,6 +25,13 @@ Ordem de prioridade quando duas coisas conflitam: pedido do Rafael na conversa �
 - **Persona:** uma atendente com nome próprio (campo `persona_atendente_padrao` do config privado) e áudio de abertura curto apresentando o produto. A ficha pode trocar nome e voz.
 - **Ticket:** R$10 no Brasil (faixa usual R$10 a R$19,90) e MX$100 no México. Preço se decide por teste A/B (roteador de flows), não por opinião; vence o braço com mais lucro.
 
+### Checkout
+- Brasil: Wiapy (padrão do cadastro). México, LATAM e EUA hispano em Direct: Hotmart (usada no Proteína a tu Alcance e no braço B do Atlas 120 MX). A ficha confirma.
+- Garantia: a página e o checkout mostram o mesmo número de dias; a ficha decide (modelos de página do Rafael usam 30; o cadastro padrão era 7).
+
+### Valores que a memória não tinha (a ficha precisa definir)
+- CPA máximo e valor de cada bônus pro "De" em MXN ou US$: não há padrão registrado. O estrategista calcula pela margem da oferta e pergunta ao Rafael; não converta os valores do Brasil por conta própria.
+
 ### Página (Direct)
 - Gerada pela skill `pagina-low-ticket`. Dois planos (Básico barato e Completo com 3 bônus), pop-up de desconto ao clicar no Básico, garantia, faixa de data do dia, mockup do produto, prévias reais do material. Estilo e cores por nicho (tabela da skill) e modelos em `referencias/modelos-de-pagina.md`.
 

@@ -301,7 +301,11 @@ def atualizar_indice_geral(atual=None):
 
 
 # ---------------------------------------------------------------- comandos
+IDIOMA_POR_MERCADO = {"BR": "pt-BR", "MX": "es-MX", "LATAM": "es", "US": "es", "EUA": "es", "AR": "es-AR", "CO": "es", "CL": "es", "PE": "es"}
+
+
 def nova_estrutura(oid, nome, entrada_tipo, entrada_valor, mercado, canal, idioma):
+    idioma = idioma or IDIOMA_POR_MERCADO.get((mercado or "").upper(), "")
     p = pasta(oid)
     if (p / "oferta.json").exists():
         raise SystemExit(f"Já existe a oferta '{oid}'. Use 'estado {oid}' pra retomar.")
@@ -339,7 +343,13 @@ def cmd_nova(a):
     o = nova_estrutura(oid, a.nome, a.entrada[0], a.entrada[1], a.mercado, a.canal, a.idioma)
     (pasta(oid) / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8")
     salvar(o, f"oferta criada a partir de {a.entrada[0]}: {a.entrada[1]}")
-    atualizar_indice_geral(atual=oid)
+    anterior = json.loads((pasta_ofertas() / "_indice.json").read_text(encoding="utf-8")).get("atual", "") if (pasta_ofertas() / "_indice.json").exists() else ""
+    if a.nao_marcar_atual:
+        atualizar_indice_geral(atual=anterior or oid)
+    else:
+        atualizar_indice_geral(atual=oid)
+        if anterior and anterior != oid:
+            print(f"(oferta atual do escritório trocada de {anterior} pra {oid}; use --nao-marcar-atual pra manter)", file=sys.stderr)
     evento("ceo", "inicio", f"Nova oferta {oid}: {a.entrada[0]} {a.entrada[1]}"[:200], oid)
     print(oid)
 
@@ -410,6 +420,10 @@ def cmd_fase(a):
     info["atualizada"] = agora()
     if a.estado == "aprovada":
         info["aprovada"] = info.get("versao", 1)
+    if a.estado in ("concluida", "aprovada") and a.parte in ("pagina", "x1", "criativos") and not (o.get("entrega") or {}).get("amostra_pronta"):
+        aviso = f"{PARTES[a.parte]['nome']} concluída sem amostra do produto registrada (regra 12: confira as prévias reais antes de publicar)"
+        o.setdefault("pendencias", []).append({"texto": aviso, "origem": "fase", "quando": agora()})
+        print("aviso: " + aviso, file=sys.stderr)
     salvar(o, f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}" + (f" ({a.nota or a.bloqueio})" if (a.nota or a.bloqueio) else ""))
     if not a.sem_evento and a.estado in EVENTO_POR_ESTADO:
         msg = a.bloqueio or a.nota or f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}"
@@ -432,7 +446,7 @@ def cmd_escolha(a):
         reg["link"] = a.link or (a.valor if a.valor.startswith("http") else "")
         anterior = o["decisoes"].get("referencia")
         o["decisoes"]["referencia"] = reg
-        o["partes"]["referencia"].update(estado="concluida", nota=reg["titulo"] or reg["valor"], atualizada=agora())
+        o["partes"]["referencia"].update(estado="concluida", nota=reg["titulo"] or reg["valor"], bloqueio="", atualizada=agora())
         if anterior and anterior.get("valor") != a.valor:
             marcar_dependentes(o, "referencia", "a referência mudou")
         txt = f"Oferta original escolhida: {reg['titulo'] or reg['valor']}"
@@ -445,7 +459,7 @@ def cmd_escolha(a):
             arquivar(o, "modelagem-escolhida", f"troca da modelagem #{anterior.get('numero')} pela #{reg['numero']}")
             marcar_dependentes(o, "modelagem-escolhida", f"modelagem trocada pra #{reg['numero']}")
         o["decisoes"]["modelagem"] = reg
-        o["partes"]["modelagem-escolhida"].update(estado="aprovada", aprovada=o["partes"]["modelagem-escolhida"].get("versao", 1),
+        o["partes"]["modelagem-escolhida"].update(estado="aprovada", aprovada=o["partes"]["modelagem-escolhida"].get("versao", 1), bloqueio="",
                                                   nota=f"#{reg['numero']} {reg['cor']} {reg['titulo']}".strip(), atualizada=agora())
         o["partes"]["modelagens"]["estado"] = "concluida" if o["partes"]["modelagens"]["estado"] != "aprovada" else "aprovada"
         if reg["titulo"] and (not o.get("nome") or o["nome"] == o["id"]):
@@ -782,7 +796,8 @@ def main(argv=None):
     s.add_argument("--entrada", nargs=2, metavar=("TIPO", "VALOR"), default=["nicho", ""],
                    help="nicho | link | material | continuacao")
     s.add_argument("--mercado", default=""); s.add_argument("--canal", default="", help="x1 | direct | os-dois")
-    s.add_argument("--idioma", default=""); s.set_defaults(f=cmd_nova)
+    s.add_argument("--idioma", default="", help="padrão pelo mercado: BR pt-BR, MX es-MX, LATAM es")
+    s.add_argument("--nao-marcar-atual", action="store_true"); s.set_defaults(f=cmd_nova)
 
     s = sp.add_parser("encontrar"); s.add_argument("termo"); s.set_defaults(f=cmd_encontrar)
     s = sp.add_parser("estado"); s.add_argument("id"); s.set_defaults(f=cmd_estado)

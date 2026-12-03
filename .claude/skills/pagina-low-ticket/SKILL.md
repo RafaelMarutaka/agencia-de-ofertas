@@ -22,6 +22,7 @@ Entradas (todas da pasta da oferta, nunca de memória):
 - **GPS** `04-gps/gps.md`: as dores contadas e o banco de frases alimentam a seção de dores, o "pra quem é" e o FAQ (palavras do público, sem copiar citação inteira).
 - **Páginas reais do produto** `06-produto/amostras/` (e `final/`): viram as prévias "por dentro". Imagem real primeiro; card desenhado só se não houver.
 - **Mockups e capas** `06-produto/mockups/`.
+- **Modelos de estilo e preço** que o Rafael gosta: `referencias/modelos-de-pagina.md` (escolha 1 ou 2 parecidos com o nicho; onde divergir desta skill, vale a skill).
 - **Links** de checkout de cada plano e do pop-up, e pixel: `OFERTA.md` (links `checkout-basico`, `checkout-completo`, `checkout-popup`; recurso `pixel` meta/utmify).
 
 Fluxo:
@@ -156,4 +157,7 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
   Sem imagem, o script desenha mockup, capas dos bônus e selo em CSS/SVG.
 - **Pixel da Meta:** `"rastreio": {"meta_pixel_id": "…"}` põe PageView e ViewContent na carga e InitiateCheckout
   quando a pessoa vai pro checkout (o clique no Básico só conta depois do pop-up). Utmify: `utmify_pixel_id`.
-- Mudou esta skill? Seguir a preferência de backup no Drive.
+- **Idioma:** `"idioma": "es-MX"` (ou `"es"`) troca todos os textos fixos da página (selos, garantia, pop-up, data do topo, `lang`) pra espanhol; padrão `pt-BR`. Na agência, a ponte preenche pelo idioma da oferta. Toda copy do JSON vai no idioma do mercado (`referencias/escrita-humanizada.md` > 7).
+- **Garantia:** a página e o checkout mostram o mesmo número de dias. Vale o da ficha; sem ficha, `privado/config.json > checkout.garantia_dias`; sem nada, pergunte (os modelos do Rafael usam selo de 30 dias; o cadastro padrão era 7).
+- **Valores fora do Brasil:** o "De" é a soma real (Básico + valor de cada bônus). Em MXN ou US$, o valor de cada bônus vem da ficha; não converta o R$27 por conta própria.
+- Mudou esta skill? Se `privado/config.json > google_drive.backup_skills.ativo` for true, suba o .zip da skill na pasta indicada e anote no doc "LEIA PRIMEIRO" (ids no config); senão, pule.

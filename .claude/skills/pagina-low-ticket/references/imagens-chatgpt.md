@@ -1,4 +1,6 @@
-# Imagens com o ChatGPT do Rafael
+# Imagens com o ChatGPT do Rafael (imagens DA PÁGINA)
+
+Este arquivo é a fonte pra imagens da página (mockup, prévias, capas de bônus). Mockups e imagens fora da página (checkout, X1, criativos) ficam em `referencias/imagens-chatgpt.md` do repositório.
 
 Todas as imagens da página saem do ChatGPT dele (gerador de imagem do próprio chat). Nada de
 banco de imagem, nada de IA paga por crédito sem ele pedir.

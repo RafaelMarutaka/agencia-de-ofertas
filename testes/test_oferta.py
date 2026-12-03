@@ -206,6 +206,13 @@ class TestPortabilidade(Base):
         saida = self.run_cli("flows")
         self.assertIn("999\tFUNIL A - BR\toferta a", saida)
 
+    def test_idioma_pelo_mercado_e_escolha_limpa_bloqueio(self):
+        self.run_cli("nova", "x-mx", "--mercado", "MX")
+        self.assertEqual(self.o("x-mx")["idioma"], "es-MX")
+        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_rafael", "--bloqueio", "Qual das 10?", "--sem-evento")
+        self.run_cli("escolha", "x-mx", "modelagem", "4", "--titulo", "Guia")
+        self.assertEqual(self.o("x-mx")["partes"]["modelagem-escolhida"]["bloqueio"], "")
+
     def o_em(self, raiz, oid):
         return json.loads((raiz / "ofertas" / oid / "oferta.json").read_text(encoding="utf-8"))
 

@@ -65,6 +65,11 @@ def main():
         cfg["upsell"]["link"] = links["checkout-popup"]
         mudou.append("upsell.link")
 
+    if not cfg.get("idioma"):
+        idioma = o.get("idioma") or ""
+        if idioma:
+            cfg["idioma"] = idioma
+            mudou.append("idioma")
     rast = cfg.setdefault("rastreio", {})
     for r in o.get("recursos", []):
         if r.get("tipo") == "pixel" and r.get("plataforma") == "meta" and not rast.get("meta_pixel_id"):

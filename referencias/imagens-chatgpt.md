@@ -1,5 +1,7 @@
 # Gerar imagens no ChatGPT do Rafael
 
+Escopo: mockups do produto, imagens do checkout, do X1 e de apoio aos criativos. Imagens que vão DENTRO da página de vendas (mockup do hero, prévias, capas de bônus) seguem `.claude/skills/pagina-low-ticket/references/imagens-chatgpt.md`.
+
 Usado por: produtor-do-material (mockups), construtor-de-pagina (imagens da página), cadastro-de-produto (capa e imagem do checkout), criativos (cenas e fundos estáticos).
 
 ## Como
