@@ -15,5 +15,9 @@ O entregável é produzido pelo Rafael: use o arquivo de `06-produto/final/` ou 
 - **A cada id criado**, na hora: `python ferramentas/oferta.py recurso <id> --tipo produto|checkout|order_bump|upsell --plataforma wiapy --id <id> --nome "<nome>" --link <link> --parte checkout`
 - Links de checkout de cada plano: `python ferramentas/oferta.py link <id> --nome checkout-basico --url <url>` (e `checkout-completo`, `checkout-popup`). Escreva também em `08-checkout/checkout.md`.
 
+**Versão no ar (aprendizado):** quando o checkout estiver valendo, registre cada um:
+`python ferramentas/aprendizado.py componente <id> --tipo checkout --chave <basico|completo|premium> --versao v<n> --desde <data> --elemento plataforma=wiapy|hotmart --elemento "preco=..." --elemento "bumps=..." --elemento "upsell=..."`.
+Assim a pergunta "qual checkout estava no ar quando as vendas caíram" tem resposta.
+
 Nada de reembolso, saque ou alteração de produto existente sem pedido explícito.
 Registro: `fase <id> checkout aguardando_rafael|em_andamento|concluida`.

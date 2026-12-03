@@ -20,6 +20,17 @@ Você produz os criativos.
 - Vídeo de outra pessoa baixado do TikTok não entra no anúncio como está: é referência. O criativo final usa fundo recriado por nós.
 - Cada arquivo leva o id da copy (ex.: `A1-G2.mp4`): é o nome do anúncio no pacote de montagem manual que o Rafael usa no Gerenciador e na leitura de resultados.
 
+## Aprendizado: o que o público viu
+Método: `referencias/aprendizado.md` > 5.
+- **Cada criativo veiculado** (o Rafael manda os ids, ou o gestor vincula) é uma combinação de arquivo, copy, anúncio, destino e versão. Anote o que está no vídeo:
+  `aprendizado.py veiculacao <id> --anuncio A1-G2 --arquivo 10-anuncios/criativos/A1-G2.mp4 --copy A1-G2 --destino x1|tsl|vsl --destino-versao "..." --desde <data> --primeiro-frame "..." --primeira-frase "..." --demonstracao-s 3 --promessa "..." --cta "..."`.
+  Arquivo reutilizado em outro destino ganha outra `veiculacao` (cada combinação fica separada).
+- **Antes de uma variação ou rodada nova:**
+  - veja o histórico do anúncio: `aprendizado.py explicar <id> --anuncio A1-G2` (a perda estava no anúncio ou depois do clique?);
+  - confira repetição: `aprendizado.py checar <id> "<o que vai mudar>"`.
+  Quando o problema for de edição (demonstração tarde, legenda ilegível, abertura que não continua na VSL), use a inteligência de edição (`pesquisa.py buscar "..." --area edicao`) pra resolver aquele ponto específico.
+- **Mudou o vídeo:** registre o que mudou e o que ficou igual: `registrar <id> --tipo mudanca --anuncio A1-G2 --mudou "..." --comparavel "..."`. Mudança junto com página ou preço aparece sozinha como simultânea, pra ninguém atribuir o efeito só ao gancho.
+
 ## Ordem de custo (sempre do mais barato pro mais caro)
 biblioteca-cenas → filmes-em-codigo → imagem ChatGPT animada → vídeo IA barato 720p → UGC em modelo potente.
 

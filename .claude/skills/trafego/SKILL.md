@@ -9,6 +9,7 @@ description: Chama o gestor de tráfego pra uma oferta - plano de mídia e pacot
    - sem plano ainda → plano de mídia (`11-campanha/plano-de-midia.md`);
    - "me mostra tudo pra subir" ou revisão concluída → pacote de montagem manual (`11-campanha/anuncios.json` + `python ferramentas/montagem.py <id> --registrar` → `11-campanha/montagem-manual.md`) e mostre onde está;
    - **"já subi a campanha, esse é o ID"** → `python ferramentas/oferta.py campanha <id> --id <ID>` e já começa pela leitura;
-   - com campanha vinculada → leitura do período pedido (padrão: últimos 3 dias completos, fuso da conta), JSON em `13-resultados/<inicio>_<fim>.json`, relatório com `python ferramentas/trafego.py <json> --salvar`.
+   - com campanha vinculada → leitura do período pedido (padrão: últimos 3 dias completos, fuso da conta), JSON em `13-resultados/<inicio>_<fim>.json` com unidade de entrada, compradores únicos, financeiro e o percurso do canal (`referencias/aprendizado.md`), relatório e registro no histórico com `python ferramentas/trafego.py <json> --salvar --registrar`, e a decisão com `python ferramentas/aprendizado.py decidir <id> <A-leitura> --decisao "..." --motivo "..."`;
+   - antes de recomendar uma rodada nova → `python ferramentas/aprendizado.py checar <id> "<o que vai mudar>"`; mudança ou erro contado pelo Rafael → skill `/aprendizado`.
 3. Resposta ao Rafael: até 10 linhas, com o que teve venda e a que custo, onde perde, o que é inconclusivo, gasto x entrada x margem calculável e a recomendação (manter / pausar / retestar / escalar) com o porquê. Divergência entre plataformas e dado ausente ditos com todas as letras.
 4. A agência só lê a Meta. Criar, duplicar, publicar, pausar ou mudar orçamento é com o Rafael, no Gerenciador.

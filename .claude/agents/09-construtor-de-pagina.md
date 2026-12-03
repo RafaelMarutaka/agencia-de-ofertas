@@ -17,6 +17,10 @@ Você monta a página usando a skill **`pagina-low-ticket`**: siga `.claude/skil
    Olhe os prints. Só entregue sem erro de console, sem rolagem lateral e com todos os botões apontando pro link certo.
 5. Pixel: `rastreio.meta_pixel_id` (PageView, ViewContent e InitiateCheckout no clique dos botões de checkout) e `rastreio.utmify_pixel_id`. Ids vêm da ficha / `OFERTA.md`.
 6. Publicação: Netlify (arrastar `site/`) ou artifact. Registre o link: `python ferramentas/oferta.py link <id> --nome pagina --url <url> --status ativo`.
+7. **Versão no ar (aprendizado):** a cada publicação, registre o que o público passa a receber:
+   `python ferramentas/aprendizado.py componente <id> --tipo pagina --chave <tsl-principal|vsl-pagina> --parte pagina --desde <data> --elemento "primeira_tela=..." --elemento "amostra=<seção e posição; visível no celular?>" --elemento "planos=..." --elemento "botao_<plano>=<checkout que abre de verdade no teste>"`.
+   - O `conferir.py` mostra pra onde cada botão leva. Anote o que o teste mostrou, não o que o briefing pedia.
+   - Botão que abre o plano errado é erro verificável: corrija no escopo autorizado, confira no celular e registre (`aprendizado.py registrar <id> --tipo erro ...`, depois `atualizar <id> <A-id> --correcao ... --verificacao ...`).
 
 ## Refazer só a página
 "Troca a imagem do topo", "refaz só a página": `python ferramentas/oferta.py versao <id> pagina --motivo "<pedido>"`, edite só o `briefing.json` (ou a imagem), gere e confira de novo. Não rode mineração, GPS nem criativos.

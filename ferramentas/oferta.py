@@ -31,6 +31,7 @@ Tudo roda na raiz do repositório. Exemplos:
   python ferramentas/oferta.py indice                         # regera OFERTA.md de todas e o _indice.json
   python ferramentas/oferta.py decisao atlas-fisio-mx --tema cta --valor "Quero minhas fichas" --motivo "pedido do Rafael"
   python ferramentas/oferta.py decisoes atlas-fisio-mx        # decisões que valem só nesta oferta
+  python ferramentas/oferta.py dados nacimiento-fieltro-mx --canal x1 --mercado MX   # acerta dados de oferta migrada
   python ferramentas/oferta.py flows                          # todos os flows da Leona registrados nas ofertas
   python ferramentas/oferta.py exportar atlas-fisio-mx        # zip da pasta inteira (histórico e versões) pra levar a outra conta
   python ferramentas/oferta.py importar privado/exportacoes/atlas-fisio-mx-2026-12-03.zip
@@ -47,6 +48,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "escritorio"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
     from evento import registrar as _registrar_evento  # noqa: E402
 except Exception:  # pragma: no cover
@@ -365,6 +367,12 @@ def escrever_indice_oferta(o):
     linhas += [f"- {x['texto']}" + (f" ({x['origem']})" if x.get("origem") else "") for x in pend] or ["- nenhuma"]
     linhas.append("")
 
+    try:
+        import aprendizado
+        linhas += aprendizado.secao_oferta_md(o["id"])
+    except Exception as e:  # pragma: no cover
+        linhas += ["## Aprendizado", "", f"- não consegui ler o histórico de aprendizado: {e}", ""]
+
     linhas += ["## Histórico recente (completo em `historico.md`)", ""]
     linhas += [f"- {h['quando'][:16].replace('T', ' ')} · {h['o_que']}" for h in o.get("historico", [])[-12:]] or ["- vazio"]
     (pasta(o["id"]) / "OFERTA.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
@@ -383,6 +391,14 @@ def resumo_para_indice(o):
          "total": sum(1 for k in ORDEM if k not in MANUAIS),
          "material_falta": [rot for _t, rot, _s in material_faltando(o)],
          "campanhas": [c["id"] for c in campanhas_vinculadas(o)]}
+    try:
+        import aprendizado
+        ap = aprendizado.resumo(o["id"])
+        if ap:
+            r["aprendizado"] = {"registros": ap["registros"], "erros_abertos": ap["erros_abertos"], "erros": ap["erros"][:3],
+                                "ultimo": ap["ultimos"][-1] if ap["ultimos"] else "", "no_ar": ap["no_ar"][:6]}
+    except Exception:
+        pass
     if p == "resultados" and not r["campanhas"] and info.get("estado") == "pendente":
         r.update(fase="Pacote pronto: subir a campanha", estado="aguardando_rafael", agente=RAFAEL,
                  bloqueio="criar a campanha no Gerenciador com 11-campanha/montagem-manual.md e mandar o ID")
@@ -966,6 +982,22 @@ def cmd_decisao(a):
     print(f"{o['id']}: {tema} = {a.valor} (só nesta oferta)")
 
 
+def cmd_dados(a):
+    """Acerta nome, mercado, idioma ou canal (útil em oferta migrada do formato antigo, que vem sem eles)."""
+    o = carregar(a.id)
+    mud = {k: v for k, v in (("nome", a.nome), ("mercado", a.mercado), ("idioma", a.idioma), ("canal", a.canal)) if v}
+    if not mud:
+        print(f"nome: {o.get('nome')}\tmercado: {o.get('mercado')}\tidioma: {o.get('idioma')}\tcanal: {o.get('canal')}")
+        return
+    if a.mercado and not a.idioma and not o.get("idioma"):
+        mud["idioma"] = IDIOMA_POR_MERCADO.get(a.mercado.upper(), "")
+    o.update(mud)
+    if a.canal:
+        aplicar_canal(o)
+    salvar(o, "dados da oferta: " + ", ".join(f"{k} {v}" for k, v in mud.items()))
+    print(f"{o['id']}: " + ", ".join(f"{k} = {v}" for k, v in mud.items()))
+
+
 def cmd_decisoes(a):
     o = carregar(a.id)
     ativas = [x for x in o.get("decisoes_oferta", []) if not x.get("substituida")]
@@ -1084,6 +1116,8 @@ def main(argv=None):
     s = sp.add_parser("decisao"); s.add_argument("id"); s.add_argument("--tema", required=True); s.add_argument("--valor", required=True)
     s.add_argument("--motivo"); s.set_defaults(f=cmd_decisao)
     s = sp.add_parser("decisoes"); s.add_argument("id"); s.set_defaults(f=cmd_decisoes)
+    s = sp.add_parser("dados"); s.add_argument("id"); s.add_argument("--nome"); s.add_argument("--mercado"); s.add_argument("--idioma")
+    s.add_argument("--canal", choices=["x1", "direct", "os-dois"]); s.set_defaults(f=cmd_dados)
     s = sp.add_parser("flows"); s.set_defaults(f=cmd_flows)
     s = sp.add_parser("exportar"); s.add_argument("id"); s.add_argument("--saida"); s.set_defaults(f=cmd_exportar)
     s = sp.add_parser("importar"); s.add_argument("zip"); s.add_argument("--substituir", action="store_true"); s.set_defaults(f=cmd_importar)

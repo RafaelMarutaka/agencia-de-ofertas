@@ -126,6 +126,7 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o PDF, usa essa capa e essas três páginas", "me mostra tudo que preciso pra subir na Meta" |
 | `/gps-da-oferta` | GPS do público (dores contadas, one belief), na agência ou solto |
 | `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID") |
+| `/aprendizado <frase ou pergunta>` | Histórico de aprendizado da oferta (X1, TSL e VSL): "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "em que minuto a VSL mostra o produto e quantos chegaram lá?", "já tivemos esse erro?", "o que vale fazer agora?" |
 | `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
 | `/escritorio` | Abre o escritório 3D |
 | `/pesquisa <pergunta>` | Pesquisador de mercado: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição já estudamos que serviria pra este criativo?" |
@@ -183,11 +184,37 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 
 <tr><th colspan="3">📣 Lançamento e tráfego</th></tr>
 <tr><td><b>revisor</b></td><td>Coerência, humanização, links, pixel, uso honesto do seu material, entrega verificada e política da Meta</td><td><code>12-revisao/</code></td></tr>
-<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona e checkout e diz o que manter, pausar, retestar ou escalar</td><td><code>11-campanha/</code> · <code>13-resultados/</code></td></tr>
+<tr><td><b>gestor-de-trafego</b></td><td>Plano de mídia e pacote de montagem manual antes; com o ID da campanha que você criou, lê Meta, Utmify, Leona, player e checkout e diz o que manter, pausar, retestar ou escalar. Dono do histórico de aprendizado de cada oferta: mudanças, erros, leituras e decisões</td><td><code>11-campanha/</code> · <code>13-resultados/</code> · <code>14-aprendizado/</code></td></tr>
 
 <tr><th colspan="3">📚 Pesquisa de mercado (roda sozinho)</th></tr>
 <tr><td><b>pesquisador-de-mercado</b></td><td>Estuda quem faz bom trabalho em marketing digital e em vídeo editado com código e IA. Quatro rotinas agendadas no Claude Desktop: acervo da VTurb em lotes, novidades das fontes a cada 6 h, edição de vídeo terça e sexta, descoberta de players novos e grandes toda segunda. Guarda tudo com link e minuto e te avisa do que vale testar</td><td><code>conhecimento/</code></td></tr>
 </table>
+
+## 🧠 Aprender com as nossas ofertas
+
+Cada oferta tem um **histórico só**, em `ofertas/<id>/14-aprendizado/`, pro X1 e pro Direct (TSL ou VSL). Ali fica:
+- o que fizemos e por quê;
+- que versão o público recebeu (flow, página, VSL, checkout, anúncio);
+- o que aconteceu, que decisão tomamos e o que vale reaproveitar.
+
+Funciona sem teste A/B: mudança manual sua e erro operacional entram do mesmo jeito. Nada é apagado. Correção, verificação e nova leitura entram datadas, junto com o motivo pelo qual a decisão antiga parecia razoável.
+
+| Caminho | Unidade de entrada | O que separa |
+|---|---|---|
+| X1: anúncio → conversa → etapas do flow → pagamento | conversa (Meta ou Leona, dito qual) | instrução de pagamento, material recebido e confirmação financeira; OXXO dentro da janela não é perda; valor recebido na contribuição variável |
+| TSL: anúncio → página em texto → checkout → pagamento | visita (sessão ou visitante único) | visita, seção vista, clique por botão, checkout carregado, pagamento iniciado, compra; botão que abre o plano errado é erro, não teste de copy |
+| VSL: anúncio → página com vídeo → player → checkout → pagamento | visita, e plays pro vídeo | denominador de cada leitura (÷ visitas ou ÷ plays), minuto da demonstração, compras de quem não deu play |
+
+**Como comparar:**
+- X1 contra Direct: custo por comprador e margem após mídia por comprador, com volume e cobertura de atribuição.
+- "Por 100 conversas" e "por 100 visitas" servem só pra diagnosticar cada canal.
+
+Método completo: `referencias/aprendizado.md`. Pra ver funcionando, há duas ofertas de **exemplo** com dados fictícios: `ofertas/_exemplo-x1-mx/` e `ofertas/_exemplo-direct-br/`. Elas não entram nas buscas reais.
+
+```bash
+python ferramentas/aprendizado.py historico <oferta> --desde-rodada
+```
+Os outros comandos estão na skill `/aprendizado`.
 
 ## 📚 Pesquisa de mercado
 
@@ -241,9 +268,10 @@ agencia-de-ofertas/
 ├── .claude/
 │   ├── agents/               ← os 17 agentes (CEO + 16 especialistas)
 │   └── skills/               ← /nova-oferta, /minerador-de-oferta (/minerar), /pagina-low-ticket,
-│                               /oferta, /gps-da-oferta, /trafego, /pesquisa, /escritorio + skills de copy e criativos
+│                               /oferta, /gps-da-oferta, /trafego, /aprendizado, /pesquisa, /escritorio + skills de copy e criativos
 ├── ferramentas/              ← oferta.py (estado, versões, material, vínculo da campanha, exportar), montagem.py (pacote da Meta),
-│                               config.py, gps_contagem.py, trafego.py, pesquisa.py (base de conhecimento e rotinas)
+│                               config.py, gps_contagem.py (dores e objeções), trafego.py (leitura por unidade de entrada),
+│                               aprendizado.py (histórico de mudanças, erros e decisões), pesquisa.py (base de conhecimento e rotinas)
 ├── config/                   ← privado.exemplo.json (modelo da configuração da conta)
 ├── privado/                  ← config.json, legado e exportações da sua conta (fora do git)
 ├── conhecimento/             ← o que a pesquisa aprendeu: marketing/, edicao-de-video/, provas/, propostas/, fontes, VTurb, rotinas, PAINEL.md
@@ -254,6 +282,7 @@ agencia-de-ofertas/
 └── ofertas/
     ├── _modelo/              ← modelos de ficha e do cartão da referência (público)
     ├── _mineracao/           ← resultados de mineração
+    ├── _exemplo-*/           ← ofertas de exemplo, com dados fictícios, que mostram o aprendizado funcionando
     ├── _indice.json          ← todas as ofertas e a oferta atual (o escritório lê daqui)
     └── <id>/                 ← uma oferta real (fora do git público: zip ou repositório privado)
         ├── OFERTA.md         ← abra este: escolhas, versões, material que falta, pacote, campanha vinculada, de onde continuar
@@ -263,6 +292,7 @@ agencia-de-ofertas/
         ├── 07-pagina/ 08-checkout/ 09-x1/ 10-anuncios/
         ├── 11-campanha/      ← plano-de-midia.md, anuncios.json e montagem-manual.md (o pacote pra você subir)
         ├── 12-revisao/ 13-resultados/
+        ├── 14-aprendizado/   ← histórico de testes, mudanças, erros e decisões (APRENDIZADO.md)
         ├── _versoes/         ← versões anteriores de cada parte
         └── historico.md
 ```

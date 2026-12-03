@@ -15,5 +15,20 @@ Sem depoimento inventado. Sem prova social real, a página se sustenta em demons
 **Amostra real só se veio do Rafael.** Sem as páginas dele, escreva a seção "por dentro" e a galeria com legendas e deixe as imagens vazias (o build desenha cards ilustrativos, sem fingir ser o material) e registre `oferta.py pendencia <id> "galeria da página espera as amostras do Rafael"`. Nunca invente página interna e apresente como amostra do produto.
 Registro: `fase <id> pagina em_andamento --agente copywriter-pagina --nota "briefing da página"`; ao entregar o JSON, passe pro construtor (`evento.py copywriter-pagina conversa "briefing pronto" --para construtor-de-pagina`).
 
+## Aprendizado: o que o público recebeu (TSL e VSL)
+Método: `referencias/aprendizado.md` > 4.
+- **Roteiro de VSL** (`07-pagina/vsl.md`, via `arquiteto-vsl`):
+  - marque os tempos de abertura, primeira demonstração, apresentação da oferta, preço e CTA;
+  - escreva o que aparece na primeira demonstração e a primeira frase falada;
+  - quando o vídeo for publicado, confira os tempos no arquivo.
+- **Com a TSL ou a VSL no ar** (junto com o `construtor-de-pagina`), registre a versão publicada:
+  `aprendizado.py componente <id> --tipo pagina --chave tsl-principal --parte pagina --desde <data> --elemento "primeira_tela=..." --elemento "amostra=<onde está e se aparece no celular>" --elemento "planos=..." --elemento "botao_premium=<checkout>"`
+  e `componente <id> --tipo vsl --chave vsl-principal --versao v<n> --elemento abertura=0 --elemento primeira_demonstracao=<s> --elemento oferta=<s> --elemento preco=<s> --elemento cta=<s> --elemento "o_que_aparece=..." --elemento "abertura_fala=..."`.
+- **Antes de reescrever**, olhe o histórico:
+  - `aprendizado.py vsl <id>`: em que minuto a demonstração aparece e quantos dos que deram play chegam lá;
+  - `historico <id>`: o que já foi tentado;
+  - `04-gps/objecoes.md`: dúvidas observadas, sem confundir hipótese com objeção.
+  Queda no player é um trecho a investigar: recupere o trecho, a promessa do anúncio e as edições anteriores antes de propor regravar tudo.
+
 ## Pesquisa de mercado (consulta)
 Consulte por mercado e destino (ex.: "página low ticket conversão", "VSL", "checkout"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

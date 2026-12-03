@@ -42,5 +42,25 @@ Quiz, anúncio ou VSL **do GPS**, em `04-gps/conteudo-opcional/`: linguagem real
 
 Ao terminar: `python ferramentas/oferta.py fase <id> gps concluida --nota "<n> observações, <país>, <idioma>"`.
 
+## Depois do lançamento: linguagem e objeções observadas (aprendizado)
+Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/aprendizado.md` > 4.
+- **Fontes autorizadas:**
+  - X1: conversas da Leona (só leitura);
+  - Direct: perguntas pré-venda, avaliações, suporte e feedback pós-compra que o Rafael já autorizou.
+- **Registro:** uma linha por trecho em `04-gps/objecoes.jsonl`, com:
+  - `conversa` (apelido, nunca nome ou telefone), `fonte`, `canal`, `etapa` (antes_do_pagamento, pagina, depois_da_compra), `data`;
+  - `resultado`: pagou, sem_pagamento_confirmado na janela, ou desconhecido quando não há vínculo com o pagamento;
+  - `janela_h`, `tipo` (expressa ou hipotese), `objecoes` (rótulos curtos) e `trecho` resumido.
+  Conversa bruta, comprovante e dado pessoal não entram em arquivo nenhum.
+- **Conte:** `python ferramentas/gps_contagem.py --objecoes ofertas/<id>/04-gps/objecoes.jsonl [--etapa antes_do_pagamento] > ofertas/<id>/04-gps/objecoes.md`. Cada objeção conta uma vez por conversa. Informe o tamanho de cada grupo e mantenha o desconhecido separado.
+- **Leia certo:**
+  - dúvida frequente também entre compradores pode merecer explicação mais clara, mesmo sem ser a causa da perda;
+  - grupo pequeno não sustenta diferença de poucos pontos;
+  - abandono de página, saída do player e abandono de checkout são **hipóteses** (`tipo: hipotese`), nunca objeção expressa.
+- **Encaminhe** pelo evento `conversa`:
+  - Direct, dúvida que a página ou a VSL deveriam responder (ex.: "não entenderam como recebem o material"): para o `copywriter-pagina` (TSL e roteiro de VSL, que usa o `arquiteto-vsl`);
+  - X1: para o `montador-x1`.
+  Registre no histórico: `aprendizado.py registrar <id> --tipo aprendizado|limitacao --titulo "..." --evidencia "04-gps/objecoes.md: ..."`.
+
 ## Pesquisa de mercado (consulta)
 Consulte métodos de investigação de público já estudados (ex.: "pesquisa de público", "dores em comentários"). Frase pública citada no GPS continua ligada à fonte real dela, nunca à nota. Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

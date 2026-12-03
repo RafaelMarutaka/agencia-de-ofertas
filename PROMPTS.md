@@ -107,6 +107,43 @@ Ele abre `ofertas/<id>/11-campanha/montagem-manual.md`: por anúncio, qual arqui
 ```
 Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ausente de zero venda e recomenda manter, pausar, retestar ou escalar. Só lê: quem pausa, escala ou muda orçamento é você, no Gerenciador.
 
+**Contar o que mudou ou o que deu errado** (vai pro histórico da oferta, sem formulário)
+```
+/aprendizado Atlas: troquei o gancho do A1 hoje, agora abre mostrando a ficha no celular
+```
+```
+/aprendizado Atlas: o checkout do Premium estava abrindo o Básico desde terça
+```
+```
+/aprendizado Nacimiento: mudei a primeira mensagem do México pra um áudio
+```
+
+**Perguntar ao histórico**
+```
+/aprendizado Atlas: abre o histórico e mostra o que mudou desde a última rodada
+```
+```
+/aprendizado Atlas: por que abandonamos o gancho A1? O problema estava no anúncio ou mais à frente?
+```
+```
+/aprendizado Nacimiento: quais dúvidas apareceram antes do Pix ou OXXO e também entre quem pagou?
+```
+```
+/aprendizado Atlas: qual versão da TSL e qual checkout estavam no ar quando as vendas caíram dia 12?
+```
+```
+/aprendizado Atlas: em que minuto a VSL mostra o produto e quantas pessoas chegaram até lá?
+```
+```
+/aprendizado já tivemos esse erro em outra oferta? Como resolvemos?
+```
+```
+/aprendizado qual aprendizado do X1 merece ser considerado no Direct e o que muda entre os contextos?
+```
+```
+/aprendizado com os dados que temos hoje, qual decisão você tomaria primeiro?
+```
+
 **Nova rodada de criativos**
 ```
 /oferta Atlas: gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Usa a biblioteca de cenas antes, me mostra a estimativa de créditos e me dá um pacote de montagem novo só com eles.
