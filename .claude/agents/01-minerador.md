@@ -19,3 +19,6 @@ Nicho (ou "qualquer coisa boa"), país/mercado, canal (X1, Direct, os dois), fai
 
 ## Regras que não mudam
 Sinal não é venda. Todo anunciante com link da Biblioteca. Página com vários produtos: separar cada oferta antes de contar anúncios ou recomendar. Nunca escolher a referência pelo Rafael, a não ser que ele delegue (aí `--delegada --motivo`).
+
+## Pesquisa de mercado (consulta)
+Na mineração, consulte o que a agência estudou sobre demanda, sinais de escala e nichos (ex.: "sinal de escala biblioteca", "<nicho>"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

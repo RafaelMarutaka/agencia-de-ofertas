@@ -1,0 +1,61 @@
+{
+  "atualizado": "2026-12-03T13:18:25-03:00",
+  "vturb": {
+    "episodios": 183,
+    "horas_total": 504.7,
+    "horas_analisadas": 0.0,
+    "pct": 0.0,
+    "horas_inacessiveis": 0.0,
+    "por_status": {
+      "pendente": 183
+    }
+  },
+  "fontes_total": 12,
+  "fontes_novas_semana": [
+    "HyperFrames (HeyGen)",
+    "Jonny Burger (criador do Remotion)"
+  ],
+  "notas_edicao": 2,
+  "ultimas_edicao": [
+    "Legenda palavra por palavra e texto atrás da pessoa",
+    "Mostrar uma ficha ou PDF dentro do celular, legível no feed"
+  ],
+  "notas_marketing": 0,
+  "pendencias": [
+    "Estudar o VTurb #001 (VQJ_Y8E6Hw0, Stefan Georgi, 52:25) inteiro no Claude Desktop e publicar o primeiro aprendizado com minuto",
+    "Ler os posts recentes do Franklim Gui no X pelo navegador integrado e dizer se a thread abre no contexto completo",
+    "Localizar o podcast e os canais oficiais da Cartpanda e confirmar",
+    "Confirmar os perfis oficiais da Bia Feldman e participações verificáveis",
+    "Confirmar os 6 canais do YouTube (Luana Carolina, Kamily Rebs, Lona, Luiis, Arthur, Fael): quem é, nicho e o que vale estudar",
+    "Listar o conteúdo das 4 playlists da VTurb e marcar os cortes de entrevistas já registradas",
+    "Ler o repositório remotion-dev/skills (skill remotion-captions) no GitHub: github.com bloqueado na sessão na nuvem"
+  ],
+  "ultima_execucao_ok": "2026-12-03T13:10:01-03:00",
+  "proxima_execucao": "",
+  "rotinas": {
+    "vturb": {
+      "nome": "Acervo VTurb",
+      "situacao": "não agendada",
+      "ultima_ok": "",
+      "proxima": ""
+    },
+    "novidades": {
+      "nome": "Novidades das fontes acompanhadas",
+      "situacao": "não agendada",
+      "ultima_ok": "",
+      "proxima": ""
+    },
+    "edicao": {
+      "nome": "Inteligência de edição de vídeo",
+      "situacao": "não agendada",
+      "ultima_ok": "2026-12-03T13:10:01-03:00",
+      "proxima": ""
+    },
+    "descoberta": {
+      "nome": "Descoberta de novos players e fontes",
+      "situacao": "não agendada",
+      "ultima_ok": "2026-12-03T13:10:01-03:00",
+      "proxima": ""
+    }
+  }
+}

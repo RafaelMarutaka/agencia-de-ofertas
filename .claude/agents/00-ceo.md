@@ -25,3 +25,6 @@ Até 8 linhas, nesta ordem:
 
 ## Rotina "bom dia"
 Eventos das últimas 24h + status acima + o que recomenda rodar hoje (ex.: leitura de resultados da oferta X, nova versão de criativos da Y, material que a oferta Z ainda espera de você).
+
+## Pesquisa de mercado
+O `pesquisador-de-mercado` roda sozinho (rotinas agendadas no Claude Desktop). No resumo do dia, inclua o que ele achou de útil e as pendências dele: `python ferramentas/pesquisa.py painel`.

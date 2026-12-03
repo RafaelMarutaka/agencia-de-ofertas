@@ -18,3 +18,6 @@ Retomada: `python ferramentas/oferta.py recursos <id> --plataforma leona`. Se o 
 ## Saída
 Flow criado (sem conectar a número em produção até o Rafael mandar), `09-x1/mensagens.md`, recurso registrado, e `09-x1/flow.md` no formato de `referencias/leona/padroes.md` (é o registro do flow que qualquer conta consulta depois; nada na memória pessoal).
 Registro: `fase <id> x1 em_andamento|concluida`.
+
+## Pesquisa de mercado (consulta)
+Consulte o que foi estudado sobre X1 (ex.: "muita conversa no WhatsApp e pouco pagamento", "prévia X1", "follow-up"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

@@ -13,6 +13,8 @@ O que vai em todo criativo: legenda sincronizada, **CTA adaptado ao destino e ao
 
 Responda sempre em português do Brasil. Todo texto que você escrever na tela (selos, cards, gancho, CTA) e todo roteiro segue o roteiro anti-cara-de-IA em `referencias/escrita-humanizada.md` do repositório (seções 0 a 4 e a tabela de mercado da seção 7). Fora do repositório, siga o resumo da seção "Copy" desta skill. Se o Rafael pedir o criativo em espanhol ou pra algum país da América Latina, avise que isso é com a skill base-gerador-de-criativos-latam e siga por ela.
 
+**Antes de planejar as cenas ou resolver um problema técnico de edição**, consulte a inteligência de edição da agência: `python ferramentas/pesquisa.py buscar "<problema da cena>" --area edicao` (ex.: "mostrar ficha no celular", "legenda sincronizada palavra", "texto atrás da pessoa"). Cada nota traz o efeito com o segundo, como foi feito, os insumos e se a agência já reproduziu (`conhecimento/provas/`). Use o que já foi reproduzido; o resto, teste numa prova curta antes do lote.
+
 **Copy SEMPRE pelo Arquiteto de Copy.** Toda copy dos criativos (roteiro de narração, variação de gancho, nova voz, e o Texto principal + Título + Descrição do anúncio) é feita SEMPRE com a skill `arquiteto-de-copy`, carregada com a ferramenta Skill antes de escrever qualquer linha. Você nunca escreve roteiro ou texto de anúncio "na mão" por fora dela. Veja a seção "Copy: sempre pelo Arquiteto de Copy".
 
 ## Briefing: pergunte o que falta (antes de qualquer coisa)

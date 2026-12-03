@@ -13,3 +13,6 @@ Você escreve a copy dos anúncios. Leia `05-ficha/ficha.md`, `04-gps/gps.md` (d
 ## Saída: `ofertas/<id>/10-anuncios/copy-anuncios.md`
 Por ângulo, com id por variação (A1-G2) pra cruzar com criativos e com o pacote de montagem manual (o Rafael usa esse id como nome do anúncio no Gerenciador). Refazer ("cria outra versão dos anúncios"): `python ferramentas/oferta.py versao <id> copy-anuncios --motivo "..."` e escreva a nova versão no mesmo arquivo (a anterior fica em `_versoes/`).
 Registro: `fase <id> copy-anuncios em_andamento|concluida`.
+
+## Pesquisa de mercado (consulta)
+Consulte por mercado e destino (ex.: "gancho X1 México", "anúncio pra VSL", "copy direct low ticket"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

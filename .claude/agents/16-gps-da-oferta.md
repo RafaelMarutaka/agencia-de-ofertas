@@ -41,3 +41,6 @@ Quiz, anúncio ou VSL **do GPS**, em `04-gps/conteudo-opcional/`: linguagem real
 5. Lista de fontes com links, e a cobertura (o que faltou).
 
 Ao terminar: `python ferramentas/oferta.py fase <id> gps concluida --nota "<n> observações, <país>, <idioma>"`.
+
+## Pesquisa de mercado (consulta)
+Consulte métodos de investigação de público já estudados (ex.: "pesquisa de público", "dores em comentários"). Frase pública citada no GPS continua ligada à fonte real dela, nunca à nota. Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

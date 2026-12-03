@@ -35,6 +35,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Material do produto (o que o Rafael manda e onde) | `ofertas/_modelo/06-produto/LEIA-ME.md` | estrategista (ficha), página, X1, checkout, criativos, revisor |
 | Portabilidade, config privada, transporte de ofertas | `referencias/portabilidade.md` | qualquer agente numa conta nova |
 | Mudanças de regra | `referencias/registro-de-regras.md` | quem muda regra (skill `/aprender`) |
+| O que a agência aprendeu estudando o mercado (marketing e edição de vídeo) | `conhecimento/` (busca: `python ferramentas/pesquisa.py buscar "<tarefa>"`) | minerador, gerador, GPS, copywriters, X1, gestor de tráfego; **criativos e bases de edição antes de planejar cenas**. Nota é hipótese, não regra |
 
 ## O negócio
 - Produtos digitais low ticket (PDF, kits, atlas, fichas, moldes, guias). Ticket típico: R$10 no Brasil, MX$100 no México.
@@ -81,6 +82,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 - `minerador-de-oferta` (= `/minerar`): mineração única da agência (no repositório)
 - `pagina-low-ticket`: gera e confere a página de vendas (no repositório)
 - `aprender`: registra regra nova no lugar certo (no repositório)
+- `pesquisa`: pesquisador de mercado, perguntas sobre o que ele aprendeu e agendamento das rotinas (no repositório)
 Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e registra a falta com `oferta.py fase <id> <parte> bloqueada --bloqueio "..."` ou como pendência.
 
 ## Escritório virtual antigo (aviso de status, opcional)
@@ -96,6 +98,7 @@ O `<id-do-agente>` é o nome do agente (ex.: `minerador`, `copywriter-anuncio`, 
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/escritorio`: abre o escritório.
+- `/pesquisa`: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição serviria pra este criativo?"; `/pesquisa agendar` liga as quatro rotinas no Claude Desktop.
 
 ## Escritório (registro de eventos)
 Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escritorio/`) e pro CEO acompanhar. O jeito principal é o `oferta.py fase ...` (já gera o evento). Pra conversa entre agentes e avisos soltos:
@@ -107,4 +110,4 @@ Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escri
 Mensagens curtas (até 1 frase), em português, sem dado sensível. Se o Python não estiver disponível, acrescente a linha JSON direto em `escritorio/eventos.jsonl`.
 Quando rodando no Projeto (nuvem), faça commit e push de `escritorio/eventos.jsonl` ao fim de cada fase. As ofertas reais não vão pro repositório público: se houver repositório privado montado em `ofertas/` (ver `referencias/portabilidade.md`), commit e push nele.
 Abrir o escritório: `python escritorio/abrir.py [--github] [--oferta <id>]` (reaproveita o servidor se já estiver rodando).
-O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o Rafael criou. São 16 agentes (CEO + 15 especialistas); o produtor do material e o gestor de campanha saíram em 03/12/2026 (ver `referencias/registro-de-regras.md`).
+O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o Rafael criou. O `pesquisador-de-mercado` estuda o mercado sozinho em rotinas agendadas no Claude Desktop (`conhecimento/rotinas.json`) e guarda o que aprende em `conhecimento/`. São 17 agentes (CEO + 16 especialistas); o produtor do material e o gestor de campanha saíram em 03/12/2026, e o pesquisador de mercado entrou no mesmo dia (ver `referencias/registro-de-regras.md`).

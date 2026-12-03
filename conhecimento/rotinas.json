@@ -1,0 +1,46 @@
+{
+  "_leia": "Frequência de cada rotina do pesquisador-de-mercado. Para mudar, edite aqui e peça '/pesquisa agendar' no Claude Desktop (ele atualiza as tarefas agendadas pra bater com este arquivo). As quatro rotinas são independentes: o acervo da VTurb nunca segura as outras.",
+  "onde_roda": "Tarefas agendadas do Claude Desktop no computador do Rafael (o navegador integrado só existe lá). O computador precisa estar ligado e o Claude Desktop aberto; execução perdida roda na próxima vez que o app abrir. GitHub, arquivos e o que já foi baixado não dependem do navegador.",
+  "fuso": "America/Sao_Paulo",
+  "rotinas": {
+    "vturb": {
+      "nome": "Acervo VTurb",
+      "frequencia_texto": "fila contínua em lotes (a cada 3 h, um lote de até 50 min de episódio)",
+      "frequencia_horas": 3,
+      "cron": "7 */3 * * *",
+      "lote_minutos_de_episodio": 50,
+      "ativa": true,
+      "prompt": "/pesquisa rotina vturb",
+      "foco": "podcasts e entrevistas do mais antigo ao mais novo, inteiros, em blocos com ponto de retomada; episódio novo entra na fila"
+    },
+    "novidades": {
+      "nome": "Novidades das fontes acompanhadas",
+      "frequencia_texto": "a cada 6 h",
+      "frequencia_horas": 6,
+      "cron": "23 */6 * * *",
+      "ativa": true,
+      "prompt": "/pesquisa rotina novidades",
+      "foco": "tudo que as fontes acompanhadas postaram desde o último item processado (posts, threads, respostas públicas, vídeos, entrevistas, participações em outros canais)"
+    },
+    "edicao": {
+      "nome": "Inteligência de edição de vídeo",
+      "frequencia_texto": "2x por semana (terça e sexta)",
+      "frequencia_horas": 84,
+      "cron": "17 10 * * 2,5",
+      "ativa": true,
+      "prompt": "/pesquisa rotina edicao",
+      "foco": "X e YouTube primeiro, depois GitHub, documentação e páginas de exemplo: Remotion, HyperFrames, vídeos editados com Claude"
+    },
+    "descoberta": {
+      "nome": "Descoberta de novos players e fontes",
+      "frequencia_texto": "semanal (segunda) e durante os estudos",
+      "frequencia_horas": 168,
+      "cron": "43 9 * * 1",
+      "ativa": true,
+      "prompt": "/pesquisa rotina descoberta",
+      "foco": "players novos (quem começou a aparecer), players grandes (quem fatura ou escala muito e ainda não está na base) e conteúdo recém-postado por eles; também roda dentro das outras rotinas sempre que um estudo citar alguém"
+    }
+  },
+  "canal_de_alerta": "notificacao-claude-desktop",
+  "_canal_de_alerta": "Escolhido pelo Rafael em 03/12/2026: notificação do Claude Desktop (chega no celular com o Remote Control). privado/config.json > pesquisa.canal_de_alerta, se preenchido, vale por cima deste."
+}
