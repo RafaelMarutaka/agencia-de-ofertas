@@ -31,7 +31,7 @@ Uso (na raiz do repositório):
   python ferramentas/pesquisa.py buscar "mostrar ficha no celular" [--area edicao]
   python ferramentas/pesquisa.py novidades [--desde 7]       # notas criadas ou atualizadas no período
 
-  python ferramentas/pesquisa.py termos [--n 10] [--plataforma youtube]   # próximas buscas do rodízio de palavras-chave
+  python ferramentas/pesquisa.py termos [--extras 6]   # termos da execução, cada um com o link de busca de TODAS as plataformas
   python ferramentas/pesquisa.py termo-usado "claude motion" --plataforma x --achados 30 --novos 4
   python ferramentas/pesquisa.py termo-novo "claude edita meus vídeos" --grupo pt --origem "título de vídeo achado"
   python ferramentas/pesquisa.py referencia --url ... --titulo ... --autor ... --plataforma youtube --porte pequeno \
@@ -931,80 +931,82 @@ def todos_os_termos():
     return banco, saida
 
 
-def proximos_termos(n=10, plataforma=None, momento=None):
-    """Buscas da próxima execução. Os termos prioritários vão pra plataforma principal (X) em toda execução;
-    a plataforma principal fica com a fatia `peso_principal` do total; o resto roda pelos termos menos usados
-    há mais tempo, um de cada grupo antes de repetir grupo, espalhado pelas outras plataformas."""
+def plataformas_do_banco(banco):
+    plats = list(banco.get("plataformas", ["x", "youtube"]))
+    principal = banco.get("plataforma_principal")
+    if principal in plats:  # a principal vem primeiro em cada termo
+        plats.remove(principal)
+        plats.insert(0, principal)
+    return plats
+
+
+def proximos_termos(extras=None, momento=None):
+    """Termos da próxima execução; cada um é pesquisado em TODAS as plataformas.
+    Primeiro os prioritários (toda execução), depois os `extras` do banco usados há mais tempo, variando o grupo."""
     banco, termos = todos_os_termos()
     uso = ler_json(arq_uso_termos(), {})
-    principal = banco.get("plataforma_principal")
-    plats = [plataforma] if plataforma else banco.get("plataformas", ["x", "youtube"])
+    extras = banco.get("extras_por_execucao", 6) if extras is None else extras
+    por_termo = {t["termo"]: t for t in termos}
+    escolhidos = [por_termo.get(t, {"termo": t, "grupo": "prioritario"}) for t in banco.get("prioritarios", [])]
+    ja = {t["termo"] for t in escolhidos}
 
-    def chave(item):
-        t, p = item
-        u = uso.get(t["termo"], {}).get(p, {})
-        return (u.get("ultima", ""), u.get("vezes", 0), t["termo"])
+    def chave(t):  # a busca mais antiga em qualquer plataforma decide
+        datas = [u.get("ultima", "") for u in uso.get(t["termo"], {}).values()] or [""]
+        return (min(datas) if len(datas) == len(plataformas_do_banco(banco)) else "", t["termo"])
 
-    escolhidos = []
-    if principal and principal in plats:
-        por_termo = {t["termo"]: t for t in termos}
-        for termo in banco.get(f"prioritarios_{principal}", []):
-            if len(escolhidos) >= n:
+    resto = sorted((t for t in termos if t["termo"] not in ja), key=chave)
+    grupos = set()
+    for volta in (True, False):
+        for t in resto:
+            if extras <= 0 or len(escolhidos) >= len(ja) + extras:
                 break
-            escolhidos.append((por_termo.get(termo, {"termo": termo, "grupo": "prioritario"}), principal))
-        cota = max(len(escolhidos), -(-int(n * float(banco.get("peso_principal", 0))) // 1)) if len(plats) > 1 else n
-        ja = {t["termo"] for t, _ in escolhidos}
-        resto = sorted(((t, principal) for t in termos if t["termo"] not in ja), key=chave)
-        grupos = set()
-        for t, p in resto:  # completa a cota do X variando grupo
-            if len(escolhidos) >= min(n, cota):
-                break
-            if t["grupo"] in grupos:
+            if t in escolhidos or (volta and t["grupo"] in grupos):
                 continue
-            escolhidos.append((t, p))
+            escolhidos.append(t)
             grupos.add(t["grupo"])
-        outras = [p for p in plats if p != principal] or plats
-    else:
-        outras = plats
-
-    pares = sorted(((t, p) for t in termos for p in outras), key=chave)
-    vagas = n - len(escolhidos)
-    grupos_usados, por_plat = set(), {}
-    teto = -(-vagas // len(outras)) if vagas > 0 else 0
-    for t, p in pares:  # primeira volta: variedade de grupo e de plataforma
-        if len(escolhidos) >= n:
-            break
-        if t["grupo"] in grupos_usados or por_plat.get(p, 0) >= teto:
-            continue
-        escolhidos.append((t, p))
-        grupos_usados.add(t["grupo"])
-        por_plat[p] = por_plat.get(p, 0) + 1
-    for t, p in pares:  # completa com o que sobrou
-        if len(escolhidos) >= n:
-            break
-        if (t, p) not in escolhidos:
-            escolhidos.append((t, p))
-    return escolhidos
+    return [(t, plataformas_do_banco(banco)) for t in escolhidos]
 
 
-def busca_x(termo, ultima=""):
-    """Busca pronta pro X: frase exata, só desde a última busca (ou o começo da janela), aba Mais recentes."""
+def _desde(ultima):
     desde = (ultima or "")[:10] or corte_da_janela().isoformat()
     if datetime.fromisoformat(desde).date() < corte_da_janela():
         desde = corte_da_janela().isoformat()
-    q = termo if termo.startswith("#") else f'"{termo}"'
+    return desde
+
+
+def link_de_busca(plataforma, termo, ultima=""):
+    """Link pronto da busca do termo na plataforma, só com o que é novo (desde a última busca, nunca antes da janela)."""
     from urllib.parse import quote
-    return f"{q} since:{desde}", f"https://x.com/search?q={quote(q + ' since:' + desde)}&f=live"
+    desde = _desde(ultima)
+    frase = termo if termo.startswith("#") else f'"{termo}"'
+    q = quote(termo)
+    return {
+        "x": f"https://x.com/search?q={quote(frase + ' since:' + desde)}&f=live",
+        "youtube": f"https://www.youtube.com/results?search_query={q}&sp=CAI%253D",  # ordenado por data de envio
+        "tiktok": f"https://www.tiktok.com/search/video?q={q}",
+        "instagram": f"https://www.instagram.com/explore/search/keyword/?q={q}",
+        "github": f"https://github.com/search?q={quote(termo + ' pushed:>' + desde)}&type=repositories&s=updated&o=desc",
+        "reddit": f"https://www.reddit.com/search/?q={q}&sort=new&t=year",
+        "linkedin": f"https://www.linkedin.com/search/results/content/?keywords={q}&sortBy=%22date_posted%22",
+        "google": f"https://www.google.com/search?q={quote(frase + ' after:' + desde)}",
+    }.get(plataforma, f"https://www.google.com/search?q={quote(frase + ' site:' + plataforma)}"), desde
+
+
+def busca_x(termo, ultima=""):
+    link, desde = link_de_busca("x", termo, ultima)
+    frase = termo if termo.startswith("#") else f'"{termo}"'
+    return f"{frase} since:{desde}", link
 
 
 def cmd_termos(a):
     uso = ler_json(arq_uso_termos(), {})
-    for t, p in proximos_termos(a.n, a.plataforma):
-        u = uso.get(t["termo"], {}).get(p, {})
-        print(f"- [{p}] {t['termo']}  ({t['grupo']}; última busca: {u.get('ultima', 'nunca')[:10]}, achou {u.get('novos_total', 0)} novas até hoje)")
-        if p == "x":
-            q, url = busca_x(t["termo"], u.get("ultima", ""))
-            print(f"    X, Mais recentes: {q}  →  {url}")
+    for t, plats in proximos_termos(a.extras):
+        print(f"- {t['termo']}  ({t['grupo']})")
+        for p in plats:
+            u = uso.get(t["termo"], {}).get(p, {})
+            link, desde = link_de_busca(p, t["termo"], u.get("ultima", ""))
+            print(f"    [{p}] desde {desde} · {u.get('novos_total', 0)} novas até hoje → {link}")
+    print("Depois de cada busca: pesquisa.py termo-usado \"<termo>\" --plataforma <p> --achados N --novos M")
 
 
 def cmd_termo_usado(a):
@@ -1255,7 +1257,7 @@ def main(argv=None):
     s.set_defaults(f=cmd_buscar)
     s = sub.add_parser("novidades"); s.add_argument("--desde", type=int, default=7); s.set_defaults(f=cmd_novidades)
 
-    s = sub.add_parser("termos"); s.add_argument("--n", type=int, default=10); s.add_argument("--plataforma")
+    s = sub.add_parser("termos"); s.add_argument("--extras", type=int, help="quantos termos do banco além dos prioritários")
     s.set_defaults(f=cmd_termos)
     s = sub.add_parser("termo-usado"); s.add_argument("termo"); s.add_argument("--plataforma", required=True)
     s.add_argument("--achados", type=int, default=0); s.add_argument("--novos", type=int, default=0); s.set_defaults(f=cmd_termo_usado)

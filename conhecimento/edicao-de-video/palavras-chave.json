@@ -1,5 +1,5 @@
 {
-  "_leia": "Banco de buscas da rotina de edição. Rodízio: 'python ferramentas/pesquisa.py termos' devolve os termos menos usados há mais tempo, um de cada grupo antes de repetir. Termo bom achado em título, hashtag ou legenda de vídeo entra com 'pesquisa.py termo-novo'. O alvo é o máximo de referências de edição feita com Claude, de qualquer tamanho: perfil pequeno com demonstração boa vale tanto quanto player grande.",
+  "_leia": "Banco de buscas da rotina de edição. Cada termo escolhido é pesquisado em todas as plataformas ('python ferramentas/pesquisa.py termos' lista os termos da execução com o link pronto de cada plataforma, filtrado desde a última busca). Termo bom achado em título, hashtag ou legenda de vídeo entra com 'pesquisa.py termo-novo'. O alvo é o máximo de referências de edição feita com Claude, de qualquer tamanho: perfil pequeno com demonstração boa vale tanto quanto player grande.",
   "plataformas": [
     "x",
     "youtube",
@@ -11,8 +11,7 @@
     "google"
   ],
   "plataforma_principal": "x",
-  "peso_principal": 0.5,
-  "prioritarios_x": [
+  "prioritarios": [
     "claude video edit",
     "claude video editing",
     "claude motion",
@@ -22,9 +21,10 @@
     "hyperframes claude",
     "claude vsl"
   ],
-  "_prioridade": "Pedido do Rafael (03/12/2026): o X rende mais referência de edição com Claude, principalmente 'claude video edit'. Os prioritários vão pro X em toda execução (aba Mais recentes, desde a última busca) e metade do resto das buscas também é no X.",
+  "extras_por_execucao": 6,
+  "_prioridade": "Pedido do Rafael (03/12/2026): cada termo é pesquisado em TODAS as plataformas (X primeiro, depois YouTube, TikTok, Instagram, GitHub, Reddit, LinkedIn, Google). Os prioritários rodam em toda execução; além deles, entram os 'extras_por_execucao' termos do banco usados há mais tempo, também em todas as plataformas.",
   "dicas_por_plataforma": {
-    "x": "plataforma principal. Rode cada termo na aba Mais recentes com since:<data> (a ferramenta monta a busca) e depois em Principais; abra a thread e as respostas (muita gente responde com o próprio vídeo, e perfil pequeno conta); siga quem posta, quem é marcado e quem é citado; sem filtro de curtidas pra não perder perfil pequeno; repita com lang:pt e lang:es",
+    "x": "primeira de cada termo. Aba Mais recentes com since:<data> (link pronto), depois Principais; abrir threads e respostas (muita gente responde com o próprio vídeo, perfil pequeno conta); seguir quem posta, quem é marcado e quem é citado; sem filtro de curtidas; repetir os bons com lang:pt e lang:es",
     "youtube": "ordenar por data de envio e por visualizações; olhar Shorts; ler a descrição (repositório, prompt, skill)",
     "tiktok": "busca e hashtag; vídeos de tela gravada mostrando o terminal",
     "instagram": "hashtag e Reels; perfis de editor e motion designer",

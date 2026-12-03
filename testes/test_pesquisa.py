@@ -117,38 +117,39 @@ class TestPesquisa(unittest.TestCase):
         self.assertNotEqual(codigo, 0)
         self.assertEqual(pesquisa.carregar_inventario()["episodios"]["BBB"]["status"], "em_andamento")
 
-    def test_rodizio_de_palavras_chave(self):
+    def test_mesmos_termos_em_todas_as_plataformas(self):
         destino = self.tmp / "conhecimento" / "edicao-de-video" / "palavras-chave.json"
-        destino.write_text(json.dumps({"plataformas": ["x", "youtube"], "grupos": {
-            "a": {"termos": ["claude motion", "remotion"]}, "b": {"termos": ["claude vsl"]}}}), encoding="utf-8")
-        primeiros = pesquisa.proximos_termos(2)
-        self.assertEqual({t["grupo"] for t, p in primeiros}, {"a", "b"})
-        self.assertEqual({p for t, p in primeiros}, {"x", "youtube"})
-        for t, p in primeiros:
-            rodar("termo-usado", t["termo"], "--plataforma", p, "--achados", "10", "--novos", "1")
-        usados = {(t["termo"], p) for t, p in primeiros}
-        self.assertFalse(usados & {(t["termo"], p) for t, p in pesquisa.proximos_termos(2)})
+        destino.write_text(json.dumps({"plataformas": ["youtube", "x", "tiktok"], "plataforma_principal": "x",
+                                       "prioritarios": ["claude video edit"], "extras_por_execucao": 2, "grupos": {
+            "a": {"termos": ["claude video edit", "claude motion", "remotion"]}, "b": {"termos": ["claude vsl", "vibe editing"]}}}),
+            encoding="utf-8")
+        busca = pesquisa.proximos_termos()
+        self.assertEqual(busca[0][0]["termo"], "claude video edit")  # prioritário em toda execução
+        self.assertEqual(len(busca), 3)
+        self.assertEqual({t["grupo"] for t, _ in busca[1:]}, {"a", "b"})  # extras variam o grupo
+        for t, plats in busca:
+            self.assertEqual(plats, ["x", "youtube", "tiktok"])  # todas as plataformas, X primeiro
+            for p in plats:
+                rodar("termo-usado", t["termo"], "--plataforma", p, "--achados", "5")
+        extras_antes = {t["termo"] for t, _ in busca[1:]}
+        busca2 = pesquisa.proximos_termos()
+        self.assertEqual(busca2[0][0]["termo"], "claude video edit")
+        self.assertFalse(extras_antes & {t["termo"] for t, _ in busca2[1:]})  # rodízio dos extras
         self.assertIn("já está", rodar("termo-novo", "Claude Motion", "--grupo", "a")[1])
         rodar("termo-novo", "claude edita vídeo", "--grupo", "pt", "--origem", "título")
         self.assertIn("claude edita vídeo", [t["termo"] for t in pesquisa.todos_os_termos()[1]])
 
-    def test_x_principal_e_prioritarios_toda_vez(self):
-        destino = self.tmp / "conhecimento" / "edicao-de-video" / "palavras-chave.json"
-        destino.write_text(json.dumps({"plataformas": ["x", "youtube", "github"], "plataforma_principal": "x", "peso_principal": 0.5,
-                                       "prioritarios_x": ["claude video edit"], "grupos": {
-            "a": {"termos": ["claude video edit", "claude motion", "remotion"]}, "b": {"termos": ["claude vsl", "vibe editing"]}}}), encoding="utf-8")
-        for _ in range(3):
-            busca = pesquisa.proximos_termos(6)
-            self.assertEqual(busca[0][0]["termo"], "claude video edit")
-            self.assertEqual(busca[0][1], "x")
-            self.assertGreaterEqual(sum(1 for _, p in busca if p == "x"), 3)
-            for t, p in busca:
-                rodar("termo-usado", t["termo"], "--plataforma", p)
+    def test_links_de_busca_so_com_o_que_e_novo(self):
+        hoje = pesquisa.agora().date().isoformat()
         q, url = pesquisa.busca_x("claude video edit", pesquisa.agora_iso())
-        self.assertIn(f'"claude video edit" since:{pesquisa.agora().date().isoformat()}', q)
+        self.assertIn(f'"claude video edit" since:{hoje}', q)
         self.assertIn("f=live", url)
         q, _ = pesquisa.busca_x("claude motion", "2020-01-01T00:00:00")
         self.assertIn(pesquisa.corte_da_janela().isoformat(), q)  # nunca antes da janela de 6 meses
+        for p in ("youtube", "tiktok", "instagram", "github", "reddit", "linkedin", "google"):
+            link, desde = pesquisa.link_de_busca(p, "claude video edit")
+            self.assertIn("claude", link.lower())
+            self.assertEqual(desde, pesquisa.corte_da_janela().isoformat())
 
     def test_referencias_dedupe_e_busca(self):
         base = ["referencia", "--url", "https://www.youtube.com/watch?v=abc&si=xyz", "--titulo", "Legenda karaokê no Remotion",
