@@ -3,7 +3,7 @@
 
 Uso (na raiz do repositório):
   python ferramentas/config.py verificar              # o que está preenchido e o que cada etapa perde sem o resto
-  python ferramentas/config.py verificar --etapa x1   # só o que uma etapa precisa (x1, pagina, checkout, campanha, trafego, criativos, mineracao, modelagem)
+  python ferramentas/config.py verificar --etapa x1   # só o que uma etapa precisa (x1, pagina, checkout, montagem, trafego, criativos, mineracao, modelagem)
   python ferramentas/config.py pegar leona.pix_br.chave
   python ferramentas/config.py iniciar                # cria privado/config.json a partir do modelo (não sobrescreve)
 
@@ -19,7 +19,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 MODELO = RAIZ / "config" / "privado.exemplo.json"
 ARQ = RAIZ / "privado" / "config.json"
 
-# o que cada etapa precisa: campos do config privado e conectores da sessão
+# o que cada etapa precisa: campos do config privado e conectores da sessão.
+# Não existe etapa de "criar campanha": quem cria é o Rafael, no Gerenciador (a agência só gera o pacote de montagem).
 NECESSIDADES = {
     "mineracao": {"campos": [], "conectores": ["Meta Ads (ads_library_search) ou navegador"],
                   "sem_eles": "minerar pelo navegador na Biblioteca de Anúncios pública"},
@@ -36,9 +37,9 @@ NECESSIDADES = {
            "sem_eles": "escrever 09-x1/mensagens.md e 09-x1/flow.md completos; a montagem na Leona fica bloqueada"},
     "criativos": {"campos": [], "conectores": ["ElevenLabs (voz)", "HyperFrames", "Higgsfield/Google Flow (opcional, pago)"],
                   "sem_eles": "entregar roteiros, cenas e legendas; geração de voz/vídeo bloqueada"},
-    "campanha": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads"],
-                 "sem_eles": "plano de mídia e campanha descritos em 11-campanha/, criação bloqueada"},
-    "trafego": {"campos": [], "conectores": ["Meta Ads", "Utmify", "Leona", "Wiapy/Hotmart"],
+    "montagem": {"campos": [], "conectores": [],
+                 "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro Rafael montar"},
+    "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "Leona", "Wiapy/Hotmart"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
 }
 

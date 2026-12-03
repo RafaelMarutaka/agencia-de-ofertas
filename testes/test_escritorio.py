@@ -59,6 +59,9 @@ class TestEscritorio(unittest.TestCase):
         self.assertEqual(est["fonte"], "local")
         self.assertIn("gestor-de-trafego", est["agentes"])
         self.assertIn("gps-da-oferta", est["agentes"])
+        self.assertEqual(len(est["agentes"]), 16)
+        self.assertNotIn("produtor-do-material", est["agentes"])
+        self.assertNotIn("gestor-de-campanha", est["agentes"])
         self.assertIn(est["dados"], ("ao-vivo", "vazio", "desatualizado"))
 
 
@@ -70,6 +73,32 @@ class TestFonte(unittest.TestCase):
         self.assertEqual(est["fonte"], "github:branch-que-nao-existe-xyz")
         self.assertEqual(est["dados"], "sem-conexao")
         self.assertEqual(est["ofertas"], [])
+
+    def test_evento_de_agente_removido_fica_so_no_feed(self):
+        import tempfile
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "escritorio").mkdir()
+        (tmp / "escritorio" / "eventos.jsonl").write_text(
+            json.dumps({"t": "2026-11-30T10:00:00-03:00", "agente": "gestor-de-campanha", "tipo": "inicio", "msg": "antigo"}) + "\n")
+        raiz = servidor.RAIZ
+        servidor.RAIZ = tmp
+        try:
+            est = servidor.montar_estado(servidor.Fonte())
+        finally:
+            servidor.RAIZ = raiz
+        self.assertNotIn("gestor-de-campanha", est["agentes"])
+        self.assertEqual(est["ativos"], 0)
+        self.assertEqual(est["eventos"][0]["msg"], "antigo")
+
+    def test_html_tem_a_equipe_do_servidor(self):
+        html = (RAIZ / "escritorio" / "index.html").read_text(encoding="utf-8")
+        import re
+        equipe = html.split("const EQUIPE = [", 1)[1].split("];", 1)[0]
+        ids = re.findall(r'\{ id: "([a-z0-9-]+)", nome:', equipe)
+        self.assertEqual(sorted(ids), sorted(servidor.AGENTES))
+        agentes_md = sorted(p.stem.split("-", 1)[1] for p in (RAIZ / ".claude" / "agents").glob("*.md"))
+        self.assertEqual(agentes_md, sorted(servidor.AGENTES))
+        self.assertIn(f">0/{len(servidor.AGENTES)}<", html)
 
     def test_argumentos(self):
         self.assertEqual(servidor.argumentos(["--github"])["branch"], "main")

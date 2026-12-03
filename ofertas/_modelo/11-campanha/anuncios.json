@@ -1,0 +1,22 @@
+{
+  "_leia": "Preenchido pelo gestor-de-trafego a partir do plano de mídia, de 10-anuncios/copy-anuncios.md e de 10-anuncios/criativos/criativos.md. Depois: python ferramentas/montagem.py <id> --registrar (gera montagem-manual.md). A agência não cria nada na Meta.",
+  "conta": "a definir pelo Rafael",
+  "canal": "",
+  "campanha": {"nome": "", "objetivo": "", "estrutura": "", "orcamento_diario": "", "observacoes": ""},
+  "pixel": "",
+  "utm": "",
+  "whatsapp": "",
+  "anuncios": [],
+  "_exemplo_de_anuncio": {
+    "id": "A1-G1",
+    "conjunto": "ABERTO - <ângulo>",
+    "arquivo": "10-anuncios/criativos/A1-G1.mp4",
+    "formato": "vídeo 9:16",
+    "texto_principal": "",
+    "titulo": "",
+    "descricao": "",
+    "botao": "Saiba mais (Direct) | Enviar mensagem (X1)",
+    "destino": "https://<página publicada> (Direct) | whatsapp (X1)",
+    "canal": "direct | x1"
+  }
+}

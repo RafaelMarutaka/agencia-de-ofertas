@@ -78,7 +78,7 @@
     <div class="dica">Arraste pra girar · role pra aproximar · clique numa pessoa pra ver a ficha</div>
     <div class="painel">
       <h4>PAINEL</h4>
-      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/18</b></div>
+      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/16</b></div>
       <div class="l"><span>Esperando você</span><b id="pEspera">0</b></div>
       <div class="l"><span>Ofertas abertas</span><b id="pOfertas">0</b></div>
       <div class="bom-dia" id="pEstado">☀️ Bom dia, equipe</div>
@@ -122,16 +122,14 @@ const EQUIPE = [
   { id: "gps-da-oferta", nome: "GPS da oferta", area: "intel", pos: [-3, 5.0], papel: "GPS do público: coleta real no YouTube, Meta, TikTok e lojas de app, dores contadas e one belief." },
   { id: "pesquisador-organico", nome: "Orgânico TikTok", area: "intel", pos: [-3, 2.6], papel: "Vídeos que estouraram e os fundos que funcionam." },
   { id: "estrategista-de-oferta", nome: "Estrategista", area: "estrategia", pos: [-1, 2.6], papel: "Fecha a ficha: preço, escada, canal e ângulos." },
-  { id: "produtor-do-material", nome: "Produtor", area: "producao", pos: [2.5, 0.2], papel: "Estrutura do produto, amostras e mockups." },
-  { id: "copywriter-anuncio", nome: "Copy anúncio", area: "producao", pos: [4.5, 0.2], papel: "Ganchos, narração e texto principal." },
-  { id: "copywriter-pagina", nome: "Copy página", area: "producao", pos: [6.5, 0.2], papel: "Copy da página no seu padrão e VSL." },
-  { id: "criativos", nome: "Criativos", area: "producao", pos: [8.5, 0.2], papel: "Vídeos Bia Feldman, filmes-em-codigo, Higgsfield e Flow." },
-  { id: "construtor-de-pagina", nome: "Construtor de página", area: "montagem", pos: [2.5, 2.6], papel: "Página HTML mobile first com pixel." },
+  { id: "copywriter-anuncio", nome: "Copy anúncio", area: "producao", pos: [2.5, 0.2], papel: "Ganchos, narração e texto principal." },
+  { id: "copywriter-pagina", nome: "Copy página", area: "producao", pos: [4.5, 0.2], papel: "Copy da página no seu padrão e VSL." },
+  { id: "criativos", nome: "Criativos", area: "producao", pos: [6.5, 0.2], papel: "Vídeos Bia Feldman, filmes-em-codigo, Higgsfield e Flow; mockups e demonstrações com o material que você mandar." },
+  { id: "construtor-de-pagina", nome: "Construtor de página", area: "montagem", pos: [2.5, 2.6], papel: "Página HTML mobile first com pixel; mockup e galeria com a sua capa e as suas páginas." },
   { id: "cadastro-de-produto", nome: "Cadastro Wiapy", area: "montagem", pos: [4.5, 2.6], papel: "Produto, bump e upsell no checkout." },
   { id: "montador-x1", nome: "Montador X1", area: "montagem", pos: [6.5, 2.6], papel: "Flow da Leona a partir dos seus templates." },
-  { id: "gestor-de-trafego", nome: "Gestor de tráfego", area: "lancamento", pos: [3, 5.8], papel: "Planeja a mídia, lê os resultados (Meta, Utmify, Leona, checkout) e diz o que manter, pausar ou escalar." },
-  { id: "gestor-de-campanha", nome: "Gestor de campanha", area: "lancamento", pos: [5, 5.8], papel: "Monta a campanha do plano de mídia na Meta Ads, sempre pausada." },
-  { id: "revisor", nome: "Revisor", area: "lancamento", pos: [7, 5.8], papel: "Confere coerência, humanização, links e política da Meta." },
+  { id: "revisor", nome: "Revisor", area: "lancamento", pos: [3, 5.8], papel: "Confere coerência, humanização, links, uso honesto do seu material e política da Meta." },
+  { id: "gestor-de-trafego", nome: "Gestor de tráfego", area: "lancamento", pos: [5, 5.8], papel: "Planeja a mídia, entrega o pacote pra você montar a campanha no Gerenciador e, com o ID, lê os resultados (Meta, Utmify, Leona, checkout) e diz o que manter, pausar ou escalar." },
 ];
 
 // ---------- cena ----------
@@ -188,7 +186,7 @@ function mesa(x1, x2, z) {
   caixa(w, .12, 1.3, mat(0x6b4a2d), cx, .95, z - .85);
   for (const px of [x1 - .6, x2 + .6]) caixa(.12, .95, 1.1, mat(0x1d1d1f), px, .47, z - .85);
 }
-mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(-3, -3, 5.0); mesa(2.5, 8.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 7, 5.8);
+mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(-3, -3, 5.0); mesa(2.5, 6.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 5, 5.8);
 
 // plantas
 for (const [x, z] of [[-11, -7], [11, -7], [-11, 8], [11, 8], [0.8, -7.2], [10.5, 3]]) {
@@ -258,7 +256,8 @@ function abrirFicha(id) {
 document.getElementById("fechar").onclick = () => { ficha.style.display = "none"; fichaAberta = null; };
 
 // ---------- dados ----------
-const NOMES = Object.fromEntries(EQUIPE.map(a => [a.id, a.nome]));
+// "rafael" não é agente: é quem produz o material e cria a campanha no Gerenciador
+const NOMES = { ...Object.fromEntries(EQUIPE.map(a => [a.id, a.nome])), rafael: "Você (Rafael)" };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let vistos = new Set();
 
@@ -290,7 +289,9 @@ function aplicar(est) {
   }).join("") : '<div class="vazio">Nenhuma oferta aberta ainda.</div>';
   const at = document.getElementById("atual"), a = est.atual;
   const ESTADO_TXT = { pendente: "pendente", em_andamento: "em andamento", aguardando_rafael: "esperando você", bloqueada: "bloqueada", desatualizada: "revisar", concluida: "concluída", aprovada: "aprovada" };
-  at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
+  const mat = a && a.material_falta ? (a.material_falta.length ? `<br>Seu material: falta ${esc(a.material_falta.join(", ").toLowerCase())}` : "<br>Seu material: tudo recebido") : "";
+  const camp = a && a.campanhas ? (a.campanhas.length ? `<br>Campanha (sua): ${esc(a.campanhas.join(", "))}` : "") : "";
+  at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}${mat}${camp}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
     : '<div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div>';
 
   const feed = document.getElementById("feed");
@@ -319,13 +320,15 @@ const DEMO = [
   ["estrategista-de-oferta", "parada", "Ficha pronta: MX$100, Premium com 3 bônus. Esperando aprovação."],
   ["copywriter-anuncio", "inicio", "Escrevendo 3 ângulos x 3 ganchos em espanhol."],
   ["pesquisador-organico", "inicio", "TikTok: 'ejercicios fisioterapia en casa', 12 vídeos acima de 500 mil views."],
-  ["produtor-do-material", "inicio", "Montando 3 fichas de amostra e o mockup no ChatGPT."],
+  ["construtor-de-pagina", "inicio", "Esqueleto da página pronto; mockup do topo espera a sua capa."],
   ["copywriter-anuncio", "conversa", "Usei 'ahorita' no gancho 2, tá ok pro público?", "revisor"],
   ["revisor", "conversa", "Ok, é campanha só MX. Pode manter.", "copywriter-anuncio"],
   ["criativos", "parada", "Lote de 6 cenas: 540 créditos estimados. Esperando o ok."],
   ["montador-x1", "inicio", "Duplicando o FUNIL MÉXICO OTIMIZADO e trocando textos."],
-  ["gestor-de-trafego", "conversa", "Plano: 1 CBO, 3 conjuntos, CPA máximo MX$40. Monta pausado.", "gestor-de-campanha"],
-  ["gestor-de-campanha", "inicio", "Montando campanha CBO pausada."],
+  ["ceo", "info", "Rafael mandou a capa e 3 páginas: página e criativos atualizando."],
+  ["gestor-de-trafego", "conversa", "Plano: 6 campanhas 1-1-1, MX$100/dia cada. Pode revisar.", "revisor"],
+  ["revisor", "fim", "Tudo coerente com a ficha. Pode fechar o pacote."],
+  ["gestor-de-trafego", "parada", "Pacote de montagem pronto em 11-campanha/montagem-manual.md. Me manda o ID quando subir."],
 ];
 async function demo() {
   document.getElementById("sync").className = "sync demo";
@@ -339,7 +342,7 @@ async function demo() {
     evs.unshift({ t, agente, tipo, msg, para, oferta: "atlas-fisio-mx" });
     ag[agente] = { estado: { inicio: "trabalhando", fim: "livre", parada: "esperando" }[tipo] || ag[agente].estado, oferta: "atlas-fisio-mx", msg };
     const vals = Object.values(ag);
-    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", total: 17, feitas: Math.min(17, Math.floor(i / 1.2)) }], atual: { id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", agente: agente, estado: "em_andamento", atualizada: t },
+    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", total: 16, feitas: Math.min(16, Math.floor(i / 1.2)) }], atual: { id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", agente: agente, estado: "em_andamento", atualizada: t, campanhas: [], material_falta: i < 15 ? ["Capa", "Páginas de amostra reais", "Produto final (arquivo ou link)"] : ["Produto final (arquivo ou link)"] },
       ativos: vals.filter(v => v.estado === "trabalhando").length, esperando: vals.filter(v => v.estado === "esperando").length });
     await new Promise(r => setTimeout(r, 2600));
   }

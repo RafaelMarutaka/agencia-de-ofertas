@@ -133,7 +133,7 @@ def analisar(d):
     linhas = [f"# Resultados {d.get('oferta', '')}: {d['periodo']['inicio']} a {d['periodo']['fim']}", "",
               f"Moeda {m} · fuso {d.get('fuso', '')} · canal {d.get('canal', '')} · CPA máximo {fmt(eco.get('cpa_maximo'), m)}",
               "Cobertura: " + (", ".join(f"{k}: {v}" for k, v in (d.get("cobertura") or {}).items()) or "não informada"),
-              "Critérios: referencias/trafego.md. Decisões abaixo são recomendações. Pausar anúncio ativo, mexer em orçamento ou aumentar gasto só com ok do Rafael.", "",
+              "Critérios: referencias/trafego.md. Decisões abaixo são recomendações: quem pausa, escala ou mexe em orçamento é o Rafael, no Gerenciador de Anúncios.", "",
               "| Nível | Item | Gasto | Vendas (fonte) | CPA | Receita | Margem | Decisão | Por quê |", "|---|---|---|---|---|---|---|---|---|"]
     tot = {"gasto": 0.0, "vendas": 0, "receita": 0.0, "sem_receita": False, "sem_vendas": False}
     divergencias, saida = [], []

@@ -20,8 +20,8 @@ caminho do PC de origem: fontes, ícones, estilos e paletas ficam dentro da skil
 Entradas (todas da pasta da oferta, nunca de memória):
 - **Ficha aprovada** `05-ficha/ficha.md`: título, nicho, comunicação, entrega, público, mecanismo, diferencial, planos e preços, 3 bônus. Os preços oficiais também estão em `oferta.json > planos`.
 - **GPS** `04-gps/gps.md`: as dores contadas e o banco de frases alimentam a seção de dores, o "pra quem é" e o FAQ (palavras do público, sem copiar citação inteira).
-- **Páginas reais do produto** `06-produto/amostras/` (e `final/`): viram as prévias "por dentro". Imagem real primeiro; card desenhado só se não houver.
-- **Mockups e capas** `06-produto/mockups/`.
+- **Páginas reais do produto** `06-produto/amostras/` (e `final/`), produzidas e enviadas pelo Rafael: viram as prévias "por dentro". Imagem real primeiro; card desenhado (ilustrativo, sem fingir ser página do produto) só se não houver, com pendência registrada.
+- **Capa** `06-produto/capa/` (do Rafael) e **mockups** `06-produto/mockups/` (feitos pela agência a partir da capa real).
 - **Modelos de estilo e preço** que o Rafael gosta: `referencias/modelos-de-pagina.md` (escolha 1 ou 2 parecidos com o nicho; onde divergir desta skill, vale a skill).
 - **Links** de checkout de cada plano e do pop-up, e pixel: `OFERTA.md` (links `checkout-basico`, `checkout-completo`, `checkout-popup`; recurso `pixel` meta/utmify).
 

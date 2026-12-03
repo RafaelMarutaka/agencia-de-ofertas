@@ -15,8 +15,13 @@ Tudo roda na raiz do repositório. Exemplos:
   python ferramentas/oferta.py preco atlas-fisio-mx --plano completo --valor "R$ 24,90"
   python ferramentas/oferta.py recurso atlas-fisio-mx --tipo produto --plataforma wiapy --id 123 --nome "Atlas" --link https://...
   python ferramentas/oferta.py link atlas-fisio-mx --nome pagina --url https://... --status ativo
-  python ferramentas/oferta.py entrega atlas-fisio-mx amostra --nota "3 fichas prontas"
-  python ferramentas/oferta.py entrega atlas-fisio-mx final --nota "100 de 100 fichas conferidas"
+  python ferramentas/oferta.py material atlas-fisio-mx --tipo capa --arquivo ~/Downloads/capa.png
+  python ferramentas/oferta.py material atlas-fisio-mx --tipo amostra --arquivo p1.png --arquivo p2.png --arquivo p3.png
+  python ferramentas/oferta.py material atlas-fisio-mx --tipo produto --link https://drive... --nota "o produto está pronto"
+  python ferramentas/oferta.py material atlas-fisio-mx                  # o que o Rafael já mandou e o que falta
+  python ferramentas/oferta.py campanha atlas-fisio-mx --id 1202... --nome "[ATLAS] [MX] [X1] - TESTE"  # vincula a campanha que o Rafael criou
+  python ferramentas/oferta.py entrega atlas-fisio-mx amostra --nota "3 páginas reais enviadas pelo Rafael"
+  python ferramentas/oferta.py entrega atlas-fisio-mx final --nota "produto pronto, informado pelo Rafael"
   python ferramentas/oferta.py entrega atlas-fisio-mx verificada --link https://drive... --acesso-testado
   python ferramentas/oferta.py pendencia atlas-fisio-mx "Conta de anúncio a definir"
   python ferramentas/oferta.py caminho atlas-fisio-mx gps     # onde ficam os arquivos daquela parte
@@ -53,7 +58,10 @@ def pasta_ofertas():
 
 
 # ---------------------------------------------------------------- partes da oferta
-# ordem do fluxo, onde fica, quem é o dono e de quem depende
+# ordem do fluxo, onde fica, quem é o dono e de quem depende.
+# "manual": parte feita pelo Rafael fora da agência (o entregável). Anda em paralelo e nunca trava a esteira:
+# a agência não espera por ela em "De onde continuar"; o que falta aparece em "Material (produção sua)".
+RAFAEL = "rafael"
 PARTES = {
     "referencia":          {"nome": "Referência escolhida", "caminhos": ["01-referencia/"], "agente": "minerador", "deps": []},
     "raio-x":              {"nome": "Raio-X da original", "caminhos": ["02-raio-x/raio-x.md"], "agente": "analista-de-oferta", "deps": ["referencia"]},
@@ -61,27 +69,46 @@ PARTES = {
     "modelagem-escolhida": {"nome": "Modelagem escolhida", "caminhos": ["03-modelagens/escolhida.md"], "agente": "gerador-de-ideias", "deps": ["modelagens"], "decisao": True},
     "gps":                 {"nome": "GPS do público", "caminhos": ["04-gps/"], "agente": "gps-da-oferta", "deps": ["modelagem-escolhida"]},
     "ficha":               {"nome": "Ficha comercial", "caminhos": ["05-ficha/ficha.md"], "agente": "estrategista-de-oferta", "deps": ["gps"], "decisao": True},
-    "produto":             {"nome": "Produto", "caminhos": ["06-produto/"], "agente": "produtor-do-material", "deps": ["ficha"]},
+    "produto":             {"nome": "Material (produção do Rafael)", "caminhos": ["06-produto/"], "agente": RAFAEL, "deps": ["ficha"], "manual": True},
     "checkout":            {"nome": "Cadastro e checkout", "caminhos": ["08-checkout/checkout.md"], "agente": "cadastro-de-produto", "deps": ["ficha"]},
-    "pagina":              {"nome": "Página de vendas", "caminhos": ["07-pagina/"], "agente": "construtor-de-pagina", "deps": ["ficha", "gps", "produto", "checkout"]},
-    "x1":                  {"nome": "Flow X1", "caminhos": ["09-x1/"], "agente": "montador-x1", "deps": ["ficha", "gps", "produto"]},
+    "pagina":              {"nome": "Página de vendas", "caminhos": ["07-pagina/"], "agente": "construtor-de-pagina", "deps": ["ficha", "gps", "checkout"]},
+    "x1":                  {"nome": "Flow X1", "caminhos": ["09-x1/"], "agente": "montador-x1", "deps": ["ficha", "gps"]},
     "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps"]},
     "organico":            {"nome": "Referências orgânicas", "caminhos": ["10-anuncios/organico.md"], "agente": "pesquisador-organico", "deps": ["ficha"]},
-    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios", "produto"]},
+    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios"]},
     "plano-de-midia":      {"nome": "Plano de mídia", "caminhos": ["11-campanha/plano-de-midia.md"], "agente": "gestor-de-trafego", "deps": ["ficha"]},
-    "campanha":            {"nome": "Campanha pausada", "caminhos": ["11-campanha/campanha.md"], "agente": "gestor-de-campanha", "deps": ["plano-de-midia", "criativos", "pagina", "x1"]},
-    "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["campanha"]},
-    "resultados":          {"nome": "Resultados e decisões", "caminhos": ["13-resultados/"], "agente": "gestor-de-trafego", "deps": ["campanha"]},
+    "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["checkout", "pagina", "x1", "copy-anuncios", "criativos"]},
+    "montagem":            {"nome": "Pacote de montagem manual (Meta)", "caminhos": ["11-campanha/anuncios.json", "11-campanha/montagem-manual.md"],
+                            "agente": "gestor-de-trafego", "deps": ["plano-de-midia", "revisao"]},
+    "resultados":          {"nome": "Resultados e decisões", "caminhos": ["13-resultados/"], "agente": "gestor-de-trafego", "deps": ["montagem"]},
 }
 ORDEM = list(PARTES)
+MANUAIS = [p for p, i in PARTES.items() if i.get("manual")]
+
+# partes que deixaram de existir no fluxo (ficam só no histórico das ofertas antigas, nunca são recriadas)
+PARTES_ANTIGAS = {"campanha": "Campanha montada pela agência (fluxo antigo)"}
+
+# material que o Rafael manda: tipo -> subpasta em 06-produto/ e partes da agência que usam aquele material
+MATERIAL = {
+    "capa":    {"pasta": "capa", "rotulo": "Capa", "usam": ["pagina", "criativos", "x1", "checkout"],
+                "sem_ele": "mockups (página, criativos, imagem do X1 e do checkout) ficam pendentes"},
+    "amostra": {"pasta": "amostras", "rotulo": "Páginas de amostra reais", "usam": ["pagina", "criativos", "x1"],
+                "sem_ele": "galeria \"por dentro\", demonstrações nos criativos e prévia do X1 ficam pendentes"},
+    "produto": {"pasta": "final", "rotulo": "Produto final (arquivo ou link)", "usam": ["x1", "checkout"],
+                "sem_ele": "entregável do checkout e link de entrega do X1 ficam pendentes; a oferta não pode vender"},
+    "bonus":   {"pasta": "bonus", "rotulo": "Bônus (arquivos ou capas)", "usam": ["pagina", "criativos", "checkout"],
+                "sem_ele": "capas dos bônus e mockup do kit ficam pendentes"},
+    "outro":   {"pasta": "outros", "rotulo": "Outros (prints, vídeos do material)", "usam": ["criativos"], "sem_ele": ""},
+}
 
 # formato antigo (até nov/2026): arquivos soltos na raiz da pasta da oferta
 LEGADO = {
     "raio-x": ["raio-x.md"], "modelagens": ["ideias.md", "modelagem.md"], "gps": ["publico.md"],
     "ficha": ["ficha.md"], "produto": ["produto/"], "pagina": ["pagina-copy.md", "pagina/"],
     "x1": ["x1-mensagens.md"], "copy-anuncios": ["copy-anuncios.md"], "organico": ["organico.md"],
-    "criativos": ["criativos/", "criativos.md"], "campanha": ["campanha.md"], "revisao": ["revisao.md"],
+    "criativos": ["criativos/", "criativos.md"], "revisao": ["revisao.md"],
 }
+LEGADO_ANTIGAS = {"campanha": ["campanha.md"]}
 
 ESTADOS = ["pendente", "em_andamento", "aguardando_rafael", "concluida", "aprovada", "desatualizada",
            "bloqueada", "nao_se_aplica"]
@@ -116,7 +143,49 @@ def carregar(oid):
     arq = pasta(oid) / "oferta.json"
     if not arq.exists():
         raise SystemExit(f"Oferta '{oid}' não encontrada (sem {arq.relative_to(RAIZ)}). Use 'encontrar' ou 'migrar'.")
-    return json.loads(arq.read_text(encoding="utf-8"))
+    return normalizar(json.loads(arq.read_text(encoding="utf-8")))
+
+
+def normalizar(o):
+    """Põe uma oferta de qualquer época no fluxo atual sem apagar nada do que ela já tem.
+
+    - parte nova que a oferta não tinha (ex.: pacote de montagem) entra como pendente;
+    - a parte antiga "campanha" (montada pela agência) fica guardada em partes_antigas, com o estado e os
+      caminhos que tinha; se ela existiu, o pacote de montagem manual vira "não se aplica";
+    - o material pendente passa a ser do Rafael (o produtor do material saiu da agência).
+    """
+    partes = o.setdefault("partes", {})
+    antigas = o.setdefault("partes_antigas", {})
+    for nome in list(partes):
+        if nome in PARTES_ANTIGAS:
+            antigas[nome] = partes.pop(nome)
+    for nome, info in PARTES.items():
+        if nome not in partes:
+            partes[nome] = {"estado": "pendente", "versao": 1, "aprovada": None, "agente": info["agente"], "versoes": []}
+    if partes["montagem"]["estado"] == "pendente" and antigas.get("campanha", {}).get("estado") not in (None, "pendente"):
+        partes["montagem"].update(estado="nao_se_aplica",
+                                  nota="campanha desta oferta foi montada pela agência no fluxo antigo (ver 11-campanha/campanha.md)")
+    prod = partes.get("produto", {})
+    if prod.get("estado") not in FEITO and prod.get("agente") != RAFAEL:
+        prod["agente"] = RAFAEL
+    o.setdefault("material", [])
+    return o
+
+
+def campanhas_vinculadas(o):
+    return [r for r in o.get("recursos", []) if r.get("plataforma") == "meta" and r.get("tipo") == "campanha"]
+
+
+def material_faltando(o):
+    """O que o Rafael ainda não mandou, com o que fica pendente na agência por causa disso."""
+    tem = {m.get("tipo") for m in o.get("material", [])}
+    ent = o.get("entrega") or {}
+    falta = []
+    for tipo in ("capa", "amostra", "produto", "bonus"):
+        if tipo in tem or (tipo == "amostra" and ent.get("amostra_pronta")) or (tipo == "produto" and ent.get("produto_final_pronto")):
+            continue
+        falta.append((tipo, MATERIAL[tipo]["rotulo"], MATERIAL[tipo]["sem_ele"]))
+    return falta
 
 
 def salvar(o, msg_hist=None):
@@ -159,12 +228,16 @@ def dependentes(parte):
 
 
 def proxima(o):
-    """De onde continuar: primeiro o que espera o Rafael, depois o primeiro bloqueio, depois a primeira parte aberta."""
+    """De onde continuar: primeiro o que espera o Rafael, depois o primeiro bloqueio, depois a primeira parte aberta.
+
+    O material (produção manual do Rafael) nunca é "de onde continuar": ele anda em paralelo."""
     for estado in ("aguardando_rafael", "bloqueada", "em_andamento", "desatualizada"):
         for p in ORDEM:
-            if o["partes"][p]["estado"] == estado:
+            if p not in MANUAIS and o["partes"][p]["estado"] == estado:
                 return p
     for p in ORDEM:
+        if p in MANUAIS:
+            continue
         info = o["partes"][p]
         if info["estado"] in FEITO:
             continue
@@ -191,7 +264,11 @@ def escrever_indice_oferta(o):
               f"| Criada / atualizada | {o.get('criada', '')[:16].replace('T', ' ')} / {o.get('atualizada', '')[:16].replace('T', ' ')} |",
               ""]
     linhas += ["## De onde continuar", ""]
-    if p:
+    if p == "resultados" and not campanhas_vinculadas(o) and o["partes"]["resultados"]["estado"] == "pendente":
+        linhas.append("**Pacote pronto. Próximo passo é seu:** criar a campanha no Gerenciador de Anúncios com "
+                      "`11-campanha/montagem-manual.md` e mandar o ID (\"já subi a campanha, esse é o ID\"). "
+                      "Aí o `gestor-de-trafego` vincula e lê os resultados.")
+    elif p:
         info = o["partes"][p]
         motivo = info.get("bloqueio") or info.get("nota") or ""
         linhas.append(f"**{PARTES[p]['nome']}** ({ROTULO[info['estado']]}, dono: `{info.get('agente') or PARTES[p]['agente']}`)"
@@ -226,6 +303,22 @@ def escrever_indice_oferta(o):
         apr = f"v{info['aprovada']}" if info.get("aprovada") else ""
         linhas.append(f"| {PARTES[nome]['nome']} | {ROTULO[info['estado']]} | v{info.get('versao', 1)} | {apr} | {arquivos} | "
                       f"{info.get('agente') or PARTES[nome]['agente']} | {obs.replace('|', '/')} |")
+    for nome, info in (o.get("partes_antigas") or {}).items():
+        arquivos = " ".join(f"`{c}`" for c in info.get("caminhos") or LEGADO_ANTIGAS.get(nome, []) or ["11-campanha/campanha.md"])
+        linhas.append(f"| {PARTES_ANTIGAS.get(nome, nome)} | {ROTULO.get(info.get('estado'), info.get('estado', ''))} (histórico) | "
+                      f"v{info.get('versao', 1)} | | {arquivos} | {info.get('agente', '')} | {(info.get('nota') or '').replace('|', '/')} |")
+    linhas.append("")
+
+    linhas += ["## Material (produção sua, em paralelo)", "",
+               "Coloque os arquivos em `06-produto/` (`capa/`, `amostras/`, `final/`, `bonus/`) ou mande o link, "
+               "e registre com `python ferramentas/oferta.py material <id> --tipo ...`. A agência usa o que você mandou "
+               "pra mockups, galeria, demonstrações e criativos, e atualiza as peças que dependem disso.", ""]
+    for m in o.get("material", []):
+        onde = m.get("arquivo") or m.get("link") or ""
+        linhas.append(f"- [x] {MATERIAL.get(m.get('tipo'), {}).get('rotulo', m.get('tipo'))}: `{onde}`"
+                      + (f" · {m['nota']}" if m.get("nota") else "") + f" ({m.get('quando', '')[:10]})")
+    for _tipo, rot, sem in material_faltando(o):
+        linhas.append(f"- [ ] {rot}: ainda não recebido" + (f" ({sem})" if sem else ""))
     linhas.append("")
 
     planos = o.get("planos") or {}
@@ -242,6 +335,15 @@ def escrever_indice_oferta(o):
         e = ent.get(chave)
         linhas.append(f"- [{'x' if e else ' '}] {rot}" + (f": {e.get('nota', '')} ({e['quando'][:10]})" if e else ""))
     linhas.append(f"- **Liberada pra vender:** {'sim' if ent.get('entrega_verificada') else 'não (falta verificar o material completo, o link de entrega e o acesso do comprador)'}")
+    linhas.append("")
+
+    linhas += ["## Campanha na Meta (criada por você)", ""]
+    pacote = pasta(o["id"]) / "11-campanha" / "montagem-manual.md"
+    linhas.append("- Pacote pra montar: " + ("`11-campanha/montagem-manual.md`" if pacote.exists() else "ainda não gerado")
+                  + f" ({ROTULO[o['partes']['montagem']['estado']]})")
+    camps = campanhas_vinculadas(o)
+    linhas += [f"- Campanha vinculada pra análise: `{c['id']}` {c.get('nome', '')}".rstrip() for c in camps] or \
+              ["- Nenhuma campanha vinculada ainda (depois de criar, mande o ID)"]
     linhas.append("")
 
     ativos = [l for l in o.get("links", []) if l.get("status") == "ativo"]
@@ -269,15 +371,22 @@ def escrever_indice_oferta(o):
 
 
 def resumo_para_indice(o):
+    o = normalizar(o)
     p = proxima(o)
     info = o["partes"].get(p, {}) if p else {}
-    return {"id": o["id"], "nome": o.get("nome") or o["id"], "mercado": o.get("mercado", ""), "canal": o.get("canal", ""),
-            "fase": PARTES[p]["nome"] if p else "concluída", "parte": p or "",
-            "estado": info.get("estado", "concluida"), "agente": info.get("agente") or (PARTES[p]["agente"] if p else ""),
-            "bloqueio": info.get("bloqueio", "") if info.get("estado") in ("bloqueada", "aguardando_rafael") else "",
-            "atualizada": o.get("atualizada", ""),
-            "feitas": sum(1 for x in o["partes"].values() if x["estado"] in FEITO),
-            "total": len(o["partes"])}
+    r = {"id": o["id"], "nome": o.get("nome") or o["id"], "mercado": o.get("mercado", ""), "canal": o.get("canal", ""),
+         "fase": PARTES[p]["nome"] if p else "concluída", "parte": p or "",
+         "estado": info.get("estado", "concluida"), "agente": info.get("agente") or (PARTES[p]["agente"] if p else ""),
+         "bloqueio": info.get("bloqueio", "") if info.get("estado") in ("bloqueada", "aguardando_rafael") else "",
+         "atualizada": o.get("atualizada", ""),
+         "feitas": sum(1 for k in ORDEM if k not in MANUAIS and o["partes"][k]["estado"] in FEITO),
+         "total": sum(1 for k in ORDEM if k not in MANUAIS),
+         "material_falta": [rot for _t, rot, _s in material_faltando(o)],
+         "campanhas": [c["id"] for c in campanhas_vinculadas(o)]}
+    if p == "resultados" and not r["campanhas"] and info.get("estado") == "pendente":
+        r.update(fase="Pacote pronto: subir a campanha", estado="aguardando_rafael", agente=RAFAEL,
+                 bloqueio="criar a campanha no Gerenciador com 11-campanha/montagem-manual.md e mandar o ID")
+    return r
 
 
 def atualizar_indice_geral(atual=None):
@@ -316,10 +425,12 @@ def nova_estrutura(oid, nome, entrada_tipo, entrada_valor, mercado, canal, idiom
         for c in info["caminhos"]:
             alvo = (p / c) if c.endswith("/") else (p / c).parent
             alvo.mkdir(parents=True, exist_ok=True)
+    for m in MATERIAL.values():
+        (p / "06-produto" / m["pasta"]).mkdir(parents=True, exist_ok=True)
     o = {"id": oid, "nome": nome or oid, "aliases": [], "criada": agora(), "atualizada": agora(),
          "mercado": mercado, "idioma": idioma, "canal": canal,
          "entrada": {"tipo": entrada_tipo, "valor": entrada_valor},
-         "decisoes": {}, "planos": {}, "links": [], "recursos": [], "entrega": {}, "pendencias": [], "historico": [],
+         "decisoes": {}, "planos": {}, "links": [], "recursos": [], "entrega": {}, "material": [], "pendencias": [], "historico": [],
          "partes": {k: {"estado": "pendente", "versao": 1, "aprovada": None, "agente": v["agente"], "versoes": []}
                     for k, v in PARTES.items()}}
     aplicar_canal(o)
@@ -357,7 +468,7 @@ def cmd_nova(a):
 def todas():
     for oj in sorted(pasta_ofertas().glob("*/oferta.json")):
         if not oj.parent.name.startswith("_"):
-            yield json.loads(oj.read_text(encoding="utf-8"))
+            yield normalizar(json.loads(oj.read_text(encoding="utf-8")))
 
 
 def encontrar(termo):
@@ -402,12 +513,17 @@ def cmd_encontrar(a):
 
 def cmd_estado(a):
     o = carregar(a.id)
+    # grava a oferta já no formato atual (partes novas, campanha antiga no histórico), sem mexer em "atualizada"
+    (pasta(o["id"]) / "oferta.json").write_text(json.dumps(o, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     escrever_indice_oferta(o)
     print((pasta(o["id"]) / "OFERTA.md").read_text(encoding="utf-8"))
 
 
 def cmd_fase(a):
     o = carregar(a.id)
+    if a.parte in PARTES_ANTIGAS:
+        raise SystemExit("A parte 'campanha' saiu do fluxo: a agência não cria campanha na Meta. Use 'montagem' (pacote pra você "
+                         "montar no Gerenciador) ou 'campanha <id> --id <id>' pra vincular a campanha que você criou.")
     if a.parte not in PARTES:
         raise SystemExit(f"Parte desconhecida: {a.parte}. Partes: {', '.join(ORDEM)}")
     info = o["partes"][a.parte]
@@ -421,7 +537,8 @@ def cmd_fase(a):
     if a.estado == "aprovada":
         info["aprovada"] = info.get("versao", 1)
     if a.estado in ("concluida", "aprovada") and a.parte in ("pagina", "x1", "criativos") and not (o.get("entrega") or {}).get("amostra_pronta"):
-        aviso = f"{PARTES[a.parte]['nome']} concluída sem amostra do produto registrada (regra 12: confira as prévias reais antes de publicar)"
+        aviso = (f"{PARTES[a.parte]['nome']} concluída sem amostra real do Rafael: galeria, demonstração e mockup ficam pendentes "
+                 f"até ele mandar (nunca usar página interna inventada como amostra)")
         o.setdefault("pendencias", []).append({"texto": aviso, "origem": "fase", "quando": agora()})
         print("aviso: " + aviso, file=sys.stderr)
     salvar(o, f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}" + (f" ({a.nota or a.bloqueio})" if (a.nota or a.bloqueio) else ""))
@@ -578,6 +695,9 @@ def cmd_preco(a):
 
 def cmd_recurso(a):
     o = carregar(a.id)
+    if a.plataforma == "meta" and a.tipo in ("campanha", "conjunto", "anuncio", "rascunho"):
+        raise SystemExit("A agência não cria campanha, conjunto, anúncio nem rascunho na Meta: quem cria é o Rafael, no Gerenciador. "
+                         f"Pra ligar uma campanha que ele já criou à oferta: python ferramentas/oferta.py campanha {a.id} --id <id da campanha>")
     for r in o["recursos"]:
         if r.get("plataforma") == a.plataforma and r.get("tipo") == a.tipo and str(r.get("id")) == str(a.rid):
             r.update({k: v for k, v in (("nome", a.nome), ("link", a.link), ("parte", a.parte)) if v})
@@ -631,6 +751,113 @@ def cmd_entrega(a):
         txt = "entrega verificada: oferta liberada pra vender"
     salvar(o, txt + (f" ({a.nota})" if a.nota else ""))
     print(txt)
+
+
+def _copiar_pra_oferta(o, arquivo, subpasta):
+    origem = Path(arquivo).expanduser()
+    if not origem.is_absolute():
+        dentro = pasta(o["id"]) / origem
+        origem = dentro if dentro.exists() else (Path.cwd() / origem)
+    if not origem.exists():
+        raise SystemExit(f"Não achei o arquivo {arquivo}. Coloque em ofertas/{o['id']}/06-produto/{subpasta}/ ou passe o caminho certo.")
+    origem = origem.resolve()
+    base = pasta(o["id"]).resolve()
+    if base in origem.parents:
+        return str(origem.relative_to(base))
+    destino = pasta(o["id"]) / "06-produto" / subpasta / origem.name
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    if origem.is_dir():
+        shutil.copytree(origem, destino, dirs_exist_ok=True)
+    else:
+        shutil.copy2(origem, destino)
+    return str(destino.relative_to(pasta(o["id"])))
+
+
+def cmd_material(a):
+    """Registra o material que o Rafael produziu (arquivo ou link) e marca pra atualizar o que depende dele."""
+    o = carregar(a.id)
+    if not a.tipo:
+        for m in o.get("material", []):
+            print(f"{m['tipo']}\t{m.get('arquivo') or m.get('link')}\t{m.get('nota', '')}\t{m.get('quando', '')[:10]}")
+        for _t, rot, sem in material_faltando(o):
+            print(f"falta\t{rot}\t{sem}")
+        if not o.get("material") and not material_faltando(o):
+            print("nada registrado")
+        return
+    if not a.arquivo and not a.link:
+        raise SystemExit("Passe --arquivo <caminho> (pode repetir) ou --link <url>.")
+    info = MATERIAL[a.tipo]
+    itens = [{"tipo": a.tipo, "arquivo": _copiar_pra_oferta(o, arq, info["pasta"]), "link": "", "nota": a.nota or "", "quando": agora()}
+             for arq in (a.arquivo or [])]
+    if a.link:
+        itens.append({"tipo": a.tipo, "arquivo": "", "link": a.link, "nota": a.nota or "", "quando": agora()})
+    lista = o.setdefault("material", [])
+    for it in itens:
+        if not any(x["tipo"] == it["tipo"] and x.get("arquivo") == it["arquivo"] and x.get("link") == it["link"] for x in lista):
+            lista.append(it)
+
+    ent = o.setdefault("entrega", {})
+    if a.tipo == "amostra" and not ent.get("amostra_pronta"):
+        n = sum(1 for x in lista if x["tipo"] == "amostra")
+        ent["amostra_pronta"] = {"quando": agora(), "nota": f"{n} amostra(s) real(is) enviada(s) pelo Rafael"}
+    if a.tipo == "produto":
+        ent.setdefault("amostra_pronta", {"quando": agora(), "nota": "implícita no produto final"})
+        ent["produto_final_pronto"] = {"quando": agora(), "nota": a.nota or "produto pronto, informado pelo Rafael"}
+        if a.link:
+            o["links"] = [l for l in o["links"] if l["nome"] != "produto"] + [{"nome": "produto", "url": a.link, "status": "ativo", "quando": agora()}]
+
+    prod = o["partes"]["produto"]
+    prod.update(agente=RAFAEL, atualizada=agora(),
+                estado="concluida" if ent.get("produto_final_pronto") else "em_andamento",
+                nota="recebido: " + ", ".join(sorted({MATERIAL[x['tipo']]['rotulo'].lower() for x in lista})))
+
+    # o que já foi feito sem esse material volta pra revisar (ajustar, não refazer do zero)
+    motivo = f"material novo do Rafael ({info['rotulo'].lower()})"
+    afetadas = []
+    for parte in info["usam"]:
+        pi = o["partes"][parte]
+        if pi["estado"] in ("concluida", "aprovada", "em_andamento", "aguardando_rafael"):
+            pi.update(estado="desatualizada", nota=f"revisar: usar {motivo}")
+            afetadas.append(parte)
+        elif pi["estado"] == "desatualizada" and (pi.get("nota") or "").startswith("revisar: usar material novo do Rafael (") \
+                and info["rotulo"].lower() not in pi["nota"]:
+            pi["nota"] = pi["nota"][:-1] + f", {info['rotulo'].lower()})"
+            afetadas.append(parte)
+    if afetadas:
+        # a revisão confere tudo de novo; o pacote da Meta só muda se mudou algo que vai no anúncio ou no destino
+        cascata = ["revisao"] + (["montagem"] if set(afetadas) & {"pagina", "criativos", "x1"} else [])
+        for parte in cascata:
+            if o["partes"][parte]["estado"] in ("concluida", "aprovada"):
+                o["partes"][parte].update(estado="desatualizada", nota=f"revisar: {motivo}")
+                afetadas.append(parte)
+    onde = ", ".join(x["arquivo"] or x["link"] for x in itens)
+    salvar(o, f"material do Rafael recebido: {info['rotulo'].lower()} ({onde})" + (f" · {a.nota}" if a.nota else ""))
+    evento("ceo", "info", f"Rafael mandou {info['rotulo'].lower()}: atualizar " + (", ".join(afetadas) or "nada ainda")[:150], o["id"])
+    print(f"registrado: {info['rotulo']} → {onde}")
+    if afetadas:
+        print("Atualizar com o material novo: " + ", ".join(PARTES[x]["nome"] for x in afetadas))
+    falta = material_faltando(o)
+    if falta:
+        print("Ainda falta: " + "; ".join(f"{rot} ({sem})" for _t, rot, sem in falta))
+
+
+def cmd_campanha(a):
+    """Vincula à oferta uma campanha que o Rafael criou no Gerenciador (só leitura daqui pra frente)."""
+    o = carregar(a.id)
+    for r in o["recursos"]:
+        if r.get("plataforma") == "meta" and r.get("tipo") == "campanha" and str(r.get("id")) == str(a.cid):
+            r.update({k: v for k, v in (("nome", a.nome), ("conta", a.conta), ("link", a.link)) if v})
+            salvar(o, f"campanha {a.cid} conferida")
+            print(f"já vinculada: {a.cid}. Leitura: /trafego {o['id']} <período>")
+            return
+    o["recursos"].append({"tipo": "campanha", "plataforma": "meta", "id": a.cid, "nome": a.nome or "", "conta": a.conta or "",
+                          "link": a.link or "", "parte": "resultados", "origem": "criada pelo Rafael no Gerenciador", "quando": agora()})
+    res = o["partes"]["resultados"]
+    if res["estado"] in ("pendente", "nao_se_aplica"):
+        res.update(estado="em_andamento", agente="gestor-de-trafego", nota=f"campanha {a.cid} vinculada: ler resultados", atualizada=agora())
+    salvar(o, f"campanha criada pelo Rafael vinculada: {a.cid} {a.nome or ''}".strip())
+    evento("gestor-de-trafego", "inicio", f"Campanha {a.cid} do Rafael vinculada; lendo resultados.", o["id"])
+    print(f"vinculada: {a.cid}. Próximo: o gestor-de-trafego lê o período pedido (padrão: últimos 3 dias completos).")
 
 
 def cmd_pendencia(a):
@@ -691,6 +918,11 @@ def cmd_migrar(a):
         if existentes:
             o["partes"][parte]["caminhos"] = existentes
             o["partes"][parte]["estado"] = "concluida"
+    for parte, arqs in LEGADO_ANTIGAS.items():
+        existentes = [c for c in arqs if (p / c).exists()]
+        if existentes:
+            o.setdefault("partes_antigas", {})[parte] = {"estado": "concluida", "versao": 1, "caminhos": existentes,
+                                                        "agente": "gestor-de-campanha"}
     ficha = p / "ficha.md"
     if ficha.exists():
         t = ficha.read_text(encoding="utf-8", errors="ignore")
@@ -708,12 +940,16 @@ def cmd_migrar(a):
     if status.exists():
         mapa = {"Mineração": "referencia", "Raio-x": "raio-x", "Ideias": "modelagens", "Público": "gps", "Ficha": "ficha",
                 "Produto": "produto", "Copy anúncio": "copy-anuncios", "Copy página": "pagina", "Cadastro": "checkout",
-                "Página": "pagina", "Flow X1": "x1", "Criativos": "criativos", "Campanha": "campanha", "Revisão": "revisao"}
+                "Página": "pagina", "Flow X1": "x1", "Criativos": "criativos", "Revisão": "revisao"}
         for fase, _ag, sit in re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", status.read_text(encoding="utf-8", errors="ignore"), re.M):
             parte = mapa.get(fase)
+            if fase == "Campanha" and re.search(r"feito|ok|pronto|conclu", sit, re.I):
+                o.setdefault("partes_antigas", {}).setdefault("campanha", {"estado": "concluida", "versao": 1, "agente": "gestor-de-campanha"})
+                continue
             if parte and re.search(r"feito|ok|pronto|conclu", sit, re.I):
                 o["partes"][parte]["estado"] = "concluida" if o["partes"][parte]["estado"] != "aprovada" else "aprovada"
     (p / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8") if not (p / "historico.md").exists() else None
+    normalizar(o)
     salvar(o, "migrada do formato antigo (arquivos continuam onde estavam)")
     print(f"{oid} migrada. Arquivos antigos continuam nos mesmos caminhos.")
 
@@ -828,6 +1064,14 @@ def main(argv=None):
 
     s = sp.add_parser("entrega"); s.add_argument("id"); s.add_argument("etapa", choices=["amostra", "final", "verificada"])
     s.add_argument("--nota"); s.add_argument("--link"); s.add_argument("--acesso-testado", action="store_true"); s.set_defaults(f=cmd_entrega)
+
+    s = sp.add_parser("material", help="material produzido pelo Rafael (arquivo ou link); sem --tipo lista o que tem e o que falta")
+    s.add_argument("id"); s.add_argument("--tipo", choices=list(MATERIAL)); s.add_argument("--arquivo", action="append")
+    s.add_argument("--link"); s.add_argument("--nota"); s.set_defaults(f=cmd_material)
+
+    s = sp.add_parser("campanha", help="vincula uma campanha que o Rafael criou no Gerenciador (pra leitura de resultados)")
+    s.add_argument("id"); s.add_argument("--id", dest="cid", required=True); s.add_argument("--nome"); s.add_argument("--conta")
+    s.add_argument("--link"); s.set_defaults(f=cmd_campanha)
 
     s = sp.add_parser("pendencia"); s.add_argument("id"); s.add_argument("texto"); s.add_argument("--origem")
     s.add_argument("--resolver", action="store_true"); s.set_defaults(f=cmd_pendencia)

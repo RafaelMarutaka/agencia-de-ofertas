@@ -1,12 +1,16 @@
 # Critérios de tráfego (fonte única)
 
-Usado por: `gestor-de-trafego` (plano de mídia e leitura), `gestor-de-campanha` (montagem), `modelador-de-oferta-x1` (etapa 9), `ferramentas/trafego.py`.
+Usado por: `gestor-de-trafego` (plano de mídia, pacote de montagem manual e leitura), `modelador-de-oferta-x1` (etapa 9), `ferramentas/montagem.py`, `ferramentas/trafego.py`.
+Quem cria a campanha é o Rafael, à mão, no Gerenciador de Anúncios. A agência não cria, duplica nem edita campanha, conjunto, anúncio ou rascunho na Meta.
 Os números aqui são o **padrão da agência**; a ficha de uma oferta pode trocar (ex.: CPA máximo, orçamento) e aí vale a ficha.
 
 ## Antes de subir
-- Tudo na Meta Ads nasce **pausado/rascunho**. Publicar, pausar anúncio ativo, mudar orçamento ou aumentar gasto só com o ok explícito do Rafael.
+- A agência entrega o plano de mídia e o **pacote de montagem manual** (`11-campanha/montagem-manual.md`, gerado por `python ferramentas/montagem.py <id>`): por anúncio, o arquivo, o texto principal, o título, a descrição, o botão, o destino e as UTMs. O Rafael cria a campanha. Publicar, pausar, mudar orçamento ou aumentar gasto também é com ele.
+- Nome de cada anúncio = id do criativo e da copy (ex.: `A1-G2`). É isso que liga a leitura de resultados ao criativo certo.
+- UTMs no Direct (campo "Parâmetros de URL"), padrão Utmify: `utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}`.
 - Conta, página e número de WhatsApp: perguntar quais são da oferta (listar contas pelo conector; todas rodam qualquer país).
 - Mostrar o custo do teste antes: nº de criativos × orçamento diário × 3 dias.
+- Depois de criar, o Rafael manda o ID da campanha; o gestor vincula (`python ferramentas/oferta.py campanha <id> --id <ID>`) e lê.
 
 ## Teste de criativo (1-1-1)
 - Uma campanha por criativo: 1 campanha, 1 conjunto, 1 anúncio. Orçamento na campanha (CBO).
@@ -21,12 +25,13 @@ Os números aqui são o **padrão da agência**; a ficha de uma oferta pode troc
 - **ROAS** = receita das vendas ÷ gasto. **A partir de 1,6: validado**, vai pra escala. Abaixo: desliga.
 - **CPA:** padrão até R$7 no Brasil (ticket R$10). CPA ≤ 0,7 × máximo com volume = candidato a escalar; ≤ máximo = manter; até 1,3 × máximo = retestar (gancho/criativo novo no mesmo ângulo); acima = pausar.
 - Volume mínimo pra decidir: 3 vendas. Menos que isso é inconclusivo.
-- Gastou 1,5 × o CPA máximo sem nenhuma venda: pausar o anúncio (com ok do Rafael).
+- Gastou 1,5 × o CPA máximo sem nenhuma venda: recomendar pausar o anúncio (o Rafael pausa).
 - Nenhuma venda em nenhuma campanha: criativos novos e mais 3 dias antes de mexer no funil.
 - X1: medir conversas → pagamentos confirmados e onde o flow perde gente (etiquetas por etapa). Direct: clique → página → checkout → compra.
 - Recalcular os cortes com o ticket médio real (com upsell) quando houver dado.
 
 ## Escala (1-1-X)
+O gestor recomenda a escala e entrega um pacote de montagem novo com os anúncios validados; o Rafael monta no Gerenciador.
 - Campanha nova, 1 conjunto, todos os anúncios validados dentro, usando a publicação existente (ID do post) pra levar curtidas e comentários.
 - Orçamento inicial = nº de criativos validados × ticket.
 - ROAS segurou: subir 20% a 30% por dia. Caiu: não sobe. Escala agressiva derrubou o retorno: descer um degrau.

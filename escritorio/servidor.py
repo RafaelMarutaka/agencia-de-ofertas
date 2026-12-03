@@ -32,10 +32,10 @@ FRESCO_MIN = int(os.environ.get("ESCRITORIO_FRESCO_MIN", "20"))  # sem novidade 
 
 AGENTES = [
     "ceo", "minerador", "analista-de-oferta", "gerador-de-ideias", "gps-da-oferta", "pesquisador-de-publico",
-    "pesquisador-organico", "estrategista-de-oferta", "produtor-do-material", "copywriter-anuncio",
+    "pesquisador-organico", "estrategista-de-oferta", "copywriter-anuncio",
     "copywriter-pagina", "criativos", "construtor-de-pagina", "cadastro-de-produto", "montador-x1",
-    "gestor-de-trafego", "gestor-de-campanha", "revisor",
-]
+    "revisor", "gestor-de-trafego",
+]  # 16 agentes. Material e campanha na Meta são do Rafael (não aparecem como mesa)
 
 
 def argumentos(argv):
@@ -128,7 +128,7 @@ def montar_estado(fonte):
     for ev in eventos:
         nome = ev.get("agente", "")
         if nome not in agentes:
-            agentes[nome] = {"estado": "livre", "oferta": "", "msg": "", "t": ""}
+            continue  # evento de agente que saiu (ex.: produtor-do-material, gestor-de-campanha) ou do Rafael: só no feed
         estado = {"inicio": "trabalhando", "fim": "livre", "parada": "esperando", "erro": "erro"}.get(ev.get("tipo", ""))
         if estado:
             agentes[nome]["estado"] = estado

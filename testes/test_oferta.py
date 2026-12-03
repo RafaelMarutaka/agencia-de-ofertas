@@ -12,6 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 sys.path.insert(0, str(RAIZ / "escritorio"))
 import oferta  # noqa: E402
+import montagem  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -87,7 +88,7 @@ class TestFluxo(Base):
 
     def test_refazer_so_a_pagina_nao_mexe_em_gps_nem_criativos(self):
         self.run_cli("nova", "atlas-mx")
-        for p in ("referencia", "raio-x", "modelagens", "gps", "ficha", "produto", "criativos", "pagina", "campanha"):
+        for p in ("referencia", "raio-x", "modelagens", "gps", "ficha", "criativos", "pagina", "revisao", "montagem"):
             self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
         pag = self.tmp / "ofertas/atlas-mx/07-pagina/site"
         pag.mkdir(parents=True)
@@ -97,7 +98,8 @@ class TestFluxo(Base):
         self.assertEqual(o["partes"]["pagina"]["versao"], 2)
         self.assertEqual(o["partes"]["gps"]["estado"], "concluida")
         self.assertEqual(o["partes"]["criativos"]["estado"], "concluida")
-        self.assertEqual(o["partes"]["campanha"]["estado"], "desatualizada")
+        self.assertEqual(o["partes"]["revisao"]["estado"], "desatualizada")
+        self.assertEqual(o["partes"]["montagem"]["estado"], "desatualizada")
         self.assertTrue((self.tmp / "ofertas/atlas-mx/_versoes/pagina/v1/07-pagina/site/index.html").exists())
         self.assertIn("Continua igual", saida)
 
@@ -123,8 +125,8 @@ class TestFluxo(Base):
 
     def test_recurso_e_idempotente(self):
         self.run_cli("nova", "atlas-mx")
-        self.run_cli("recurso", "atlas-mx", "--tipo", "campanha", "--plataforma", "meta", "--id", "123")
-        saida = self.run_cli("recurso", "atlas-mx", "--tipo", "campanha", "--plataforma", "meta", "--id", "123", "--nome", "X")
+        self.run_cli("recurso", "atlas-mx", "--tipo", "pixel", "--plataforma", "meta", "--id", "123")
+        saida = self.run_cli("recurso", "atlas-mx", "--tipo", "pixel", "--plataforma", "meta", "--id", "123", "--nome", "X")
         self.assertIn("reaproveite", saida)
         self.assertEqual(len(self.o()["recursos"]), 1)
 
@@ -159,6 +161,164 @@ class TestFluxo(Base):
         self.assertEqual(o["partes"]["ficha"]["estado"], "aprovada")
         self.assertEqual(o["partes"]["modelagens"]["estado"], "concluida")
         self.assertTrue((antiga / "raio-x.md").exists())
+
+
+class TestMaterialECampanhaManuais(Base):
+    """O entregável e a campanha na Meta são do Rafael; a agência especifica, prepara e analisa."""
+
+    def test_material_nao_trava_a_esteira(self):
+        self.run_cli("nova", "atlas-mx", "--canal", "direct")
+        for p in ("referencia", "raio-x", "modelagens", "modelagem-escolhida", "gps"):
+            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+        self.run_cli("aprovar", "atlas-mx", "ficha")
+        o = self.o()
+        self.assertEqual(o["partes"]["produto"]["agente"], "rafael")
+        self.assertNotEqual(oferta.proxima(o), "produto")
+        self.assertEqual(oferta.proxima(o), "checkout")
+        for p in ("checkout", "copy-anuncios", "organico", "plano-de-midia"):
+            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+        self.assertEqual(oferta.proxima(self.o()), "pagina")  # página não espera o material
+        md = (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text()
+        self.assertIn("Material (produção sua", md)
+        self.assertIn("Capa: ainda não recebido", md)
+        self.assertTrue((self.tmp / "ofertas/atlas-mx/06-produto/capa").is_dir())
+        self.assertTrue((self.tmp / "ofertas/atlas-mx/06-produto/LEIA-ME.md").exists())
+
+    def test_material_do_rafael_atualiza_so_o_que_usa(self):
+        self.run_cli("nova", "atlas-mx")
+        for p in ("pagina", "criativos", "copy-anuncios", "revisao"):
+            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+        fora = self.tmp / "downloads"; fora.mkdir()
+        for n in ("capa.png", "p1.png", "p2.png", "p3.png"):
+            (fora / n).write_bytes(b"img")
+        saida = self.run_cli("material", "atlas-mx", "--tipo", "capa", "--arquivo", str(fora / "capa.png"))
+        self.assertTrue((self.tmp / "ofertas/atlas-mx/06-produto/capa/capa.png").exists())
+        self.assertIn("Página de vendas", saida)
+        self.run_cli("material", "atlas-mx", "--tipo", "amostra", *sum((["--arquivo", str(fora / n)] for n in ("p1.png", "p2.png", "p3.png")), []))
+        o = self.o()
+        self.assertEqual(o["partes"]["pagina"]["estado"], "desatualizada")
+        self.assertEqual(o["partes"]["criativos"]["estado"], "desatualizada")
+        self.assertEqual(o["partes"]["copy-anuncios"]["estado"], "concluida")
+        self.assertEqual(o["partes"]["revisao"]["estado"], "desatualizada")
+        self.assertTrue(o["entrega"]["amostra_pronta"])
+        self.assertEqual(len([m for m in o["material"] if m["tipo"] == "amostra"]), 3)
+        self.run_cli("material", "atlas-mx", "--tipo", "produto", "--link", "https://drive/produto", "--nota", "o produto está pronto")
+        o = self.o()
+        self.assertTrue(o["entrega"]["produto_final_pronto"])
+        self.assertFalse(o["entrega"].get("entrega_verificada"))
+        self.assertEqual(o["partes"]["produto"]["estado"], "concluida")
+        self.assertIn({"nome": "produto", "url": "https://drive/produto"}, [{"nome": l["nome"], "url": l["url"]} for l in o["links"]])
+        listagem = self.run_cli("material", "atlas-mx")
+        self.assertIn("falta\tBônus", listagem)
+
+    def test_agencia_nao_registra_campanha_criada_por_ela(self):
+        self.run_cli("nova", "atlas-mx")
+        for tipo in ("campanha", "conjunto", "anuncio"):
+            with self.assertRaises(SystemExit):
+                self.run_cli("recurso", "atlas-mx", "--tipo", tipo, "--plataforma", "meta", "--id", "1")
+        with self.assertRaises(SystemExit):
+            self.run_cli("fase", "atlas-mx", "campanha", "concluida")
+
+    def test_pacote_pronto_espera_o_rafael_e_campanha_vinculada_vai_pra_analise(self):
+        self.run_cli("nova", "atlas-mx", "--canal", "x1")
+        for p in oferta.ORDEM:
+            if p not in ("resultados", "produto", "pagina"):
+                self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+        r = oferta.resumo_para_indice(self.o())
+        self.assertEqual((r["estado"], r["agente"]), ("aguardando_rafael", "rafael"))
+        self.assertIn("Próximo passo é seu", (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text())
+        self.run_cli("campanha", "atlas-mx", "--id", "120200", "--nome", "[ATLAS] TESTE")
+        self.run_cli("campanha", "atlas-mx", "--id", "120200")  # idempotente
+        o = self.o()
+        self.assertEqual(len(oferta.campanhas_vinculadas(o)), 1)
+        self.assertEqual(o["recursos"][0]["origem"], "criada pelo Rafael no Gerenciador")
+        self.assertEqual(o["partes"]["resultados"]["estado"], "em_andamento")
+        self.assertEqual(oferta.proxima(o), "resultados")
+        r = oferta.resumo_para_indice(o)
+        self.assertEqual(r["agente"], "gestor-de-trafego")
+        self.assertEqual(r["campanhas"], ["120200"])
+
+    def test_oferta_antiga_com_campanha_da_agencia_fica_no_historico(self):
+        self.run_cli("nova", "velha-mx")
+        arq = self.tmp / "ofertas/velha-mx/oferta.json"
+        d = json.loads(arq.read_text())
+        d["partes"].pop("montagem")
+        d["partes"]["campanha"] = {"estado": "concluida", "versao": 1, "aprovada": None, "agente": "gestor-de-campanha", "versoes": []}
+        d["partes"]["produto"]["agente"] = "produtor-do-material"
+        d["partes"]["produto"]["estado"] = "concluida"
+        d["recursos"] = [{"tipo": "campanha", "plataforma": "meta", "id": "999", "nome": "antiga"}]
+        arq.write_text(json.dumps(d))
+        (self.tmp / "ofertas/velha-mx/11-campanha/campanha.md").write_text("ids antigos")
+        saida = self.run_cli("estado", "velha-mx")
+        o = self.o("velha-mx")
+        self.assertEqual(o["partes"]["montagem"]["estado"], "nao_se_aplica")
+        self.assertEqual(o["partes_antigas"]["campanha"]["estado"], "concluida")
+        self.assertEqual(o["partes"]["produto"]["agente"], "produtor-do-material")  # histórico preservado
+        self.assertIn("(fluxo antigo)", saida)
+        self.assertIn("`999` antiga", saida)
+        self.assertTrue((self.tmp / "ofertas/velha-mx/11-campanha/campanha.md").exists())
+
+
+class TestPacoteDeMontagem(Base):
+    def setUp(self):
+        super().setUp()
+        self._raiz_m = montagem.RAIZ
+        montagem.RAIZ = self.tmp
+
+    def tearDown(self):
+        montagem.RAIZ = self._raiz_m
+        super().tearDown()
+
+    def escrever(self, anuncios, canal="direct"):
+        arq = self.tmp / "ofertas/atlas-mx/11-campanha/anuncios.json"
+        d = json.loads(arq.read_text())
+        d.update(conta="CA 2", canal=canal, anuncios=anuncios,
+                 campanha={"nome": "[ATLAS] [MX] - TESTE", "objetivo": "Vendas", "estrutura": "1-1-1 CBO", "orcamento_diario": "MX$100"})
+        arq.write_text(json.dumps(d, ensure_ascii=False))
+
+    def test_pacote_por_anuncio_com_arquivo_copy_botao_e_utm(self):
+        self.run_cli("nova", "atlas-mx", "--canal", "direct")
+        crit = self.tmp / "ofertas/atlas-mx/10-anuncios/criativos"
+        (crit / "A1-G1.mp4").write_bytes(b"v")
+        self.escrever([
+            {"id": "A1-G1", "conjunto": "ABERTO - dor", "arquivo": "10-anuncios/criativos/A1-G1.mp4", "texto_principal": "Texto A1",
+             "titulo": "Título A1", "descricao": "Desc", "botao": "Saiba mais", "destino": "https://atlas.netlify.app/"},
+            {"id": "A2-G1", "arquivo": "10-anuncios/criativos/A2-G1.mp4", "texto_principal": "Texto A2", "titulo": "T",
+             "botao": "Saiba mais", "destino": ""},
+        ])
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            montagem.main(["atlas-mx", "--registrar"])
+        md = (self.tmp / "ofertas/atlas-mx/11-campanha/montagem-manual.md").read_text()
+        self.assertIn("### Anúncio 1 · `A1-G1`", md)
+        self.assertIn("Texto A1", md)
+        self.assertIn("**Botão (chamada pra ação):** Saiba mais", md)
+        self.assertIn("https://atlas.netlify.app/?utm_source=FB", md)
+        self.assertIn("A2-G1: arquivo não encontrado", md)
+        self.assertIn("A2-G1: sem link de destino", md)
+        self.assertIn("não criou nada na Meta", md)
+        self.assertEqual(self.o()["partes"]["montagem"]["estado"], "bloqueada")
+        # Rafael manda o arquivo e a página é publicada: pacote fica completo
+        (crit / "A2-G1.mp4").write_bytes(b"v")
+        self.escrever([
+            {"id": "A1-G1", "arquivo": "10-anuncios/criativos/A1-G1.mp4", "texto_principal": "Texto A1", "titulo": "Título A1",
+             "botao": "Saiba mais", "destino": "https://atlas.netlify.app/"},
+            {"id": "A2-G1", "arquivo": "10-anuncios/criativos/A2-G1.mp4", "texto_principal": "Texto A2", "titulo": "T",
+             "botao": "Saiba mais", "destino": "https://atlas.netlify.app/"},
+        ])
+        with contextlib.redirect_stdout(io.StringIO()):
+            montagem.main(["atlas-mx", "--registrar"])
+        self.assertEqual(self.o()["partes"]["montagem"]["estado"], "concluida")
+
+    def test_x1_usa_enviar_mensagem_e_whatsapp(self):
+        self.run_cli("nova", "atlas-mx", "--canal", "x1")
+        (self.tmp / "ofertas/atlas-mx/10-anuncios/criativos/B1.mp4").write_bytes(b"v")
+        self.escrever([{"id": "B1", "arquivo": "10-anuncios/criativos/B1.mp4", "texto_principal": "Oi", "titulo": "T",
+                        "botao": "Saiba mais", "destino": "whatsapp"}], canal="x1")
+        _, _, faltas, avisos = montagem.montar("atlas-mx")
+        self.assertEqual(faltas, [])
+        self.assertTrue(any("fora do padrão X1" in x for x in avisos))
+        md = (self.tmp / "ofertas/atlas-mx/11-campanha/montagem-manual.md").read_text()
+        self.assertIn("WhatsApp:", md)
 
 
 class TestPortabilidade(Base):

@@ -1,6 +1,6 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
-Usado por: criativos, produtor-do-material, pesquisador-organico (na parte de "como recriar").
+Usado por: criativos, pesquisador-organico (na parte de "como recriar").
 Só usar se o Rafael tiver assinatura ativa. Se não tiver crédito, cair pra filmes-em-codigo + imagens do ChatGPT.
 
 ## Ferramentas
