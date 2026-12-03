@@ -132,6 +132,24 @@ class TestPesquisa(unittest.TestCase):
         rodar("termo-novo", "claude edita vídeo", "--grupo", "pt", "--origem", "título")
         self.assertIn("claude edita vídeo", [t["termo"] for t in pesquisa.todos_os_termos()[1]])
 
+    def test_x_principal_e_prioritarios_toda_vez(self):
+        destino = self.tmp / "conhecimento" / "edicao-de-video" / "palavras-chave.json"
+        destino.write_text(json.dumps({"plataformas": ["x", "youtube", "github"], "plataforma_principal": "x", "peso_principal": 0.5,
+                                       "prioritarios_x": ["claude video edit"], "grupos": {
+            "a": {"termos": ["claude video edit", "claude motion", "remotion"]}, "b": {"termos": ["claude vsl", "vibe editing"]}}}), encoding="utf-8")
+        for _ in range(3):
+            busca = pesquisa.proximos_termos(6)
+            self.assertEqual(busca[0][0]["termo"], "claude video edit")
+            self.assertEqual(busca[0][1], "x")
+            self.assertGreaterEqual(sum(1 for _, p in busca if p == "x"), 3)
+            for t, p in busca:
+                rodar("termo-usado", t["termo"], "--plataforma", p)
+        q, url = pesquisa.busca_x("claude video edit", pesquisa.agora_iso())
+        self.assertIn(f'"claude video edit" since:{pesquisa.agora().date().isoformat()}', q)
+        self.assertIn("f=live", url)
+        q, _ = pesquisa.busca_x("claude motion", "2020-01-01T00:00:00")
+        self.assertIn(pesquisa.corte_da_janela().isoformat(), q)  # nunca antes da janela de 6 meses
+
     def test_referencias_dedupe_e_busca(self):
         base = ["referencia", "--url", "https://www.youtube.com/watch?v=abc&si=xyz", "--titulo", "Legenda karaokê no Remotion",
                 "--autor", "criador pequeno", "--porte", "pequeno", "--tarefas", "legenda sincronizada"]

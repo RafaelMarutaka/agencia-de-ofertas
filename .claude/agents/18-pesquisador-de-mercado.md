@@ -97,7 +97,11 @@ O objetivo é juntar **o máximo de referências de edição feita com Claude**,
   - problema de edição sem citar ferramenta: "synced captions word highlight", "phone mockup animation code"...;
   - termos em PT e ES;
   - hashtags.
-- Em cada execução, rode `pesquisa.py termos --n 12`. Ele devolve os termos menos usados há mais tempo, espalhados por grupo e plataforma: X, YouTube, TikTok, Instagram, GitHub, Reddit, LinkedIn e Google, com as dicas de cada uma no arquivo.
+- **O X é a plataforma principal** (o Rafael viu que rende mais, principalmente "claude video edit").
+  - Em cada execução, rode `pesquisa.py termos --n 16`. Os termos prioritários ("claude video edit", "claude video editing", "claude motion", "claude edit", "claude code video", "remotion claude", "hyperframes claude", "claude vsl") vão pro X **toda vez**, e pelo menos metade das buscas é no X.
+  - A ferramenta já entrega a busca pronta, na aba **Mais recentes**, com `since:` a partir da última busca daquele termo (ou do começo da janela de 6 meses), pra pegar só o que é novo. Depois olhe também a aba **Principais**.
+  - Abra as threads e as respostas: muita gente responde com o próprio vídeo. Siga quem posta, quem é marcado e quem é citado. Não filtre por curtidas: perfil pequeno conta. Repita os termos bons com `lang:pt` e `lang:es`.
+  - O resto das buscas roda pelos termos menos usados há mais tempo, espalhado por YouTube, TikTok, Instagram, GitHub, Reddit, LinkedIn e Google (dicas de cada uma em `palavras-chave.json`).
 - Faça cada busca e registre: `pesquisa.py termo-usado "<termo>" --plataforma <p> --achados <quantos olhou> --novos <quantas referências novas>`.
 - **Aumente o banco:** termo bom visto em título, hashtag, legenda ou repositório entra com `pesquisa.py termo-novo "<termo>" --grupo <grupo> --origem "<onde viu>"`. Também valem variações dos termos que trouxeram mais referências novas.
 

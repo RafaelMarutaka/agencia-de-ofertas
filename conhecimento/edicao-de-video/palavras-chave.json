@@ -10,8 +10,21 @@
     "linkedin",
     "google"
   ],
+  "plataforma_principal": "x",
+  "peso_principal": 0.5,
+  "prioritarios_x": [
+    "claude video edit",
+    "claude video editing",
+    "claude motion",
+    "claude edit",
+    "claude code video",
+    "remotion claude",
+    "hyperframes claude",
+    "claude vsl"
+  ],
+  "_prioridade": "Pedido do Rafael (03/12/2026): o X rende mais referência de edição com Claude, principalmente 'claude video edit'. Os prioritários vão pro X em toda execução (aba Mais recentes, desde a última busca) e metade do resto das buscas também é no X.",
   "dicas_por_plataforma": {
-    "x": "aba Mais recentes e Principais; abrir a thread e as respostas (muita gente responde com o próprio vídeo); filtros min_faves:20 e lang:pt/es/en",
+    "x": "plataforma principal. Rode cada termo na aba Mais recentes com since:<data> (a ferramenta monta a busca) e depois em Principais; abra a thread e as respostas (muita gente responde com o próprio vídeo, e perfil pequeno conta); siga quem posta, quem é marcado e quem é citado; sem filtro de curtidas pra não perder perfil pequeno; repita com lang:pt e lang:es",
     "youtube": "ordenar por data de envio e por visualizações; olhar Shorts; ler a descrição (repositório, prompt, skill)",
     "tiktok": "busca e hashtag; vídeos de tela gravada mostrando o terminal",
     "instagram": "hashtag e Reels; perfis de editor e motion designer",
@@ -36,13 +49,16 @@
         "agentic video editing",
         "claude design video",
         "claude video agent",
-        "claude ad video"
+        "claude ad video",
+        "claude video editing",
+        "claude code video"
       ]
     },
     "remotion": {
       "descricao": "Remotion e Claude",
       "termos": [
         "remotion",
+        "remotion claude",
         "remotion claude code",
         "remotion skills",
         "remotion agent skills",

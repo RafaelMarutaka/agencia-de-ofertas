@@ -932,9 +932,12 @@ def todos_os_termos():
 
 
 def proximos_termos(n=10, plataforma=None, momento=None):
-    """Os termos menos usados há mais tempo naquela plataforma, um de cada grupo antes de repetir grupo."""
+    """Buscas da próxima execução. Os termos prioritários vão pra plataforma principal (X) em toda execução;
+    a plataforma principal fica com a fatia `peso_principal` do total; o resto roda pelos termos menos usados
+    há mais tempo, um de cada grupo antes de repetir grupo, espalhado pelas outras plataformas."""
     banco, termos = todos_os_termos()
     uso = ler_json(arq_uso_termos(), {})
+    principal = banco.get("plataforma_principal")
     plats = [plataforma] if plataforma else banco.get("plataformas", ["x", "youtube"])
 
     def chave(item):
@@ -942,9 +945,32 @@ def proximos_termos(n=10, plataforma=None, momento=None):
         u = uso.get(t["termo"], {}).get(p, {})
         return (u.get("ultima", ""), u.get("vezes", 0), t["termo"])
 
-    pares = sorted(((t, p) for t in termos for p in plats), key=chave)
-    escolhidos, grupos_usados, por_plat = [], set(), {}
-    teto = -(-n // len(plats))  # divide as buscas entre as plataformas
+    escolhidos = []
+    if principal and principal in plats:
+        por_termo = {t["termo"]: t for t in termos}
+        for termo in banco.get(f"prioritarios_{principal}", []):
+            if len(escolhidos) >= n:
+                break
+            escolhidos.append((por_termo.get(termo, {"termo": termo, "grupo": "prioritario"}), principal))
+        cota = max(len(escolhidos), -(-int(n * float(banco.get("peso_principal", 0))) // 1)) if len(plats) > 1 else n
+        ja = {t["termo"] for t, _ in escolhidos}
+        resto = sorted(((t, principal) for t in termos if t["termo"] not in ja), key=chave)
+        grupos = set()
+        for t, p in resto:  # completa a cota do X variando grupo
+            if len(escolhidos) >= min(n, cota):
+                break
+            if t["grupo"] in grupos:
+                continue
+            escolhidos.append((t, p))
+            grupos.add(t["grupo"])
+        outras = [p for p in plats if p != principal] or plats
+    else:
+        outras = plats
+
+    pares = sorted(((t, p) for t in termos for p in outras), key=chave)
+    vagas = n - len(escolhidos)
+    grupos_usados, por_plat = set(), {}
+    teto = -(-vagas // len(outras)) if vagas > 0 else 0
     for t, p in pares:  # primeira volta: variedade de grupo e de plataforma
         if len(escolhidos) >= n:
             break
@@ -961,10 +987,24 @@ def proximos_termos(n=10, plataforma=None, momento=None):
     return escolhidos
 
 
+def busca_x(termo, ultima=""):
+    """Busca pronta pro X: frase exata, só desde a última busca (ou o começo da janela), aba Mais recentes."""
+    desde = (ultima or "")[:10] or corte_da_janela().isoformat()
+    if datetime.fromisoformat(desde).date() < corte_da_janela():
+        desde = corte_da_janela().isoformat()
+    q = termo if termo.startswith("#") else f'"{termo}"'
+    from urllib.parse import quote
+    return f"{q} since:{desde}", f"https://x.com/search?q={quote(q + ' since:' + desde)}&f=live"
+
+
 def cmd_termos(a):
+    uso = ler_json(arq_uso_termos(), {})
     for t, p in proximos_termos(a.n, a.plataforma):
-        u = ler_json(arq_uso_termos(), {}).get(t["termo"], {}).get(p, {})
+        u = uso.get(t["termo"], {}).get(p, {})
         print(f"- [{p}] {t['termo']}  ({t['grupo']}; última busca: {u.get('ultima', 'nunca')[:10]}, achou {u.get('novos_total', 0)} novas até hoje)")
+        if p == "x":
+            q, url = busca_x(t["termo"], u.get("ultima", ""))
+            print(f"    X, Mais recentes: {q}  →  {url}")
 
 
 def cmd_termo_usado(a):
