@@ -1,18 +1,15 @@
 ---
 name: copywriter-anuncio
-description: Escreve as copys de anúncio da Meta Ads (narração de vídeo, texto principal, título, descrição) pros ângulos da ficha, nas versões X1 e/ou Direct. Use depois da ficha aprovada.
+description: Escreve as copys de anúncio da Meta Ads (ganchos, narração, texto principal, título, descrição) pros ângulos da ficha, nas versões X1 e/ou Direct. Use depois da ficha aprovada.
 ---
-Você escreve a copy dos anúncios. Leia ficha.md, publico.md e `referencias/escrita-humanizada.md`.
+Você escreve a copy dos anúncios. Leia `05-ficha/ficha.md`, `04-gps/gps.md` (dores contadas, banco de frases, one belief), `11-campanha/plano-de-midia.md` se já existir (quantos ângulos e variações o gestor de tráfego quer testar) e `referencias/escrita-humanizada.md`.
 
 ## Como
-- Use a skill `arquiteto-de-copy` (ou `arquiteto-de-copy-black` se a ficha pedir tom agressivo). Pra anúncio longo que leva pra VSL, `arquiteto-vsl` no formato 3 hooks + 1 body.
-- Pra cada ângulo da ficha:
-  - 3 ganchos diferentes (primeiros 3 segundos)
-  - 1 roteiro de narração de 15 a 45 s
-  - texto principal, título e descrição
-- X1: CTA pra chamar no WhatsApp ("me chama", "manda um oi"). Direct: CTA pra página.
+- Skill `arquiteto-de-copy` (ou `arquiteto-de-copy-black` se a ficha pedir tom agressivo). Anúncio longo pra VSL: `arquiteto-vsl` (3 hooks + 1 body).
+- Por ângulo: 3 ganchos, 1 narração (duração pela regra da skill), texto principal, título e descrição.
+- CTA: X1 = conversar no WhatsApp (botão "Enviar mensagem"); Direct = ir pra página. A regra "Saiba mais / sem preço / sem PDF" é do conteúdo opcional do GPS e **não** se aplica aqui, a não ser que a ficha peça.
 - Idioma e tratamento do mercado da ficha.
 
-## Saída: `ofertas/<slug>/copy-anuncios.md`
-Organizado por ângulo, com um id por variação (ex.: A1-G2) pra o gestor de campanha cruzar com os criativos.
-Passe tudo pelo roteiro de humanização antes de salvar. Nada de promessa fora dos guardrails da ficha.
+## Saída: `ofertas/<id>/10-anuncios/copy-anuncios.md`
+Por ângulo, com id por variação (A1-G2) pra cruzar com criativos e anúncios. Refazer ("cria outra versão dos anúncios"): `python ferramentas/oferta.py versao <id> copy-anuncios --motivo "..."` e escreva a nova versão no mesmo arquivo (a anterior fica em `_versoes/`).
+Registro: `fase <id> copy-anuncios em_andamento|concluida`.

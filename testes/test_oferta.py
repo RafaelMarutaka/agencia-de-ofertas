@@ -1,0 +1,165 @@
+"""Testes do registro de ofertas. Rodar na raiz: python -m unittest discover -s testes"""
+import contextlib
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "ferramentas"))
+sys.path.insert(0, str(RAIZ / "escritorio"))
+import oferta  # noqa: E402
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        (self.tmp / "ofertas").mkdir()
+        shutil.copytree(RAIZ / "ofertas" / "_modelo", self.tmp / "ofertas" / "_modelo")
+        self._raiz = oferta.RAIZ
+        oferta.RAIZ = self.tmp
+        self.eventos = self.tmp / "eventos.jsonl"
+        self._ev = oferta._registrar_evento
+        import evento
+        oferta._registrar_evento = lambda *a, **k: evento.registrar(*a, arquivo=self.eventos, **k)
+
+    def tearDown(self):
+        oferta.RAIZ = self._raiz
+        oferta._registrar_evento = self._ev
+        shutil.rmtree(self.tmp)
+
+    def run_cli(self, *args):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            oferta.main(list(args))
+        return buf.getvalue()
+
+    def o(self, oid="atlas-mx"):
+        return json.loads((self.tmp / "ofertas" / oid / "oferta.json").read_text(encoding="utf-8"))
+
+
+class TestFluxo(Base):
+    def test_nova_por_nicho_cria_estrutura_indice_e_atual(self):
+        self.run_cli("nova", "atlas-mx", "--entrada", "nicho", "atlas fisioterapia", "--mercado", "MX", "--canal", "os-dois")
+        p = self.tmp / "ofertas" / "atlas-mx"
+        for pasta in ("01-referencia", "02-raio-x", "03-modelagens", "04-gps", "05-ficha", "06-produto", "07-pagina", "13-resultados"):
+            self.assertTrue((p / pasta).is_dir(), pasta)
+        self.assertTrue((p / "OFERTA.md").exists())
+        self.assertTrue((p / "05-ficha" / "ficha.md").exists())
+        idx = json.loads((self.tmp / "ofertas" / "_indice.json").read_text())
+        self.assertEqual(idx["atual"], "atlas-mx")
+        self.assertEqual(idx["ofertas"][0]["parte"], "referencia")
+        self.assertIn("inicio", self.eventos.read_text())
+
+    def test_nova_por_link_ja_registra_referencia(self):
+        self.run_cli("nova", "ref-link", "--entrada", "link", "https://exemplo.com/oferta", "--canal", "direct")
+        o = self.o("ref-link")
+        self.assertEqual(o["decisoes"]["referencia"]["link"], "https://exemplo.com/oferta")
+        self.assertEqual(o["partes"]["referencia"]["estado"], "concluida")
+        self.assertEqual(o["partes"]["x1"]["estado"], "nao_se_aplica")
+        self.assertEqual(oferta.proxima(o), "raio-x")
+
+    def test_escolhas_separadas_e_delegada_exige_motivo(self):
+        self.run_cli("nova", "atlas-mx")
+        self.run_cli("escolha", "atlas-mx", "referencia", "https://lib/1", "--titulo", "Atlas X")
+        with self.assertRaises(SystemExit):
+            self.run_cli("escolha", "atlas-mx", "modelagem", "4", "--delegada")
+        self.run_cli("escolha", "atlas-mx", "modelagem", "4", "--cor", "amarela", "--titulo", "Guia de motobombas")
+        o = self.o()
+        self.assertEqual(o["decisoes"]["referencia"]["valor"], "https://lib/1")
+        self.assertEqual(o["decisoes"]["modelagem"]["numero"], 4)
+        self.assertEqual(o["nome"], "Guia de motobombas")
+        self.assertEqual(oferta.proxima(o), "raio-x")  # raio-x ainda pendente
+
+    def test_trocar_modelagem_arquiva_e_marca_dependentes(self):
+        self.run_cli("nova", "atlas-mx")
+        self.run_cli("escolha", "atlas-mx", "modelagem", "2", "--titulo", "A")
+        (self.tmp / "ofertas/atlas-mx/03-modelagens/escolhida.md").write_text("modelagem 2")
+        self.run_cli("fase", "atlas-mx", "gps", "concluida")
+        self.run_cli("escolha", "atlas-mx", "modelagem", "4", "--titulo", "B")
+        o = self.o()
+        self.assertEqual(o["partes"]["gps"]["estado"], "desatualizada")
+        self.assertTrue((self.tmp / "ofertas/atlas-mx/_versoes/modelagem-escolhida/v1/03-modelagens/escolhida.md").exists())
+        self.assertEqual(o["decisoes_anteriores"][0]["numero"], 2)
+
+    def test_refazer_so_a_pagina_nao_mexe_em_gps_nem_criativos(self):
+        self.run_cli("nova", "atlas-mx")
+        for p in ("referencia", "raio-x", "modelagens", "gps", "ficha", "produto", "criativos", "pagina", "campanha"):
+            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+        pag = self.tmp / "ofertas/atlas-mx/07-pagina/site"
+        pag.mkdir(parents=True)
+        (pag / "index.html").write_text("<h1>v1</h1>")
+        saida = self.run_cli("versao", "atlas-mx", "pagina", "--motivo", "trocar a imagem do topo")
+        o = self.o()
+        self.assertEqual(o["partes"]["pagina"]["versao"], 2)
+        self.assertEqual(o["partes"]["gps"]["estado"], "concluida")
+        self.assertEqual(o["partes"]["criativos"]["estado"], "concluida")
+        self.assertEqual(o["partes"]["campanha"]["estado"], "desatualizada")
+        self.assertTrue((self.tmp / "ofertas/atlas-mx/_versoes/pagina/v1/07-pagina/site/index.html").exists())
+        self.assertIn("Continua igual", saida)
+
+    def test_troca_de_preco_aponta_onde_ficou_o_valor_antigo(self):
+        self.run_cli("nova", "atlas-mx")
+        self.run_cli("preco", "atlas-mx", "--plano", "completo", "--valor", "R$ 19,90")
+        self.run_cli("aprovar", "atlas-mx", "ficha")
+        site = self.tmp / "ofertas/atlas-mx/07-pagina/site"
+        site.mkdir(parents=True)
+        (site / "index.html").write_text("<p>por R$ 19,90</p>\n<p>outro</p>")
+        (self.tmp / "ofertas/atlas-mx/09-x1/mensagens.md").write_text("Fica 19,90 no Pix")
+        self.run_cli("recurso", "atlas-mx", "--tipo", "checkout", "--plataforma", "wiapy", "--id", "77", "--nome", "Completo")
+        self.run_cli("fase", "atlas-mx", "pagina", "concluida", "--sem-evento")
+        saida = self.run_cli("preco", "atlas-mx", "--plano", "completo", "--valor", "R$ 24,90")
+        o = self.o()
+        self.assertIn("07-pagina/site/index.html:1", saida)
+        self.assertIn("09-x1/mensagens.md:1", saida)
+        textos = " ".join(x["texto"] for x in o["pendencias"])
+        self.assertIn("wiapy checkout 77", textos)
+        self.assertEqual(o["partes"]["ficha"]["estado"], "aguardando_rafael")
+        self.assertEqual(o["partes"]["ficha"]["versao"], 2)
+        self.assertEqual(o["partes"]["pagina"]["estado"], "desatualizada")
+
+    def test_recurso_e_idempotente(self):
+        self.run_cli("nova", "atlas-mx")
+        self.run_cli("recurso", "atlas-mx", "--tipo", "campanha", "--plataforma", "meta", "--id", "123")
+        saida = self.run_cli("recurso", "atlas-mx", "--tipo", "campanha", "--plataforma", "meta", "--id", "123", "--nome", "X")
+        self.assertIn("reaproveite", saida)
+        self.assertEqual(len(self.o()["recursos"]), 1)
+
+    def test_entrega_em_tres_estados(self):
+        self.run_cli("nova", "atlas-mx")
+        self.run_cli("entrega", "atlas-mx", "amostra", "--nota", "3 de 100 fichas")
+        with self.assertRaises(SystemExit):
+            self.run_cli("entrega", "atlas-mx", "verificada", "--link", "x", "--acesso-testado")
+        self.run_cli("entrega", "atlas-mx", "final", "--nota", "100 de 100")
+        with self.assertRaises(SystemExit):
+            self.run_cli("entrega", "atlas-mx", "verificada", "--link", "https://drive/x")
+        self.run_cli("entrega", "atlas-mx", "verificada", "--link", "https://drive/x", "--acesso-testado")
+        md = (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text()
+        self.assertIn("**Liberada pra vender:** sim", md)
+
+    def test_encontrar_por_palavra_comum(self):
+        self.run_cli("nova", "atlas-mx", "--nome", "Atlas de Fisioterapia")
+        self.run_cli("nova", "moldes-br", "--nome", "Moldes Pet")
+        saida = self.run_cli("encontrar", "abre minha oferta do Atlas")
+        self.assertTrue(saida.startswith("atlas-mx"))
+
+    def test_migrar_formato_antigo(self):
+        antiga = self.tmp / "ofertas" / "velha"
+        antiga.mkdir()
+        (antiga / "ficha.md").write_text("Status: aprovada\n- Referência (link): https://lib/9\n- Nome: Kit Velho\n")
+        (antiga / "raio-x.md").write_text("x")
+        (antiga / "status.md").write_text("| Fase | Agente | Situação |\n|---|---|---|\n| Ideias | gerador | feito |\n")
+        self.run_cli("migrar", str(antiga))
+        o = self.o("velha")
+        self.assertEqual(o["nome"], "Kit Velho")
+        self.assertEqual(o["partes"]["raio-x"]["caminhos"], ["raio-x.md"])
+        self.assertEqual(o["partes"]["ficha"]["estado"], "aprovada")
+        self.assertEqual(o["partes"]["modelagens"]["estado"], "concluida")
+        self.assertTrue((antiga / "raio-x.md").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

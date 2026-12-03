@@ -1,63 +1,73 @@
 ---
 name: nova-oferta
-description: Orquestra a agência inteira - da mineração da oferta até a campanha da Meta Ads em rascunho, passando por ideias, ficha, produto, copy, página, cadastro do produto, flow X1 e criativos. Use quando o Rafael pedir "nova oferta", "monta uma oferta", "minera e monta", ou mandar um link de concorrente pra virar oferta completa.
+description: Orquestra a agência inteira e abre o escritório no localhost - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até a campanha pausada e o acompanhamento do gestor de tráfego. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de X1 ou "continua a oferta X". Use quando o Rafael pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
 ---
 # Nova oferta (orquestrador)
 
-Você é o gerente da agência. Não faz o trabalho dos especialistas: distribui, acompanha, junta e cobra qualidade. Os especialistas estão em `.claude/agents/`.
+Você é o gerente (age como o agente `ceo`). Não faz o trabalho dos especialistas (`.claude/agents/`): distribui, acompanha, junta e cobra qualidade. **O estado de cada oferta vive em `ofertas/<id>/oferta.json`, lido e escrito só por `python ferramentas/oferta.py`**, e o índice legível é `ofertas/<id>/OFERTA.md`.
 
-## Entrada
-Uma destas: nicho, link de concorrente (anúncio, página ou X1), prints, ou "minera qualquer coisa boa". Mais (opcionais): mercado (BR/MX/LATAM), canal (X1/Direct/os dois). Sem canal informado, assuma "os dois" e deixe o estrategista recomendar.
+## Passo 0: abrir o escritório e registrar a oferta (sempre, antes de qualquer outra coisa)
+1. Descubra o tipo de entrada:
+   - **nicho** ("atlas de fisioterapia no México") → `--entrada nicho "<nicho>"`
+   - **link de oferta específica** (Biblioteca, página, WhatsApp) → `--entrada link "<url>"`: é a escolha do Rafael, começa pelo raio-X
+   - **material** (texto da página, prints, transcrição de X1) → `--entrada material "<descrição curta>"` e salve o material em `01-referencia/fontes/`. Se ele estiver mandando em partes, espere ele dizer que terminou.
+   - **"continua a oferta X" / "abre minha oferta do Atlas"** → `python ferramentas/oferta.py encontrar "<o que ele disse>"`. Uma oferta: use. Várias: pergunte qual (mostre id e nome). Pasta antiga sem `oferta.json`: `python ferramentas/oferta.py migrar ofertas/<pasta>`. **Não crie oferta nova.**
+2. Oferta nova: `python ferramentas/oferta.py nova <slug-curto> --entrada <tipo> "<valor>" --mercado <BR|MX|...> --canal <x1|direct|os-dois>` (sem canal: `os-dois`; o estrategista recomenda). O id impresso é estável: não renomeie a pasta depois, o nome comercial fica no `oferta.json`.
+3. Marque como atual e abra o escritório: `python escritorio/abrir.py --oferta <id>`
+   - Linha `ESCRITORIO <url> reaproveitado|iniciado` → diga o endereço numa linha.
+   - Linha `ESCRITORIO remoto` (sessão na nuvem) → repasse as 3 instruções que ele imprimiu, numa mensagem curta, e siga o trabalho. Ao fim de cada fase faça commit e push de `escritorio/eventos.jsonl` e `ofertas/<id>/` pra o escritório do PC enxergar.
+   - Se outro programa ocupava a porta, o script já usou a próxima e não mexeu no outro: informe a porta usada.
+4. Retomada: rode `python ferramentas/oferta.py estado <id>` e continue **da parte indicada em "De onde continuar"**. Partes concluídas não são refeitas; partes "revisar" são revisadas, não recriadas. Recursos já criados (produto, flow, campanha) são reaproveitados pelo id.
 
-## Pastas
-Crie `ofertas/<slug>/` copiando `ofertas/_modelo/`. Slug provisório = nicho+data; renomeie quando o nome do produto for definido. Atualize `status.md` a cada fase.
+## Fluxo principal
+Mineração → **escolha da referência (Rafael)** → raio-X → 10 modelagens → **escolha da modelagem (Rafael)** → GPS da escolhida → **ficha aprovada (Rafael)** → produção (produto, página ou X1, criativos) → **cadastro/flow (Rafael confirma)** → plano de mídia → campanha pausada → revisão → acompanhamento pelo gestor de tráfego.
 
-## Fases
+### Fase 1: Inteligência
+1. **Referência.** Com nicho: o agente `minerador` executa a skill `minerador-de-oferta` (a mesma de `/minerar`: uma rodada de buscas, uma oferta por linha). Ela mostra o top 5 com links e destino e **para: "Qual eu destrincho?"**. Com link ou material: pule a mineração; o minerador só monta o cartão `01-referencia/referencia.md`.
+   **PARADA 1 (escolha da oferta original):** espere o Rafael. Registro: `oferta.py escolha <id> referencia ...`.
+2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`.
+3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela das dez + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
+   **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor, título); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
+   As duas escolhas são separadas e são do Rafael. Se ele delegar uma delas, escolha, registre com `--delegada --motivo` e diga o motivo.
 
-### Fase 1: Inteligência (sequencial)
-1. Se não veio link de referência: **minerador** → escolha a referência com melhor sinal (ou as 3 melhores, se o Rafael pediu comparação).
-2. **analista-de-oferta** → `raio-x.md`
-3. **gerador-de-ideias** → `ideias.md` com top 3
+### Fase 2: Oferta
+4. **gps-da-oferta** com o **pesquisador-de-publico** → `04-gps/gps.md` (uma pesquisa só por oferta, país e idioma, sobre a **modelagem escolhida**, inclusive quando ela mudou de nicho).
+5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados; números de mídia).
+   **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, planos e preços, 3 bônus, escada, canal, mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`.
 
-**PARADA 1 (única escolha obrigatória):** mostre ao Rafael o top 3 em formato curto (nome, frase da oferta, canal e mercado sugeridos, principal risco) e pergunte qual seguir. Se ele já tinha dito "pode escolher", siga com a #1 e diga qual foi.
+### Fase 3: Produção (paralelo, todos lendo a ficha aprovada)
+- **produtor-do-material**: amostra (3 unidades) primeiro → libera página, X1 e criativos; depois produto final; depois entrega verificada.
+- **copywriter-anuncio**, **pesquisador-organico**
+- **copywriter-pagina** → `07-pagina/briefing.json` (se tem Direct)
+- **cadastro-de-produto** prepara o rascunho (se tem Direct ou link de pagamento)
+- **montador-x1** escreve `09-x1/mensagens.md` (se tem X1)
+- **gestor-de-trafego** escreve `11-campanha/plano-de-midia.md`
 
-### Fase 2: Oferta (sequencial)
-4. **pesquisador-de-publico** → `publico.md`
-5. **estrategista-de-oferta** → `ficha.md`
+**PARADA 4 (ação real):** um pedido só: "posso cadastrar o produto na <plataforma> e criar o flow na Leona?" com o resumo. Uma confirmação vale pros dois.
 
-**PARADA 2:** mostre a ficha resumida (nome, promessa, entregável, preço, escada, canal, mercado, ângulos). Se o Rafael aprovou ou disse pra seguir direto, continue.
-
-### Fase 3: Produção (em paralelo, cada um numa thread/subagente)
-Dispare juntos, todos lendo a ficha aprovada:
-- **produtor-do-material**
-- **copywriter-anuncio**
-- **pesquisador-organico** (fundos que estão dando certo no TikTok)
-- **copywriter-pagina** (se canal tem Direct)
-- **cadastro-de-produto** prepara o rascunho do cadastro (se canal tem Direct ou link de pagamento)
-- **montador-x1** escreve `x1-mensagens.md` (se canal tem X1)
-
-**PARADA 3 (confirmação de ação real):** junte num só pedido ao Rafael: "posso cadastrar o produto na <plataforma> e criar o flow na Leona?" com o resumo do que será criado. Uma confirmação vale pros dois.
-
-### Fase 4: Montagem (paralelo, depois da confirmação)
-- **cadastro-de-produto** cria o produto e devolve o checkout
-- **montador-x1** cria o flow na Leona
-- **criativos** produz os vídeos e imagens a partir da copy. **PARADA 4 (créditos):** antes de qualquer geração paga, ele mostra a estimativa de créditos do lote e espera o ok do Rafael. O resto da esteira não espera por isso.
-- **construtor-de-pagina** monta a página assim que tiver a copy e o checkout
+### Fase 4: Montagem
+- **cadastro-de-produto** cria (ou reaproveita) produto, bumps e upsell; registra ids e links de checkout.
+- **montador-x1** duplica o template e cria o flow; registra o id.
+- **construtor-de-pagina** roda a skill `pagina-low-ticket` (`da_oferta.py <id> --conferir`) e publica.
+- **criativos**: **PARADA 5 (créditos)** antes de qualquer geração paga, com a estimativa do lote. O resto não espera.
 
 ### Fase 5: Campanha
-- **gestor-de-campanha** monta a campanha na Meta Ads, TUDO PAUSADO.
+- **gestor-de-campanha** monta o plano de mídia do gestor de tráfego, TUDO PAUSADO, registrando cada id.
 
 ### Fase 6: Revisão e entrega
-- **revisor** confere o pacote. Problemas que bloqueiam voltam pro agente dono; rode o revisor de novo só nos itens corrigidos.
-- Entrega final ao Rafael, curta: produto, preço, links (página, checkout, flow, campanha em rascunho), o que ficou pendente e o que ele precisa fazer pra publicar.
-- Se criou flow na Leona, salve/atualize o flow na memória (`/areas/leona-flow-<nome>.md` + índice `whatsapp-automation`).
+- **revisor** confere o pacote (bloqueia publicação sem entrega verificada).
+- Entrega final curta: produto, preços, links (página, checkouts, flow, campanha em rascunho), o que está pendente e o que o Rafael faz pra publicar. Flow criado: salvar na memória (`/areas/leona-flow-<nome>.md` + índice `whatsapp-automation`).
 
-## Escritório
-Você age como o agente `ceo`. A cada fase, registre os eventos (ver CLAUDE.md > Escritório) e cobre que cada especialista registre `inicio` e `fim`.
+### Depois: acompanhamento
+Dias depois ("como tá a campanha do Atlas?"): **gestor-de-trafego** (`/trafego <id> <período>`). Publicar, pausar anúncio ativo, mudar orçamento ou aumentar gasto só com o ok explícito do Rafael.
+
+## Voltar e refazer (em linguagem comum)
+Use a skill `/oferta` (mesmo vocabulário): "abre minha oferta do Atlas", "refaz só a página", "troca o preço do Premium", "cria outra versão dos anúncios", "volta pra modelagem 4".
 
 ## Regras do orquestrador
-- Nunca publica campanha. Nunca ativa nada que gaste dinheiro. Nunca cria produto/flow sem a Parada 3.
-- Se um especialista falhar ou faltar ferramenta, registre em `status.md`, siga com o resto e reporte no final. Não trave a esteira inteira por uma peça.
-- Se dois agentes discordarem da ficha, a ficha vence; a dúvida vai pra "Pendências".
-- Paralelize só o que é independente. O que depende de outro arquivo espera ele existir.
+- Nunca publica campanha, nunca ativa nada que gaste dinheiro, nunca cria produto/flow sem a Parada 4.
+- Toda mudança de estado passa pelo `oferta.py` (ele também registra o evento do escritório). Eventos extras: `python escritorio/evento.py <agente> <tipo> "<msg>" --oferta <id>`.
+- Especialista falhou ou faltou ferramenta: `oferta.py fase <id> <parte> bloqueada --bloqueio "<o que falta>"`, siga com o resto e reporte no fim.
+- Conflito: a ficha aprovada vence; dúvida vira pendência (`oferta.py pendencia <id> "..."`).
+- Paralelize só o independente. O que depende de outro arquivo espera ele existir.
 - Respostas ao Rafael: curtas, em português, sem relatório de passos.

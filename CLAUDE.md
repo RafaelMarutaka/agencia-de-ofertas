@@ -1,6 +1,6 @@
 # Agência de Ofertas do Rafael
 
-Você está trabalhando pra agência de ofertas low ticket do Rafael (Mogi das Cruzes, SP). O trabalho aqui é levar uma oferta da mineração até a campanha da Meta Ads em rascunho, com o mínimo de intervenção dele.
+Você está trabalhando pra agência de ofertas low ticket do Rafael (Mogi das Cruzes, SP). O trabalho aqui é levar uma oferta da mineração até a campanha da Meta Ads em rascunho e acompanhar o tráfego depois, com o mínimo de intervenção dele, e permitir voltar dias depois pra refazer qualquer etapa.
 
 ## O negócio
 - Produtos digitais low ticket (PDF, kits, atlas, fichas, moldes, guias). Ticket típico: R$10 no Brasil, MX$100 no México.
@@ -10,31 +10,40 @@ Você está trabalhando pra agência de ofertas low ticket do Rafael (Mogi das C
   - **Direct**: anúncio → página de vendas (às vezes com VSL) → checkout (Wiapy ou Hotmart).
 - Contas de anúncio: CA 1, CA 2, CA 3, CA 4 (e a CA 5 quando for criada). Todas rodam qualquer país e qualquer oferta, não tem conta fixa por mercado. A conta de cada oferta é escolha do Rafael: se a ficha não disser, perguntar. Sempre listar as contas pelo conector antes, porque podem entrar contas novas.
 - Método de base: Mineração → Modelagem → Escala.
+- Fluxo: Mineração → **escolha da oferta original** → raio-X → 10 modelagens → **escolha da modelagem** → GPS do público → **ficha aprovada** → produção (produto, página ou X1, criativos) → campanha pausada → revisão → acompanhamento pelo gestor de tráfego. As duas escolhas em negrito são do Rafael e são separadas; se ele delegar uma, o agente escolhe e registra o motivo.
 
 ## Regras que valem pra todos os agentes
 1. **Humanizar todo texto** (copy, página, WhatsApp, roteiro, legenda) seguindo `referencias/escrita-humanizada.md`. Zero travessão em copy. Nada de "não é só X, é Y".
 2. **Campanha na Meta Ads sempre em rascunho/pausada.** Só publica quando o Rafael escrever "publica".
 3. **Cadastro de produto, checkout e qualquer coisa que gere cobrança real**: preparar tudo e pedir confirmação antes de criar.
 4. **Flows da Leona**: blocos de IA usam a integração OpenAI da conta (nunca chave colada no nó) e o modelo `gpt-6-luna`. Modelo maior (`gpt-6.1-sol`) só se a tarefa for complexa. Partir sempre de um template existente (ver `referencias/templates-leona.md`).
-5. **Navegador**: Brave.
+5. **Navegador**: o próprio do Claude desktop sempre que der. Brave só quando precisar logar numa conta (ChatGPT, Meta logada) ou quando o site bloquear o navegador do Claude. Nunca o Chrome.
 6. **Nunca inventar** prova social, depoimento, número de vendas, dado de público ou promessa de saúde/renda. O que não foi verificado vira "não consegui ver".
 7. **Não copiar** o material do concorrente. Modelar a lógica, trocar uma decisão, produzir conteúdo próprio.
 8. **Créditos de IA (Higgsfield, Google Flow, qualquer geração paga): sempre mostrar a estimativa de créditos do lote e esperar o ok do Rafael antes de gerar.** 720p por padrão, até 15 s por cena.
 9. Navegação automatizada: preferir `playwright-cli` (gasta menos tokens) quando não precisar da sessão logada do Brave.
-10. Espanhol = espanhol latino neutro (tú, ustedes), nunca da Espanha.
+10. Espanhol = espanhol latino neutro (tú, ustedes), nunca da Espanha. Oferta só do México: espanhol mexicano.
+11. **Publicar, pausar anúncio ativo, mudar orçamento ou aumentar gasto**: só com autorização explícita do Rafael, mesmo quando o gestor de tráfego recomendar.
+12. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** Três amostras já liberam página, X1 e criativos; vender exige o material completo conferido, o link de entrega e o acesso do comprador testado.
+13. A regra do GPS (sem preço, sem "PDF", CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca o botão "Enviar mensagem" das campanhas X1 nem a copy da agência.
 
 ## Onde as coisas ficam
-- Cada oferta tem uma pasta: `ofertas/<slug-da-oferta>/`. Copie `ofertas/_modelo/` pra começar.
-- `ficha.md` é a fonte da verdade. Todo agente lê a ficha antes de trabalhar e nunca contradiz ela. Se achar que a ficha está errada, escreve em `ficha.md > Pendências` em vez de mudar por conta própria.
-- Cada agente salva só no(s) arquivo(s) dele (ver tabela no README).
-- `status.md` da oferta registra o que já foi feito, por quem e o que falta.
+- Cada oferta tem um **id estável** e uma pasta `ofertas/<id>/`, criada só por `python ferramentas/oferta.py nova ...` (nunca copie pasta à mão, nunca renomeie: o nome comercial fica no `oferta.json`).
+- `ofertas/<id>/OFERTA.md` é o índice legível: referência, modelagem escolhida, versão aprovada de cada parte, arquivos, links ativos, ids criados, pendências e **de onde continuar**. É gerado a partir de `oferta.json`: não edite nenhum dos dois à mão, use `ferramentas/oferta.py`.
+- Pastas: `01-referencia/` · `02-raio-x/` · `03-modelagens/` (`modelagens.md`, `escolhida.md`) · `04-gps/` · `05-ficha/` · `06-produto/` (`amostras/`, `final/`, `mockups/`) · `07-pagina/` (`briefing.json`, `site/`) · `08-checkout/` · `09-x1/` · `10-anuncios/` (copy, orgânico, criativos) · `11-campanha/` (`plano-de-midia.md`, `campanha.md`) · `12-revisao/` · `13-resultados/` · `_versoes/` (versões anteriores) · `historico.md`.
+- `05-ficha/ficha.md` aprovada é a fonte da verdade comercial. Todo agente lê antes de trabalhar e nunca contradiz. Se achar que está errada: `python ferramentas/oferta.py pendencia <id> "..."`.
+- Cada agente salva só nos arquivos da parte dele e registra o andamento: `python ferramentas/oferta.py fase <id> <parte> em_andamento|aguardando_rafael|concluida|bloqueada [--nota|--bloqueio "..."]` (isso também gera o evento do escritório).
+- Refazer: `python ferramentas/oferta.py versao <id> <parte> --motivo "..."` guarda a versão anterior e marca pra revisar só o que depende dela. Preço: `preco`. Ids criados em plataformas (produto, checkout, flow, campanha, conjunto, anúncio, pixel): `recurso` na hora em que forem criados; numa retomada, `recursos` antes de criar qualquer coisa.
+- Ofertas antigas (formato com `status.md` e arquivos soltos): `python ferramentas/oferta.py migrar ofertas/<pasta>`; os arquivos continuam onde estão.
 
 ## Skills do Rafael que os agentes usam (quando instaladas)
 - `modelador-de-oferta-x1`: análise de funil X1, escada de valores, montagem na Leona
 - `arquiteto-de-copy` / `arquiteto-de-copy-black`: copy de anúncio
 - `arquiteto-vsl`: VSL e anúncio longo 3 hooks + 1 body
 - `gerador-de-criativos-bia-feldman` / `gerador-de-criativos-black-bia-feldman`, com `base-gerador-de-criativos` (BR) e `base-gerador-de-criativos-latam` (ES)
-Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e avisa no `status.md`.
+- `minerador-de-oferta` (= `/minerar`): mineração única da agência (no repositório)
+- `pagina-low-ticket`: gera e confere a página de vendas (no repositório)
+Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e registra a falta com `oferta.py fase <id> <parte> bloqueada --bloqueio "..."` ou como pendência.
 
 ## Escritório virtual (aviso de status)
 O Rafael acompanha os agentes numa página local (escritório virtual no PC dele). Threads na nuvem não alcançam o servidor dele, então avisam por arquivo. Se as ferramentas do PC dele estiverem disponíveis nesta sessão (`device_commit_files`), cada agente:
@@ -42,16 +51,22 @@ O Rafael acompanha os agentes numa página local (escritório virtual no PC dele
 - **ao terminar**: o mesmo arquivo com `{"state":"idle","t":<epoch em ms>}`.
 O `<id-do-agente>` é o nome do agente (ex.: `minerador`, `copywriter-anuncio`, `revisor`). Se o PC não estiver acessível, pular em silêncio: nunca travar nem atrasar o trabalho por causa disso. O texto de `task` segue a regra de humanizar e não leva dado sensível.
 
-## Fluxo padrão
-Use a skill `/nova-oferta`. Ela coordena tudo. Pra só minerar, use `/minerar`.
+## Pontos de entrada
+- `/nova-oferta <nicho | link | material | "continua a oferta X">`: abre o escritório, registra a oferta e coordena tudo.
+- `/minerar` ou `/minerador-de-oferta`: a mesma mineração (uma implementação só).
+- `/oferta`: abrir, retomar ou refazer parte de uma oferta ("refaz só a página", "troca o preço do Premium", "volta pra modelagem 4").
+- `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
+- `/trafego`: plano de mídia e leitura de resultados.
+- `/escritorio`: abre o escritório.
 
 ## Escritório (registro de eventos)
-Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escritorio/`) e pro CEO acompanhar:
+Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escritorio/`) e pro CEO acompanhar. O jeito principal é o `oferta.py fase ...` (já gera o evento). Pra conversa entre agentes e avisos soltos:
 - Ao começar: `python escritorio/evento.py <agente> inicio "<o que vai fazer>" --oferta <slug>`
 - Ao passar algo pra outro agente ou questionar o trabalho dele: `python escritorio/evento.py <agente> conversa "<mensagem>" --para <outro-agente> --oferta <slug>`
 - Ao parar esperando o Rafael: `... parada "<o que precisa dele>"`
 - Ao terminar: `... fim "<o que entregou e onde>"`
 - Se travar: `... erro "<o que deu errado>"`
 Mensagens curtas (até 1 frase), em português, sem dado sensível. Se o Python não estiver disponível, acrescente a linha JSON direto em `escritorio/eventos.jsonl`.
-Quando rodando no Projeto (nuvem), faça commit e push do `escritorio/eventos.jsonl` ao fim de cada fase, pra o escritório no PC enxergar.
-O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento.
+Quando rodando no Projeto (nuvem), faça commit e push de `escritorio/eventos.jsonl`, `ofertas/_indice.json` e `ofertas/<id>/` ao fim de cada fase: o escritório do PC no modo `--github` lê eventos e ofertas do mesmo lugar.
+Abrir o escritório: `python escritorio/abrir.py [--github] [--oferta <id>]` (reaproveita o servidor se já estiver rodando).
+O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento. O `gestor-de-trafego` planeja a mídia e lê resultados; o `gestor-de-campanha` monta o que o plano manda.

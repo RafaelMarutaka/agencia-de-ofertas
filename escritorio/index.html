@@ -20,6 +20,11 @@
   .sync{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
   .sync b{color:var(--verde);font-weight:600}
   .sync.off b{color:var(--amarelo)}
+  .sync.velho b{color:var(--amarelo)} .sync.erro b{color:var(--vermelho)} .sync.demo b{color:var(--azul)}
+  #atual{margin:0 16px 10px;border:1px solid #2f3750;background:#161b26;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5}
+  #atual h4{font-size:10px;letter-spacing:1.4px;color:var(--mut);margin-bottom:4px}
+  #atual .bloq{color:var(--amarelo)}
+  .of .fase{color:var(--mut);font-size:11px;margin-top:2px}
   main{display:grid;grid-template-columns:1fr 360px;height:calc(100% - 52px)}
   #palco{position:relative;overflow:hidden}
   #palco canvas{display:block}
@@ -73,13 +78,15 @@
     <div class="dica">Arraste pra girar · role pra aproximar · clique numa pessoa pra ver a ficha</div>
     <div class="painel">
       <h4>PAINEL</h4>
-      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/16</b></div>
+      <div class="l"><span>Agentes trabalhando</span><b id="pAtivos">0/18</b></div>
       <div class="l"><span>Esperando você</span><b id="pEspera">0</b></div>
       <div class="l"><span>Ofertas abertas</span><b id="pOfertas">0</b></div>
       <div class="bom-dia" id="pEstado">☀️ Bom dia, equipe</div>
     </div>
   </section>
   <aside>
+    <h3>OFERTA ATUAL</h3>
+    <div id="atual"><div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div></div>
     <h3>OFERTAS EM ANDAMENTO</h3>
     <div id="ofertas"><div class="vazio">Nenhuma oferta aberta ainda.</div></div>
     <h3>O QUE TÁ ACONTECENDO</h3>
@@ -109,9 +116,10 @@ const AREAS = {
 const EQUIPE = [
   { id: "ceo", nome: "CEO", area: "ceo", pos: [-8.2, -5.2], papel: "Coordena a esteira, cobra os prazos e te resume o que está acontecendo." },
   { id: "minerador", nome: "Minerador", area: "intel", pos: [-5, 0.2], papel: "Caça ofertas na Biblioteca de Anúncios com as 106 palavras-chave." },
-  { id: "analista-de-oferta", nome: "Analista", area: "intel", pos: [-3, 0.2], papel: "Raio-x da referência pelos 6 pilares." },
-  { id: "gerador-de-ideias", nome: "Gerador de ideias", area: "intel", pos: [-1, 0.2], papel: "10 propostas modeladas e o top 3." },
-  { id: "pesquisador-de-publico", nome: "Pesquisador de público", area: "intel", pos: [-5, 2.6], papel: "Dores, desejos e frases reais do público, com fonte." },
+  { id: "analista-de-oferta", nome: "Analista", area: "intel", pos: [-3, 0.2], papel: "Raio-X da oferta original: o que vende, DNA a preservar, 6 pilares." },
+  { id: "gerador-de-ideias", nome: "Gerador de ideias", area: "intel", pos: [-1, 0.2], papel: "10 modelagens (verde, amarela, vermelha) com planos e bônus, pelo método do Arquiteto." },
+  { id: "pesquisador-de-publico", nome: "Pesquisador de público", area: "intel", pos: [-5, 2.6], papel: "Junta o que já foi achado e entrega uma pesquisa só por oferta, país e idioma (via GPS)." },
+  { id: "gps-da-oferta", nome: "GPS da oferta", area: "intel", pos: [-3, 5.0], papel: "GPS do público: coleta real no YouTube, Meta, TikTok e lojas de app, dores contadas e one belief." },
   { id: "pesquisador-organico", nome: "Orgânico TikTok", area: "intel", pos: [-3, 2.6], papel: "Vídeos que estouraram e os fundos que funcionam." },
   { id: "estrategista-de-oferta", nome: "Estrategista", area: "estrategia", pos: [-1, 2.6], papel: "Fecha a ficha: preço, escada, canal e ângulos." },
   { id: "produtor-do-material", nome: "Produtor", area: "producao", pos: [2.5, 0.2], papel: "Estrutura do produto, amostras e mockups." },
@@ -121,8 +129,9 @@ const EQUIPE = [
   { id: "construtor-de-pagina", nome: "Construtor de página", area: "montagem", pos: [2.5, 2.6], papel: "Página HTML mobile first com pixel." },
   { id: "cadastro-de-produto", nome: "Cadastro Wiapy", area: "montagem", pos: [4.5, 2.6], papel: "Produto, bump e upsell no checkout." },
   { id: "montador-x1", nome: "Montador X1", area: "montagem", pos: [6.5, 2.6], papel: "Flow da Leona a partir dos seus templates." },
-  { id: "gestor-de-campanha", nome: "Gestor de campanha", area: "lancamento", pos: [3, 5.8], papel: "Campanha de teste na Meta Ads, sempre pausada." },
-  { id: "revisor", nome: "Revisor", area: "lancamento", pos: [6, 5.8], papel: "Confere coerência, humanização, links e política da Meta." },
+  { id: "gestor-de-trafego", nome: "Gestor de tráfego", area: "lancamento", pos: [3, 5.8], papel: "Planeja a mídia, lê os resultados (Meta, Utmify, Leona, checkout) e diz o que manter, pausar ou escalar." },
+  { id: "gestor-de-campanha", nome: "Gestor de campanha", area: "lancamento", pos: [5, 5.8], papel: "Monta a campanha do plano de mídia na Meta Ads, sempre pausada." },
+  { id: "revisor", nome: "Revisor", area: "lancamento", pos: [7, 5.8], papel: "Confere coerência, humanização, links e política da Meta." },
 ];
 
 // ---------- cena ----------
@@ -179,7 +188,7 @@ function mesa(x1, x2, z) {
   caixa(w, .12, 1.3, mat(0x6b4a2d), cx, .95, z - .85);
   for (const px of [x1 - .6, x2 + .6]) caixa(.12, .95, 1.1, mat(0x1d1d1f), px, .47, z - .85);
 }
-mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(2.5, 8.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 6, 5.8);
+mesa(-5, -1, 0.2); mesa(-5, -1, 2.6); mesa(-3, -3, 5.0); mesa(2.5, 8.5, 0.2); mesa(2.5, 6.5, 2.6); mesa(3, 7, 5.8);
 
 // plantas
 for (const [x, z] of [[-11, -7], [11, -7], [-11, 8], [11, 8], [0.8, -7.2], [10.5, 3]]) {
@@ -277,8 +286,12 @@ function aplicar(est) {
   const of = document.getElementById("ofertas");
   of.innerHTML = (est.ofertas || []).length ? est.ofertas.map(o => {
     const pct = o.total ? Math.round(o.feitas / o.total * 100) : 0;
-    return `<div class="of"><b>${esc(o.slug)}</b> <span style="color:var(--mut)">${o.feitas}/${o.total} fases</span><div class="barra"><div style="width:${pct}%"></div></div></div>`;
+    return `<div class="of"><b>${esc(o.nome || o.id || o.slug)}</b> <span style="color:var(--mut)">${o.feitas}/${o.total}</span><div class="fase">${esc(o.fase || "")}${o.agente ? " · " + esc(NOMES[o.agente] || o.agente) : ""}</div><div class="barra"><div style="width:${pct}%"></div></div></div>`;
   }).join("") : '<div class="vazio">Nenhuma oferta aberta ainda.</div>';
+  const at = document.getElementById("atual"), a = est.atual;
+  const ESTADO_TXT = { pendente: "pendente", em_andamento: "em andamento", aguardando_rafael: "esperando você", bloqueada: "bloqueada", desatualizada: "revisar", concluida: "concluída", aprovada: "aprovada" };
+  at.innerHTML = a ? `<h4>${esc(a.id)}</h4><b>${esc(a.nome || a.id)}</b><br>Fase: ${esc(a.fase || "")} (${esc(ESTADO_TXT[a.estado] || a.estado || "")})<br>Responsável: ${esc(NOMES[a.agente] || a.agente || "ninguém")}${a.bloqueio ? `<br><span class="bloq">Bloqueio: ${esc(a.bloqueio)}</span>` : ""}<br><span style="color:var(--mut)">Última atualização: ${esc((a.atualizada || "").slice(0, 16).replace("T", " "))}</span>`
+    : '<div class="vazio">Nenhuma oferta marcada como atual. Rode /nova-oferta.</div>';
 
   const feed = document.getElementById("feed");
   feed.innerHTML = (est.eventos || []).length ? est.eventos.slice(0, 40).map(ev => {
@@ -300,9 +313,9 @@ const DEMO = [
   ["analista-de-oferta", "inicio", "Abrindo a página da referência e mapeando os 6 pilares."],
   ["analista-de-oferta", "conversa", "Motor: atlas ilustrado + consulta rápida no atendimento.", "gerador-de-ideias"],
   ["gerador-de-ideias", "inicio", "Rodando as 7 fontes. 22 candidatos, filtrando."],
-  ["gerador-de-ideias", "parada", "Top 3 pronto. Esperando o Rafael escolher."],
-  ["ceo", "conversa", "Rafael escolheu a ideia 2. Pode seguir.", "pesquisador-de-publico"],
-  ["pesquisador-de-publico", "inicio", "Lendo comentários de fisioterapeutas no México."],
+  ["gerador-de-ideias", "parada", "10 modelagens prontas. Qual das 10 você escolhe?"],
+  ["ceo", "conversa", "Rafael escolheu a modelagem 4 (amarela). Pode seguir.", "gps-da-oferta"],
+  ["gps-da-oferta", "inicio", "YouTube, Biblioteca e TikTok em espanhol mexicano: coletando comentários."],
   ["estrategista-de-oferta", "parada", "Ficha pronta: MX$100, Premium com 3 bônus. Esperando aprovação."],
   ["copywriter-anuncio", "inicio", "Escrevendo 3 ângulos x 3 ganchos em espanhol."],
   ["pesquisador-organico", "inicio", "TikTok: 'ejercicios fisioterapia en casa', 12 vídeos acima de 500 mil views."],
@@ -311,11 +324,12 @@ const DEMO = [
   ["revisor", "conversa", "Ok, é campanha só MX. Pode manter.", "copywriter-anuncio"],
   ["criativos", "parada", "Lote de 6 cenas: 540 créditos estimados. Esperando o ok."],
   ["montador-x1", "inicio", "Duplicando o FUNIL MÉXICO OTIMIZADO e trocando textos."],
+  ["gestor-de-trafego", "conversa", "Plano: 1 CBO, 3 conjuntos, CPA máximo MX$40. Monta pausado.", "gestor-de-campanha"],
   ["gestor-de-campanha", "inicio", "Montando campanha CBO pausada."],
 ];
 async function demo() {
-  document.getElementById("sync").classList.add("off");
-  document.querySelector("#sync b").textContent = "demonstração";
+  document.getElementById("sync").className = "sync demo";
+  document.querySelector("#sync b").textContent = "demonstração (dados de exemplo)";
   const ag = Object.fromEntries(EQUIPE.map(a => [a.id, { estado: "livre", oferta: "", msg: "" }]));
   const evs = [];
   for (let i = 0; ; i = (i + 1) % DEMO.length) {
@@ -325,7 +339,7 @@ async function demo() {
     evs.unshift({ t, agente, tipo, msg, para, oferta: "atlas-fisio-mx" });
     ag[agente] = { estado: { inicio: "trabalhando", fim: "livre", parada: "esperando" }[tipo] || ag[agente].estado, oferta: "atlas-fisio-mx", msg };
     const vals = Object.values(ag);
-    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ slug: "atlas-fisio-mx", total: 14, feitas: Math.min(14, Math.floor(i / 1.4)) }],
+    aplicar({ agora: new Date().toLocaleTimeString("pt-BR"), agentes: ag, eventos: evs, ofertas: [{ id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", total: 17, feitas: Math.min(17, Math.floor(i / 1.2)) }], atual: { id: "atlas-fisio-mx", nome: "Atlas de Fisioterapia (demo)", fase: "demonstração", agente: agente, estado: "em_andamento", atualizada: t },
       ativos: vals.filter(v => v.estado === "trabalhando").length, esperando: vals.filter(v => v.estado === "esperando").length });
     await new Promise(r => setTimeout(r, 2600));
   }
@@ -334,11 +348,20 @@ async function ciclo() {
   try {
     const r = await fetch("/estado.json", { cache: "no-store" });
     if (!r.ok) throw 0;
-    aplicar(await r.json());
-    document.getElementById("sync").classList.remove("off");
-    document.querySelector("#sync b").textContent = "ao vivo";
+    const est = await r.json();
+    aplicar(est);
+    const sync = document.getElementById("sync");
+    const TXT = { "ao-vivo": ["ao vivo", ""], "vazio": ["ao vivo, sem eventos", ""], "desatualizado": [`desatualizado (${est.idade_min} min)`, "velho"], "sem-conexao": ["sem conexão: " + (est.erro || ""), "erro"] };
+    const [rot, cls] = TXT[est.dados] || ["ao vivo", ""];
+    sync.className = "sync " + cls;
+    document.querySelector("#sync b").textContent = `${rot} · ${est.fonte}`;
     setTimeout(ciclo, 2000);
-  } catch { demo(); }
+  } catch {
+    const sync = document.getElementById("sync");
+    sync.className = "sync erro";
+    document.querySelector("#sync b").textContent = "servidor parado (abra com ?demo pra ver a demonstração)";
+    setTimeout(ciclo, 4000);
+  }
 }
 new URLSearchParams(location.search).has("demo") ? demo() : ciclo();
 

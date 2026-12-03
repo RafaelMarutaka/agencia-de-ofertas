@@ -11,7 +11,7 @@ Leia o CLAUDE.md, o README.md, todos os agentes em .claude/agents e as referênc
 
 **Prompt 2: instalar as ferramentas**
 ```
-Instale as ferramentas recomendadas no README: o plugin humanizer (blader/humanizer), o plugin hyperframes (heygen-com/hyperframes) e o playwright-cli com as skills dele. Depois confirme que cada um está funcionando com um teste rápido e me diga o que não deu certo.
+Instale as dependências do repositório (`pip install -r requirements.txt` e `python -m playwright install chromium`) e as ferramentas recomendadas no README: o plugin humanizer (blader/humanizer), o plugin hyperframes (heygen-com/hyperframes) e o playwright-cli com as skills dele. Rode `python -m unittest discover -s testes`. Depois confirme que cada um está funcionando com um teste rápido e me diga o que não deu certo.
 ```
 
 **Prompt 3: fontes das páginas modelo**
@@ -26,56 +26,92 @@ Liste os flows da Leona e confira se os ids em referencias/templates-leona.md ai
 
 ## Etapa 2: primeiro teste sem gastar nada
 
-**Prompt 5: só minerar**
+**Prompt 5: só minerar** (`/minerar` e `/minerador-de-oferta` são o mesmo comando)
 ```
 /minerar devocional e oração, Brasil, X1 e Direct
 ```
-Depois, pra aprofundar um achado:
-```
-Analisa o achado número X e gera as 10 ideias pelo método dos 6 pilares.
-```
+Ele mostra o top 5 com links e destino e pergunta "Qual eu destrincho?".
 
 ## Etapa 3: oferta completa
 
-**Prompt 6: rodar a esteira**
+**Iniciar**
 ```
-/nova-oferta [cole aqui o link do concorrente OU escreva o nicho], mercado [BR / MX / LATAM], canal [X1 / Direct / os dois]. Orçamento de IA pro teste: [X] créditos. Pode usar UGC com modelo potente: [sim/não].
+/nova-oferta atlas visual de fisioterapia, mercado MX, canal os dois
 ```
-Ele vai parar em 4 momentos. Respostas prontas:
-- Parada 1 (ideias): `Segue com a ideia número X.`
-- Parada 2 (ficha): `Ficha aprovada, pode seguir.` ou `Muda o preço pra R$X e segue.`
-- Parada 3 (cadastro e flow): `Pode cadastrar o produto e criar o flow.`
-- Parada 4 (créditos): `Pode gerar.` ou `Corta as cenas X e Y e gera o resto.`
+```
+/nova-oferta https://www.facebook.com/ads/library/?id=123456 (essa é a oferta que eu quero modelar)
+```
+```
+/nova-oferta vou colar o texto da página do concorrente em partes, espera eu dizer "terminei"
+```
+O escritório abre sozinho no navegador (ou ele te diz como abrir, se estiver na nuvem).
 
-**Prompt 7: publicar (só quando você quiser)**
+**Escolher** (duas escolhas separadas)
+- Oferta original: `Destrincha a 3.` ou `Escolhe você.` (ele escolhe e registra o motivo)
+- Modelagem: `A 4.` ou `Quero a vermelha das impressoras.`
+- Ficha: `Ficha aprovada, pode seguir.` ou `Muda o preço do Completo pra R$24,90 e segue.`
+- Cadastro e flow: `Pode cadastrar o produto e criar o flow.`
+- Créditos: `Pode gerar.` ou `Corta as cenas X e Y e gera o resto.`
+
+**Retomar**
+```
+/nova-oferta continua a oferta do Atlas
+```
+```
+/oferta abre minha oferta do Atlas
+```
+
+**Refazer só uma parte**
+```
+/oferta refaz só a página do Atlas, troca a imagem do topo pelo mockup novo
+```
+```
+/oferta troca o preço do Premium do Atlas pra R$27,90
+```
+```
+/oferta cria outra versão dos anúncios do Atlas com ganchos de dor
+```
+```
+/oferta volta pra modelagem 4 no Atlas
+```
+
+**Publicar (só quando você quiser)**
 ```
 Revisei tudo da oferta [nome]. Pode publicar a campanha [nome da campanha] com orçamento de R$[X]/dia.
 ```
 
 ## Etapa 4: depois que a campanha rodar
 
-**Prompt 8: leitura dos resultados**
+**Analisar**
 ```
-Puxa os resultados da campanha [nome] dos últimos [3] dias na Meta Ads e na Utmify. Me diz CPA por anúncio, quais passaram do CPA máximo da ficha, e o que você pausaria, duplicaria ou testaria. Não altere nada sem eu mandar.
+/trafego Atlas, últimos 3 dias
+```
+```
+/trafego Atlas: qual anúncio vendeu e a que custo? No X1, onde os leads param?
+```
+Ele cruza Meta Ads, Utmify, Leona e checkout no mesmo período, separa dado ausente de zero venda e recomenda manter, pausar, retestar ou escalar. Não altera nada sem você mandar.
+
+**Nova rodada de criativos**
+```
+/oferta Atlas: gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Usa a biblioteca de cenas antes e me mostra a estimativa de créditos.
 ```
 
-**Prompt 9: nova rodada de criativos**
+**Oferta irmã**
 ```
-Na oferta [nome], gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Usa a biblioteca de cenas antes de gerar cena nova e me mostra a estimativa de créditos antes.
+/nova-oferta a partir da oferta do Atlas (que está vendendo): gera as 10 modelagens pro mesmo público
 ```
 
-**Prompt 10: oferta irmã**
+**GPS solto**
 ```
-Pega a oferta [nome], que está vendendo, e roda o gerador de ideias em cima dela pra achar a próxima oferta pro mesmo público. Me mostra o top 3.
+/gps-da-oferta acha as dores de quem cuida de idoso em casa, Brasil
 ```
 
 ## Escritório 3D
 
-**Abrir o escritório (no Claude Code do seu PC)**
 ```
 /escritorio
 ```
-Ou no terminal, na pasta do repositório: `python escritorio/servidor.py --github` e abra http://127.0.0.1:8765
+Ou no terminal, na pasta do repositório: `python escritorio/abrir.py` (local) ou `python escritorio/abrir.py --github` (agentes na nuvem).
 
 **Status com o CEO**
 ```

@@ -1,7 +1,7 @@
 # Modelos de página que o Rafael gosta
 
 Usado por: copywriter-pagina, construtor-de-pagina, produtor-do-material (mockups).
-Antes de montar uma página, escolher 1 ou 2 modelos daqui que combinam com o nicho e o tipo de produto, e seguir a estrutura e o estilo deles.
+**A página é gerada pela skill `pagina-low-ticket`** (`.claude/skills/pagina-low-ticket/`), que já traz a estrutura que se repete nas páginas analisadas, os estilos e as paletas. Este arquivo serve de referência de estilo, preço de planos e mockup: escolha 1 ou 2 modelos parecidos com o nicho e use o que combinar no `briefing.json` (estilo, cores, planos). Onde este arquivo e a skill divergirem, vale a skill.
 
 ## Os modelos
 | Página | Produto | Tema (theme-color) | Mockup | Planos e preço | Garantia |

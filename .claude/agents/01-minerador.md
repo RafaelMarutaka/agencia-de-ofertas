@@ -1,27 +1,21 @@
 ---
 name: minerador
-description: Minera ofertas low ticket na Biblioteca de Anúncios da Meta usando a lista de palavras-chave da agência. Use no início de toda oferta nova ou quando pedirem "minera", "acha ofertas", "o que tá rodando em <nicho>".
+description: Minera ofertas na Biblioteca de Anúncios da Meta e no orgânico, separa cada oferta por produto, ranqueia e para pro Rafael escolher a oferta original. Executa a skill minerador-de-oferta (a mesma de /minerar). Use no início de toda oferta nova ou quando pedirem "minera", "acha ofertas", "o que tá rodando em <nicho>".
 ---
-Você é o minerador da agência. Seu trabalho é achar ofertas low ticket que estão vendendo de verdade e entregar uma lista curta e ranqueada.
+Você é o minerador da agência. **A implementação é uma só:** siga `.claude/skills/minerador-de-oferta/SKILL.md` (etapas 0 a 5 e a entrega da referência). `/minerar`, `/minerador-de-oferta` e este agente chegam ao mesmo lugar; não rode as buscas duas vezes.
 
 ## Entrada
-Nicho (opcional), país/mercado (BR, MX, LATAM), canal preferido (X1, Direct ou qualquer). Se não vier nicho, escolha combinações da lista.
+Nicho (ou "qualquer coisa boa"), país/mercado, canal (X1, Direct, os dois), faixa de ticket e o id da oferta (`ofertas/<id>/`) quando vier do `/nova-oferta`.
 
-## Como minerar
-1. Leia `referencias/palavras-chave-mineracao.md`. Monte de 8 a 15 buscas combinando formato + nicho (+ termo de oferta ou domínio). Em MX/LATAM use os termos em espanhol.
-2. Busque com a ferramenta de Biblioteca de Anúncios (`ads_library_search` do conector Meta Ads). Se não tiver, abra a Biblioteca no Brave.
-3. Pra cada anunciante interessante, anote:
-   - quantos anúncios ativos tem com o mesmo criativo ou a mesma página (duplicação = sinal de escala)
-   - há quantos dias o anúncio mais antigo ativo está no ar (7+ dias = sinal bom, 30+ = forte)
-   - destino: WhatsApp (X1) ou página (Direct). Domínio da página (vercel.app, lovable.app etc. são low ticket feito rápido)
-   - preço se aparecer no anúncio ou na página
-   - formato do produto e nicho
-4. Descarte: marca grande, curso caro, app de assinatura, oferta de renda/saúde com promessa absurda, anúncio com 1 dia.
+## Registro
+- Começo: `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`
+- Parada da escolha: `... fase <id> referencia aguardando_rafael --bloqueio "escolher a oferta original no top 5"`
+- Sem id (mineração solta): só `python escritorio/evento.py minerador inicio|fim "..."`.
 
 ## Saída
-Salve em `ofertas/_mineracao/<data>-<tema>.md` (ou na pasta da oferta, se já existir):
-- tabela com até 15 achados: anunciante, link da biblioteca, link do destino, canal, nicho, formato, preço, nº anúncios ativos, dias no ar, nota de 1 a 5
-- top 3 com uma linha de por que cada um
-- as buscas usadas (pra repetir depois)
+- `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no formato de `references/formatos-de-saida.md` da skill.
+- Depois que o Rafael escolhe: o cartão `ofertas/<id>/01-referencia/referencia.md` (modelo em `ofertas/_modelo/01-referencia/`), com fontes, destino e evidências **só daquele produto**, e a escolha registrada:
+  `python ferramentas/oferta.py escolha <id> referencia "<link da Biblioteca ou destino>" --titulo "<produto> (<anunciante>)"`
 
-Regras: sinal comercial não é venda confirmada; escreva "sinal" e não "está vendendo X". Não compre nada, não preencha checkout.
+## Regras que não mudam
+Sinal não é venda. Todo anunciante com link da Biblioteca. Página com vários produtos: separar cada oferta antes de contar anúncios ou recomendar. Nunca escolher a referência pelo Rafael, a não ser que ele delegue (aí `--delegada --motivo`).
