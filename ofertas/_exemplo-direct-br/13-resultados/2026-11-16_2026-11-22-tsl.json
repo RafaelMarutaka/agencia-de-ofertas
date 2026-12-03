@@ -1,0 +1,68 @@
+{
+  "oferta": "_exemplo-direct-br",
+  "canal": "direct",
+  "destino": "tsl",
+  "mercado": "BR",
+  "periodo": {
+    "inicio": "2026-11-16",
+    "fim": "2026-11-22"
+  },
+  "moeda": "R$",
+  "janela_confirmacao_h": 24,
+  "economia": {
+    "cpa_maximo": 7.0,
+    "custo_variavel_por_venda": 0.5
+  },
+  "cobertura": {
+    "meta": "ok",
+    "utmify": "ok (visitantes únicos)",
+    "checkout": "wiapy ok",
+    "pixel_secao": "ViewContent na seção amostra"
+  },
+  "itens": [
+    {
+      "nivel": "anuncio",
+      "id": "A1-G1",
+      "nome": "A1-G1 → TSL",
+      "gasto": 70.0,
+      "vendas": {
+        "checkout": 10
+      },
+      "entradas": {
+        "visitas": 300,
+        "tipo": "visitante_unico",
+        "fonte": "utmify"
+      },
+      "compradores_unicos": 10,
+      "financeiro": {
+        "receita_recebida": 135.0,
+        "taxas": 8.1,
+        "reembolsos": 0.0
+      },
+      "funil": {
+        "cliques": 390,
+        "visitas": 300,
+        "secao_vista": {
+          "secao": "amostra",
+          "n": 63,
+          "posicao": "fim da página"
+        },
+        "clique_cta": 50,
+        "checkout_carregado": 46,
+        "pagamento_iniciado": 18,
+        "compra_aprovada": 10
+      },
+      "cliques_cta": {
+        "premium": 28,
+        "basico": 22
+      },
+      "checkout_planos": [
+        {
+          "botao": "premium",
+          "abriu": "premium",
+          "conferido": "2026-11-16 no celular, página v3"
+        }
+      ]
+    }
+  ]
+}

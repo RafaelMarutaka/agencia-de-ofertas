@@ -35,6 +35,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Material do produto (o que o Rafael manda e onde) | `ofertas/_modelo/06-produto/LEIA-ME.md` | estrategista (ficha), página, X1, checkout, criativos, revisor |
 | Portabilidade, config privada, transporte de ofertas | `referencias/portabilidade.md` | qualquer agente numa conta nova |
 | Mudanças de regra | `referencias/registro-de-regras.md` | quem muda regra (skill `/aprender`) |
+| Aprender com as nossas ofertas (X1, TSL, VSL): histórico de mudanças, erros, leituras e decisões; unidades e indicadores | `referencias/aprendizado.md` (comandos: `ferramentas/aprendizado.py`, skill `/aprendizado`) | gestor de tráfego (dono), GPS, criativos, copywriter-pagina, construtor, cadastro, montador X1, revisor, CEO; antes de qualquer rodada nova |
 | O que a agência aprendeu estudando o mercado (marketing e edição de vídeo) | `conhecimento/` (busca: `python ferramentas/pesquisa.py buscar "<tarefa>"`) | minerador, gerador, GPS, copywriters, X1, gestor de tráfego; **criativos e bases de edição antes de planejar cenas**. Nota é hipótese, não regra |
 
 ## O negócio
@@ -87,7 +88,8 @@ Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador
 ## Onde as coisas ficam
 - Cada oferta tem um **id estável** e uma pasta `ofertas/<id>/`, criada só por `python ferramentas/oferta.py nova ...` (nunca copie pasta à mão, nunca renomeie: o nome comercial fica no `oferta.json`).
 - `ofertas/<id>/OFERTA.md` é o índice legível: referência, modelagem escolhida, versão aprovada de cada parte, arquivos, links ativos, ids criados, pendências e **de onde continuar**. É gerado a partir de `oferta.json`: não edite nenhum dos dois à mão, use `ferramentas/oferta.py`.
-- Pastas: `01-referencia/` · `02-raio-x/` · `03-modelagens/` (`modelagens.md`, `escolhida.md`) · `04-gps/` · `05-ficha/` · `06-produto/` (**material do Rafael**: `capa/`, `amostras/`, `final/`, `bonus/`, `outros/` + `mockups/` feitos pela agência a partir dele; `LEIA-ME.md`) · `07-pagina/` (`briefing.json`, `site/`) · `08-checkout/` · `09-x1/` · `10-anuncios/` (copy, orgânico, criativos) · `11-campanha/` (`plano-de-midia.md`, `anuncios.json`, `montagem-manual.md`; ofertas antigas podem ter `campanha.md`, que fica como histórico) · `12-revisao/` · `13-resultados/` · `_versoes/` (versões anteriores) · `historico.md`.
+- Pastas: `01-referencia/` · `02-raio-x/` · `03-modelagens/` (`modelagens.md`, `escolhida.md`) · `04-gps/` · `05-ficha/` · `06-produto/` (**material do Rafael**: `capa/`, `amostras/`, `final/`, `bonus/`, `outros/` + `mockups/` feitos pela agência a partir dele; `LEIA-ME.md`) · `07-pagina/` (`briefing.json`, `site/`) · `08-checkout/` · `09-x1/` · `10-anuncios/` (copy, orgânico, criativos) · `11-campanha/` (`plano-de-midia.md`, `anuncios.json`, `montagem-manual.md`; ofertas antigas podem ter `campanha.md`, que fica como histórico) · `12-revisao/` · `13-resultados/` · `14-aprendizado/` (histórico único de testes, mudanças, erros e decisões, X1 e Direct; só acrescenta) · `_versoes/` (versões anteriores) · `historico.md`.
+- **Aprendizado:** o que foi ao ar, o que mudou, os erros e as decisões vão pelo `python ferramentas/aprendizado.py` (`componente`, `veiculacao`, `registrar`, `decidir`, `releitura`). Leitura de resultado entra com `trafego.py <json> --registrar`. Mudança contada pelo Rafael ("troquei o gancho") é registrada na hora, sem formulário. Antes de uma rodada nova, `aprendizado.py checar <id> "<o que vai mudar>"`.
 - Material do Rafael: `python ferramentas/oferta.py material <id> --tipo capa|amostra|produto|bonus|outro --arquivo <caminho> | --link <url>` (copia pra `06-produto/`, marca pra revisar só o que usa aquele material; sem `--tipo` lista o que chegou e o que falta).
 - Campanha que o Rafael criou: `python ferramentas/oferta.py campanha <id> --id <id da campanha>` (vincula pra análise). Pacote de montagem: `python ferramentas/montagem.py <id> --registrar`.
 - `05-ficha/ficha.md` aprovada é a fonte da verdade comercial. Todo agente lê antes de trabalhar e nunca contradiz. Se achar que está errada: `python ferramentas/oferta.py pendencia <id> "..."`.
@@ -104,6 +106,7 @@ Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador
 - `pagina-low-ticket`: gera e confere a página de vendas (no repositório)
 - `aprender`: registra regra nova no lugar certo (no repositório)
 - `pesquisa`: pesquisador de mercado, perguntas sobre o que ele aprendeu e agendamento das rotinas (no repositório)
+- `aprendizado`: histórico de aprendizado das ofertas, registro em linguagem comum e perguntas (no repositório)
 Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e registra a falta com `oferta.py fase <id> <parte> bloqueada --bloqueio "..."` ou como pendência.
 
 ## Escritório virtual antigo (aviso de status, opcional)
@@ -119,6 +122,7 @@ O `<id-do-agente>` é o nome do agente (ex.: `minerador`, `copywriter-anuncio`, 
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/escritorio`: abre o escritório.
+- `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?", "o que vale fazer agora?".
 - `/pesquisa`: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição serviria pra este criativo?"; `/pesquisa agendar` liga as quatro rotinas no Claude Desktop.
 
 ## Escritório (registro de eventos)

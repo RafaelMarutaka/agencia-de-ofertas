@@ -13,3 +13,6 @@
 {"t": "2026-12-03T16:10:01+00:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Inteligência de edição de vídeo: implantação: 2 notas (ficha no celular reproduzida; legenda e recorte), 2 fontes novas"}
 {"t": "2026-12-03T16:10:01+00:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Descoberta de novos players e fontes: implantação: HyperFrames e Jonny Burger (Remotion) registrados"}
 {"t": "2026-12-03T16:18:25+00:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: Ficha no celular legível no feed: reproduzida pela agência com material fictício (HyperFrames Device Frame Stage como referência). Ajuda a cena de prova dos criativos. Testar com a "}
+{"t": "2026-12-03T20:37:54+00:00", "agente": "gestor-de-trafego", "tipo": "info", "msg": "Erro registrado: Flow 217048 com entrega provisória: 'El enlace aún no está listo.' e PDFs de trapos", "oferta": "nacimiento-fieltro-mx"}
+{"t": "2026-12-03T20:37:54+00:00", "agente": "gestor-de-trafego", "tipo": "info", "msg": "Limitação registrado: Sem campanha vinculada e sem dado de tráfego: nada para ler ainda", "oferta": "nacimiento-fieltro-mx"}
+{"t": "2026-12-03T20:37:54+00:00", "agente": "gestor-de-trafego", "tipo": "info", "msg": "Decisão registrado: Funil envia antes com aporte em faixas MX$100/$150/$200", "oferta": "nacimiento-fieltro-mx"}

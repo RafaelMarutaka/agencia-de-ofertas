@@ -1,0 +1,178 @@
+{
+  "id": "_exemplo-x1-mx",
+  "nome": "Moldes de fieltro (EXEMPLO X1)",
+  "aliases": [],
+  "criada": "2026-12-03T20:37:27+00:00",
+  "atualizada": "2026-12-03T20:37:28+00:00",
+  "mercado": "MX",
+  "idioma": "es-MX",
+  "canal": "x1",
+  "entrada": {
+    "tipo": "exemplo",
+    "valor": "dados fictícios pra validar o aprendizado"
+  },
+  "decisoes": {},
+  "planos": {},
+  "links": [],
+  "recursos": [],
+  "entrega": {},
+  "material": [],
+  "pendencias": [],
+  "historico": [
+    {
+      "quando": "2026-12-03T20:37:27+00:00",
+      "o_que": "oferta de exemplo criada (dados fictícios)"
+    },
+    {
+      "quando": "2026-12-03T20:37:27+00:00",
+      "o_que": "aprendizado A-0004: Leitura de resultado · Leitura 2026-11-03 a 2026-11-09"
+    },
+    {
+      "quando": "2026-12-03T20:37:27+00:00",
+      "o_que": "aprendizado A-0005: Decisão · pausar A1-G1 (gancho da prévia) e manter A2-G1"
+    },
+    {
+      "quando": "2026-12-03T20:37:27+00:00",
+      "o_que": "aprendizado A-0006: Erro · OXXO pago não marcado como pago na Leona"
+    },
+    {
+      "quando": "2026-12-03T20:37:28+00:00",
+      "o_que": "aprendizado A-0009: Rodada · Rodada 2: A1-G1 volta com flow de prévia"
+    },
+    {
+      "quando": "2026-12-03T20:37:28+00:00",
+      "o_que": "aprendizado A-0016: Leitura de resultado · Leitura 2026-11-16 a 2026-11-22"
+    },
+    {
+      "quando": "2026-12-03T20:37:28+00:00",
+      "o_que": "aprendizado A-0017: Decisão · manter A1-G1 com o flow de prévia e levar a prévia pro A2-G1"
+    },
+    {
+      "quando": "2026-12-03T20:37:28+00:00",
+      "o_que": "aprendizado A-0018: Aprendizado · anúncio que promete ver por dentro pede flow de prévia"
+    }
+  ],
+  "partes": {
+    "referencia": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "minerador",
+      "versoes": []
+    },
+    "raio-x": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "analista-de-oferta",
+      "versoes": []
+    },
+    "modelagens": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gerador-de-ideias",
+      "versoes": []
+    },
+    "modelagem-escolhida": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gerador-de-ideias",
+      "versoes": []
+    },
+    "gps": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gps-da-oferta",
+      "versoes": []
+    },
+    "ficha": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "estrategista-de-oferta",
+      "versoes": []
+    },
+    "produto": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "rafael",
+      "versoes": []
+    },
+    "checkout": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "cadastro-de-produto",
+      "versoes": []
+    },
+    "pagina": {
+      "estado": "nao_se_aplica",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "construtor-de-pagina",
+      "versoes": []
+    },
+    "x1": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "montador-x1",
+      "versoes": []
+    },
+    "copy-anuncios": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "copywriter-anuncio",
+      "versoes": []
+    },
+    "organico": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "pesquisador-organico",
+      "versoes": []
+    },
+    "criativos": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "criativos",
+      "versoes": []
+    },
+    "plano-de-midia": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gestor-de-trafego",
+      "versoes": []
+    },
+    "revisao": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "revisor",
+      "versoes": []
+    },
+    "montagem": {
+      "estado": "concluida",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gestor-de-trafego",
+      "versoes": []
+    },
+    "resultados": {
+      "estado": "pendente",
+      "versao": 1,
+      "aprovada": null,
+      "agente": "gestor-de-trafego",
+      "versoes": []
+    }
+  },
+  "exemplo": true,
+  "partes_antigas": {}
+}

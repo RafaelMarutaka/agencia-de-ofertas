@@ -1,0 +1,94 @@
+{
+  "oferta": "_exemplo-direct-br",
+  "canal": "direct",
+  "destino": "tsl",
+  "mercado": "BR",
+  "periodo": {
+    "inicio": "2026-11-03",
+    "fim": "2026-11-09"
+  },
+  "moeda": "R$",
+  "janela_confirmacao_h": 24,
+  "economia": {
+    "cpa_maximo": 7.0,
+    "custo_variavel_por_venda": 0.5
+  },
+  "cobertura": {
+    "meta": "ok",
+    "utmify": "ok (visitantes únicos)",
+    "checkout": "wiapy ok",
+    "pixel_secao": "evento ViewContent na seção amostra"
+  },
+  "vendas_sem_anuncio": {
+    "compradores": 2,
+    "receita": 20.0,
+    "origem": "checkout sem utm (link compartilhado)"
+  },
+  "itens": [
+    {
+      "nivel": "anuncio",
+      "id": "A1-G1",
+      "nome": "A1-G1 → TSL",
+      "gasto": 70.0,
+      "vendas": {
+        "checkout": 9,
+        "meta": 7,
+        "utmify": 9
+      },
+      "entradas": {
+        "visitas": 310,
+        "tipo": "visitante_unico",
+        "fonte": "utmify"
+      },
+      "compradores_unicos": 9,
+      "financeiro": {
+        "receita_recebida": 90.0,
+        "taxas": 5.4,
+        "reembolsos": 0.0
+      },
+      "funil": {
+        "cliques": 400,
+        "visitas": 310,
+        "secao_vista": {
+          "secao": "amostra",
+          "n": 68,
+          "posicao": "fim da página"
+        },
+        "clique_cta": 52,
+        "checkout_carregado": 45,
+        "pagamento_iniciado": 16,
+        "compra_aprovada": 9
+      },
+      "cliques_cta": {
+        "premium": 30,
+        "basico": 22
+      },
+      "checkout_planos": [
+        {
+          "botao": "premium",
+          "abriu": "basico",
+          "conferido": "2026-11-09 no celular, página v2"
+        }
+      ]
+    },
+    {
+      "nivel": "anuncio",
+      "id": "A2-G1",
+      "nome": "A2-G1 → TSL",
+      "gasto": 70.0,
+      "vendas": {
+        "checkout": 3,
+        "meta": 2
+      },
+      "compradores_unicos": 3,
+      "financeiro": {
+        "receita_recebida": 30.0,
+        "taxas": 1.8,
+        "reembolsos": 0.0
+      },
+      "funil": {
+        "cliques": 150
+      }
+    }
+  ]
+}

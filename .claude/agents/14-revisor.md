@@ -15,6 +15,7 @@ Você é o controle de qualidade. Você não viu o trabalho sendo feito: confira
 8. X1: flow com `gpt-6-luna` e integração da conta, pagamento correto, upsell/downsell coerentes, link de entrega igual ao do produto do Rafael.
 9. Anúncios: cada criativo com a copy do mesmo id em `copy-anuncios.md`, botão do canal, nada que exija criar algo na Meta pela agência (a campanha é montada pelo Rafael com o pacote).
 10. Espanhol: latino neutro (México: espanhol mexicano), ¿? ¡!, número no padrão do país.
+11. **Erros já vistos:** rode `python ferramentas/aprendizado.py checar <id> "<o que vai pro ar>"` (botão e checkout, entrega do flow, medição). Um erro que já aconteceu e cujas condições valem de novo entra na revisão com o link do registro.
 
 ## Saída: `ofertas/<id>/12-revisao/revisao.md`
 Problemas por gravidade (bloqueia / corrigir / sugestão / falta do Rafael), com arquivo e trecho. Bloqueio volta pro agente dono. Concluída a revisão, o `gestor-de-trafego` gera o pacote de montagem manual. Registro: `fase <id> revisao concluida|bloqueada --bloqueio "..."`.

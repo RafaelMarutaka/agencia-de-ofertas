@@ -1,0 +1,72 @@
+{
+  "oferta": "_exemplo-direct-br",
+  "canal": "direct",
+  "destino": "vsl",
+  "mercado": "BR",
+  "periodo": {
+    "inicio": "2026-11-16",
+    "fim": "2026-11-22"
+  },
+  "moeda": "R$",
+  "janela_confirmacao_h": 24,
+  "economia": {
+    "cpa_maximo": 7.0,
+    "custo_variavel_por_venda": 0.5
+  },
+  "cobertura": {
+    "meta": "ok",
+    "utmify": "ok (sessões)",
+    "checkout": "wiapy ok",
+    "player": "carregamento, play e alcance por trecho"
+  },
+  "itens": [
+    {
+      "nivel": "anuncio",
+      "id": "A1-G1-VSL",
+      "nome": "A1-G1 → VSL",
+      "gasto": 70.0,
+      "vendas": {
+        "checkout": 13
+      },
+      "entradas": {
+        "visitas": 290,
+        "tipo": "sessao",
+        "fonte": "utmify"
+      },
+      "compradores_unicos": 13,
+      "financeiro": {
+        "receita_recebida": 171.0,
+        "taxas": 10.3,
+        "reembolsos": 0.0,
+        "bumps_upsells_incluidos": 28.0
+      },
+      "funil": {
+        "cliques": 370,
+        "visitas": 290,
+        "clique_cta": 41,
+        "checkout_carregado": 37,
+        "pagamento_iniciado": 19,
+        "compra_aprovada": 13
+      },
+      "vsl": {
+        "versao": "vsl-principal v2",
+        "carregamentos": 270,
+        "plays": 130,
+        "alcance": {
+          "20": 104,
+          "60": 80,
+          "230": 41,
+          "265": 36
+        },
+        "marcos": {
+          "primeira_demonstracao": 20,
+          "oferta": 230,
+          "preco": 250,
+          "cta": 265
+        },
+        "compras_com_play": 11,
+        "compras_sem_play": 2
+      }
+    }
+  ]
+}

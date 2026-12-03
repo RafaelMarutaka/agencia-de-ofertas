@@ -1,0 +1,103 @@
+{
+  "oferta": "_exemplo-x1-mx",
+  "canal": "x1",
+  "destino": "x1",
+  "mercado": "MX",
+  "periodo": {
+    "inicio": "2026-11-16",
+    "fim": "2026-11-22"
+  },
+  "moeda": "MX$",
+  "janela_confirmacao_h": 72,
+  "economia": {
+    "cpa_maximo": 60.0,
+    "custo_variavel_por_venda": 0.0
+  },
+  "cobertura": {
+    "meta": "ok",
+    "leona": "ok",
+    "xpag": "ok (webhook OXXO corrigido)"
+  },
+  "itens": [
+    {
+      "nivel": "anuncio",
+      "id": "120000000000001",
+      "nome": "A1-G1",
+      "gasto": 300.0,
+      "vendas": {
+        "leona": 12,
+        "xpag": 12
+      },
+      "entradas": {
+        "conversas": 140,
+        "fonte": "leona"
+      },
+      "compradores_unicos": 12,
+      "financeiro": {
+        "receita_recebida": 1440.0,
+        "ja_liquida": true,
+        "reembolsos": 0.0,
+        "pendente": {
+          "qtd": 2,
+          "valor": 200.0
+        }
+      },
+      "percursos": {
+        "anúncio→WhatsApp→prévia→SPEI": 7,
+        "anúncio→WhatsApp→prévia→OXXO": 4,
+        "anúncio→WhatsApp→link de checkout": 1
+      },
+      "x1": {
+        "fluxo": "previa",
+        "conversas": 140,
+        "etapas": {
+          "saudacao": 140,
+          "previa_enviada": 128,
+          "preco": 96,
+          "instrucao_pagamento": 60
+        },
+        "instrucao_pagamento": 60,
+        "material_recebido": 128,
+        "pagamentos_confirmados": 12,
+        "pendentes": {
+          "qtd": 2,
+          "metodo": "oxxo",
+          "valor": 200.0
+        },
+        "contribuicao_variavel": {
+          "recebido_total": 1440.0,
+          "pagantes": 12
+        }
+      }
+    },
+    {
+      "nivel": "anuncio",
+      "id": "120000000000002",
+      "nome": "A2-G1",
+      "gasto": 300.0,
+      "vendas": {
+        "leona": 9
+      },
+      "entradas": {
+        "conversas": 80,
+        "fonte": "leona"
+      },
+      "compradores_unicos": 9,
+      "financeiro": {
+        "receita_recebida": 960.0,
+        "ja_liquida": true,
+        "reembolsos": 100.0
+      },
+      "x1": {
+        "fluxo": "paga_antes",
+        "conversas": 80,
+        "instrucao_pagamento": 44,
+        "pagamentos_confirmados": 9,
+        "contribuicao_variavel": {
+          "recebido_total": 960.0,
+          "pagantes": 9
+        }
+      }
+    }
+  ]
+}

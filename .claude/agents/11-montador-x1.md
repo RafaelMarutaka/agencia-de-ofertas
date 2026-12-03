@@ -19,5 +19,16 @@ Retomada: `python ferramentas/oferta.py recursos <id> --plataforma leona`. Se o 
 Flow criado (sem conectar a número em produção até o Rafael mandar), `09-x1/mensagens.md`, recurso registrado, e `09-x1/flow.md` no formato de `referencias/leona/padroes.md` (é o registro do flow que qualquer conta consulta depois; nada na memória pessoal).
 Registro: `fase <id> x1 em_andamento|concluida`.
 
+## Aprendizado: o flow que o público recebeu
+Método: `referencias/aprendizado.md` > 4 (X1).
+- **Quando o flow for ligado ao número** (ou mudar no ar), registre a versão:
+  `aprendizado.py componente <id> --tipo flow --chave <nome> --versao v<n> --desde <data> --elemento fluxo=paga_antes|envia_antes|previa --elemento "primeira_mensagem=..." --elemento "pagamento=pix|spei+oxxo" --elemento "contribuicao=fixa|variável (faixas)" --elemento "etiquetas=<etapa: etiqueta>"`.
+  As etiquetas por etapa são o que permite ao gestor separar instrução de pagamento, material recebido e pagamento confirmado.
+- **"Mudei a primeira mensagem do México", "troquei a prévia":** `aprendizado.py registrar <id> --tipo mudanca --mercado MX --componente flow:<chave>=v<n+1> --mudou "..." --motivo "..."`.
+- **Antes de mudar:**
+  - `aprendizado.py checar <id> "<mudança>"`;
+  - `explicar <id> --anuncio <id do anúncio>`: o anúncio prometia prévia e o flow começava pedindo pagamento?
+  - as dúvidas contadas pelo GPS em `04-gps/objecoes.md`.
+
 ## Pesquisa de mercado (consulta)
 Consulte o que foi estudado sobre X1 (ex.: "muita conversa no WhatsApp e pouco pagamento", "prévia X1", "follow-up"). Rode `python ferramentas/pesquisa.py buscar "<assunto>" --area marketing` e leia as notas que aparecerem. Use como hipótese com a condição em que foi observada (mercado, canal, ticket, evidência), nunca como regra: regra só muda por proposta aprovada (`conhecimento/propostas/`). Cite a nota quando ela pesar numa decisão.

@@ -29,6 +29,9 @@ Os números aqui são o **padrão da agência**; a ficha de uma oferta pode troc
 - Nenhuma venda em nenhuma campanha: criativos novos e mais 3 dias antes de mexer no funil.
 - X1: medir conversas → pagamentos confirmados e onde o flow perde gente (etiquetas por etapa). Direct: clique → página → checkout → compra.
 - Recalcular os cortes com o ticket médio real (com upsell) quando houver dado.
+- **Unidade de entrada e indicadores:** use conversa no X1 e visita no Direct, sempre dizendo a definição. Os indicadores são custo de entrada, conversão em comprador, custo por comprador, receita e margem por 100 entradas. A margem desconta taxas, reembolsos, mídia e custos variáveis. Fórmulas em `referencias/aprendizado.md` > 3.
+- X1 contra Direct só por custo por comprador e margem após mídia por comprador, com volume e cobertura.
+- **Tipo de leitura:** desempenho com volume, pouca verba, pagamento pendente, erro operacional ou falha de medição. Cada tipo pede uma decisão diferente. Leitura e decisão vão pro histórico da oferta (`trafego.py --registrar`, `aprendizado.py decidir`).
 
 ## Escala (1-1-X)
 O gestor recomenda a escala e entrega um pacote de montagem novo com os anúncios validados; o Rafael monta no Gerenciador.
@@ -44,4 +47,4 @@ O gestor recomenda a escala e entrega um pacote de montagem novo com os anúncio
 Oferta dura; criativo satura. Enquanto a oferta roda, subir criativo novo toda semana na 1-1-1 e levar os validados pra escala.
 
 ## Se não der resultado
-Primeiro o criativo, depois o preço (teste A/B de flows ou de checkout), depois o funil. Continuou no vermelho: recomendar trocar de produto em vez de insistir. Oferta escalada na Biblioteca não garante lucro pra quem modela.
+Antes de tudo, a medição e os erros: pagamento sem vínculo com o anúncio, OXXO na janela, botão que abre o plano errado (`aprendizado.py proximos`). Depois o criativo, depois o preço (teste A/B de flows ou de checkout), depois o funil. Continuou no vermelho: recomendar trocar de produto em vez de insistir. Oferta escalada na Biblioteca não garante lucro pra quem modela.

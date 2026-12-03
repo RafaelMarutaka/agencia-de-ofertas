@@ -28,6 +28,10 @@ Depois: `python escritorio/abrir.py --oferta <id>` (marca como atual e abre o es
 - **"Já subi a campanha, esse é o ID. Analisa os últimos três dias"**: chame o `gestor-de-trafego` (skill `/trafego`): ele vincula com `oferta.py campanha <id> --id <ID>` e começa pela leitura.
 - A agência não cria, duplica nem edita campanha, conjunto, anúncio ou rascunho na Meta.
 
+## 2d. Mudanças, erros e o que aprendemos
+"Troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "por que abandonamos esse gancho?": siga a skill `/aprendizado`. Tudo vai pro histórico único da oferta (`14-aprendizado/`). A seção "Aprendizado" do `OFERTA.md` mostra os erros abertos e o que está no ar.
+Ao refazer uma parte que já foi ao ar (página, flow, VSL, checkout, criativos), registre a versão nova quando ela for publicada (`aprendizado.py componente`). Antes de mudar, rode `aprendizado.py checar <id> "<mudança>"`.
+
 ## 3. Refazer só o que foi pedido
 | Pedido | Comando | Quem refaz | O que NÃO roda |
 |---|---|---|---|
