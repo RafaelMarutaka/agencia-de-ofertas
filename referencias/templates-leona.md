@@ -1,7 +1,7 @@
 # Templates de flow da Leona (X1)
 
 O montador X1 sempre DUPLICA um template e adapta. Nunca monta do zero.
-Ao terminar, registrar no `status.md` da oferta: nome do flow, id, template de origem, preço, método de pagamento, pixel.
+Ao criar, registrar o flow na oferta na hora: `python ferramentas/oferta.py recurso <id> --tipo flow --plataforma leona --id <flow_id> --nome "<nome>" --parte x1`, e anotar em `09-x1/mensagens.md` o template de origem, preço, método de pagamento e pixel.
 
 | Template (nome atual na Leona) | Id | Quando usar |
 |---|---|---|

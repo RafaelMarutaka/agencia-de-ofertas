@@ -1,10 +1,11 @@
 ---
 name: minerar
-description: Roda só a mineração (e opcionalmente o raio-x e as 10 ideias) sem montar a oferta. Use para "minera", "acha ofertas de <nicho>", "o que tá rodando", "me dá ideias de produto a partir desse link".
+description: Atalho de /minerador-de-oferta - roda a mesma mineração da agência (Biblioteca de Anúncios + orgânico, uma oferta por linha, top 5 e parada pra escolher a oferta original). Use para "minera", "acha ofertas de <nicho>", "o que tá rodando", "me dá ideias de produto a partir desse link".
 ---
 # Minerar
 
-1. Chame o agente **minerador** com o nicho e mercado informados (ou combinações da lista, se não vier nicho). Pode rodar várias buscas em paralelo, uma thread por nicho.
-2. Mostre ao Rafael o top 5 geral: anunciante, produto, canal, preço, sinal (anúncios ativos e dias no ar), link.
-3. Se ele pedir "analisa" ou "gera ideias" de algum: rode **analista-de-oferta** e depois **gerador-de-ideias** pra aquele achado.
-4. Se ele disser "monta", passe pra skill `nova-oferta` a partir da Parada 1.
+Este comando é um nome curto pra mesma implementação. Carregue e siga **`.claude/skills/minerador-de-oferta/SKILL.md`** do começo ao fim, com o que o Rafael escreveu depois de `/minerar` como entrada (sem texto: abre o formulário da etapa 1).
+
+Não existe outra mineração: não chame o agente `minerador` em paralelo nem rode buscas de novo por conta deste atalho.
+
+Depois que o Rafael escolher a oferta original, a skill grava o cartão da referência e a oferta segue no `/nova-oferta` a partir do raio-X (ou para ali, se ele pediu só a lista).

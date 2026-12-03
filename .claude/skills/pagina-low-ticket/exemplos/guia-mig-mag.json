@@ -1,0 +1,349 @@
+{
+  "slug": "guia-mig-mag",
+  "produto": "Guia Visual MIG/MAG",
+  "visual": {
+    "estilo": "oficina"
+  },
+  "cores": {
+    "principal": "#ff6a13",
+    "destaque": "#3fa9ff",
+    "fundo_escuro": "#15181c"
+  },
+  "meta": {
+    "titulo": "Guia Visual MIG/MAG | Regulagem sem adivinhação",
+    "descricao": "45 fichas visuais sobre controles da máquina MIG/MAG, alimentação do arame, gases, preparação e defeitos comuns. Saiba o que conferir antes de gastar mais arame e gás."
+  },
+  "topbar": {
+    "texto": "⏰ OFERTA SOMENTE HOJE:",
+    "data_de_hoje": true
+  },
+  "hero": {
+    "badge": "GUIA VISUAL PARA SOLDADORES",
+    "titulo": "45 FICHAS PRA REGULAR SUA MIG/MAG | *SEM ADIVINHAÇÃO*",
+    "contador": "GUIA ILUSTRADO EM PDF · ABRE NO CELULAR",
+    "sub": "Saiba o que conferir na máquina antes de queimar mais arame, gás e tempo. Você olha como o cordão saiu, acha a ficha parecida e vê qual parâmetro ou componente investigar primeiro.",
+    "cta": "QUERO O GUIA AGORA",
+    "selos": [
+      "Acesso imediato",
+      "Abre no celular",
+      "30 dias de garantia"
+    ]
+  },
+  "mockup": {
+    "rotulo": "GUIA VISUAL",
+    "titulo": "MIG/MAG | *SEM ADIVINHAÇÃO*",
+    "subtitulo": "45 fichas de controles, arame, gás e defeitos",
+    "numero": "45",
+    "numero_label": "FICHAS",
+    "icones": [
+      "gauge",
+      "flame",
+      "zap"
+    ],
+    "fichas": [
+      {
+        "rotulo": "CONTROLES 03",
+        "titulo": "Tensão x velocidade do arame",
+        "linhas": [
+          "O que cada botão muda",
+          "Som do arco",
+          "Um ajuste por vez"
+        ]
+      },
+      {
+        "rotulo": "DEFEITO 12",
+        "titulo": "Respingo pra todo lado",
+        "linhas": [
+          "Tensão alta demais",
+          "Bico longe da peça",
+          "Gás errado"
+        ]
+      }
+    ]
+  },
+  "entrega": {
+    "titulo": "COMO VOCÊ RECEBE O GUIA?",
+    "itens": [
+      {
+        "icone": "mail",
+        "texto": "Pagou, o link de acesso chega no seu e-mail em poucos minutos"
+      },
+      {
+        "icone": "phone",
+        "texto": "Abre no celular, ali na oficina, sem precisar de computador"
+      },
+      {
+        "icone": "printer",
+        "texto": "Dá pra imprimir as fichas que você mais consulta e deixar perto da máquina"
+      }
+    ]
+  },
+  "dores": {
+    "titulo": "QUANTO ARAME E GÁS | *JÁ FORAM NO CHUTE?*",
+    "itens": [
+      {
+        "icone": "gauge",
+        "texto": "Mexe na tensão e na velocidade do arame até o cordão ficar bom e não sabe dizer o que resolveu"
+      },
+      {
+        "icone": "flame",
+        "texto": "Respingo pra todo lado, poro no cordão, e a peça volta pra lixadeira"
+      },
+      {
+        "icone": "alert",
+        "texto": "Não sabe se o problema é a regulagem, o gás, o arame ou a tocha"
+      },
+      {
+        "icone": "search",
+        "texto": "Para o serviço pra procurar vídeo, e cada um ensina uma regulagem diferente"
+      },
+      {
+        "icone": "dollar",
+        "texto": "Paga duas vezes pelo mesmo serviço: no arame, no gás e no retrabalho"
+      }
+    ],
+    "fecho": "SE MARCOU PELO MENOS 1, ESSE GUIA FOI FEITO PRA VOCÊ."
+  },
+  "previas": {
+    "titulo": "VEJA COMO É UMA *FICHA DO GUIA*",
+    "sub": "Cada ficha liga o que você vê no arco e no cordão aos parâmetros e componentes que precisam ser investigados.",
+    "fichas": [
+      {
+        "rotulo": "CONTROLES",
+        "numero": "03",
+        "icone": "gauge",
+        "titulo": "Tensão e velocidade do arame",
+        "linhas": [
+          "O que muda no arco quando a tensão sobe",
+          "Quando o arame chega rápido demais",
+          "Por que mexer um botão de cada vez"
+        ],
+        "rodape": "Use a faixa indicada pelo fabricante da sua máquina"
+      },
+      {
+        "rotulo": "DEFEITO",
+        "numero": "11",
+        "icone": "eye",
+        "titulo": "Porosidade no cordão",
+        "linhas": [
+          "Vazão de gás baixa ou alta demais",
+          "Vento na área de solda",
+          "Bocal sujo de respingo"
+        ],
+        "rodape": "Confira primeiro: gás e bocal"
+      },
+      {
+        "rotulo": "DEFEITO",
+        "numero": "12",
+        "icone": "flame",
+        "titulo": "Respingo excessivo",
+        "linhas": [
+          "Tensão alta pra velocidade do arame",
+          "Bico de contato longe da peça",
+          "Gás errado pro trabalho"
+        ],
+        "rodape": "Confira primeiro: distância do bico"
+      },
+      {
+        "rotulo": "ALIMENTAÇÃO",
+        "numero": "19",
+        "icone": "settings",
+        "titulo": "Arame engasgando",
+        "linhas": [
+          "Roldana com canal errado pro diâmetro",
+          "Pressão da roldana exagerada",
+          "Conduíte sujo ou dobrado"
+        ],
+        "rodape": "Confira primeiro: roldana x diâmetro do arame"
+      },
+      {
+        "rotulo": "PREPARAÇÃO",
+        "numero": "27",
+        "icone": "tool",
+        "titulo": "Falta de fusão",
+        "linhas": [
+          "Peça com tinta, óleo ou ferrugem",
+          "Ângulo da tocha errado",
+          "Avanço rápido demais"
+        ],
+        "rodape": "Confira primeiro: limpeza da peça"
+      },
+      {
+        "rotulo": "GASES",
+        "numero": "34",
+        "icone": "layers",
+        "titulo": "CO₂ puro ou mistura com argônio",
+        "linhas": [
+          "Diferença no respingo e no acabamento",
+          "Onde cada um costuma ser usado",
+          "O que olhar no regulador"
+        ],
+        "rodape": "Confira primeiro: gás indicado pro arame"
+      }
+    ]
+  },
+  "incluido": {
+    "titulo": "O QUE VOCÊ *VAI RECEBER*",
+    "itens": [
+      "45 fichas visuais sobre controles da máquina, alimentação do arame, gases, preparação e problemas comuns",
+      "Ilustrações detalhadas dos controles pra você entender o que cada ajuste muda no arco",
+      "Comparação lado a lado do cordão certo e do cordão com defeito",
+      "Em cada problema, os parâmetros e componentes pra investigar primeiro",
+      "Sem tabela mágica que serve pra toda máquina: cada ficha respeita as especificações do seu equipamento",
+      "PDF no celular, no tablet ou impresso na oficina"
+    ],
+    "cta": "QUERO O GUIA VISUAL MIG/MAG"
+  },
+  "publico": {
+    "titulo": "FEITO PRA QUEM | *VIVE DE SOLDA*",
+    "itens": [
+      {
+        "icone": "flame",
+        "titulo": "Soldadores MIG/MAG",
+        "texto": "Que querem acertar a regulagem mais rápido e refazer menos cordão"
+      },
+      {
+        "icone": "wrench",
+        "titulo": "Serralheiros",
+        "texto": "Portão, grade e estrutura: retrabalho é prejuízo na certa"
+      },
+      {
+        "icone": "home",
+        "titulo": "Donos de pequenas oficinas",
+        "texto": "Que pagam o arame e o gás do próprio bolso"
+      },
+      {
+        "icone": "grad",
+        "titulo": "Quem está começando na MIG",
+        "texto": "Ainda não sabe direito o que cada botão da máquina faz"
+      }
+    ]
+  },
+  "conta": {
+    "titulo": "QUANTO CUSTA UMA SOLDA REFEITA?",
+    "texto": "Arame, gás, disco de desbaste e a hora perdida na lixadeira. Um retrabalho só já sai mais caro que o *Guia Visual MIG/MAG*."
+  },
+  "bonus": {
+    "itens": [
+      {
+        "icone": "table",
+        "titulo": "Tabela Visual de Arames e Gases",
+        "titulo_capa": "Arames e gases",
+        "descricao": "Consulte aplicações e compatibilidades antes de escolher os consumíveis.",
+        "valor": "R$ 27,00"
+      },
+      {
+        "icone": "map",
+        "titulo": "Mapa de Falhas da Tocha MIG",
+        "titulo_capa": "Falhas da tocha MIG",
+        "descricao": "Os componentes da tocha e da alimentação ilustrados, pra reconhecer sinal de desgaste.",
+        "valor": "R$ 27,00"
+      },
+      {
+        "icone": "book",
+        "titulo": "Caderno de Regulagens da Oficina",
+        "titulo_capa": "Caderno de regulagens",
+        "descricao": "Fichas pra anotar a regulagem que funcionou em cada máquina, material e espessura.",
+        "valor": "R$ 27,00"
+      }
+    ]
+  },
+  "planos": {
+    "basico": {
+      "nome": "PLANO BÁSICO",
+      "cap": "SÓ O GUIA, SEM OS BÔNUS",
+      "itens": [
+        "Guia Visual MIG/MAG com as 45 fichas",
+        "Controles, arame, gases, preparação e defeitos",
+        "PDF pro celular ou pra imprimir"
+      ],
+      "preco": "R$ 12,90",
+      "cta": "QUERO O PLANO BÁSICO",
+      "link": ""
+    },
+    "completo": {
+      "nome": "PLANO COMPLETO",
+      "nome_curto": "Completo",
+      "cap": "GUIA + 3 BÔNUS",
+      "itens": [
+        "Guia Visual MIG/MAG com as 45 fichas",
+        "Controles, arame, gases, preparação e defeitos",
+        "PDF pro celular ou pra imprimir"
+      ],
+      "de": "De R$ 93,90 por apenas",
+      "preco": "R$ 29,90",
+      "cta": "QUERO O PLANO COMPLETO",
+      "link": ""
+    }
+  },
+  "upsell": {
+    "texto": "Antes de seguir com o Básico: leve o guia com os 3 bônus (tabela de arames e gases, mapa de falhas da tocha e caderno de regulagens) por um preço que só aparece aqui.",
+    "de": "R$ 29,90",
+    "por": "R$ 19,90",
+    "link": ""
+  },
+  "garantia": {
+    "dias": 30,
+    "texto": "Use o **Guia Visual MIG/MAG** nos próximos serviços. Se em 30 dias achar que não te ajudou a regular a máquina, é só pedir. Devolvemos cada centavo, sem pergunta e sem burocracia."
+  },
+  "faq": [
+    {
+      "p": "Serve pra minha máquina?",
+      "r": "Serve pra MIG/MAG em geral, da inversora pequena à máquina de oficina. O guia mostra o que cada ajuste muda e o que investigar. O valor exato de cada parâmetro continua sendo o do manual da sua máquina, do arame e da espessura."
+    },
+    {
+      "p": "Sou iniciante. Vou entender?",
+      "r": "Vai. As fichas são desenhadas, com pouco texto. Você compara o que vê no arco e no cordão com a ilustração e segue a ordem do que conferir."
+    },
+    {
+      "p": "Tem eletrodo revestido ou TIG?",
+      "r": "Não. O guia é só de MIG/MAG, pra ir direto no que você usa."
+    },
+    {
+      "p": "Como recebo o guia?",
+      "r": "Logo depois do pagamento chega no seu e-mail o link pra baixar o PDF. Se não aparecer, olhe o spam e a aba promoções."
+    },
+    {
+      "p": "Dá pra imprimir?",
+      "r": "Dá. Você pode imprimir as fichas que mais usa e deixar perto da máquina."
+    },
+    {
+      "p": "Qual a diferença entre os planos?",
+      "r": "O Básico tem o guia completo com as 45 fichas. O Completo leva o guia e mais os 3 bônus: a tabela de arames e gases, o mapa de falhas da tocha e o caderno de regulagens."
+    },
+    {
+      "p": "E se eu não gostar?",
+      "r": "Você tem 30 dias pra pedir o dinheiro de volta, sem precisar explicar nada."
+    }
+  ],
+  "final": {
+    "titulo": "A PRÓXIMA REGULAGEM | *NÃO PRECISA SER NO CHUTE*",
+    "texto": "Por R$ 12,90 você tem 45 fichas pra consultar antes de gastar mais um rolo de arame testando. Fica no celular, do lado da máquina.",
+    "cta": "QUERO MEU ACESSO AGORA"
+  },
+  "rodape": {
+    "marca": "Guia Visual MIG/MAG"
+  },
+  "rastreio": {
+    "utmify_pixel_id": ""
+  },
+  "vendas_reais": [],
+  "metodo": {
+    "pill": "COMO USAR",
+    "titulo": "O GUIA FUNCIONA | *NA HORA DA SOLDA*",
+    "passos": [
+      {
+        "titulo": "Solde e olhe o cordão",
+        "texto": "Respingo, poro, cordão alto, falta de fusão: repare no que apareceu e no som do arco."
+      },
+      {
+        "titulo": "Ache a ficha do sintoma",
+        "texto": "Cada ficha mostra o defeito desenhado, lado a lado com o cordão certo."
+      },
+      {
+        "titulo": "Investigue na ordem",
+        "texto": "Parâmetro, gás, arame, tocha ou preparação: a ficha diz o que conferir primeiro."
+      }
+    ]
+  }
+}

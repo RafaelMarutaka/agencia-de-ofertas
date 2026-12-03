@@ -1,0 +1,365 @@
+{
+  "slug": "atlas-costura",
+  "produto": "Atlas Visual de Problemas na Máquina de Costura",
+  "visual": {
+    "estilo": "atelie"
+  },
+  "cores": {
+    "principal": "#c8456b",
+    "destaque": "#f2c230"
+  },
+  "ordem": [
+    "topbar",
+    "hero",
+    "entrega",
+    "dores",
+    "metodo",
+    "previas",
+    "incluido",
+    "publico",
+    "conta",
+    "bonus",
+    "planos",
+    "garantia",
+    "faq",
+    "final",
+    "rodape"
+  ],
+  "meta": {
+    "titulo": "Atlas Visual de Problemas na Máquina de Costura | 40 problemas ilustrados",
+    "descricao": "Linha embolando, agulha quebrando ou máquina pulando ponto? 40 problemas da máquina de costura doméstica ilustrados, com causas e o que conferir. PDF no celular."
+  },
+  "topbar": {
+    "texto": "⏰ OFERTA SOMENTE HOJE:",
+    "data_de_hoje": true
+  },
+  "hero": {
+    "badge": "GUIA VISUAL PARA COSTUREIRAS",
+    "titulo": "40 PROBLEMAS DA MÁQUINA DE COSTURA | *E O QUE CONFERIR EM CADA UM*",
+    "contador": "ATLAS ILUSTRADO EM PDF · ABRE NO CELULAR",
+    "sub": "A linha embola embaixo do tecido, a agulha quebra ou a máquina pula ponto? Compare o defeito que aparece na costura com as ilustrações do atlas e veja por onde começar, sem passar a tarde caçando vídeo.",
+    "cta": "QUERO O ATLAS AGORA",
+    "selos": [
+      "Acesso imediato",
+      "Abre no celular",
+      "30 dias de garantia"
+    ]
+  },
+  "mockup": {
+    "rotulo": "ATLAS VISUAL",
+    "titulo": "PROBLEMAS NA *MÁQUINA DE COSTURA*",
+    "subtitulo": "40 defeitos ilustrados, com causas e o que conferir",
+    "numero": "40",
+    "numero_label": "PROBLEMAS",
+    "icones": [
+      "spool",
+      "scissors",
+      "search"
+    ],
+    "fichas": [
+      {
+        "rotulo": "PROBLEMA 07",
+        "titulo": "Linha embolando por baixo",
+        "linhas": [
+          "Linha fora dos discos",
+          "Tensão de cima frouxa",
+          "Bobina mal encaixada"
+        ]
+      },
+      {
+        "rotulo": "PROBLEMA 15",
+        "titulo": "Máquina pulando ponto",
+        "linhas": [
+          "Agulha torta ou cega",
+          "Agulha errada pro tecido",
+          "Agulha montada virada"
+        ]
+      }
+    ]
+  },
+  "entrega": {
+    "titulo": "COMO VOCÊ RECEBE O ATLAS?",
+    "itens": [
+      {
+        "icone": "mail",
+        "texto": "Pagou, o link de acesso chega no seu e-mail em poucos minutos"
+      },
+      {
+        "icone": "phone",
+        "texto": "Abre no celular do lado da máquina, ou você imprime as fichas que mais usa"
+      },
+      {
+        "icone": "download",
+        "texto": "Baixou o PDF uma vez, consulta mesmo sem internet"
+      }
+    ]
+  },
+  "dores": {
+    "titulo": "QUANTAS VEZES A MÁQUINA | *TE FEZ PARAR A COSTURA?*",
+    "itens": [
+      {
+        "icone": "repeat",
+        "texto": "Desmancha a costura pela terceira vez porque a linha embolou de novo embaixo do tecido"
+      },
+      {
+        "icone": "alert",
+        "texto": "A agulha quebra no meio da peça e você não sabe se a culpa é da agulha, da linha ou do tecido"
+      },
+      {
+        "icone": "search",
+        "texto": "Passa a tarde vendo vídeo e nenhum mostra uma máquina igual à sua"
+      },
+      {
+        "icone": "wrench",
+        "texto": "Leva no conserto, paga a visita e descobre que era só a linha passada errado"
+      },
+      {
+        "icone": "clock",
+        "texto": "A encomenda atrasa porque a máquina resolveu pular ponto bem no dia da entrega"
+      }
+    ],
+    "fecho": "SE ALGUMA DESSAS JÁ ACONTECEU, O ATLAS FOI FEITO PRA VOCÊ."
+  },
+  "previas": {
+    "titulo": "VEJA COMO É UMA *FICHA DO ATLAS*",
+    "sub": "Cada problema vem com a região da máquina ampliada, as causas mais comuns e a ordem do que conferir.",
+    "fichas": [
+      {
+        "rotulo": "PONTOS",
+        "numero": "03",
+        "icone": "spool",
+        "titulo": "Laçadas de linha por baixo do tecido",
+        "linhas": [
+          "Linha de cima fora dos discos de tensão",
+          "Calcador abaixado na hora de passar a linha",
+          "Tensão de cima baixa demais"
+        ],
+        "rodape": "Confira primeiro: passe a linha de novo com o calcador levantado"
+      },
+      {
+        "rotulo": "AGULHA",
+        "numero": "09",
+        "icone": "alert",
+        "titulo": "Agulha quebrando",
+        "linhas": [
+          "Agulha fina demais pro tecido",
+          "Tecido puxado enquanto a máquina costura",
+          "Alfinete no caminho da agulha"
+        ],
+        "rodape": "Confira primeiro: número da agulha x espessura do tecido"
+      },
+      {
+        "rotulo": "PONTOS",
+        "numero": "15",
+        "icone": "eye",
+        "titulo": "Máquina pulando ponto",
+        "linhas": [
+          "Agulha torta, cega ou do tipo errado",
+          "Agulha montada com o lado chato virado errado",
+          "Malha costurada com agulha comum"
+        ],
+        "rodape": "Confira primeiro: troque a agulha antes de mexer na tensão"
+      },
+      {
+        "rotulo": "BOBINA",
+        "numero": "21",
+        "icone": "settings",
+        "titulo": "Bobina fazendo barulho",
+        "linhas": [
+          "Bobina enrolada torta ou cheia demais",
+          "Fiapo acumulado na caixa da bobina",
+          "Bobina de outro modelo"
+        ],
+        "rodape": "Confira primeiro: limpeza da caixa da bobina"
+      },
+      {
+        "rotulo": "TECIDO",
+        "numero": "28",
+        "icone": "layers",
+        "titulo": "Tecido franzindo na costura",
+        "linhas": [
+          "Tensão alta nas duas linhas",
+          "Ponto curto demais pra tecido fino",
+          "Pressão do calcador forte"
+        ],
+        "rodape": "Confira primeiro: comprimento do ponto"
+      },
+      {
+        "rotulo": "LINHA",
+        "numero": "34",
+        "icone": "scissors",
+        "titulo": "Linha de cima arrebentando",
+        "linhas": [
+          "Carretel enroscando no pino",
+          "Linha velha ou fraca",
+          "Rebarba na agulha ou na chapa"
+        ],
+        "rodape": "Confira primeiro: como o carretel está girando"
+      }
+    ]
+  },
+  "incluido": {
+    "titulo": "O QUE VOCÊ *VAI RECEBER*",
+    "itens": [
+      "40 problemas da máquina doméstica, cada um com a ilustração da região onde ele aparece",
+      "Ampliações dos pontos, da agulha, da bobina e da tensão pra comparar com o que você vê no tecido",
+      "As causas possíveis de cada defeito, organizadas da mais simples pra mais trabalhosa",
+      "A ordem do que conferir antes de mexer em parafuso ou levar no conserto",
+      "Separado por tipo de problema: linha, agulha, bobina, pontos e tecido",
+      "PDF que abre no celular, no tablet ou no computador, e dá pra imprimir"
+    ],
+    "cta": "QUERO O ATLAS DA MINHA MÁQUINA"
+  },
+  "publico": {
+    "titulo": "FEITO PRA QUEM | *VIVE DE COSTURA*",
+    "itens": [
+      {
+        "icone": "scissors",
+        "titulo": "Costureiras",
+        "texto": "Cada hora com a máquina parada é peça atrasada e cliente esperando"
+      },
+      {
+        "icone": "heart",
+        "titulo": "Artesãs",
+        "texto": "Ecobag, nécessaire, patchwork: a máquina precisa estar redondinha pra produção não travar"
+      },
+      {
+        "icone": "grad",
+        "titulo": "Iniciantes",
+        "texto": "Ainda não sabe se o erro foi seu ou da máquina? A ficha mostra o que olhar"
+      },
+      {
+        "icone": "brief",
+        "titulo": "Profissionais autônomas",
+        "texto": "Não dá pra chamar técnico a cada linha embolada"
+      }
+    ]
+  },
+  "conta": {
+    "titulo": "QUANTO CUSTA UMA MÁQUINA PARADA?",
+    "texto": "Uma visita técnica pra descobrir que era só a linha passada errado já custa mais que o *atlas inteiro*. Com as fichas abertas do lado, você confere o básico antes de chamar alguém."
+  },
+  "bonus": {
+    "itens": [
+      {
+        "icone": "table",
+        "titulo": "Tabela Visual de Agulhas, Linhas e Tecidos",
+        "titulo_capa": "Agulhas, linhas e tecidos",
+        "descricao": "Veja qual agulha e qual linha combinam com cada tecido antes de começar a peça.",
+        "valor": "R$ 27,00"
+      },
+      {
+        "icone": "spool",
+        "titulo": "Guia Ilustrado de Passagem da Linha e Bobina",
+        "titulo_capa": "Passagem da linha e bobina",
+        "descricao": "Os componentes e o caminho da linha desenhados, pra conferir no modelo da sua máquina.",
+        "valor": "R$ 27,00"
+      },
+      {
+        "icone": "calendar",
+        "titulo": "Calendário de Limpeza e Conservação",
+        "titulo_capa": "Limpeza e conservação",
+        "descricao": "Checklist pra imprimir e marcar os cuidados que o fabricante recomenda.",
+        "valor": "R$ 27,00"
+      }
+    ]
+  },
+  "planos": {
+    "basico": {
+      "nome": "PLANO BÁSICO",
+      "cap": "SÓ O ATLAS, SEM OS BÔNUS",
+      "itens": [
+        "Atlas com os 40 problemas ilustrados",
+        "Causas e o que conferir em cada problema",
+        "PDF pro celular ou pra imprimir"
+      ],
+      "preco": "R$ 10,90",
+      "cta": "QUERO O PLANO BÁSICO",
+      "link": ""
+    },
+    "completo": {
+      "nome": "PLANO COMPLETO",
+      "nome_curto": "Completo",
+      "cap": "ATLAS + 3 BÔNUS",
+      "itens": [
+        "Atlas com os 40 problemas ilustrados",
+        "Causas e o que conferir em cada problema",
+        "PDF pro celular ou pra imprimir"
+      ],
+      "de": "De R$ 91,90 por apenas",
+      "preco": "R$ 29,90",
+      "cta": "QUERO O PLANO COMPLETO",
+      "link": ""
+    }
+  },
+  "upsell": {
+    "texto": "Antes de seguir com o Básico: leve o atlas com os 3 bônus (tabela de agulhas e linhas, guia de passagem da linha e calendário de limpeza) por um preço que só aparece aqui.",
+    "de": "R$ 29,90",
+    "por": "R$ 19,90",
+    "link": ""
+  },
+  "garantia": {
+    "dias": 30,
+    "texto": "Abra o **Atlas Visual de Problemas na Máquina de Costura**, compare com a sua máquina e use nas próximas costuras. Se em 30 dias achar que não te ajudou, é só pedir. Devolvemos cada centavo, sem pergunta e sem burocracia."
+  },
+  "faq": [
+    {
+      "p": "Serve pra minha máquina?",
+      "r": "O atlas foi feito pra máquinas de costura domésticas, as mais comuns em casa e em ateliê pequeno. Problema de linha, agulha, bobina e ponto se repete entre as marcas. Quando o ajuste depende do modelo, confira também no manual da sua máquina."
+    },
+    {
+      "p": "Preciso entender de mecânica?",
+      "r": "Não. Você olha o defeito no tecido ou na máquina, acha a ficha parecida e segue a ordem do que conferir. Sempre começa pelo mais simples."
+    },
+    {
+      "p": "Como recebo o atlas?",
+      "r": "Logo depois do pagamento chega no seu e-mail o link pra baixar o PDF. Se não aparecer, olhe o spam e a aba promoções."
+    },
+    {
+      "p": "Dá pra imprimir?",
+      "r": "Dá. Você pode imprimir as fichas que mais usa e deixar do lado da máquina."
+    },
+    {
+      "p": "O atlas substitui o técnico?",
+      "r": "Não. Ele ajuda a conferir o que dá pra resolver em casa: linha, agulha, bobina, tensão e limpeza. Peça quebrada ou problema no motor continua sendo serviço de oficina."
+    },
+    {
+      "p": "Qual a diferença entre os planos?",
+      "r": "O Básico tem o atlas completo com os 40 problemas. O Completo leva o atlas e mais os 3 bônus: a tabela de agulhas, linhas e tecidos, o guia de passagem da linha e bobina e o calendário de limpeza."
+    },
+    {
+      "p": "E se eu não gostar?",
+      "r": "Você tem 30 dias pra pedir o dinheiro de volta, sem precisar explicar nada."
+    }
+  ],
+  "final": {
+    "titulo": "A PRÓXIMA LINHA EMBOLADA | *NÃO PRECISA PARAR SEU DIA*",
+    "texto": "Por menos de R$ 11 você tem os 40 problemas mais comuns da máquina de costura desenhados, com o que conferir em cada um. Fica no celular, do lado da máquina, pra hora que der problema.",
+    "cta": "QUERO MEU ACESSO AGORA"
+  },
+  "rodape": {
+    "marca": "Atlas Visual de Problemas na Máquina de Costura"
+  },
+  "rastreio": {
+    "utmify_pixel_id": ""
+  },
+  "vendas_reais": [],
+  "metodo": {
+    "pill": "COMO FUNCIONA",
+    "titulo": "DO DEFEITO À SOLUÇÃO | *EM 3 PASSOS*",
+    "passos": [
+      {
+        "titulo": "Olhe o defeito",
+        "texto": "Veja onde ele aparece: na linha de cima, na de baixo, no tecido ou no barulho da máquina."
+      },
+      {
+        "titulo": "Ache a ficha parecida",
+        "texto": "Compare com as ampliações do atlas até achar o mesmo desenho do problema."
+      },
+      {
+        "titulo": "Confira na ordem",
+        "texto": "Siga as causas da mais simples pra mais trabalhosa e teste a costura a cada ajuste."
+      }
+    ]
+  }
+}
