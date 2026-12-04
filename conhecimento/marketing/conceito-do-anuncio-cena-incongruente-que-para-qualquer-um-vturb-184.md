@@ -42,5 +42,7 @@ Nenhuma registrada.
 ## Aplicação na agência
 Hipótese de criativo, dentro da fatia e do ângulo aprovados: uma versão com cena inesperada ligada ao produto (ex. nicho de moldes ou fichas: a pilha de rascunhos errados, o material usado num lugar improvável) contra a versão direta, medindo retenção de 3 s, CTR e custo por venda. Retenção alta sem venda indica que abriu largo demais.
 
+No mesmo episódio (3:26:46 a 3:27:13) ele separa big idea de ângulo: o ângulo é a perspectiva em que a informação aparece; a big idea é o motivo que faria qualquer um parar. Ver `agente-de-ia-pra-copy-ontologia-avaliacao-com-gabarito-e-custo-por-ski.md`.
+
 ## Fontes
 - [VTurb, Segredos da Escala #184, Derick Carneiro](https://www.youtube.com/watch?v=Q5W1A6_JKFI&t=9046s) · 2:30:46 a 2:40:15

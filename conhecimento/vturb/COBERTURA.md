@@ -10,14 +10,15 @@ Gerado por `python ferramentas/pesquisa.py vturb-cobertura`. Não edite à mão.
 
 ## Separado
 
-- **Cobertura** (tempo analisado ÷ tempo total): 3.33 h de 90.1 h = 3.7%
-- **Qualidade do texto usado** (horas): {'media': 3.12, 'boa': 0.21}
+- **Cobertura** (tempo analisado ÷ tempo total): 4.16 h de 90.1 h = 4.62%
+- **Qualidade do texto usado** (horas): {'media': 3.95, 'boa': 0.21}
 - **Lacunas** (minutos inacessíveis registrados): 0.0 h
-- Episódios por status: {'em_andamento': 1, 'pendente': 25}
-- Próximo: Q5W1A6_JKFI | The Copywriter Behind R$1.5B+ in Sales | Derick Carneiro - Scaling Secrets #184 | continuar em 3:20:00
+- Episódios por status: {'concluido': 1, 'em_andamento': 1, 'pendente': 24}
+- Próximo: E5tzJEO4Ixg | He Spent Over R$1M on Meta Ads in a Single Day | André Xavier - Scaling Secrets #183 | continuar em 18:00
 
 ## Episódios com estudo começado
 
 | Episódio | Duração | Analisado | Inacessível | Ainda não visto | Status |
 |---|---|---|---|---|---|
-| [The Copywriter Behind R$1.5B+ in Sales | Derick Carneiro - S](https://www.youtube.com/watch?v=Q5W1A6_JKFI) | 3:51:43 | 86.3% | 0:00 | 3:20:00-3:51:43 | em_andamento |
+| [The Copywriter Behind R$1.5B+ in Sales | Derick Carneiro - S](https://www.youtube.com/watch?v=Q5W1A6_JKFI) | 3:51:43 | 100.0% | 0:00 | nada | concluido |
+| [He Spent Over R$1M on Meta Ads in a Single Day | André Xavie](https://www.youtube.com/watch?v=E5tzJEO4Ixg) | 3:30:22 | 8.6% | 0:00 | 18:00-3:30:22 | em_andamento |

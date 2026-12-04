@@ -43,3 +43,13 @@
 {"t": "2026-12-04T00:21:31-03:00", "agente": "criativos", "tipo": "inicio", "msg": "imagens, vozes e montagem dos 4 criativos", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-04T00:23:56-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
 {"t": "2026-12-04T00:23:59-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #184 2:30:00-3:20:00 (4 blocos); nota nova de conceito de anúncio incongruente"}
+{"t": "2026-12-04T00:27:48-03:00", "agente": "construtor-de-pagina", "tipo": "parada", "msg": "3 imagens prontas; Wiven exige WhatsApp de suporte para salvar a foto; banners aguardam briefing", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T00:37:41-03:00", "agente": "criativos", "tipo": "erro", "msg": "geracao da voz de A1 e A2 negada pela permissao do sistema; falta tambem aprovar a musica de fundo", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T00:38:59-03:00", "agente": "construtor-de-pagina", "tipo": "fim", "msg": "4 banners de checkout gerados, aguardando ok antes de subir na Wiven", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T11:49:04-03:00", "agente": "criativos", "tipo": "inicio", "msg": "refazendo os 4 criativos com fundos organicos (v2)", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T11:49:05-03:00", "agente": "criativos", "tipo": "inicio", "msg": "v2 com fundos organicos", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T12:29:25-03:00", "agente": "criativos", "tipo": "parada", "msg": "A3 v2 pronto sem musica; falta o ok do A3 e a escolha da faixa; A1, A2 e A4 parados", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T17:13:29-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-04T17:15:48-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb: episódio 184 estudado inteiro"}
+{"t": "2026-12-04T17:16:23-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #184 3:20:00-3:51:43 e passada final (concluído, nota nova sobre agente de IA pra copy); #183 0:00-18:00"}
+{"t": "2026-12-04T17:16:38-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: VTurb 184 (Derick, 3:31): testar se o revisor reconhece gancho e mecanismo contra um gabarito de copys aprovadas. Nota em conhecimento/marketing/agente-de-ia-pra-copy-ontologia-aval"}

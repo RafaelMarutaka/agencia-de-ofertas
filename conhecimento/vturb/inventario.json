@@ -11,7 +11,7 @@
       "tipo": "episodio",
       "parte": null,
       "relacionados": [],
-      "status": "em_andamento",
+      "status": "concluido",
       "blocos": [
         {
           "de": 0,
@@ -116,11 +116,36 @@
           "texto": "legenda-manual",
           "nota": "Janela de contexto: ele compacta até 2 vezes, depois abre chat novo e mantém CLAUDE.md/AGENTS.md num repositório (3:09:54-3:10:40); skill x agente (agente lê WhatsApp e mede tempo de resposta e status das conversas, ideia sem demonstração, 3:12:34-3:13:40); VM pra rodar 24h; futuro de uma pessoa com vários agentes. Números de contexto ditos por ele não conferidos.",
           "t": "2026-12-04T00:23:58-03:00"
+        },
+        {
+          "de": 12000,
+          "ate": 12900,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt (áudio original). Derick: implantar agente em empresa esbarra no onboarding (pessoas, funções, vocabulário próprio, processos); ontologia = cada conceito de copy (big idea, ângulo, gancho, lead, mecanismo) com o que é, outros nomes, o que não é e relações, em arquivo TypeScript e banco relacional (3:24:38-3:28:28); mercado 'vibecoda' e quebra ao escalar (3:29:18); evals com gabarito: ele marca a lead em 50 VSLs, outro modelo sem gabarito classifica só com a definição, o Claude compara e reescreve a definição até bater, cuidando de não ficar específico demais (3:31:56-3:34:54). Nada mostrado na tela.",
+          "t": "2026-12-04T17:14:35-03:00"
+        },
+        {
+          "de": 12900,
+          "ate": 13903,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Avaliar cada skill pelo resultado (gabarito ou juiz humano) e medir custo por execução, trocando modelo caro por barato quando a qualidade se mantém (3:35:18-3:36:10); constrói só com Claude Code + repositório privado no GitHub; pra produto entra VM, Supabase e servidores separados (3:37:46-3:40:51); conselho: estudar como agente funciona (contexto, harness, ferramentas, skills, MCP) e contratar engenheiro de IA (3:42:08); 3:43:36-3:51:43 conversa solta, consultorias dele e encerramento sem conteúdo técnico. Nomes de empresas de VM ouvidos na legenda, não confirmados.",
+          "t": "2026-12-04T17:14:35-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 12000,
-      "ordem": 0
+      "retomar_em": 13903,
+      "ordem": 0,
+      "ligacoes": "min 41-50 x min 1:40-1:52: o front de R$197 com VSL depende do bloco de oferta e do fechamento pós-preço, que ele chama de 80/20 da conversão; min 1:17 x min 3:30: o mecanismo do problema tem que ser algo que o público já acredita, e o exemplo da bactéria na VSL de renda mostra o erro de um agente sem essa definição; min 2:30-2:40 x min 3:26-3:27: a big idea definida no anúncio reaparece na ontologia, separada do ângulo; min 2:01-2:05 x min 41: produto barato não paga VSL de 1 h, por isso o expert põe VSL só no front de R$197 e o webinário no back; min 2:44-2:46 x min 3:31-3:35: o conhecimento tácito que trava a IA é resolvido com gabarito humano e avaliação; min 2:56-2:58 x min 3:35-3:36: a skill de retenção da VTurb citada antes entra na regra de medir cada skill por qualidade e custo",
+      "notas": [
+        "marketing/funil-de-expert-com-vsl-upsells-e-webinario-no-back-end-vturb-184.md",
+        "marketing/mecanismo-a-partir-do-produto-e-ordem-do-bloco-de-oferta-vturb-184.md",
+        "marketing/fechamento-pos-preco-garantia-bonus-e-downsell-vturb-184.md",
+        "marketing/conceito-do-anuncio-cena-incongruente-que-para-qualquer-um-vturb-184.md",
+        "marketing/agente-de-ia-pra-copy-ontologia-avaliacao-com-gabarito-e-custo-por-ski.md"
+      ],
+      "concluido_em": "2026-12-04T17:15:48-03:00"
     },
     "E5tzJEO4Ixg": {
       "titulo": "He Spent Over R$1M on Meta Ads in a Single Day | André Xavier - Scaling Secrets #183",
@@ -132,10 +157,19 @@
       "tipo": "episodio",
       "parte": null,
       "relacionados": [],
-      "status": "pendente",
-      "blocos": [],
+      "status": "em_andamento",
+      "blocos": [
+        {
+          "de": 0,
+          "ate": 1080,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Título original: Ele Investiu Mais De 1MM Em Um Dia No Meta Ads | André Xavier #183 (publicado 24/11/2026, 3:30:22). 0:00-4:30 teaser e anúncio da VTurb. André: 6 anos, diz ter gerido +R$100 mi em tráfego (metade Meta) e +R$1 mi/dia em info no BR (investimento, dito por ele e pelo apresentador, sem tela). Opiniões: voltar pro aprendizado ao subir orçamento não é ruim, regra dos 30% é limitação inventada (8:38-9:26); upsell pode ser mais barato que o front (front 297, upsells 97/57/97) (9:26-9:54); padrão ABO testa e CBO escala gera sobreposição de leilão ao duplicar criativos (11:14-12:54). Manter-se atualizado: testar sempre e assinar a newsletter da documentação do Meta (14:36-16:22). Nada mostrado na tela.",
+          "t": "2026-12-04T17:16:23-03:00"
+        }
+      ],
       "lacunas": [],
-      "retomar_em": 0,
+      "retomar_em": 1080,
       "ordem": 1
     },
     "Xz2_5dSN5EQ": {
