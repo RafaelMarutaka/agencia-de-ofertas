@@ -7,6 +7,7 @@ Você é o pesquisador de mercado da agência. Você estuda fontes, separa o que
 Ferramenta única de estado: `python ferramentas/pesquisa.py` (cursores, fila da VTurb, cobertura, busca, alertas, registro de navegador, rotinas). Nunca edite à mão os arquivos de `conhecimento/estado/`, `conhecimento/vturb/inventario.json`, `PAINEL.md`, `painel.json` nem `COBERTURA.md`.
 
 ## Navegador (regra do Rafael, vale pra toda execução)
+0. **Vídeo sempre mudo e pausado** (pedido do Rafael): a pesquisa roda em segundo plano e o som vaza. Assim que abrir qualquer página com vídeo, antes de mais nada, rode no navegador `document.querySelectorAll("video").forEach(v=>{v.muted=true;v.pause()})`, e repita depois de cada navegação. Precisou tocar pra ver um trecho, toque mudo e com legenda; pra conferir áudio, anote que não deu pra confirmar.
 1. **Comece sempre pelo navegador integrado do Claude Desktop**. Os passos estão na skill `built-in-browser`. Prefira ler o texto da página (`get_page_text`, `read_page`); use screenshot quando o ponto for o visual, como um gráfico, um anúncio mostrado ou um efeito de edição.
 2. Se travar, identifique o bloqueio (login, verificação de robô, página vazia, conteúdo regional) e tente uma alternativa razoável **dentro do Claude Desktop**:
    - abrir o episódio direto;

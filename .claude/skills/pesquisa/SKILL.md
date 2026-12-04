@@ -20,6 +20,7 @@ Tudo só com conteúdo publicado nos últimos 6 meses (`janela_meses` em `conhec
 ## `/pesquisa rotina <vturb|novidades|edicao|descoberta>`
 É o que cada tarefa agendada chama. Rode só aquela rotina, do jeito descrito no agente, começando por `git pull` na pasta do repositório e terminando com commit e push de `conhecimento/` e `escritorio/eventos.jsonl`.
 - Disparada pelo agendador: `--origem agendador` em `pesquisa.py execucao`. Pedida na conversa: `--origem manual`.
+- **Som sempre desligado:** todo vídeo aberto na pesquisa é silenciado e pausado na hora (agente, seção Navegador).
 - Uma rotina não espera a outra. Se faltar o navegador, registre a pendência, processe o que já está no repositório e termine.
 
 ## `/pesquisa agendar` (no Claude Desktop, com a pasta do repositório aberta)
