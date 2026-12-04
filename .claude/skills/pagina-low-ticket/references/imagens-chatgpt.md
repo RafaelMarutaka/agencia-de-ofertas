@@ -28,7 +28,7 @@ Se ele já autorizou nesta conversa pra essa página, siga.
 1. Navegador: o logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael,
    o Brave), porque o ChatGPT está logado lá e o navegador do Claude desktop não tem login no ChatGPT
    (regra da agência: navegador do Claude sempre que der, o logado quando precisa de login, nunca o Chrome).
-2. Abra `https://chatgpt.com/`, um chat novo por página, **sempre no modo Work** (no modo Work, a caixa diz "Trabalhe com o
+2. Abra `https://chatgpt.com/`, um chat novo por página, **sempre no modo Work e pedindo o GPT Images explicitamente em todo prompt** (no modo Work, a caixa diz "Trabalhe com o
    ChatGPT"). Dá pra abrir uma aba por página e rodar as duas ao mesmo tempo.
 3. **Mande tudo num prompt só:** contexto (produto, público, cores em hex) + "gere N imagens
    separadas, na ordem" + IMAGEM 1, IMAGEM 2… com os modelos abaixo. No modo Work ele gera todas
