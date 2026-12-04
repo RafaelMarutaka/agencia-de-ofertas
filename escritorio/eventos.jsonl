@@ -33,3 +33,4 @@
 {"t": "2026-12-03T22:55:25-03:00", "agente": "criativos", "tipo": "parada", "msg": "ok do custo da voz (4 narrações, 4.411 caracteres); ligar o conector ElevenLabs", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-03T22:55:29-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
 {"t": "2026-12-03T22:57:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}
+{"t": "2026-12-03T23:15:17-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}

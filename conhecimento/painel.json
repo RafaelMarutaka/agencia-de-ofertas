@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-03T22:57:04-03:00",
+  "atualizado": "2026-12-03T23:16:32-03:00",
   "vturb": {
     "episodios": 26,
     "horas_total": 90.1,
@@ -44,31 +44,31 @@
     "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
   ],
   "ultima_execucao_ok": "2026-12-03T22:57:04-03:00",
-  "proxima_execucao": "2026-12-03T23:07-03:00",
+  "proxima_execucao": "2026-12-04T14:07-03:00",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
       "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T22:57:04-03:00",
-      "proxima": "2026-12-03T23:07-03:00"
+      "proxima": "2026-12-04T14:07-03:00"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",
       "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T22:51:03-03:00",
-      "proxima": "2026-12-04T00:23-03:00"
+      "proxima": "2026-12-04T15:23-03:00"
     },
     "edicao": {
       "nome": "Inteligência de edição de vídeo",
       "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T22:50:42-03:00",
-      "proxima": "2026-12-04T10:17-03:00"
+      "proxima": "2026-12-04T15:37-03:00"
     },
     "descoberta": {
       "nome": "Descoberta de novos players e fontes",
       "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T13:10:01-03:00",
-      "proxima": "2026-12-07T09:43-03:00"
+      "proxima": "2026-12-07T16:43-03:00"
     }
   }
 }

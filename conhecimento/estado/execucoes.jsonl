@@ -8,3 +8,4 @@
 {"t": "2026-12-03T22:51:03-03:00", "rotina": "novidades", "evento": "fim", "origem": "manual", "nota": "leu 3 posts do Franklim Gui; demais fontes não lidas"}
 {"t": "2026-12-03T22:55:29-03:00", "rotina": "vturb", "evento": "inicio", "origem": "manual"}
 {"t": "2026-12-03T22:57:04-03:00", "rotina": "vturb", "evento": "fim", "origem": "manual", "nota": "estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}
+{"t": "2026-12-03T23:15:17-03:00", "rotina": "vturb", "evento": "inicio", "origem": "agendador"}
