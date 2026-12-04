@@ -230,10 +230,34 @@
           "texto": "legenda-auto",
           "nota": "Legenda automática pt. Repete o isolamento pra conta de escala: domínio e link de checkout novos; se o custo ainda vier alto, alongar o criativo (fundo preto ~1 min, relógio) pra virar ID novo; senão a conta nova dá resultado igual ou pior e só dá trabalho (1:46:00-1:46:50). Advantage que não vende: primeiro baixa o orçamento até dar ROAS; não deu, desliga; se confiava nos criativos, testa outra conta pra isolar a variável conta (1:47:30-1:48:30). Janela: 2 dias com R$1000; empate mantém, gastou uns R$500 sem venda quando o limite de lance vendia, para e investiga (domínio/checkout isolado, conta ou BM, criativo não pronto); caso real: R$1000 sem venda porque o dev não pôs o checkout na página (1:49:00-1:51:10). 'Feeling' = perceber que algo deu diferente do esperado e então abrir os números ponta a ponta (estrutura, conta, BM, VSL) (1:52:00-1:53:10). Sem regra fixa: ele otimiza olhando os últimos 7 dias, outros 3 dias ou o mês (1:53:30-1:54:20). Reduz orçamento no mesmo dia quando o CPA piora, aumenta em ciclo semanal (às vezes a cada 2 dias); o ponto é saber qual configuração funcionava pra poder voltar (1:54:50-1:56:00). Contexto: o cliente do exemplo já fazia uns R$100 mil/dia de faturamento no limite de lance, por isso sem pressa na Advantage (1:57:00-1:58:00). Opinião e experiência relatada, sem tela.",
           "t": "2026-12-04T19:15:25-03:00"
+        },
+        {
+          "de": 7080,
+          "ate": 7980,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Uma Advantage só com a leva validada, não várias: mesmo criativo em várias campanhas dá sobreposição de leilão; criativos diferentes em campanhas separadas duram pouco; mais criativos na campanha, mais ela dura (1:58:00-1:58:40). Pergunta que ele mais recebe: acelerar o orçamento da Advantage; resposta: aumenta, mas confere se o CPA não sobe junto com o faturamento (1:58:50-1:59:20). Otimização da Advantage: filtra últimos 7 dias, ROAS bom sobe orçamento, ROAS piorando ou empatando desce, repete a cada 2 dias (1:59:30-1:59:57). 2:00:00-2:00:36 propaganda da VTurb (vídeo de 7 jeitos de aumentar conversão da VSL), sem conteúdo do convidado. X/Twitter como fonte: diz que fora do Brasil há mais cuidado com escala e orçamento e o Brasil está à frente em copy; busca 'media buyer' e 'meta ads' sem seguir nomes fixos; diz que começou limite de lance em 2022 e testar mais contas em 2023 por coisas vistas lá (2:01:58-2:04:20). 2:04:25-2:09:00 digressão do apresentador sobre o Naval, sem aplicação. Perfis citados: 'Sapo' (gringo, analisa funis e tráfego), Andrei Lunevi (e-commerce), Manny Barbas (só limite de lance), indicados pelo Alanzord (BR, curso 'Beatcap' sobre limite de lance); grafia ouvida na legenda automática, não confirmada (2:11:07-2:12:20). Opinião e experiência relatada, nada na tela.",
+          "t": "2026-12-04T20:15:11-03:00"
+        },
+        {
+          "de": 7980,
+          "ate": 9060,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Terceira estrutura: orçamento total (lifetime) com limite de lance, que ele chama de anticrise (eleição) (2:13:00-2:14:10). Motivo: não depender de uma estratégia; ex. 2024 ABO pior que CBO, hoje ABO volta a ser boa com limite de lance (2:14:10-2:15:35). Tese dele: o leilão pesa o orçamento informado e o orçamento total entra como valor alto (ex. R$1 mi em 6 meses) e ganha de quem põe orçamento diário menor; diz se basear na documentação do Meta, mas não mostrou; tratar como explicação dele, não verificada (2:15:35-2:18:05). Nunca orçamento total sem limite de lance; usar o limite já validado ou +R$2 a 5 se tem segurança (2:16:30-2:16:55). Primeira vez: orçamento diário atual x 6 meses (R$1000/dia ~ R$180 mil) (2:17:00-2:17:20). Escala: na sexta encurta o fim pra uns 5 dias, força gasto no fim de semana; diz que mudar só o período não volta pra aprendizado; na segunda volta pra 6 meses; perto do fim soma mais orçamento e estende (2:18:20-2:25:50). Em 2023 rodou só uma campanha de orçamento total com todos os criativos, ROAS ~2, R$3 a 4 mi/mês de investimento; diz que não recomenda repetir (2:21:40-2:22:20). Diz ter aprendido com 'André Neves' no X em 2020 (nome pela legenda, não confirmado) (2:22:45). Erro relatado: primeira vez sem limite de lance, encurtou de 3 meses pra 30 dias e perdeu uns R$50 mil; com limite, não gastou até subir o lance R$5 a 10; ROAS 1,7 a 2 (2:26:50-2:28:00). Antes de encurtar, roda 7 dias e compara com a limite de lance; se dá prejuízo não encurta e baixa o lance (2:28:00-2:28:45). Experiência relatada, sem tela.",
+          "t": "2026-12-04T20:15:11-03:00"
+        },
+        {
+          "de": 9060,
+          "ate": 10080,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Encurtado com lance alto torra dinheiro: acompanhar no fim de semana (2:31:20-2:31:50). Limite de lance tende a um padrão da oferta, não por criativo, em 2-3 campanhas; ex. ofertas de R$297 com lance entre 170 e 200; só muda bastante quando muda o ticket (2:32:36-2:33:50). Criativo ruim: subir lance dá prejuízo, baixar não gasta (2:34:36-2:35:00). Orçamento total na 3ª conta; sem conta, usar a de limite de lance, sabendo da sobreposição de leilão (mesmo domínio, checkout e criativos) (2:35:00-2:36:00). Variável principal é o limite de lance, não o valor do orçamento total (2:37:00-2:38:10). Validou no limite de lance, sobe na Advantage e no orçamento total no mesmo dia; uma campanha por leva, nunca o mesmo criativo em várias (2:39:20-2:40:12). 'Onde o criativo nasce é onde ele tem mais resultado' (2:40:27-2:41:00). Com lance, o pior caso é não gastar em vez de prejuízo; o orçamento precisa ser alto pra ganhar leilão (ex. Black Friday, prefeitura com R$100 mil/dia) (2:42:35-2:43:15). Divisão dele: ~50% do resultado no limite de lance (testes), 20% Advantage, 30% orçamento total; com duas, buscar 50/50; numa operação de nutra fora do Brasil só com orçamento total chegou a dias de R$1,5 a 2 mi de investimento (2:45:03-2:46:17). 'A variável principal é sempre o criativo; estrutura potencializa' (2:46:47). 2:47:17-2:48:08 propaganda do formulário de indicação. Experiência relatada, sem tela.",
+          "t": "2026-12-04T20:15:12-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 7080,
+      "retomar_em": 10080,
       "ordem": 1
     },
     "Xz2_5dSN5EQ": {

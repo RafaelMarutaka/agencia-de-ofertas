@@ -1,10 +1,10 @@
 {
-  "atualizado": "2026-12-04T19:15:35-03:00",
+  "atualizado": "2026-12-04T20:16:13-03:00",
   "vturb": {
     "episodios": 26,
     "horas_total": 90.1,
-    "horas_analisadas": 5.83,
-    "pct": 6.47,
+    "horas_analisadas": 6.66,
+    "pct": 7.39,
     "horas_inacessiveis": 0.0,
     "por_status": {
       "concluido": 1,
@@ -17,10 +17,14 @@
     "desatualizados": 0,
     "sem_data": 157
   },
-  "fontes_total": 12,
+  "fontes_total": 16,
   "fontes_novas_semana": [
     "HyperFrames (HeyGen)",
-    "Jonny Burger (criador do Remotion)"
+    "Jonny Burger (criador do Remotion)",
+    "Sapo (perfil no X, nome pela legenda automática)",
+    "Manny Barbas (grafia soletrada no episódio)",
+    "Andrei Lunevi (grafia pela legenda automática)",
+    "Alanzord (grafia pela legenda automática)"
   ],
   "notas_edicao": 3,
   "ultimas_edicao": [
@@ -44,14 +48,14 @@
     "Novidades: ler as outras fontes continuas (canais do YouTube, HyperFrames, Remotion) e o resto dos posts e respostas do Franklim Gui",
     "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
   ],
-  "ultima_execucao_ok": "2026-12-04T19:15:34-03:00",
-  "proxima_execucao": "2026-12-04T20:07-03:00",
+  "ultima_execucao_ok": "2026-12-04T20:16:13-03:00",
+  "proxima_execucao": "2026-12-04T21:07-03:00",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
       "situacao": "operacional",
-      "ultima_ok": "2026-12-04T19:15:34-03:00",
-      "proxima": "2026-12-04T20:07-03:00"
+      "ultima_ok": "2026-12-04T20:16:13-03:00",
+      "proxima": "2026-12-04T21:07-03:00"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",

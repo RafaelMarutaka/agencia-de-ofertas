@@ -190,5 +190,69 @@
     "idioma": "en",
     "registrada_em": "2026-12-03T16:09:14+00:00",
     "indicada_pelo_rafael": false
+  },
+  "sapo-x": {
+    "nome": "Sapo (perfil no X, nome pela legenda automática)",
+    "url": "",
+    "area": "marketing",
+    "mercado": "global",
+    "especialidade": "análise de funis e tráfego de direct response",
+    "como_descobri": "citado por André Xavier como o perfil que ele mais acompanha no X",
+    "conteudos_que_justificam": [
+      "VTurb #183 (André Xavier), https://www.youtube.com/watch?v=E5tzJEO4Ixg 2:11:07-2:12:20; sem URL, identidade a confirmar"
+    ],
+    "modo": "continua",
+    "identidade": "a confirmar",
+    "idioma": "en",
+    "registrada_em": "2026-12-04T20:16:04-03:00",
+    "indicada_pelo_rafael": false
+  },
+  "manny-barbas": {
+    "nome": "Manny Barbas (grafia soletrada no episódio)",
+    "url": "",
+    "area": "marketing",
+    "mercado": "EUA",
+    "especialidade": "Meta Ads só com limite de lance, e-commerce",
+    "como_descobri": "citado por André Xavier, indicação do Alanzord",
+    "conteudos_que_justificam": [
+      "VTurb #183 (André Xavier), https://www.youtube.com/watch?v=E5tzJEO4Ixg 2:11:14-2:11:30; sem URL"
+    ],
+    "modo": "continua",
+    "identidade": "a confirmar",
+    "idioma": "en",
+    "registrada_em": "2026-12-04T20:16:04-03:00",
+    "indicada_pelo_rafael": false
+  },
+  "andrei-lunevi": {
+    "nome": "Andrei Lunevi (grafia pela legenda automática)",
+    "url": "",
+    "area": "marketing",
+    "mercado": "EUA",
+    "especialidade": "tráfego Meta para e-commerce",
+    "como_descobri": "citado por André Xavier, indicação do Alanzord",
+    "conteudos_que_justificam": [
+      "VTurb #183 (André Xavier), https://www.youtube.com/watch?v=E5tzJEO4Ixg 2:11:07-2:11:14; sem URL"
+    ],
+    "modo": "continua",
+    "identidade": "a confirmar",
+    "idioma": "en",
+    "registrada_em": "2026-12-04T20:16:05-03:00",
+    "indicada_pelo_rafael": false
+  },
+  "alanzord": {
+    "nome": "Alanzord (grafia pela legenda automática)",
+    "url": "",
+    "area": "marketing",
+    "mercado": "BR",
+    "especialidade": "limite de lance (bid cap) no Meta, vendeu curso sobre isso",
+    "como_descobri": "citado por André Xavier como quem indicou os perfis gringos",
+    "conteudos_que_justificam": [
+      "VTurb #183 (André Xavier), https://www.youtube.com/watch?v=E5tzJEO4Ixg 2:11:41-2:11:57; sem URL"
+    ],
+    "modo": "continua",
+    "identidade": "a confirmar",
+    "idioma": "pt",
+    "registrada_em": "2026-12-04T20:16:06-03:00",
+    "indicada_pelo_rafael": false
   }
 }

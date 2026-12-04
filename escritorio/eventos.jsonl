@@ -60,3 +60,9 @@
 {"t": "2026-12-04T19:13:38-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
 {"t": "2026-12-04T19:15:34-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: #183 1:08:00-1:58:00 em 4 blocos (legenda automática); episódio em 56%, retoma em 1:58:00"}
 {"t": "2026-12-04T19:15:35-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb #183 estudado até 1:58:00 (56%)"}
+{"t": "2026-12-04T20:14:06-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-04T20:16:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Fonte nova: Sapo (perfil no X, nome pela legenda automática) (análise de funis e tráfego de direct response)"}
+{"t": "2026-12-04T20:16:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Fonte nova: Manny Barbas (grafia soletrada no episódio) (Meta Ads só com limite de lance, e-commerce)"}
+{"t": "2026-12-04T20:16:05-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Fonte nova: Andrei Lunevi (grafia pela legenda automática) (tráfego Meta para e-commerce)"}
+{"t": "2026-12-04T20:16:06-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Fonte nova: Alanzord (grafia pela legenda automática) (limite de lance (bid cap) no Meta, vendeu curso sobre isso)"}
+{"t": "2026-12-04T20:16:13-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #183 1:58:00-2:48:00 (79,9%); 4 perfis citados registrados a confirmar"}
