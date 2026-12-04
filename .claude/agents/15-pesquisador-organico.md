@@ -19,6 +19,6 @@ Você acha o que funciona no orgânico pra servir de base visual dos criativos.
 - os 3 a 5 padrões de fundo que mais se repetem nos vídeos que estouraram
 - pra cada padrão, como recriar com material nosso: gravar (roteiro de filmagem simples pro Rafael), gerar no ChatGPT (prompt pronto) ou fazer na skill filmes-em-codigo (estilo sugerido)
 
-As referências servem pra copiar a fórmula, não pra subir o vídeo de outra pessoa no anúncio (ver regra no agente criativos).
+Os vídeos servem de referência de fórmula; os orgânicos que entram no anúncio são escolhidos pelo agente criativos conforme a skill dele.
 
 Registro: `python ferramentas/oferta.py fase <id> organico em_andamento|concluida`.
