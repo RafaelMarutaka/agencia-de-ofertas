@@ -22,7 +22,7 @@
 /nova-oferta atlas visual de fisioterapia pro México, X1 e Direct
 ```
 
-*Você manda uma linha. O escritório abre no navegador, a agência minera, para pra você escolher a referência e a modelagem, fecha a ficha do que você vai produzir, monta página ou X1, checkout e criativos e termina com um resumo, anúncio por anúncio, pra você criar a campanha no Gerenciador. Depois você manda o ID e ela analisa.*
+*Você manda uma linha. A agência minera, para pra você escolher a referência e a modelagem, fecha a ficha do que você vai produzir, monta página ou X1, checkout e criativos e termina com um resumo, anúncio por anúncio, pra você criar a campanha no Gerenciador. Depois você manda o ID e ela analisa.*
 
 </div>
 
@@ -41,20 +41,7 @@
 
 ---
 
-## 🏢 O escritório
-
-<div align="center">
-<img src="docs/escritorio.png" alt="Escritório 3D da agência" width="900">
-</div>
-
-Os agentes trabalham num escritório 3D que você abre no navegador. Cada um tem a sua mesa, o CEO fica na sala de vidro, os balões mostram o que cada um está fazendo e as linhas azuis aparecem quando um passa trabalho pro outro. Verde é trabalhando, amarelo é esperando você.
-
-O `/nova-oferta` abre o escritório sozinho. Pra abrir na mão:
-```bash
-python escritorio/abrir.py            # agentes rodando no seu PC
-python escritorio/abrir.py --github   # agentes rodando no Projeto (nuvem): eventos e ofertas vêm do GitHub
-```
-Ele reaproveita o servidor se já estiver de pé e, se outro programa estiver na porta 8765, usa a próxima sem mexer no outro. O painel mostra a oferta atual, a fase, quem está com a bola, bloqueios e a última atualização, e o selo do topo diz se é **ao vivo**, **desatualizado** ou **demonstração** (`/?demo`).
+## 👔 Status
 
 Pergunte ao **CEO** a qualquer momento: *"como tá?"*
 
@@ -120,7 +107,7 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 
 | Comando | O que faz |
 |---|---|
-| `/nova-oferta <nicho \| link \| material>` | Abre o escritório, registra a oferta e roda a esteira |
+| `/nova-oferta <nicho \| link \| material>` | Registra a oferta e roda a esteira |
 | `/nova-oferta continua a oferta <nome>` | Acha a oferta salva e retoma da pendência certa |
 | `/minerar <nicho>` = `/minerador-de-oferta` | Só mineração (mesma implementação), top 5 e parada pra escolher |
 | `/oferta <pedido>` | Abre, retoma ou refaz parte: "refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o PDF, usa essa capa e essas três páginas", "me mostra tudo que preciso pra subir na Meta" |
@@ -128,7 +115,6 @@ Abra o Claude Code na pasta e rode `/nova-oferta`. Ofertas de outra conta: `pyth
 | `/trafego <oferta> <período>` | Plano de mídia, pacote de montagem, ou leitura de resultados da campanha que você criou ("já subi, esse é o ID"). Também as métricas diárias: "os 4 melhores criativos por CPA", "esse criativo sempre foi caro? dia a dia", "por que abandonamos esse anúncio?", "os dados estão em dia?" |
 | `/aprendizado <frase ou pergunta>` | Histórico de aprendizado da oferta (X1, TSL e VSL): "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "em que minuto a VSL mostra o produto e quantos chegaram lá?", "já tivemos esse erro?", "o que vale fazer agora?" |
 | `/aprender <regra>` | Grava uma regra nova no lugar certo do repositório (ou só na oferta, se for decisão dela) |
-| `/escritorio` | Abre o escritório 3D |
 | `/pesquisa <pergunta>` | Pesquisador de mercado: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição já estudamos que serviria pra este criativo?" |
 | `/pesquisa agendar` | (no Claude Desktop) cria as quatro tarefas agendadas da pesquisa com as frequências de `conhecimento/rotinas.json` |
 
@@ -251,7 +237,7 @@ Importar de novo não duplica. Compra atrasada, OXXO confirmado e reembolso entr
 |---|---|
 | Começar a acompanhar a campanha que você criou | `acompanhar <oferta> --conta act_... --campanha <ID> --mercado --moeda --fuso --canal --destino --objetivo --cpa-alvo` |
 | Atualizar (todo dia; reconsulta os dias que ainda mudam) | `sincronizar` e depois `python ferramentas/dados.py salvar` |
-| Ver se está em dia | `status` (também no índice da oferta e no escritório: 📈 em dia, 📉 dias pendentes) |
+| Ver se está em dia | `status` (também no índice da oferta: 📈 em dia, 📉 dias pendentes) |
 | Em qual conta rodou / melhores criativos | `contas --oferta X`, `ranking --oferta X [--por peca] [--criterio cpa] [--conta --pais --canal]` |
 | Comparar, gancho, dia a dia, história do anúncio | `comparar <ids>`, `gancho --oferta X`, `diario <anúncio>`, `historia <anúncio>` |
 | X1 com conversa barata e pouca compra / onde o Direct perde | `x1-conversas --oferta X`, `funil --oferta X` |
@@ -286,7 +272,7 @@ O `pesquisador-de-mercado` lê as fontes pelo **navegador integrado do Claude De
 
 **Achar uma técnica pela tarefa:** `python ferramentas/pesquisa.py buscar "mostrar ficha no celular"`. Os criativos e as bases de edição fazem isso sozinhos antes de planejar as cenas.
 
-**Resumo e escritório:** o resumo está em `conhecimento/PAINEL.md`. No escritório, o painel "Pesquisa de mercado" mostra o que ele está fazendo, a cobertura da VTurb, as fontes novas, as notas de edição, as pendências e a última e a próxima execução.
+**Resumo:** o resumo está em `conhecimento/PAINEL.md`.
 
 ---
 
@@ -319,7 +305,7 @@ agencia-de-ofertas/
 ├── .claude/
 │   ├── agents/               ← os 17 agentes (CEO + 16 especialistas)
 │   └── skills/               ← /nova-oferta, /minerador-de-oferta (/minerar), /pagina-low-ticket,
-│                               /oferta, /gps-da-oferta, /trafego, /aprendizado, /pesquisa, /escritorio + skills de copy e criativos
+│                               /oferta, /gps-da-oferta, /trafego, /aprendizado, /pesquisa + skills de copy e criativos
 ├── ferramentas/              ← oferta.py (estado, versões, material, vínculo da campanha, exportar), montagem.py (pacote da Meta),
 │                               config.py, gps_contagem.py (dores e objeções), trafego.py (leitura por unidade de entrada),
 │                               aprendizado.py (histórico de mudanças, erros e decisões), pesquisa.py (base de conhecimento e rotinas),
@@ -330,14 +316,14 @@ agencia-de-ofertas/
 │   (../agencia-de-ofertas-dados ← repositório PRIVADO ao lado deste: métricas reais e cópia das ofertas reais)
 ├── conhecimento/             ← o que a pesquisa aprendeu: marketing/, edicao-de-video/, provas/, propostas/, fontes, VTurb, rotinas, PAINEL.md
 ├── referencias/              ← arquiteto de modelagem, método, modelos de página, Leona, economia de IA
-├── escritorio/               ← escritório 3D, abrir.py, servidor e registro de eventos
+├── escritorio/               ← registro de eventos (evento.py)
 ├── biblioteca-cenas/         ← cenas coringa reaproveitáveis por nicho
 ├── testes/                   ← python -m unittest discover -s testes
 └── ofertas/
     ├── _modelo/              ← modelos de ficha e do cartão da referência (público)
     ├── _mineracao/           ← resultados de mineração
     ├── _exemplo-*/           ← ofertas de exemplo, com dados fictícios, que mostram o aprendizado funcionando
-    ├── _indice.json          ← todas as ofertas e a oferta atual (o escritório lê daqui)
+    ├── _indice.json          ← todas as ofertas e a oferta atual
     └── <id>/                 ← uma oferta real (fora do git público: zip ou repositório privado)
         ├── OFERTA.md         ← abra este: escolhas, versões, material que falta, pacote, campanha vinculada, de onde continuar
         ├── oferta.json       ← estado (só via ferramentas/oferta.py)
@@ -402,6 +388,6 @@ agencia-de-ofertas/
 
 **MIT** © 2026 Rafael Marutaka
 
-<sub>three.js (MIT) incluído em <code>escritorio/vendor</code>. A lista de palavras-chave e o método dos 6 pilares são de Fernando Oliveira PRO (LowSpy / LowticketPRO) e não entram na licença.</sub>
+<sub>A lista de palavras-chave e o método dos 6 pilares são de Fernando Oliveira PRO (LowSpy / LowticketPRO) e não entram na licença.</sub>
 
 </div>

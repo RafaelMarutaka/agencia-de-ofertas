@@ -179,8 +179,8 @@ O canal é a **notificação do Claude Desktop**, escolhida pelo Rafael em 03/12
 - **Antes de mandar:** rode `pesquisa.py alerta <chave> --checar`. Se o alerta já foi enviado, não repita.
 - **Depois de mandar:** rode `pesquisa.py alerta <chave> --texto "..." --canal <canal>`.
 
-## Escritório e commit
-- `pesquisa.py` já gera os eventos do escritório e atualiza `conhecimento/painel.json`, que o painel lê. Isso cobre:
+## Registro e commit
+- `pesquisa.py` já registra os eventos e atualiza `conhecimento/painel.json`. Isso cobre:
   - cobertura da VTurb;
   - fontes novas;
   - pesquisa de edição;

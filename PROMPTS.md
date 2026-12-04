@@ -44,7 +44,6 @@ Ele mostra o top 5 com links e destino e pergunta "Qual eu destrincho?".
 ```
 /nova-oferta vou colar o texto da página do concorrente em partes, espera eu dizer "terminei"
 ```
-O escritório abre sozinho no navegador (ou ele te diz como abrir, se estiver na nuvem).
 
 **Escolher** (duas escolhas separadas)
 - Oferta original: `Destrincha a 3.` ou `Escolhe você.` (ele escolhe e registra o motivo)
@@ -240,12 +239,7 @@ Ele cria quatro tarefas agendadas no Claude Desktop, com as frequências de `con
 /pesquisa roda agora a rotina de edição
 ```
 
-## Escritório 3D
-
-```
-/escritorio
-```
-Ou no terminal, na pasta do repositório: `python escritorio/abrir.py` (local) ou `python escritorio/abrir.py --github` (agentes na nuvem).
+## Status
 
 **Status com o CEO**
 ```

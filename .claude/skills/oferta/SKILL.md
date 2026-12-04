@@ -9,7 +9,7 @@ Tudo passa por `python ferramentas/oferta.py`. Nunca recrie uma oferta que já e
 ## 1. Achar a oferta
 `python ferramentas/oferta.py encontrar "<o que o Rafael disse>"` (procura no id, nome, referência e modelagem escolhida).
 Mais de uma: pergunte qual, mostrando id e nome. Pasta antiga sem `oferta.json`: `python ferramentas/oferta.py migrar ofertas/<pasta>` (os arquivos antigos continuam onde estão).
-Depois: `python escritorio/abrir.py --oferta <id>` (marca como atual e abre o escritório) e `python ferramentas/oferta.py estado <id>`.
+Depois: `python ferramentas/oferta.py atual <id>` (marca como atual) e `python ferramentas/oferta.py estado <id>`.
 
 ## 2. Responder
 - **"Abre / onde parei / continua"**: resuma o `OFERTA.md` em até 6 linhas (referência, modelagem escolhida, versão aprovada da ficha, material que já chegou e o que falta, pacote de montagem, campanha vinculada, links ativos, pendências) e continue da parte de "De onde continuar", chamando o agente dono (ver `/nova-oferta`). O material e a campanha na Meta são do Rafael: nunca espere por eles nem tente fazê-los.
