@@ -38,7 +38,7 @@ Ele diz que desde 2023 essa ordem de oferta aumentou a conversão em todas as ve
 
 ## Limitações
 - Transcrição em inglês traduzida automaticamente. Valores e frases exatas não conferidos no áudio.
-- Fechamento (o que vem depois do preço), que ele chama de maior alavanca, ainda não estudado (a partir de 1:40:00).
+- O fechamento (o que vem depois do preço), que ele chama de maior alavanca, está na nota `marketing/fechamento-pos-preco-garantia-bonus-e-downsell-vturb-184.md`.
 - Os exemplos de saúde usam ligações causais e um motivo de qualificador ("elasticidade do metabolismo", dito por ele mesmo como bobo) sem base. Não usar: regra 6 da agência. Qualificador só com motivo verdadeiro.
 - O gráfico de conversão da VTurb citado em 1:28:00 a 1:28:45 não foi conferido na tela.
 

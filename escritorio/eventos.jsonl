@@ -34,3 +34,4 @@
 {"t": "2026-12-03T22:55:29-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
 {"t": "2026-12-03T22:57:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}
 {"t": "2026-12-03T23:15:17-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-03T23:23:58-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #184 1:40:00-2:30:00 (4 blocos); nota nova de fechamento pos-preco"}

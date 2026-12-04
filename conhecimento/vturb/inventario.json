@@ -52,10 +52,42 @@
           "texto": "legenda-auto",
           "nota": "ordem do bloco de oferta: o que e, promessa, prova, futuro, qualificador com motivo, entregaveis em uso, comparacao em preco e esforco, ancoragem; VSL de emagrecimento menopausa +US$5 milhoes num mes (faturamento, dito de terceiro); trocar oferta e fechamento levou conversao de ~1% a 2-3% (relato); alavanca no fechamento apos o preco",
           "t": "2026-12-03T22:56:30-03:00"
+        },
+        {
+          "de": 6000,
+          "ate": 6750,
+          "qualidade": "boa",
+          "texto": "legenda-auto",
+          "nota": "legenda automatica em portugues (audio original). Fechamento pos-preco: quem fica depois do preco esta em duvida e ja foi pago; quanto mais fala, mais vende (atribui a Makepeace); nunca garantia e bonus antes do preco, sempre depois (diz que venceu todos os testes, sem numero); explica o processo de compra apos o CTA; garantia escalonada (7 dias + 15 dias/R$1.000 + 21 dias/R$2.000 com R$500 extra) e contrato em cartorio; bonus que aceleram ou fazem o trabalho, complementares; tirar bonus (30 primeiros, ate 23:59, fim da live); na VSL tira um bonus a cada pergunta do FAQ com contador de 5 s; FAQ samurai = duvida em forma de depoimento (credita John Benson); downsell versao light (R$2.000 -> 497; 297 -> 147); 1:51:30-1:52:45 pedido de compartilhamento",
+          "t": "2026-12-03T23:22:40-03:00"
+        },
+        {
+          "de": 6750,
+          "ate": 7650,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "DTC: Joao conta a marca Atena (2020/21) modelada na Golden Hippo, ~100 assinantes, gente que assina sem perceber; hoje VSL dentro do criativo (6-7 min). Derick: DTC e modelo de negocio (venda direta, dados do cliente); usar VSL ou nao depende do preco; marca EMA vende 6 frascos por 234 com VSL; kit dele 3 potes 117 e 1 pote 49 (moeda nao dita, provavel dolar); produto barato nao paga VSL de 1 h; brasileiros saturaram VSL de nutra la fora e o mercado migrou pra DTC. Nomes de marca ouvidos na legenda, nao confirmados",
+          "t": "2026-12-03T23:22:40-03:00"
+        },
+        {
+          "de": 7650,
+          "ate": 8550,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "X/Twitter como rede de leitura e fonte (perfis citados: fundador do GetHookd, ferramenta de mineracao pra DTC; 'Sapo', estrategia black; Shaw e Spencer; podcast Founders de David Senra; AppLovin como fonte de trafego, terceiro com US$7 mi/mes e entrevista de US$17 mi/mes, faturamento, ditos de terceiros). 80/20 da marca: criativo (quando nao ha VSL o criativo e a VSL) e oferta; antes disso o modelo de negocio: venda unica (gadgets e utilitarios, DFO Global com tradutor e ar portatil) ou assinatura; modelo economico marca-pra-vender (planos 1/2/3 meses) x cash flow (cobranca mensal da quantidade escolhida)",
+          "t": "2026-12-03T23:22:40-03:00"
+        },
+        {
+          "de": 8550,
+          "ate": 9000,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "cash flow com exemplo hipotetico (100 mil trimestral x mensal com 80% de renovacao); marca pra vender olha o ecossistema (anuncio, organico, retargeting, creators), cash flow olha anuncio e funil; marca bootstrap leva 2-3 anos pra empatar; Derick saindo da marca pra IA (valor de venda hipotetico). Anuncios-novela feitos com IA (historia cantada) muito vistos por Joao; filtro: se a oferta da risada ela escala (Dan Kennedy: cobre o maximo que der sem rir). 2:28:45 Derick comeca o processo de big idea pra anuncio (continua no proximo lote)",
+          "t": "2026-12-03T23:22:41-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 6000,
+      "retomar_em": 9000,
       "ordem": 0
     },
     "E5tzJEO4Ixg": {
