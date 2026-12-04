@@ -5,6 +5,8 @@ Escopo: mockups do produto (sempre a partir da capa e das amostras reais que o R
 Usado por: construtor-de-pagina (mockups e imagens da página), criativos (mockups, cenas e fundos estáticos), cadastro-de-produto (imagem do checkout a partir do mockup). Mockups vão pra `06-produto/mockups/` e são listados em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado), pra um agente reaproveitar o do outro.
 
 ## Como
+**Sempre no modo Work do ChatGPT** (seletor "Chat / Work" no topo). Se o Work não gerar a imagem ou não aceitar o anexo, pare e avise; não troque pro Chat por conta própria.
+
 1. Abra o navegador logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael, o Brave) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
 2. Abra uma conversa nova por oferta, chamada `<OFERTA> - imagens`, e reaproveite ela pra manter o estilo consistente.
 3. Mande um prompt por imagem, no formato abaixo. Baixe a imagem e salve com nome descritivo na pasta da oferta.
