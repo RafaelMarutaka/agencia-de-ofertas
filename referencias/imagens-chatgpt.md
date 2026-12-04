@@ -6,6 +6,7 @@ Usado por: construtor-de-pagina (mockups e imagens da página), criativos (mocku
 
 ## Como
 **Sempre no modo Work do ChatGPT** (seletor "Chat / Work" no topo). Se o Work não gerar a imagem ou não aceitar o anexo, pare e avise; não troque pro Chat por conta própria.
+**Todo prompt pede o GPT Images explicitamente** (comece com "Use o GPT Images para gerar esta imagem. Não monte por código, canvas ou colagem.").
 
 1. Abra o navegador logado do operador (`privado/config.json > operador.navegador_logado`; no caso do Rafael, o Brave) em chatgpt.com, já logado na conta dele. Se não estiver logado, peça pro Rafael entrar; nunca digite senha.
 2. Abra uma conversa nova por oferta, chamada `<OFERTA> - imagens`, e reaproveite ela pra manter o estilo consistente.

@@ -35,3 +35,8 @@
 {"t": "2026-12-03T22:57:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}
 {"t": "2026-12-03T23:15:17-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
 {"t": "2026-12-03T23:23:58-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #184 1:40:00-2:30:00 (4 blocos); nota nova de fechamento pos-preco"}
+{"t": "2026-12-03T23:33:54-03:00", "agente": "construtor-de-pagina", "tipo": "inicio", "msg": "troca mockups dos bonus e faixa somente hoje na site-v2", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T23:34:41-03:00", "agente": "construtor-de-pagina", "tipo": "parada", "msg": "site-v2 com mockups novos dos bonus e faixa somente hoje; conferir divergencias dos mockups", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T23:49:07-03:00", "agente": "estrategista-de-oferta", "tipo": "fim", "msg": "Premium R$ 47,90 e pop-up R$ 34,90, pedido da Cristiane", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T23:49:07-03:00", "agente": "construtor-de-pagina", "tipo": "fim", "msg": "preços atualizados no site-v2", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T23:53:52-03:00", "agente": "construtor-de-pagina", "tipo": "fim", "msg": "Pixel do Atlas no site-v2, eventos conferidos sem publicar", "oferta": "atlas-finalizacoes-br"}
