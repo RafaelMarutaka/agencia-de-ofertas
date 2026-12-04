@@ -74,11 +74,11 @@ Vale em qualquer conta e em qualquer sessão (Claude Desktop, nuvem, Projeto). O
 - regra ou preferência ("a partir de agora...");
 - jeito de um agente ou de uma skill trabalhar;
 - frequência de rotina, termo de busca, fonte;
-- ferramenta, escritório.
+- ferramenta.
 
 Nunca na memória da conta, nunca só na conversa. Regra geral passa pela skill `/aprender`. Decisão de uma oferta só vai por `oferta.py decisao`, que fica em `ofertas/<id>/`, fora do git público.
 
-**Como chega na `main`.** Toda alteração no repositório (regra, agente, skill, ferramenta, conhecimento, escritório) termina na `main` no mesmo trabalho:
+**Como chega na `main`.** Toda alteração no repositório (regra, agente, skill, ferramenta, conhecimento) termina na `main` no mesmo trabalho:
 1. Commit numa branch de trabalho e push.
 2. Abra o pull request pra `main` e faça o merge na hora. Não deixe commit parado em branch.
 3. Confira que `origin/main` tem os commits (`git log origin/main`).
@@ -97,7 +97,7 @@ Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador
 - Material do Rafael: `python ferramentas/oferta.py material <id> --tipo capa|amostra|produto|bonus|outro --arquivo <caminho> | --link <url>` (copia pra `06-produto/`, marca pra revisar só o que usa aquele material; sem `--tipo` lista o que chegou e o que falta).
 - Campanha que o Rafael criou: `python ferramentas/oferta.py campanha <id> --id <id da campanha>` (vincula pra análise). Pacote de montagem: `python ferramentas/montagem.py <id> --registrar`.
 - `05-ficha/ficha.md` aprovada é a fonte da verdade comercial. Todo agente lê antes de trabalhar e nunca contradiz. Se achar que está errada: `python ferramentas/oferta.py pendencia <id> "..."`.
-- Cada agente salva só nos arquivos da parte dele e registra o andamento: `python ferramentas/oferta.py fase <id> <parte> em_andamento|aguardando_rafael|concluida|bloqueada [--nota|--bloqueio "..."]` (isso também gera o evento do escritório).
+- Cada agente salva só nos arquivos da parte dele e registra o andamento: `python ferramentas/oferta.py fase <id> <parte> em_andamento|aguardando_rafael|concluida|bloqueada [--nota|--bloqueio "..."]` (isso também registra o evento em `escritorio/eventos.jsonl`).
 - Refazer: `python ferramentas/oferta.py versao <id> <parte> --motivo "..."` guarda a versão anterior e marca pra revisar só o que depende dela. Preço: `preco`. Ids criados em plataformas (produto, checkout, flow, pixel): `recurso` na hora em que forem criados; numa retomada, `recursos` antes de criar qualquer coisa. Campanha da Meta não é recurso criado pela agência: entra só pelo `campanha` (vínculo).
 - Ofertas antigas (formato com `status.md` e arquivos soltos): `python ferramentas/oferta.py migrar ofertas/<pasta>`; os arquivos continuam onde estão.
 
@@ -113,24 +113,17 @@ Na sessão do Claude Desktop rodando direto na `main`, as rotinas do pesquisador
 - `aprendizado`: histórico de aprendizado das ofertas, registro em linguagem comum e perguntas (no repositório)
 Se uma skill não estiver disponível nesta sessão, o agente segue as instruções do próprio arquivo dele e registra a falta com `oferta.py fase <id> <parte> bloqueada --bloqueio "..."` ou como pendência.
 
-## Escritório virtual antigo (aviso de status, opcional)
-Só se `privado/config.json > escritorio.pasta_estado_no_pc` estiver preenchido e as ferramentas do PC estiverem na sessão (`device_commit_files`), cada agente:
-- **ao começar** o trabalho: grava `<pasta_estado_no_pc>/<id-do-agente>.json` com `{"state":"working","task":"<o que está fazendo, até 60 caracteres>","t":<epoch em ms>}`;
-- **ao terminar**: o mesmo arquivo com `{"state":"idle","t":<epoch em ms>}`.
-O `<id-do-agente>` é o nome do agente (ex.: `minerador`, `copywriter-anuncio`, `revisor`). Se o PC não estiver acessível, pular em silêncio: nunca travar nem atrasar o trabalho por causa disso. O texto de `task` segue a regra de humanizar e não leva dado sensível.
-
 ## Pontos de entrada
-- `/nova-oferta <nicho | link | material | "continua a oferta X">`: abre o escritório, registra a oferta e coordena tudo até o pacote de montagem manual.
+- `/nova-oferta <nicho | link | material | "continua a oferta X">`: registra a oferta e coordena tudo até o pacote de montagem manual.
 - `/minerar` ou `/minerador-de-oferta`: a mesma mineração (uma implementação só).
 - `/oferta`: abrir, retomar ou refazer parte de uma oferta ("refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o PDF, usa essa capa e essas três páginas", "o produto está pronto, usa esse link", "me mostra tudo que preciso pra subir na Meta").
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
-- `/escritorio`: abre o escritório.
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?", "o que vale fazer agora?".
 - `/pesquisa`: "o que você aprendeu de novo?", "quanto da VTurb já foi estudado?", "quem você descobriu esta semana?", "o que apareceu de bom sobre vídeos editados com Claude?", "que técnica de edição serviria pra este criativo?"; `/pesquisa agendar` liga as quatro rotinas no Claude Desktop.
 
-## Escritório (registro de eventos)
-Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escritorio/`) e pro CEO acompanhar. O jeito principal é o `oferta.py fase ...` (já gera o evento). Pra conversa entre agentes e avisos soltos:
+## Registro de eventos
+Todo agente registra o que está fazendo, pro CEO acompanhar. O jeito principal é o `oferta.py fase ...` (já gera o evento). Pra conversa entre agentes e avisos soltos:
 - Ao começar: `python escritorio/evento.py <agente> inicio "<o que vai fazer>" --oferta <slug>`
 - Ao passar algo pra outro agente ou questionar o trabalho dele: `python escritorio/evento.py <agente> conversa "<mensagem>" --para <outro-agente> --oferta <slug>`
 - Ao parar esperando o Rafael: `... parada "<o que precisa dele>"`
@@ -138,5 +131,4 @@ Todo agente registra o que está fazendo, pra aparecer no escritório 3D (`escri
 - Se travar: `... erro "<o que deu errado>"`
 Mensagens curtas (até 1 frase), em português, sem dado sensível. Se o Python não estiver disponível, acrescente a linha JSON direto em `escritorio/eventos.jsonl`.
 Quando rodando no Projeto (nuvem), faça commit e push de `escritorio/eventos.jsonl` ao fim de cada fase. As ofertas reais não vão pro repositório público: se houver repositório privado montado em `ofertas/` (ver `referencias/portabilidade.md`), commit e push nele.
-Abrir o escritório: `python escritorio/abrir.py [--github] [--oferta <id>]` (reaproveita o servidor se já estiver rodando).
 O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o Rafael criou. O `pesquisador-de-mercado` estuda o mercado sozinho em rotinas agendadas no Claude Desktop (`conhecimento/rotinas.json`) e guarda o que aprende em `conhecimento/`. São 17 agentes (CEO + 16 especialistas); o produtor do material e o gestor de campanha saíram em 03/12/2026, e o pesquisador de mercado entrou no mesmo dia (ver `referencias/registro-de-regras.md`).

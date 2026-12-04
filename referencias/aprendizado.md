@@ -13,7 +13,7 @@ Isso vale com teste A/B ou sem ele, com mudança manual do Rafael e com erro ope
 ## 1. Um histórico por oferta
 - Fica em `ofertas/<id>/14-aprendizado/historico.jsonl`, uma linha por registro.
 - **Só acrescenta.** Nada é apagado nem reescrito. Correção, verificação e nova leitura entram como registros novos que apontam pro antigo (`ref`).
-- O legível é gerado em `14-aprendizado/APRENDIZADO.md`, com âncora por registro (`#a-0007`). O resumo entra no `OFERTA.md` (seção "Aprendizado") e no escritório.
+- O legível é gerado em `14-aprendizado/APRENDIZADO.md`, com âncora por registro (`#a-0007`). O resumo entra no `OFERTA.md` (seção "Aprendizado").
 - Cada registro leva canal (`x1` | `direct`) e destino (`x1` | `tsl` | `vsl`). X1 e Direct da mesma oferta ficam no mesmo histórico.
 - Fica fora do git público, como toda oferta real. Vai junto no `oferta.py exportar` e no repositório privado de ofertas (`referencias/portabilidade.md`).
 

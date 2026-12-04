@@ -95,10 +95,6 @@
     "canal_de_alerta": "",
     "_canais": "Como o pesquisador-de-mercado avisa o que vale testar. Vazio = ele pergunta uma vez. Ex.: 'notificacao-claude-desktop' (aviso do app, chega no celular com o Remote Control), 'email:<endereço>' (pelo conector do Gmail), 'so-no-painel' (sem aviso; fica em conhecimento/PAINEL.md)."
   },
-  "escritorio": {
-    "pasta_estado_no_pc": "",
-    "_obs": "Opcional: pasta do PC onde o escritório virtual antigo lê o estado dos agentes (ex.: D:\\...\\escritorio-virtual\\estado)."
-  },
   "repositorio_privado_ofertas": {
     "url": "",
     "_obs": "Opcional: repositório git PRIVADO montado em ofertas/ pra versionar e transportar as ofertas reais (ver referencias/portabilidade.md)."

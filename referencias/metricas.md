@@ -125,7 +125,7 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
    - depois rode `python ferramentas/dados.py salvar`.
 4. **Conferir:**
    - `metricas.py status` mostra a última sincronização boa, o período coberto, os dias pendentes, os dias a reconsultar e a última falha;
-   - o índice da oferta e o escritório mostram o mesmo resumo.
+   - o índice da oferta mostra o mesmo resumo.
 5. **Leitura semanal:** `metricas.py para-leitura --oferta <id> --de D --ate D [--destino vsl]` grava `13-resultados/<período>-metricas.json`, e `trafego.py ... --salvar --registrar` leva a leitura ao histórico de aprendizado.
 
 ## 9. O que cada agente faz

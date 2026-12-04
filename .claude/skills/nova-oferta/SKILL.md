@@ -1,6 +1,6 @@
 ---
 name: nova-oferta
-description: Orquestra a agência inteira e abre o escritório no localhost - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro Rafael montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável e a campanha na Meta são feitos à mão pelo Rafael; a agência especifica o produto, faz página ou X1, checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de X1 ou "continua a oferta X". Use quando o Rafael pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
+description: Orquestra a agência inteira - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro Rafael montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável e a campanha na Meta são feitos à mão pelo Rafael; a agência especifica o produto, faz página ou X1, checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de X1 ou "continua a oferta X". Use quando o Rafael pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
 ---
 # Nova oferta (orquestrador)
 
@@ -8,17 +8,14 @@ Você é o gerente (age como o agente `ceo`). Não faz o trabalho dos especialis
 
 **Duas coisas são do Rafael, feitas à mão, fora da agência:** o entregável (a agência só especifica o que ele vai produzir) e a criação da campanha no Gerenciador de Anúncios (a agência entrega o pacote de montagem e depois analisa). Nenhum agente produz conteúdo do produto nem cria, duplica ou edita campanha, conjunto, anúncio ou rascunho na Meta, nem pausado.
 
-## Passo 0: abrir o escritório e registrar a oferta (sempre, antes de qualquer outra coisa)
+## Passo 0: registrar a oferta (sempre, antes de qualquer outra coisa)
 1. Descubra o tipo de entrada:
    - **nicho** ("atlas de fisioterapia no México") → `--entrada nicho "<nicho>"`
    - **link de oferta específica** (Biblioteca, página, WhatsApp) → `--entrada link "<url>"`: é a escolha do Rafael, começa pelo raio-X
    - **material** (texto da página, prints, transcrição de X1) → `--entrada material "<descrição curta>"` e salve o material em `01-referencia/fontes/`. Se ele estiver mandando em partes, espere ele dizer que terminou.
    - **"continua a oferta X" / "abre minha oferta do Atlas"** → `python ferramentas/oferta.py encontrar "<o que ele disse>"`. Uma oferta: use. Várias: pergunte qual (mostre id e nome). Pasta antiga sem `oferta.json`: `python ferramentas/oferta.py migrar ofertas/<pasta>`. **Não crie oferta nova.**
 2. Oferta nova: `python ferramentas/oferta.py nova <slug-curto> --entrada <tipo> "<valor>" --mercado <BR|MX|...> --canal <x1|direct|os-dois>` (sem canal: `os-dois`; o estrategista recomenda). O id impresso é estável: não renomeie a pasta depois, o nome comercial fica no `oferta.json`.
-3. Marque como atual e abra o escritório: `python escritorio/abrir.py --oferta <id>`
-   - Linha `ESCRITORIO <url> reaproveitado|iniciado` → diga o endereço numa linha.
-   - Linha `ESCRITORIO remoto` (sessão na nuvem) → repasse as 3 instruções que ele imprimiu, numa mensagem curta, e siga o trabalho. Ao fim de cada fase faça commit e push de `escritorio/eventos.jsonl` e `ofertas/<id>/` pra o escritório do PC enxergar.
-   - Se outro programa ocupava a porta, o script já usou a próxima e não mexeu no outro: informe a porta usada.
+3. Marque como atual: `python ferramentas/oferta.py atual <id>`
 4. Retomada: rode `python ferramentas/oferta.py estado <id>` e continue **da parte indicada em "De onde continuar"**. Partes concluídas não são refeitas; partes "revisar" são revisadas, não recriadas. Recursos já criados (produto no checkout, flow) são reaproveitados pelo id. Ofertas antigas com campanha montada pela agência continuam como estão (a parte antiga aparece como histórico em `OFERTA.md`).
 
 ## Fluxo principal
@@ -74,7 +71,7 @@ Use a skill `/oferta` (mesmo vocabulário): "abre minha oferta do Atlas", "refaz
 - Nunca chama um produtor de material (não existe mais) nem espera o material do Rafael pra seguir.
 - Nunca cria, duplica ou edita nada na Meta Ads (campanha, conjunto, anúncio, rascunho, mídia na conta). Pesquisa na Biblioteca de Anúncios e leitura de resultados continuam.
 - Nunca cria produto/flow sem a Parada 4. Nunca gera com crédito pago sem a Parada 5.
-- Toda mudança de estado passa pelo `oferta.py` (ele também registra o evento do escritório). Eventos extras: `python escritorio/evento.py <agente> <tipo> "<msg>" --oferta <id>`.
+- Toda mudança de estado passa pelo `oferta.py` (ele também registra o evento). Eventos extras: `python escritorio/evento.py <agente> <tipo> "<msg>" --oferta <id>`.
 - Especialista falhou ou faltou ferramenta: `oferta.py fase <id> <parte> bloqueada --bloqueio "<o que falta>"`, siga com o resto e reporte no fim. Falta de material do Rafael é pendência, não motivo pra parar a oferta.
 - Conflito: a ficha aprovada vence; dúvida vira pendência (`oferta.py pendencia <id> "..."`).
 - Paralelize só o independente. O que depende de outro arquivo espera ele existir.
