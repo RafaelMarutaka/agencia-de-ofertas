@@ -166,10 +166,42 @@
           "texto": "legenda-auto",
           "nota": "Título original: Ele Investiu Mais De 1MM Em Um Dia No Meta Ads | André Xavier #183 (publicado 24/11/2026, 3:30:22). 0:00-4:30 teaser e anúncio da VTurb. André: 6 anos, diz ter gerido +R$100 mi em tráfego (metade Meta) e +R$1 mi/dia em info no BR (investimento, dito por ele e pelo apresentador, sem tela). Opiniões: voltar pro aprendizado ao subir orçamento não é ruim, regra dos 30% é limitação inventada (8:38-9:26); upsell pode ser mais barato que o front (front 297, upsells 97/57/97) (9:26-9:54); padrão ABO testa e CBO escala gera sobreposição de leilão ao duplicar criativos (11:14-12:54). Manter-se atualizado: testar sempre e assinar a newsletter da documentação do Meta (14:36-16:22). Nada mostrado na tela.",
           "t": "2026-12-04T17:16:23-03:00"
+        },
+        {
+          "de": 1080,
+          "ate": 1800,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. André: oferta boa vende em qualquer estrutura, mas a estrutura de tráfego baixou CPA com os mesmos criativos (18:36-19:23). Configuração de publicidade da conta: marcar público engajado = quem chega ao checkout e comprador = Purchase do pixel, antes de subir campanha (até com compra teste), pra o aprendizado ficar na conta e não só na campanha; repete em toda conta nova (19:44-21:52). Rotina: olha campanhas 1x por dia (22:43). Validação com limite de lance = ticket (a legenda escreve '2 off set', ele confirma 297 em 24:27): campanha CBO com 1 conjunto e todos os criativos (sempre acima de 15) e, em paralelo, ABO com 1 criativo por conjunto, os dois com R$1000 de orçamento, que só gasta se bater o lance; depois baixa o limite pro maior CPA visto (190 -> 200) (23:00-29:58). Não brigar com a distribuição do Meta entre criativos; criativos 'acordam' semanas depois; 'campanha vovó' 1,5 ano ativa, baixando pra R$50 em vez de desligar (25:47-28:04). Nada mostrado na tela.",
+          "t": "2026-12-04T18:16:42-03:00"
+        },
+        {
+          "de": 1800,
+          "ate": 2520,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. ABO de validação: R$1000 por conjunto, com 15 criativos são R$15 mil de orçamento, mas costuma gastar só 30-40% porque não ganha todo leilão (30:13-30:47). Limite de lance serve pra preservar ROAS, não pra escalar; não gastou = subir o lance até gastar, tirar o limite piora o prejuízo (31:41-32:37). Conta só de limite de lance, sem outra estratégia junto, porque o Meta prioriza Advantage/outras e corta o gasto do lance (32:51-33:41). Pré-escala: no ABO, conjunto que vendeu sobe de R$1000 pra R$50 mil, depois 100 mil; campanha com R$500 mil/dia de orçamento que gasta 200-250 mil (investimento, dito sem tela) (34:21-35:28). Levar criativo pra outra conta sem sobreposição de leilão: configuração de publicidade igual em todas, domínio e link de checkout novos (pode manter o pixel, 'afiliado de si mesmo') e, se ainda não vier, alongar o criativo (relógio ou fundo preto no fim) pra virar ID novo (37:34-39:50). Configuração de publicidade = públicos personalizados de InitiateCheckout e Purchase marcados na aba de configurações da conta; diferente de só compartilhar o pixel (40:13-41:58). Opiniões dele, sem prova na tela.",
+          "t": "2026-12-04T18:16:52-03:00"
+        },
+        {
+          "de": 2520,
+          "ate": 3300,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Onde fica a configuração de publicidade: aba Campanhas > configurações de publicidade, com setor, público engajado e comprador (públicos personalizados de InitiateCheckout e Purchase); cada conta pode ter a sua, e oferta nova pode começar com outra (42:02-43:50). Um criativo vendeu não vai direto pra Advantage: primeiro pré-escala até achar o teto do limite de lance (ele chegou a R$1 mi/dia assim; há oferta que trava em R$30 mil/dia mesmo com orçamento de 1 mi) (44:30-45:20). Balizador: está gastando? Não gasta = subir o lance ou o criativo é ruim (46:02-46:25). Tempo: criativo de dieta cetogênica perde quando o assunto vira Ozempic (47:05-47:27). Não desligar criativo que não vende sem olhar o rastreamento: um traz o primeiro clique e a venda cai em outro no 2º ou 3º contato (47:41-48:39). Validação roda 2 dias sem mexer; ajusta o lance pro CPA visto + R$10 (180 -> 190) (49:40-50:07). Pré-escala = subir orçamento mantendo o lance; desliga a estrutura (ABO ou CBO) que não gastou. Limite de lance 'segura a casa' quando a escala erra (52:02-53:08). Sobe teste e criativos na sexta, porque sábado, domingo e segunda são os melhores dias das ofertas dele; terça é o pior (53:16-54:03). Opiniões, sem tela.",
+          "t": "2026-12-04T18:17:02-03:00"
+        },
+        {
+          "de": 3300,
+          "ate": 4080,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Operações que ele atende produzem 50 a 130 criativos por oferta por semana (dito, sem tela) (56:11-56:19). Rotina semanal: criativos ficam em rascunho e na sexta sobe uma campanha ABO nova na mesma conta de limite de lance já validada, com o lance padrão encontrado e orçamento alto direto ('teste gratuito'); criativo que não gasta nesse lance é fraco e não ganha escadinha; conta chega a 50 campanhas ativas somando R$100-400 mil/dia de faturamento (56:30-59:18). Forçar gasto de criativo que não gastou, isolando com lance maior, sempre deu prejuízo pra ele (59:43-1:01:34). Lance: mantém um padrão (ex. R$200) em todas e, se o ROAS passa da meta (quer 1,7, está em 2), sobe o lance pra ganhar mais leilão; não aperta pra baixo (1:02:34-1:03:15). 1:03:34-1:04:26 anúncio da VTurb (aula dele na comunidade sobre 4 ajustes da configuração de publicidade). Rastreamento avançado: antes GTM, hoje monta com Claude; mapear pelo click ID qual criativo dá o primeiro clique e qual dá o último, num dashboard; criativo de primeiro clique não recebe mais verba, só não pode ser desligado (1:05:47-1:07:52). Nada mostrado na tela.",
+          "t": "2026-12-04T18:17:15-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 1080,
+      "retomar_em": 4080,
       "ordem": 1
     },
     "Xz2_5dSN5EQ": {
