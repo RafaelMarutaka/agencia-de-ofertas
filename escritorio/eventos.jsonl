@@ -24,3 +24,4 @@
 {"t": "2026-12-04T01:37:07+00:00", "agente": "copywriter-pagina", "tipo": "conversa", "msg": "briefing pronto", "para": "construtor-de-pagina", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-04T01:45:18+00:00", "agente": "copywriter-anuncio", "tipo": "info", "msg": "Abrindo v2 de Copy dos anúncios: copy feita só com arquiteto-de-copy e 15 ganchos; refazer pelas skills Bia Feldman, só teste inicial", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-04T01:49:55+00:00", "agente": "copywriter-anuncio", "tipo": "parada", "msg": "aprovar roteiros e fatias dos 4 criativos", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:56:10+00:00", "agente": "gestor-de-trafego", "tipo": "fim", "msg": "plano 1-1-1, 4 criativos, orçamento e CPA propostos; conta e pixel pendentes", "oferta": "atlas-finalizacoes-br"}
