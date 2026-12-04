@@ -17,3 +17,9 @@
 {"t": "2026-12-03T20:37:54+00:00", "agente": "gestor-de-trafego", "tipo": "info", "msg": "Limitação registrado: Sem campanha vinculada e sem dado de tráfego: nada para ler ainda", "oferta": "nacimiento-fieltro-mx"}
 {"t": "2026-12-03T20:37:54+00:00", "agente": "gestor-de-trafego", "tipo": "info", "msg": "Decisão registrado: Funil envia antes com aporte em faixas MX$100/$150/$200", "oferta": "nacimiento-fieltro-mx"}
 {"t": "2026-12-03T21:23:10+00:00", "agente": "ceo", "tipo": "info", "msg": "Modelagem escolhida: #1 Nacimiento completo de fieltro: 30 figuras con molde a tamaño real", "oferta": "nacimiento-fieltro-mx"}
+{"t": "2026-12-04T01:35:07+00:00", "agente": "estrategista-de-oferta", "tipo": "fim", "msg": "aprovada pelo Rafael (v1)", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:36:49+00:00", "agente": "copywriter-anuncio", "tipo": "fim", "msg": "5 angulos Direct, 3 ganchos cada, narracao, texto, titulo, descricao e copy geral; sem preco nem bonus", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:36:53+00:00", "agente": "copywriter-pagina", "tipo": "inicio", "msg": "briefing da página", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:37:07+00:00", "agente": "copywriter-pagina", "tipo": "fim", "msg": "briefing.json e copy.md prontos; build gera site/index.html; conferir.py não rodou (falta playwright)", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:37:07+00:00", "agente": "copywriter-pagina", "tipo": "conversa", "msg": "briefing pronto", "para": "construtor-de-pagina", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-04T01:45:18+00:00", "agente": "copywriter-anuncio", "tipo": "info", "msg": "Abrindo v2 de Copy dos anúncios: copy feita só com arquiteto-de-copy e 15 ganchos; refazer pelas skills Bia Feldman, só teste inicial", "oferta": "atlas-finalizacoes-br"}
