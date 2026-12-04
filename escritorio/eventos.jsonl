@@ -57,3 +57,6 @@
 {"t": "2026-12-04T18:17:26-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: VTurb 183 (André Xavier, 19:44-21:52 e 23:00-29:58): testar na próxima oferta marcar na configuração de publicidade da CA o público engajado (InitiateCheckout) e o comprador (Purcha"}
 {"t": "2026-12-04T18:17:26-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: #183 18:00-1:08:00 em 4 blocos (legenda automática capturada no player); 32% do episódio"}
 {"t": "2026-12-04T18:17:26-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb #183 estudado de 18:00 a 1:08:00; retoma em 1:08:00"}
+{"t": "2026-12-04T19:13:38-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-04T19:15:34-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: #183 1:08:00-1:58:00 em 4 blocos (legenda automática); episódio em 56%, retoma em 1:58:00"}
+{"t": "2026-12-04T19:15:35-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb #183 estudado até 1:58:00 (56%)"}

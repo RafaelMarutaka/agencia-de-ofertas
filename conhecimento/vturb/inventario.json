@@ -198,10 +198,42 @@
           "texto": "legenda-auto",
           "nota": "Legenda automática pt. Operações que ele atende produzem 50 a 130 criativos por oferta por semana (dito, sem tela) (56:11-56:19). Rotina semanal: criativos ficam em rascunho e na sexta sobe uma campanha ABO nova na mesma conta de limite de lance já validada, com o lance padrão encontrado e orçamento alto direto ('teste gratuito'); criativo que não gasta nesse lance é fraco e não ganha escadinha; conta chega a 50 campanhas ativas somando R$100-400 mil/dia de faturamento (56:30-59:18). Forçar gasto de criativo que não gastou, isolando com lance maior, sempre deu prejuízo pra ele (59:43-1:01:34). Lance: mantém um padrão (ex. R$200) em todas e, se o ROAS passa da meta (quer 1,7, está em 2), sobe o lance pra ganhar mais leilão; não aperta pra baixo (1:02:34-1:03:15). 1:03:34-1:04:26 anúncio da VTurb (aula dele na comunidade sobre 4 ajustes da configuração de publicidade). Rastreamento avançado: antes GTM, hoje monta com Claude; mapear pelo click ID qual criativo dá o primeiro clique e qual dá o último, num dashboard; criativo de primeiro clique não recebe mais verba, só não pode ser desligado (1:05:47-1:07:52). Nada mostrado na tela.",
           "t": "2026-12-04T18:17:15-03:00"
+        },
+        {
+          "de": 4080,
+          "ate": 4820,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Atribuição de venda por clique: quando o criativo 2 vende mas o relatório mostra o clique ID do criativo 1 (primeiro contato), André escala só o 2 e mantém o 1 ativo sem mexer no orçamento; diz ter tentado escalar os dois na mesma proporção 4 ou 5 vezes e o CPA do 1 estourou, porque ele não vende no primeiro contato (1:08:00-1:09:30). Por que não só escalar o limite de lance: subir lance aumenta CPA e subir orçamento não gasta, então pra pôr mais gente no funil (backend/upsell aguentando) abre estrutura nova (1:11:00-1:12:40). Repetir limite de lance em várias contas: diz que trava na 3a ou 4a conta mesmo separando domínio, checkout e criativo (1:12:40-1:13:40). Se CBO e ABO de validação funcionarem: sobe criativo novo nas duas e não desliga o que dá bom (1:14:40-1:15:00). Resumo do apresentador confirmado por ele: anúncio só vai pra escala em outra conta se passar pela pré-escala no limite de lance; criativos antigos podem 'acordar' e virar candidatos (1:15:40-1:18:40). 1:18:40-1:20:20 conversa fora do tema (FIFA, convite a outro episódio). Opiniões e experiência relatada, nada na tela.",
+          "t": "2026-12-04T19:15:24-03:00"
+        },
+        {
+          "de": 4820,
+          "ate": 5610,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Máximo no limite de lance: R$1,2 mi/dia somando 4 campanhas, info de emagrecimento com VSL, fora da curva; antes o teto dele era uns R$400 mil/dia (investimento, dito sem tela) (1:20:20-1:21:10). Limite de lance responde por 40-50% do resultado mensal, porque dá mais lucro com ROAS controlado (1:21:20-1:22:20; não fica claro se é investimento ou faturamento). Por que outra estrutura: oferta é finita, extrair faturamento enquanto dura (1:22:40-1:23:40). Escala usa 2 contas novas com a mesma configuração de publicidade (públicos de InitiateCheckout e Purchase): uma com CBO Advantage, outra com orçamento total (1:24:00-1:24:40). Advantage: 1 campanha, 1 conjunto, os melhores criativos por lucro (prefere uns 10; 2-3 dura pouco), sem limite de lance, começa em R$1000 (1:24:40-1:26:00). Sobe R$500 toda sexta (fim de semana é o melhor dia dele; subir em dia de ROAS ruim faz achar teto falso), espera 2 dias; se o CPA estoura 2 dias volta ao valor anterior e deixa; teto variou de R$2 mil a R$10 mil por campanha (1:26:00-1:28:50). Contra duplicar orçamento várias vezes no mesmo dia ('day trade'): diz que o Meta testa o novo orçamento e o aprendizado vale pro dia seguinte, resultado vira montanha-russa; cita caso de conta restrita por vários bloqueios de cartão na cobrança (1:29:00-1:33:30). Opiniões e experiência relatada.",
+          "t": "2026-12-04T19:15:24-03:00"
+        },
+        {
+          "de": 5610,
+          "ate": 6360,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Advantage com criativo validado: geralmente um puxa mais e os outros vendem menos; diz nunca ter visto dar muito ruim (1:34:30-1:35:20). Subir 100 campanhas de R$1000 de uma vez: possível, mas sem limite de lance o risco é alto; já começou com R$5 mil quando a operação priorizava; só começar com valor que aguenta perder (1:35:30-1:37:00). Acelerar: mais campanhas ou degraus maiores; prefere R$500 pra saber pra onde voltar; em 2022 subia de 10 em 10 mil e quando travava não voltava diminuindo, tinha que desligar (1:37:30-1:39:30). Campanha Advantage nova pode começar no teto achado na anterior (ex. 5 mil) e descer de 500 em 500 se piorar; cada campanha tem o próprio teto (1:40:00-1:44:50). Criativo novo sempre em campanha nova, nunca em campanha rodando (vale pra limite de lance e Advantage): diz que o Meta demora muito mais pra aprender algo novo numa campanha ativa e raramente o novo passa o vencedor; subindo campanha nova toda semana acha 3 a 5 criativos vencedores (1:41:00-1:42:40). Em 2023 duplicava as mesmas campanhas em 5-6 contas; diz que o Meta mudou e com o Andromeda pune o igual com CPM e CPC mais altos ou sem gasto (1:45:00-1:46:00). Experiência relatada, nada na tela.",
+          "t": "2026-12-04T19:15:25-03:00"
+        },
+        {
+          "de": 6360,
+          "ate": 7080,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Repete o isolamento pra conta de escala: domínio e link de checkout novos; se o custo ainda vier alto, alongar o criativo (fundo preto ~1 min, relógio) pra virar ID novo; senão a conta nova dá resultado igual ou pior e só dá trabalho (1:46:00-1:46:50). Advantage que não vende: primeiro baixa o orçamento até dar ROAS; não deu, desliga; se confiava nos criativos, testa outra conta pra isolar a variável conta (1:47:30-1:48:30). Janela: 2 dias com R$1000; empate mantém, gastou uns R$500 sem venda quando o limite de lance vendia, para e investiga (domínio/checkout isolado, conta ou BM, criativo não pronto); caso real: R$1000 sem venda porque o dev não pôs o checkout na página (1:49:00-1:51:10). 'Feeling' = perceber que algo deu diferente do esperado e então abrir os números ponta a ponta (estrutura, conta, BM, VSL) (1:52:00-1:53:10). Sem regra fixa: ele otimiza olhando os últimos 7 dias, outros 3 dias ou o mês (1:53:30-1:54:20). Reduz orçamento no mesmo dia quando o CPA piora, aumenta em ciclo semanal (às vezes a cada 2 dias); o ponto é saber qual configuração funcionava pra poder voltar (1:54:50-1:56:00). Contexto: o cliente do exemplo já fazia uns R$100 mil/dia de faturamento no limite de lance, por isso sem pressa na Advantage (1:57:00-1:58:00). Opinião e experiência relatada, sem tela.",
+          "t": "2026-12-04T19:15:25-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 4080,
+      "retomar_em": 7080,
       "ordem": 1
     },
     "Xz2_5dSN5EQ": {
