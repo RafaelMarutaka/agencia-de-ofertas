@@ -7,13 +7,16 @@
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
-      "frequencia_texto": "fila contínua em lotes (a cada 3 h, um lote de até 50 min de episódio)",
-      "frequencia_horas": 3,
-      "cron": "7 */3 * * *",
+      "frequencia_texto": "fila contínua em lotes (a cada hora, um lote de até 50 min de episódio)",
+      "frequencia_horas": 1,
+      "cron": "7 * * * *",
       "lote_minutos_de_episodio": 50,
       "ativa": true,
       "prompt": "/pesquisa rotina vturb",
-      "foco": "episódios publicados nos últimos 6 meses, do mais novo pro mais antigo, cada um inteiro, em blocos com ponto de retomada; episódio novo vai pro começo da fila"
+      "foco": "episódios publicados nos últimos 6 meses, do mais novo pro mais antigo, cada um inteiro, em blocos com ponto de retomada; episódio novo vai pro começo da fila",
+      "agendada_em": "2026-12-03T22:54:28-03:00",
+      "agendador": "Claude Desktop (tarefas agendadas)",
+      "tarefa_agendada": "pesquisa-acervo-vturb"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",
@@ -22,7 +25,10 @@
       "cron": "23 */6 * * *",
       "ativa": true,
       "prompt": "/pesquisa rotina novidades",
-      "foco": "tudo que as fontes acompanhadas postaram desde o último item processado (posts, threads, respostas públicas, vídeos, entrevistas, participações em outros canais)"
+      "foco": "tudo que as fontes acompanhadas postaram desde o último item processado (posts, threads, respostas públicas, vídeos, entrevistas, participações em outros canais)",
+      "agendada_em": "2026-12-03T22:54:28-03:00",
+      "agendador": "Claude Desktop (tarefas agendadas)",
+      "tarefa_agendada": "pesquisa-novidades"
     },
     "edicao": {
       "nome": "Inteligência de edição de vídeo",
@@ -31,7 +37,10 @@
       "cron": "17 10 * * 2,5",
       "ativa": true,
       "prompt": "/pesquisa rotina edicao",
-      "foco": "X e YouTube primeiro, depois GitHub, documentação e páginas de exemplo: Remotion, HyperFrames, vídeos editados com Claude"
+      "foco": "X e YouTube primeiro, depois GitHub, documentação e páginas de exemplo: Remotion, HyperFrames, vídeos editados com Claude",
+      "agendada_em": "2026-12-03T22:54:28-03:00",
+      "agendador": "Claude Desktop (tarefas agendadas)",
+      "tarefa_agendada": "pesquisa-edicao-de-video"
     },
     "descoberta": {
       "nome": "Descoberta de novos players e fontes",
@@ -40,7 +49,10 @@
       "cron": "43 9 * * 1",
       "ativa": true,
       "prompt": "/pesquisa rotina descoberta",
-      "foco": "players novos (quem começou a aparecer), players grandes (quem fatura ou escala muito e ainda não está na base) e conteúdo recém-postado por eles; também roda dentro das outras rotinas sempre que um estudo citar alguém"
+      "foco": "players novos (quem começou a aparecer), players grandes (quem fatura ou escala muito e ainda não está na base) e conteúdo recém-postado por eles; também roda dentro das outras rotinas sempre que um estudo citar alguém",
+      "agendada_em": "2026-12-03T22:54:29-03:00",
+      "agendador": "Claude Desktop (tarefas agendadas)",
+      "tarefa_agendada": "pesquisa-descoberta"
     }
   },
   "canal_de_alerta": "notificacao-claude-desktop",

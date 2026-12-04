@@ -23,3 +23,13 @@
 {"t": "2026-12-04T01:37:07+00:00", "agente": "copywriter-pagina", "tipo": "fim", "msg": "briefing.json e copy.md prontos; build gera site/index.html; conferir.py não rodou (falta playwright)", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-04T01:37:07+00:00", "agente": "copywriter-pagina", "tipo": "conversa", "msg": "briefing pronto", "para": "construtor-de-pagina", "oferta": "atlas-finalizacoes-br"}
 {"t": "2026-12-04T01:45:18+00:00", "agente": "copywriter-anuncio", "tipo": "info", "msg": "Abrindo v2 de Copy dos anúncios: copy feita só com arquiteto-de-copy e 15 ganchos; refazer pelas skills Bia Feldman, só teste inicial", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T22:48:09-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-03T22:49:14-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: datou os vídeos da janela e estudou o #184 de 0:00 a 50:00"}
+{"t": "2026-12-03T22:49:14-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Novidades das fontes acompanhadas: inicio"}
+{"t": "2026-12-03T22:50:41-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Inteligência de edição de vídeo: inicio"}
+{"t": "2026-12-03T22:50:42-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Inteligência de edição de vídeo: busca curta no YouTube, 9 referências novas, nenhuma examinada"}
+{"t": "2026-12-03T22:51:03-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Novidades das fontes acompanhadas: leu 3 posts do Franklim Gui; demais fontes não lidas"}
+{"t": "2026-12-03T22:55:25-03:00", "agente": "copywriter-anuncio", "tipo": "fim", "msg": "4 roteiros aprovados pela Cristiane (informado no brief de retomada)", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T22:55:25-03:00", "agente": "criativos", "tipo": "parada", "msg": "ok do custo da voz (4 narrações, 4.411 caracteres); ligar o conector ElevenLabs", "oferta": "atlas-finalizacoes-br"}
+{"t": "2026-12-03T22:55:29-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-03T22:57:04-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}

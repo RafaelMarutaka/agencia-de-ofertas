@@ -1,2 +1,10 @@
 {"t": "2026-12-03T13:10:01-03:00", "rotina": "edicao", "evento": "fim", "origem": "manual", "nota": "implantação: 2 notas (ficha no celular reproduzida; legenda e recorte), 2 fontes novas"}
 {"t": "2026-12-03T13:10:01-03:00", "rotina": "descoberta", "evento": "fim", "origem": "manual", "nota": "implantação: HyperFrames e Jonny Burger (Remotion) registrados"}
+{"t": "2026-12-03T22:48:09-03:00", "rotina": "vturb", "evento": "inicio", "origem": "manual"}
+{"t": "2026-12-03T22:49:14-03:00", "rotina": "vturb", "evento": "fim", "origem": "manual", "nota": "datou os vídeos da janela e estudou o #184 de 0:00 a 50:00"}
+{"t": "2026-12-03T22:49:14-03:00", "rotina": "novidades", "evento": "inicio", "origem": "manual"}
+{"t": "2026-12-03T22:50:41-03:00", "rotina": "edicao", "evento": "inicio", "origem": "manual"}
+{"t": "2026-12-03T22:50:42-03:00", "rotina": "edicao", "evento": "fim", "origem": "manual", "nota": "busca curta no YouTube, 9 referências novas, nenhuma examinada"}
+{"t": "2026-12-03T22:51:03-03:00", "rotina": "novidades", "evento": "fim", "origem": "manual", "nota": "leu 3 posts do Franklim Gui; demais fontes não lidas"}
+{"t": "2026-12-03T22:55:29-03:00", "rotina": "vturb", "evento": "inicio", "origem": "manual"}
+{"t": "2026-12-03T22:57:04-03:00", "rotina": "vturb", "evento": "fim", "origem": "manual", "nota": "estudou o #184 de 50:00 a 1:40:00 (oferta, mecanismo, webinario)"}

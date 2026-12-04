@@ -1,31 +1,35 @@
 {
-  "atualizado": "2026-12-03T13:28:29-03:00",
+  "atualizado": "2026-12-03T22:57:04-03:00",
   "vturb": {
-    "episodios": 0,
-    "horas_total": 0.0,
-    "horas_analisadas": 0.0,
-    "pct": 0.0,
+    "episodios": 26,
+    "horas_total": 90.1,
+    "horas_analisadas": 1.67,
+    "pct": 1.85,
     "horas_inacessiveis": 0.0,
-    "por_status": {},
+    "por_status": {
+      "em_andamento": 1,
+      "pendente": 25
+    },
     "janela_meses": 6,
     "desde": "2026-06-03",
     "no_inventario": 183,
     "desatualizados": 0,
-    "sem_data": 183
+    "sem_data": 157
   },
   "fontes_total": 12,
   "fontes_novas_semana": [
     "HyperFrames (HeyGen)",
     "Jonny Burger (criador do Remotion)"
   ],
-  "notas_edicao": 2,
+  "notas_edicao": 3,
   "ultimas_edicao": [
     "Legenda palavra por palavra e texto atrás da pessoa",
-    "Mostrar uma ficha ou PDF dentro do celular, legível no feed"
+    "Mostrar uma ficha ou PDF dentro do celular, legível no feed",
+    "Pipeline de criativos em massa com TTS com timestamps, ffmpeg e QA por Whisper (Franklim Gui)"
   ],
-  "notas_marketing": 0,
-  "referencias_edicao": 21,
-  "referencias_a_examinar": 20,
+  "notas_marketing": 3,
+  "referencias_edicao": 30,
+  "referencias_a_examinar": 29,
   "pendencias": [
     "Ler os posts recentes do Franklim Gui no X pelo navegador integrado e dizer se a thread abre no contexto completo",
     "Localizar o podcast e os canais oficiais da Cartpanda e confirmar",
@@ -35,34 +39,36 @@
     "Ler o repositório remotion-dev/skills (skill remotion-captions) no GitHub: github.com bloqueado na sessão na nuvem",
     "VTurb: confirmar a data de publicação dos vídeos (aba Vídeos, mais recentes primeiro) até passar de 6 meses; só os da janela entram na fila",
     "VTurb: estudar inteiro o episódio mais recente da janela e publicar o primeiro aprendizado com minuto",
-    "Edição: confirmar a data de publicação das 20 referências 'a confirmar' (as com mais de 6 meses saem das buscas) e examinar as mais úteis"
+    "Edição: confirmar a data de publicação das 20 referências 'a confirmar' (as com mais de 6 meses saem das buscas) e examinar as mais úteis",
+    "Novidades: ler as outras fontes continuas (canais do YouTube, HyperFrames, Remotion) e o resto dos posts e respostas do Franklim Gui",
+    "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
   ],
-  "ultima_execucao_ok": "2026-12-03T13:10:01-03:00",
-  "proxima_execucao": "",
+  "ultima_execucao_ok": "2026-12-03T22:57:04-03:00",
+  "proxima_execucao": "2026-12-03T23:07-03:00",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
-      "situacao": "não agendada",
-      "ultima_ok": "",
-      "proxima": ""
+      "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
+      "ultima_ok": "2026-12-03T22:57:04-03:00",
+      "proxima": "2026-12-03T23:07-03:00"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",
-      "situacao": "não agendada",
-      "ultima_ok": "",
-      "proxima": ""
+      "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
+      "ultima_ok": "2026-12-03T22:51:03-03:00",
+      "proxima": "2026-12-04T00:23-03:00"
     },
     "edicao": {
       "nome": "Inteligência de edição de vídeo",
-      "situacao": "não agendada",
-      "ultima_ok": "2026-12-03T13:10:01-03:00",
-      "proxima": ""
+      "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
+      "ultima_ok": "2026-12-03T22:50:42-03:00",
+      "proxima": "2026-12-04T10:17-03:00"
     },
     "descoberta": {
       "nome": "Descoberta de novos players e fontes",
-      "situacao": "não agendada",
+      "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T13:10:01-03:00",
-      "proxima": ""
+      "proxima": "2026-12-07T09:43-03:00"
     }
   }
 }

@@ -21,3 +21,4 @@ Toda regra geral ou preferência padrão que o Rafael mudar ("a partir de agora.
 | 2026-11-22 | Regras de geração de criativo | regra de 45 s guardada fora da skill | regras de duração/voz/edição só nas skills de produção | `referencias/padroes-da-agencia.md` | memória da conta |
 | 2026-11-12 | Duração dos criativos | 45 s fixo | decidida pela skill, até 3 min | `referencias/padroes-da-agencia.md` | memória da conta |
 | 2026-10-17 | Modelo de IA nos flows | gpt-5.4-mini | gpt-6-luna (gpt-6.1-sol no validador) | `CLAUDE.md` regra 4, `referencias/leona/padroes.md` | memória da conta |
+| 2026-12-03 | VTurb sem parar e pesquisa publica sozinha | VTurb a cada 3 h; envio ao GitHub confirmado a cada vez numa sessão avulsa | rotina VTurb a cada hora, prioridade da pesquisa; toda rotina adiciona o que for útil ao repositório e à main sem perguntar | `conhecimento/rotinas.json`, `.claude/agents/18-pesquisador-de-mercado.md` | pedido no Projeto |

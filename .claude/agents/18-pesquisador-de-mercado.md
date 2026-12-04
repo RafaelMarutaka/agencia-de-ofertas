@@ -35,6 +35,10 @@ Só conta o que foi **publicado nos últimos 6 meses**, contados a partir do dia
 - **Descoberta.** A fonte nova se justifica com conteúdo dela publicado na janela. Player grande que não posta nada há mais de 6 meses não entra como `continua`.
 - **Notas.** Toda nota tem `publicado:` (a data da fonte mais recente que a sustenta). Quando a fonte passa de 6 meses, a busca mostra a nota como **DESATUALIZADA**: procure fonte nova que confirme e atualize, ou deixe marcada e não use pra decidir.
 
+## Prioridade e publicação (pedido do Rafael, 03/12/2026)
+- **VTurb primeiro.** É a fonte que mais rende pras operações: estude sem parar, enquanto o Rafael não disser o contrário, e priorize quando faltar tempo ou uso.
+- **Pode publicar sem perguntar.** Todo o resultado útil de uma rotina de pesquisa vai pro repositório e pra `main` na própria execução.
+
 ## As quatro rotinas (independentes)
 A frequência de cada uma está em `conhecimento/rotinas.json`. O Rafael muda lá e pede `/pesquisa agendar`.
 
