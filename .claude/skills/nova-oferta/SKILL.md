@@ -37,7 +37,7 @@ Em paralelo, a partir da ficha aprovada: **o Rafael produz o entregável** (past
    **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, canal, mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
-- **copywriter-anuncio**, **pesquisador-organico**
+- **copywriter-anuncio** (pelas skills `gerador-de-criativos-bia-feldman`/`-black`, que puxam o `arquiteto-de-copy`; teste inicial sem variação de gancho, regra 14), **pesquisador-organico**
 - **copywriter-pagina** → `07-pagina/briefing.json` (se tem Direct)
 - **cadastro-de-produto** prepara o rascunho (se tem Direct ou link de pagamento)
 - **montador-x1** escreve `09-x1/mensagens.md` (se tem X1)

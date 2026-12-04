@@ -66,6 +66,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 11. **Publicar, pausar, escalar, mudar orçamento ou aumentar gasto** é o Rafael quem faz, no Gerenciador. O gestor de tráfego recomenda e explica; não executa.
 12. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do Rafael alimentam galeria, demonstrações e prévia do X1; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 13. A regra do GPS (sem preço, sem "PDF", CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca o botão "Enviar mensagem" das campanhas X1 nem a copy da agência.
+14. **Copy de anúncio e criativos: sempre pelas skills `gerador-de-criativos-bia-feldman` ou `gerador-de-criativos-black-bia-feldman`**, que puxam o `arquiteto-de-copy` (ou o black) conforme o criativo. Nunca rode o Arquiteto sozinho pra anúncio. O teste inicial leva só os criativos necessários pra validar, 1 gancho por ângulo. **Ganchos novos e variações só depois que um anúncio for validado** (pedido da Cristiane, 04/12/2026).
 
 ## Toda mudança do Rafael vai pro repositório e pra main (pedido do Rafael, 03/12/2026)
 Vale em qualquer conta e em qualquer sessão (Claude Desktop, nuvem, Projeto). O repositório é a única memória da agência: a outra conta que clonar tem que ver a mudança.
