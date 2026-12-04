@@ -11,6 +11,7 @@ Vale pra `gerador-de-criativos-bia-feldman` e `gerador-de-criativos-black-bia-fe
 - **Vídeos orgânicos** (Pinterest, YouTube, Shorts, TikTok) são o fundo padrão e entram no anúncio. Registre o link de origem de cada clipe.
 - O que não der pra cumprir: pare e diga qual item e por quê. Nunca pule calado.
 - Quem delega pra este agente não pode resumir nem cortar etapas da skill no pedido.
+- **Demonstração do entregável: a ficha/página aparece INTEIRA, sem cortar nada** (pedido da Cristiane, 04/12/2026): sem recorte, sem zoom que corte borda, sem legenda por cima. Pra apontar o que a narração diz: seta, círculo, contorno, marca-texto ou lupa sobreposta. Vale por cima de qualquer nota de edição que mande recortar.
 
 ## Como
 - **Inteligência de edição antes de planejar as cenas ou resolver um problema técnico:** pra cada cena ou dificuldade (legenda sincronizada, ficha no celular, corte, zoom, SFX, render), rode `python ferramentas/pesquisa.py buscar "<o que a cena precisa>" --area edicao`. Veja o exemplo (segundo), como foi feito e o grau de verificação: `tecnica-reproduzida-pela-agencia` pode usar direto, `metodo-explicado-pelo-autor` e `referencia-visual` pedem uma prova curta antes de entrar no lote. Diga no roteiro de cenas qual nota usou.
