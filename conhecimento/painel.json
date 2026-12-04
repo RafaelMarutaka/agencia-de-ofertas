@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-03T23:16:32-03:00",
+  "atualizado": "2026-12-03T23:17:57-03:00",
   "vturb": {
     "episodios": 26,
     "horas_total": 90.1,
@@ -44,13 +44,13 @@
     "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
   ],
   "ultima_execucao_ok": "2026-12-03T22:57:04-03:00",
-  "proxima_execucao": "2026-12-04T14:07-03:00",
+  "proxima_execucao": "2026-12-03T23:30-03:00",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
       "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
       "ultima_ok": "2026-12-03T22:57:04-03:00",
-      "proxima": "2026-12-04T14:07-03:00"
+      "proxima": "2026-12-03T23:30-03:00"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",
