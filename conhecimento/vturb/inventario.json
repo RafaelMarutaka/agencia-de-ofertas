@@ -84,10 +84,42 @@
           "texto": "legenda-auto",
           "nota": "cash flow com exemplo hipotetico (100 mil trimestral x mensal com 80% de renovacao); marca pra vender olha o ecossistema (anuncio, organico, retargeting, creators), cash flow olha anuncio e funil; marca bootstrap leva 2-3 anos pra empatar; Derick saindo da marca pra IA (valor de venda hipotetico). Anuncios-novela feitos com IA (historia cantada) muito vistos por Joao; filtro: se a oferta da risada ela escala (Dan Kennedy: cobre o maximo que der sem rir). 2:28:45 Derick comeca o processo de big idea pra anuncio (continua no proximo lote)",
           "t": "2026-12-03T23:22:41-03:00"
+        },
+        {
+          "de": 9000,
+          "ate": 9750,
+          "qualidade": "media",
+          "texto": "legenda-manual",
+          "nota": "Derick (legenda en-US, tradução): big idea é o conceito por trás do gancho; cena incongruente que pararia qualquer um, junta mecanismo/dor com elemento sem relação, começa pelo visual, depois qualifica. Exemplos próprios (café de cogumelo EUA, VSL BR) sem número nem tela; alegações de saúde fora das regras. Primeiro executa, depois simplifica pra ensinar.",
+          "t": "2026-12-04T00:23:57-03:00"
+        },
+        {
+          "de": 9750,
+          "ate": 10500,
+          "qualidade": "media",
+          "texto": "legenda-manual",
+          "nota": "Técnica Feynman; conhecimento tácito é o gargalo ao passar copy pra IA (2:44:15-2:46:27); anúncio de convidados do podcast; modelo (LLM) x modelos de classificação mais rápidos e baratos pra marcar lead e mecanismo de VSL (2:52:25-2:54:40, alegado, não verificado).",
+          "t": "2026-12-04T00:23:58-03:00"
+        },
+        {
+          "de": 10500,
+          "ate": 11250,
+          "qualidade": "media",
+          "texto": "legenda-manual",
+          "nota": "Agente = modelo + ferramentas (API/MCP) + skills (SOP) + harness; exemplo de skill que analisa retenção da VSL pela API da VTurb (2:56:52-2:58:50); agente persistente x acionado/agendado; copy agent dele usa vários modelos por tarefa; estudar curso transcrevendo e pedindo playbook ao Claude (3:05:36).",
+          "t": "2026-12-04T00:23:58-03:00"
+        },
+        {
+          "de": 11250,
+          "ate": 12000,
+          "qualidade": "media",
+          "texto": "legenda-manual",
+          "nota": "Janela de contexto: ele compacta até 2 vezes, depois abre chat novo e mantém CLAUDE.md/AGENTS.md num repositório (3:09:54-3:10:40); skill x agente (agente lê WhatsApp e mede tempo de resposta e status das conversas, ideia sem demonstração, 3:12:34-3:13:40); VM pra rodar 24h; futuro de uma pessoa com vários agentes. Números de contexto ditos por ele não conferidos.",
+          "t": "2026-12-04T00:23:58-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 9000,
+      "retomar_em": 12000,
       "ordem": 0
     },
     "E5tzJEO4Ixg": {
