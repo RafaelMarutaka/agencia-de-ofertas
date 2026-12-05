@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T23:15:38-03:00",
+  "atualizado": "2026-12-04T23:21:28-03:00",
   "vturb": {
     "episodios": 26,
     "horas_total": 90.1,
@@ -32,7 +32,7 @@
     "Mostrar uma ficha ou PDF dentro do celular, legível no feed",
     "Pipeline de criativos em massa com TTS com timestamps, ffmpeg e QA por Whisper (Franklim Gui)"
   ],
-  "notas_marketing": 9,
+  "notas_marketing": 11,
   "referencias_edicao": 30,
   "referencias_a_examinar": 29,
   "pendencias": [
@@ -46,9 +46,11 @@
     "VTurb: estudar inteiro o episódio mais recente da janela e publicar o primeiro aprendizado com minuto",
     "Edição: confirmar a data de publicação das 20 referências 'a confirmar' (as com mais de 6 meses saem das buscas) e examinar as mais úteis",
     "Novidades: ler as outras fontes continuas (canais do YouTube, HyperFrames, Remotion) e o resto dos posts e respostas do Franklim Gui",
-    "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
+    "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte",
+    "Novidades: estudar o resto dos vídeos da janela de 6 meses do Luiis (12 desde 06/11, ex.: 47k em 1 mês, UGC em 2 min, produtos fora da Biblioteca, oferta sazonal), do Arthur Lui (ex.: 01/12 previsão 2027, 18/09 clonei oferta 42k, 10/09 criativos 530k, 25/08 lucro ao vivo), do Fael (03/11 nicho low ticket, 28/10 240k com um criativo) e do Lona; feeds RSS em youtube.com/feeds/videos.xml?channel_id=",
+    "Avaliar se Luana Carolina e Kamily Rebs continuam como 'continua': os vídeos da janela são de livros e desenvolvimento pessoal, sem operação de oferta"
   ],
-  "ultima_execucao_ok": "2026-12-04T23:15:38-03:00",
+  "ultima_execucao_ok": "2026-12-04T23:21:28-03:00",
   "proxima_execucao": "2026-12-05T14:07-03:00",
   "rotinas": {
     "vturb": {
@@ -59,8 +61,8 @@
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",
-      "situacao": "agendada, esperando a primeira execução disparada pelo agendador",
-      "ultima_ok": "2026-12-03T22:51:03-03:00",
+      "situacao": "operacional",
+      "ultima_ok": "2026-12-04T23:21:28-03:00",
       "proxima": "2026-12-05T15:23-03:00"
     },
     "edicao": {
