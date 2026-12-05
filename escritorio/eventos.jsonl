@@ -80,3 +80,4 @@
 {"t": "2026-12-05T19:35:41-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #182 (Rodrigo Krueger) 58:00-1:48:00 em 4 blocos pela transcrição local; retoma em 1:48:00"}
 {"t": "2026-12-05T19:39:44-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Novidades das fontes acompanhadas: RSS dos 7 canais: nada novo desde 04/12 nas fontes de operação (Kamily e Luana só livros); Franklim sem post novo; 1 vídeo estudado inteiro (Luiis 47k, teste CBO e e"}
 {"t": "2026-12-05T19:39:58-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "novidades: nota nova do Luiis (teste CBO, corte em 2 tickets, escala intraday)"}
+{"t": "2026-12-05T19:40:14-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: Luiis: corte em 2 tickets sem venda, validação 3 vendas em 3 dias com ROI 1,5, escala intraday dobrando a cada venda; hipótese pro gestor de tráfego"}
