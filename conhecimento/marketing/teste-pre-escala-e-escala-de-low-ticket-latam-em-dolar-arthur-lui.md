@@ -8,7 +8,7 @@ fonte: https://www.youtube.com/watch?v=Tlw-TyyzYDg
 publicado: 2026-11-25
 evidencia: experiencia-relatada
 criado: 2026-12-04
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 resumo: Arthur Lui testa criativo em 1-1-3 CBO com orçamento de 3x o ticket do front, valida a partir de ROI 1,4, pré-escala em 1-3-1 com +20%, escala subindo 20% por dia à meia-noite até o lucro parar de crescer, e nunca para de testar criativo; números ditos, tela não conferida
 ---
 # Teste, pré-escala e escala de low ticket LATAM em dólar (Arthur Lui)
@@ -49,6 +49,7 @@ O que ele relata: criativos que escalaram mesmo entrando com ROI 1,4, e a regra 
 
 ## Divergências
 - Com a nota [Estrutura de escala em três camadas (VTurb 183)](estrutura-de-escala-na-meta-em-tres-camadas-limite-de-lance-advantage-.md): André Xavier valida no limite de lance, com CBO e ABO em paralelo e mais de 15 criativos, em ticket alto. Arthur valida em CBO de orçamento diário, no máximo 3 criativos, low ticket. Os dois só escalam o que passou por uma etapa intermediária, e os dois evitam mexer no meio do dia.
+- Com a nota [Teste em CBO e escala intraday (Luiis)](teste-em-cbo-corte-em-dois-tickets-e-escala-intraday-dobrando-a-cada-v.md): Luiis (Brasil, receitas) também testa em CBO e valida com ROI 1,5, mas escala no meio do dia dobrando a cada venda e volta ao orçamento base toda noite; Arthur só mexe à meia-noite.
 - Com a regra da agência de 1 gancho por ângulo e cada criativo numa fatia de público: Arthur põe a fatia no conjunto (pré-escala), a agência põe a fatia no ângulo do criativo (teste). Dá pra combinar, mas é hipótese.
 
 ## Aplicação na agência

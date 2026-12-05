@@ -29,3 +29,4 @@
 {"t": "2026-12-05T19:34:30-03:00", "rotina": "vturb", "evento": "inicio", "origem": "agendador"}
 {"t": "2026-12-05T19:34:31-03:00", "rotina": "novidades", "evento": "inicio", "origem": "agendador"}
 {"t": "2026-12-05T19:35:41-03:00", "rotina": "vturb", "evento": "fim", "origem": "agendador", "nota": "VTurb #182 (Rodrigo Krueger) 58:00-1:48:00 em 4 blocos pela transcrição local; retoma em 1:48:00"}
+{"t": "2026-12-05T19:39:44-03:00", "rotina": "novidades", "evento": "fim", "origem": "agendador", "nota": "RSS dos 7 canais: nada novo desde 04/12 nas fontes de operação (Kamily e Luana só livros); Franklim sem post novo; 1 vídeo estudado inteiro (Luiis 47k, teste CBO e escala intraday) com 1 nota; 2 vídeos ficaram pendentes sem transcrição"}
