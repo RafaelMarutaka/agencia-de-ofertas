@@ -70,3 +70,6 @@
 {"t": "2026-12-04T21:19:07-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb: episódio 183 estudado inteiro"}
 {"t": "2026-12-04T21:20:53-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: #183 concluído (2:48:00-3:30:22, passada final e 3 notas) e #182 0:00-8:00 com transcrição inteira salva localmente"}
 {"t": "2026-12-04T21:21:11-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: VTurb #183 (André Xavier): banner de garantia com reembolso sem burocracia no checkout (+7-8 pts, dito, 3:15:22) e micro lead feita do criativo vencedor (3:07:01). Hipótese de teste"}
+{"t": "2026-12-04T23:14:51-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-04T23:14:51-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Novidades das fontes acompanhadas: inicio"}
+{"t": "2026-12-04T23:15:38-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #182 8:00-58:00 em 4 blocos (história do convidado, operação enxuta com IA, lançamento x call funnel, funil principal antes de empilhar)"}

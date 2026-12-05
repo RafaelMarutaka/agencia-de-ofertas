@@ -10,11 +10,11 @@ Gerado por `python ferramentas/pesquisa.py vturb-cobertura`. Não edite à mão.
 
 ## Separado
 
-- **Cobertura** (tempo analisado ÷ tempo total): 7.5 h de 90.1 h = 8.32%
-- **Qualidade do texto usado** (horas): {'media': 7.29, 'boa': 0.21}
+- **Cobertura** (tempo analisado ÷ tempo total): 8.33 h de 90.1 h = 9.25%
+- **Qualidade do texto usado** (horas): {'media': 7.29, 'boa': 1.04}
 - **Lacunas** (minutos inacessíveis registrados): 0.0 h
 - Episódios por status: {'concluido': 2, 'em_andamento': 1, 'pendente': 23}
-- Próximo: Xz2_5dSN5EQ | Making 8 Figures a Month With U.S. Experts (No Team!) | Rodrigo Krueger - Scaling Secrets #182 | continuar em 8:00
+- Próximo: Xz2_5dSN5EQ | Making 8 Figures a Month With U.S. Experts (No Team!) | Rodrigo Krueger - Scaling Secrets #182 | continuar em 58:00
 
 ## Episódios com estudo começado
 
@@ -22,4 +22,4 @@ Gerado por `python ferramentas/pesquisa.py vturb-cobertura`. Não edite à mão.
 |---|---|---|---|---|---|
 | [The Copywriter Behind R$1.5B+ in Sales | Derick Carneiro - S](https://www.youtube.com/watch?v=Q5W1A6_JKFI) | 3:51:43 | 100.0% | 0:00 | nada | concluido |
 | [He Spent Over R$1M on Meta Ads in a Single Day | André Xavie](https://www.youtube.com/watch?v=E5tzJEO4Ixg) | 3:30:22 | 100.0% | 0:00 | nada | concluido |
-| [Making 8 Figures a Month With U.S. Experts (No Team!) | Rodr](https://www.youtube.com/watch?v=Xz2_5dSN5EQ) | 5:19:01 | 2.5% | 0:00 | 8:00-5:19:01 | em_andamento |
+| [Making 8 Figures a Month With U.S. Experts (No Team!) | Rodr](https://www.youtube.com/watch?v=Xz2_5dSN5EQ) | 5:19:01 | 18.2% | 0:00 | 58:00-5:19:01 | em_andamento |
