@@ -20,3 +20,5 @@
 {"t": "2026-12-04T19:15:34-03:00", "rotina": "vturb", "evento": "fim", "origem": "agendador", "nota": "#183 1:08:00-1:58:00 em 4 blocos (legenda automática); episódio em 56%, retoma em 1:58:00"}
 {"t": "2026-12-04T20:14:06-03:00", "rotina": "vturb", "evento": "inicio", "origem": "agendador"}
 {"t": "2026-12-04T20:16:13-03:00", "rotina": "vturb", "evento": "fim", "origem": "agendador", "nota": "VTurb #183 1:58:00-2:48:00 (79,9%); 4 perfis citados registrados a confirmar"}
+{"t": "2026-12-04T21:14:07-03:00", "rotina": "vturb", "evento": "inicio", "origem": "agendador"}
+{"t": "2026-12-04T21:20:53-03:00", "rotina": "vturb", "evento": "fim", "origem": "agendador", "nota": "#183 concluído (2:48:00-3:30:22, passada final e 3 notas) e #182 0:00-8:00 com transcrição inteira salva localmente"}

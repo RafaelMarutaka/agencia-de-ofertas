@@ -1,15 +1,15 @@
 {
-  "atualizado": "2026-12-04T20:16:13-03:00",
+  "atualizado": "2026-12-04T21:20:54-03:00",
   "vturb": {
     "episodios": 26,
     "horas_total": 90.1,
-    "horas_analisadas": 6.66,
-    "pct": 7.39,
+    "horas_analisadas": 7.5,
+    "pct": 8.32,
     "horas_inacessiveis": 0.0,
     "por_status": {
-      "concluido": 1,
+      "concluido": 2,
       "em_andamento": 1,
-      "pendente": 24
+      "pendente": 23
     },
     "janela_meses": 6,
     "desde": "2026-06-04",
@@ -32,7 +32,7 @@
     "Mostrar uma ficha ou PDF dentro do celular, legível no feed",
     "Pipeline de criativos em massa com TTS com timestamps, ffmpeg e QA por Whisper (Franklim Gui)"
   ],
-  "notas_marketing": 6,
+  "notas_marketing": 9,
   "referencias_edicao": 30,
   "referencias_a_examinar": 29,
   "pendencias": [
@@ -48,14 +48,14 @@
     "Novidades: ler as outras fontes continuas (canais do YouTube, HyperFrames, Remotion) e o resto dos posts e respostas do Franklim Gui",
     "Descoberta: avaliar Jason Fladlien (citado no VTurb #184, 46:02) e Lucas Leite (video de edicao com Claude Code) antes de registrar como fonte"
   ],
-  "ultima_execucao_ok": "2026-12-04T20:16:13-03:00",
-  "proxima_execucao": "2026-12-04T21:07-03:00",
+  "ultima_execucao_ok": "2026-12-04T21:20:53-03:00",
+  "proxima_execucao": "2026-12-04T21:23-03:00",
   "rotinas": {
     "vturb": {
       "nome": "Acervo VTurb",
       "situacao": "operacional",
-      "ultima_ok": "2026-12-04T20:16:13-03:00",
-      "proxima": "2026-12-04T21:07-03:00"
+      "ultima_ok": "2026-12-04T21:20:53-03:00",
+      "proxima": "2026-12-04T22:07-03:00"
     },
     "novidades": {
       "nome": "Novidades das fontes acompanhadas",

@@ -157,7 +157,7 @@
       "tipo": "episodio",
       "parte": null,
       "relacionados": [],
-      "status": "em_andamento",
+      "status": "concluido",
       "blocos": [
         {
           "de": 0,
@@ -254,11 +254,42 @@
           "texto": "legenda-auto",
           "nota": "Legenda automática pt. Encurtado com lance alto torra dinheiro: acompanhar no fim de semana (2:31:20-2:31:50). Limite de lance tende a um padrão da oferta, não por criativo, em 2-3 campanhas; ex. ofertas de R$297 com lance entre 170 e 200; só muda bastante quando muda o ticket (2:32:36-2:33:50). Criativo ruim: subir lance dá prejuízo, baixar não gasta (2:34:36-2:35:00). Orçamento total na 3ª conta; sem conta, usar a de limite de lance, sabendo da sobreposição de leilão (mesmo domínio, checkout e criativos) (2:35:00-2:36:00). Variável principal é o limite de lance, não o valor do orçamento total (2:37:00-2:38:10). Validou no limite de lance, sobe na Advantage e no orçamento total no mesmo dia; uma campanha por leva, nunca o mesmo criativo em várias (2:39:20-2:40:12). 'Onde o criativo nasce é onde ele tem mais resultado' (2:40:27-2:41:00). Com lance, o pior caso é não gastar em vez de prejuízo; o orçamento precisa ser alto pra ganhar leilão (ex. Black Friday, prefeitura com R$100 mil/dia) (2:42:35-2:43:15). Divisão dele: ~50% do resultado no limite de lance (testes), 20% Advantage, 30% orçamento total; com duas, buscar 50/50; numa operação de nutra fora do Brasil só com orçamento total chegou a dias de R$1,5 a 2 mi de investimento (2:45:03-2:46:17). 'A variável principal é sempre o criativo; estrutura potencializa' (2:46:47). 2:47:17-2:48:08 propaganda do formulário de indicação. Experiência relatada, sem tela.",
           "t": "2026-12-04T20:15:12-03:00"
+        },
+        {
+          "de": 10080,
+          "ate": 10890,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Contingência e rejeição de anúncios. André: rejeição aparece mais em nicho sensível; ele não usa conta comprada, 'farma' os próprios ativos; diz que o Meta cruza o e-mail (Gmail) que criou a BM com o histórico, e conta que muda de dono/domínio cai (opinião, sem prova) (2:48:30-2:49:50). Aquecer: criar perfil e Instagram pelo celular, postar e usar como pessoa (curtir, mandar direct) antes da BM e da campanha; criar tudo no computador seria 'red flag'; grandes operações têm uma pessoa só pros ativos (2:49:55-2:51:03). Nicho sensível: anunciar em catálogo; BM comprada só de fornecedor confiável, com gasto comprovado e verificação antiga, não recente (2:51:06-2:51:49). Apresentador: rejeição em massa em 2026 também em nicho comum (crochê), liga a ano eleitoral e conta crise de 2018 (2:51:53-2:55:13, opinião e digressão política sem aplicação). André: em 2022 caíram só os anúncios que mais vendiam e voltaram após análise em jan/fev; diz que o tribunal pede estreitamento de políticas e o Meta aperta todas (explicação dele, não verificada) (2:55:18-2:57:10). Manobras: analisar a copy do criativo rejeitado com IA, achar a política citada, corrigir e subir de novo; catálogo; BM de backup já aquecida com tudo em catálogo, preparada antes do período eleitoral; BM criada do zero na hora cai (2:57:13-2:59:47). BMs de 2019-2020 com muito gasto sofrem pouco (3:00:00). Apresentador sugere diversificar fontes de tráfego (3:01:00). Nada na tela.",
+          "t": "2026-12-04T21:15:51-03:00"
+        },
+        {
+          "de": 10890,
+          "ate": 11700,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Ativos que o gestor pede pro copy testar. André: antes de testar, puxar dados e analisar o funil de trás pra frente: upsell, checkout, VSL, criativo (3:03:15-3:03:48). Metas dele (opinião, sem tela): upsell com conversão de 15%+ (olha conversão, não ticket médio, depois de testar o ticket no início); diz que na escala a conversão do upsell cai (5%->2%, 10%->4-5%, 15%->~10%) (3:03:48-3:05:05). Checkout 30%+; testes: checkout preto x branco, banner, com e sem order bump (3:05:07-3:05:52). VSL: play rate 70%+ quando o tráfego vai direto pra VSL, retenção até o pitch ~20%, retenção do 1º minuto 60%+ pra julgar a lead (3:06:00-3:06:35). Depois do criativo, o teste que mais rende é micro lead: 1 a 3 min antes da lead vencedora, com outro ângulo ou fatia de público; a favorita dele é o criativo que mais escala, expandido pra 2-3 min, posto cru no começo da VSL, pela congruência anúncio->VSL e loop aberto; se não reter, trocar o formato (direto pra câmera -> podcast) (3:07:01-3:09:56). Micro lead que retém menos mas converte mais: mantém a comunicação e testa formato pra recuperar retenção (3:10:12-3:11:07). Caso: nutra pra mulheres 50+, trocar a mulher jovem no trecho da queda por uma mais velha levou retenção até o pitch de 17% pra 20-30% (experiência relatada, 3:11:11-3:12:19). Apresentador: retenção ao pitch é teto da conversão; meta é reter pessoas qualificadas, lead que promete o que não entrega retém e não vende; encurtar mantendo os pontos emocionais (3:12:55-3:14:44). Nada na tela.",
+          "t": "2026-12-04T21:15:52-03:00"
+        },
+        {
+          "de": 11700,
+          "ate": 12622,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Legenda automática pt. Checkout: abaixo de 30% está errado (3:15:00-3:15:06). Teste dele: trocar só o fundo do checkout de branco pra preto deu '5% a mais' de conversão (não ficou claro se pontos ou relativo) (3:15:09-3:15:22). Banner de garantia (ideia vista com um gringo no X): print de conversa de cliente agradecendo o reembolso feito + frase 'se não gostar dentro da garantia, o reembolso é sem burocracia'; diz +7-8 pontos na conversão de checkout; ele mesmo diz que há quem faça o print com IA (3:15:22-3:16:38). Também: depoimento no checkout e teste de plataforma de checkout; a que ele usa ganhou em todos os testes dele (nome ouvido como 'Page', fundador 'Thales Masseno', grafia não confirmada; diz não ser patrocinado) (3:16:39-3:17:40, 3:21:00-3:22:10). Por que plataforma muda conversão: adquirente e aprovação de cartão; plataforma nova começa boa e piora quando entra gente com muito chargeback (3:18:19-3:20:45, André e apresentador). 3:22:12-3:30:22 encerramento: oferta do grupo X do convidado, pergunta pessoal, chamada pra inscrição; sem conteúdo técnico. Nada mostrado na tela.",
+          "t": "2026-12-04T21:15:53-03:00"
         }
       ],
       "lacunas": [],
-      "retomar_em": 10080,
-      "ordem": 1
+      "retomar_em": 12622,
+      "ordem": 1,
+      "ligacoes": "min 8:38 x 1:26:00: diz que a regra dos 30% é inventada, mas na Advantage sobe só R$500 por semana; com limite de lance salta de 1 mil pra 50 mil, sem lance sobe devagar | min 9:26 x 3:03:48: upsell pode ser mais barato que o front e, depois de testar o preço, ele julga o upsell pela conversão (15%+), não pelo ticket médio | min 18:36 x 2:46:51: a estrutura baixou o CPA com os mesmos criativos, mas a variável principal é o criativo e a estrutura só potencializa | min 47:41 x 1:05:47: não desligar criativo que não vende ganha o método, painel de primeiro e último clique por click ID | min 37:34 x 2:40:27: isolar o criativo pra levar a outra conta, ressalvando que onde ele nasce rende mais | min 2:13:00 x 2:57:37: orçamento total como anticrise e, na rejeição eleitoral, BM de backup com tudo em catálogo | min 2:42:35 x 2:58:48: orçamento alto pra ganhar leilão e orçamento total como preparo pra Black Friday | min 56:11 x 3:07:01: 50 a 130 criativos por semana alimentam o teste, e o criativo vencedor vira micro lead da VSL",
+      "notas": [
+        "marketing/estrutura-de-escala-na-meta-em-tres-camadas-limite-de-lance-advantage-.md",
+        "marketing/diagnostico-do-funil-de-tras-pra-frente-e-testes-de-vsl-e-checkout-vtu.md",
+        "marketing/anuncio-rejeitado-e-contingencia-de-ativos-na-meta-vturb-183.md"
+      ],
+      "concluido_em": "2026-12-04T21:19:07-03:00"
     },
     "Xz2_5dSN5EQ": {
       "titulo": "Making 8 Figures a Month With U.S. Experts (No Team!) | Rodrigo Krueger - Scaling Secrets #182",
@@ -270,10 +301,19 @@
       "tipo": "episodio",
       "parte": null,
       "relacionados": [],
-      "status": "pendente",
-      "blocos": [],
+      "status": "em_andamento",
+      "blocos": [
+        {
+          "de": 0,
+          "ate": 480,
+          "qualidade": "media",
+          "texto": "legenda-auto",
+          "nota": "Título original: Faturando 8D/Mês Com Experts Nos EUA (Sem Equipe!) | Rodrigo Krueger - Segredos da Escala #182 (publicado 19/11/2026, 5:19:01). Legenda automática pt (nome do convidado sai errado na legenda; vale o título). 0:00-1:48 teaser com trechos fora de ordem (Suno AI pra anúncio, distribuição do Meta por intenção do usuário). 1:48-3:52 apresentador: 24 anos, diz ter sido CMO de um expert BR por 2 anos e trabalhado com um expert gringo (nomes ilegíveis na legenda automática); operação com experts nos EUA que fatura mais de US$2 mi/mês, mais de R$10 mi (faturamento, dito pelo apresentador e confirmado pelo convidado em 5:33-5:48, sem tela; lucro e investimento não ditos); diz tocar o marketing quase sozinho com agentes de IA. Promessas do episódio: call funnel adaptado pro BR (alto ticket), VSL com 98% de play rate e 35% de retenção, anúncios com 70%+ de hook rate. 3:52-5:25 anúncio da VTurb. 5:25-8:00 contexto: onda de nutra BR vendendo nos EUA, agora experts na gringa; apresentador acha que no BR daria resultado menor por causa do real. Nada mostrado na tela.",
+          "t": "2026-12-04T21:20:51-03:00"
+        }
+      ],
       "lacunas": [],
-      "retomar_em": 0,
+      "retomar_em": 480,
       "ordem": 2
     },
     "d-3ALDPJeIQ": {
