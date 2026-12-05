@@ -74,5 +74,10 @@
     "t": "2026-12-05T19:39:44-03:00",
     "texto": "Novidades: Fael 'Lucrei 240 mil com um criativo' (ZmtBN65TmlM, 1:31) não tem transcrição; ver com legenda automática na tela ou desistir. Luiis 'produtos validados fora da Biblioteca' (mYpN8JI27qY, 19:38) não carregou o painel de transcrição; tentar de novo",
     "fonte": ""
+  },
+  {
+    "t": "2026-12-05T20:15:21-03:00",
+    "texto": "VTurb #182: notas dos blocos 1:25-1:48 saíram com valores em reais corrompidos pelo shell (aparece R.000 / R00.000 no lugar de R$ X.000); conferir na transcrição local e corrigir os números na passada final",
+    "fonte": ""
   }
 ]

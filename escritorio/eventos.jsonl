@@ -81,3 +81,6 @@
 {"t": "2026-12-05T19:39:44-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Novidades das fontes acompanhadas: RSS dos 7 canais: nada novo desde 04/12 nas fontes de operação (Kamily e Luana só livros); Franklim sem post novo; 1 vídeo estudado inteiro (Luiis 47k, teste CBO e e"}
 {"t": "2026-12-05T19:39:58-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "novidades: nota nova do Luiis (teste CBO, corte em 2 tickets, escala intraday)"}
 {"t": "2026-12-05T19:40:14-03:00", "agente": "pesquisador-de-mercado", "tipo": "info", "msg": "Alerta pro Rafael: Luiis: corte em 2 tickets sem venda, validação 3 vendas em 3 dias com ROI 1,5, escala intraday dobrando a cada venda; hipótese pro gestor de tráfego"}
+{"t": "2026-12-05T20:14:02-03:00", "agente": "pesquisador-de-mercado", "tipo": "inicio", "msg": "Acervo VTurb: inicio"}
+{"t": "2026-12-05T20:15:22-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "Acervo VTurb: VTurb #182 1:48-2:38 estudado (página do upsell da call, qualificação, seeding, público aberto com anúncio de ICP, página de confirmação, contratação por VSL); 49,5% do episódio"}
+{"t": "2026-12-05T20:15:22-03:00", "agente": "pesquisador-de-mercado", "tipo": "fim", "msg": "VTurb #182 1:48-2:38 registrado; retomar em 2:38"}
