@@ -345,6 +345,7 @@ Curta, em português: o top 5 (ou a referência gravada), onde salvou, o que nã
 12. **Saúde, educação, técnico:** "precisa revisão profissional". **Religião e temas sensíveis:** nada sobre a fé ou característica pessoal do público.
 13. **Repetição:** achado anterior só com "já minerado em <data>" e o que mudou.
 14. **Falha de ferramenta:** registrar, seguir, listar no fim.
+15. **Nicho de educação fora** (pedido do Rafael, 05/12/2026): não buscar nem listar oferta de escola, professor, gestor escolar, aluno, concurseiro, alfabetização, atividade pedagógica infantil ou planejamento escolar, mesmo com sinal forte. Só entra se ele pedir esse nicho na conversa. Material técnico de ofício (mecânico, eletricista, artesanato) continua valendo.
 
 ## Checklist final (rodar antes de entregar)
 
