@@ -26,7 +26,7 @@ Ordem de prioridade quando duas coisas conflitam: pedido do operador na conversa
 - Preço, CPA máximo e valor de cada bônus pro "De": não há padrão fixo. O estrategista calcula pela margem da oferta e pergunta ao operador; não converta valores entre moedas por conta própria.
 
 ### Página
-- Gerada pela skill `pagina-de-vendas`. Ponto de partida: dois planos (Básico e Completo com 3 bônus), pop-up de desconto ao clicar no Básico, garantia, mockup do produto, prévias reais do material. Estilo e cores por nicho (tabela da skill) e modelos em `referencias/modelos-de-pagina.md`. Em ticket alto, a ficha decide se a página é TSL longa ou VSL.
+- Gerada pela skill `pagina-de-vendas`. Ponto de partida: dois planos (Básico e Completo com 3 bônus), pop-up de desconto ao clicar no Básico, garantia, mockup do produto, prévias reais do material. Estilo e cores por nicho (tabela da skill) e modelos em `referencias/modelos-de-pagina.md`. Em high ticket, a ficha decide se a página é TSL longa ou VSL.
 
 ### Mineração
 - A faixa de ticket vem do pedido (baixo, médio, alto ou qualquer um). Marca grande e app de assinatura de software ficam fora.

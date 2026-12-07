@@ -19,7 +19,7 @@ Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com
 | marufy.netlify.app | Painel Marufy (próprio) | #0B0E13 | mockup de notificação "Venda aprovada" + card de lucro | sem preço (login) | n/a |
 | universodoconhecimento.shop/codigo-penal | 361 artigos do Código Penal explicados | (não extraído) | (não extraído) | (não extraído) | (não extraído) |
 
-## Padrão de página de ticket baixo (o que se repete nos modelos analisados)
+## Padrão de página de low ticket (o que se repete nos modelos analisados)
 1. **Faixa de urgência no topo** ("OFERTA VÁLIDA SOMENTE HOJE" com a data do dia gerada por script).
 2. **Selo de público** acima do H1 ("FEITO PARA INICIANTES", "PARA ESTUDANTES DE VETERINÁRIA").
 3. **Hero:** H1 em caixa alta com uma palavra-chave em itálico, subtítulo, mockup grande, CTA, microprovas com ✓ (acesso imediato, pagamento único, garantia).

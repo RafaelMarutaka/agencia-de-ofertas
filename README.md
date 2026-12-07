@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 15 agentes de IA que monta ofertas de resposta direta pra você vender com anúncios na Meta
+### Uma equipe de 15 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -11,8 +11,8 @@
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Agentes](https://img.shields.io/badge/agentes-15-1f6feb?style=for-the-badge)
-![Resposta direta](https://img.shields.io/badge/resposta_direta-TSL_·_VSL-2ea043?style=for-the-badge)
-![Qualquer ticket](https://img.shields.io/badge/ticket-baixo_·_médio_·_alto-f0b72f?style=for-the-badge)
+![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
+![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
 
 <br>
@@ -31,7 +31,7 @@
 
 Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. Este projeto é essa agência, feita de agentes de IA que rodam dentro do **Claude Code**.
 
-Ela trabalha com **ofertas de resposta direta**: o anúncio leva a pessoa pra uma página de vendas, e a página leva ao checkout. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
+Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra uma página de vendas, e a página leva ao checkout. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # Palavras-chave de mineração (PT e ES)
 
-Lista única de palavras-chave da agência: uma lista base ampliada com espanhol, domínios novos, datas e ticket médio/alto. `referencias/palavras-chave-mineracao.md` aponta pra cá.
+Lista única de palavras-chave da agência: uma lista base ampliada com espanhol, domínios novos, datas e mid/high ticket. `referencias/palavras-chave-mineracao.md` aponta pra cá.
 
 ## 5.1 Como combinar
 
@@ -34,7 +34,7 @@ Benefício: rápido, simples, em casa, exclusivo.
 ## 5.5 Plataformas e domínios (servem em qualquer idioma)
 
 Plataformas: hotmart, kiwify, eduzz, lowify.
-Domínios de página feita rápido (ótimos pra achar ticket baixo): vercel, vercel.app, lovable, lovable.app, netlify.app, framer.website, webflow.io, pages.dev, pagina.lowify.com.br, paginas.lowify.com.br, wixsite.com, carrd.co, gamma.site, replit.app, notion.site, botix.site, bolt.host, somocreativos.app e outros `.app` de construtor.
+Domínios de página feita rápido (ótimos pra achar low ticket): vercel, vercel.app, lovable, lovable.app, netlify.app, framer.website, webflow.io, pages.dev, pagina.lowify.com.br, paginas.lowify.com.br, wixsite.com, carrd.co, gamma.site, replit.app, notion.site, botix.site, bolt.host, somocreativos.app e outros `.app` de construtor.
 
 ## 5.6 Espanhol (México e LATAM)
 
@@ -50,9 +50,9 @@ Quando tiver data no radar (o operador pode citar no campo "Mais alguma coisa"),
 
 Cada busca anotada com: termo exato e a tradução em português entre parênteses quando estiver em espanhol, país, idioma, data, nº de resultados, e "0 resultados" quando der zero (busca vazia também é informação e entra no relatório).
 
-## 5.10 Ticket médio e alto
+## 5.10 Mid e high ticket
 
-Quando a faixa for ticket médio ou alto, trocar boa parte dos termos de formato e de oferta por estes:
+Quando a faixa for mid ou high ticket, trocar boa parte dos termos de formato e de oferta por estes:
 
 Formatos e entregas (PT): curso, curso online, treinamento, formação, mentoria, mentoria em grupo, consultoria, imersão, workshop, masterclass, programa, método, comunidade, clube, assinatura, certificação, acompanhamento.
 Funil (PT): aula gratuita, aula ao vivo, webinar, evento online, desafio de 5 dias, aplique, aplicação, vagas limitadas, turma aberta, lista de espera, sessão estratégica, diagnóstico gratuito, agende sua call, fale com um especialista.
@@ -60,4 +60,4 @@ Formatos e entregas (ES): curso, curso online, entrenamiento, formación, mentor
 Funil (ES): clase gratuita, clase en vivo, webinar, reto de 5 días, aplica aquí, cupos limitados, inscripciones abiertas, lista de espera, sesión estratégica, diagnóstico gratis, agenda tu llamada.
 Plataformas: hotmart, kiwify, eduzz, kajabi, circle, skool, memberkit, greenn, ticto.
 
-No ticket alto o volume de anúncios costuma ser menor e o funil mais longo, então tempo no ar e constância pesam mais que duplicação (ver `sinais-e-pontuacao.md`).
+No high ticket o volume de anúncios costuma ser menor e o funil mais longo, então tempo no ar e constância pesam mais que duplicação (ver `sinais-e-pontuacao.md`).

@@ -1,6 +1,6 @@
 ---
 name: "criativos-white"
-description: "Criativos de vídeo pra Meta Ads pelo método de criativos de resposta direta (dor profunda, gancho que para o scroll, 4 blocos), pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Chamada sozinha abre um formulário."
+description: "Criativos de vídeo pra Meta Ads pelo método de criativos de direct response (dor profunda, gancho que para o scroll, 4 blocos), pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Chamada sozinha abre um formulário."
 ---
 
 # Criativos White

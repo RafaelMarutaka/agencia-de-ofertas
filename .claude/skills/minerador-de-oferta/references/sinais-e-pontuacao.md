@@ -16,15 +16,15 @@ Pra cada busca: país do mercado, só anúncios ativos. Abrir os anunciantes que
 - Formato do produto, nicho, público.
 - Estimativa de alcance ou impressões, quando a Biblioteca mostrar (anúncio novo com menos de 100 impressões é teste, não escala).
 - Link da Biblioteca da página E link do anúncio mais antigo ou mais representativo (obrigatório, ver `links-biblioteca.md`).
-- Ticket médio e alto: tipo de funil (VSL longa, aula gratuita, webinar, aplicação, call) e faixa de preço se aparecer.
+- Mid e high ticket: tipo de funil (VSL longa, aula gratuita, webinar, aplicação, call) e faixa de preço se aparecer.
 
 ## 2. Descartes imediatos
 
 Valem pra qualquer faixa: marca grande; app de assinatura de software; oferta de renda ou saúde com promessa absurda; anúncio com 1 dia e um único criativo (fica como "observar", não entra no top); produto físico; dropshipping; nicho que o operador mandou excluir.
 
-Só no ticket baixo: curso caro, mentoria, infoproduto acima da faixa sem recorte possível, oferta que depende da fama de um expert.
+Só no low ticket: curso caro, mentoria, infoproduto acima da faixa sem recorte possível, oferta que depende da fama de um expert.
 
-No ticket médio e alto esses quatro NÃO são descarte, são o alvo. Ali o descarte é: promessa de ganho financeiro garantido, esquema de pirâmide ou "renda passiva" sem produto, saúde com cura prometida, e oferta que só funciona pela fama de uma celebridade que o operador não tem como substituir (expert de nicho dá pra modelar com outro expert ou com a marca dele).
+No mid e high ticket esses quatro NÃO são descarte, são o alvo. Ali o descarte é: promessa de ganho financeiro garantido, esquema de pirâmide ou "renda passiva" sem produto, saúde com cura prometida, e oferta que só funciona pela fama de uma celebridade que o operador não tem como substituir (expert de nicho dá pra modelar com outro expert ou com a marca dele).
 
 ## 3. Sinais fora da Biblioteca
 
@@ -61,7 +61,7 @@ O sinal mais forte de procura: gente pedindo o material. Procurar comentários t
 
 Essa régua é heurística da agência, não fato do mercado. Escrever assim no relatório.
 
-**Ticket médio e alto:** a régua de volume cai. Anunciante de ticket alto costuma ter menos anúncios e menos duplicação, então ali pesa: tempo no ar (30+ dias rodando o mesmo funil é forte), constância (criativo novo toda semana pro mesmo funil), vários formatos pro mesmo funil (aula, depoimento, VSL, corte de live), anúncio de remarketing visível ("última chamada", "turma fecha hoje") e expert com audiência orgânica real no nicho.
+**Mid e high ticket:** a régua de volume cai. Anunciante de high ticket costuma ter menos anúncios e menos duplicação, então ali pesa: tempo no ar (30+ dias rodando o mesmo funil é forte), constância (criativo novo toda semana pro mesmo funil), vários formatos pro mesmo funil (aula, depoimento, VSL, corte de live), anúncio de remarketing visível ("última chamada", "turma fecha hoje") e expert com audiência orgânica real no nicho.
 
 ## 5. Nota de 1 a 5 por achado
 

@@ -1,6 +1,6 @@
 ---
 name: "copy-de-anuncio-black"
-description: "Copy BLACK muito agressiva de resposta direta pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
+description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
 ---
 
 # Arquiteto de Copy BLACK

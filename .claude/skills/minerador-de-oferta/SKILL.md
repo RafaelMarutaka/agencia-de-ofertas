@@ -31,7 +31,7 @@ Filtro de concepção (seção logo abaixo): reler nas etapas 3 e 5.
 
 ---
 
-## Filtro de concepção (ticket baixo)
+## Filtro de concepção (low ticket)
 
 Régua de qualidade da concepção, valendo quando o ticket é baixo (R$17 a R$97 na régua de um mentor de mercado; R$5 a R$10 é ticket ultrabaixo, dá pouco lucro sem order bump e upsell). É heurística de um mentor, não fato do mercado: nos relatórios entra com o rótulo **Leitura** e a expressão "leitura pelo filtro de concepção". Aplicar nas etapas 3 (busca) e 5 (nota); o raio-X da agência usa o molde de concepção também. Quando o ticket pedido for médio ou alto, usar só como pergunta de apoio, sem descartar nem tirar ponto.
 
@@ -139,9 +139,9 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
     <div class="elicit-group">
       <label class="elicit-question">Qual o ticket do produto que você quer achar?</label>
       <div class="elicit-pills" data-name="ticket" data-multi="true">
-        <button type="button" class="elicit-pill" data-value="Ticket baixo (até R$47 / MX$300)"><i class="ti ti-coins" aria-hidden="true"></i> Baixo: até R$47 ou MX$300</button>
-        <button type="button" class="elicit-pill" data-value="Ticket médio (R$47 a R$497)"><i class="ti ti-stairs-up" aria-hidden="true"></i> Médio: R$47 a R$497</button>
-        <button type="button" class="elicit-pill" data-value="Ticket alto (acima de R$497)"><i class="ti ti-diamond" aria-hidden="true"></i> Alto: acima de R$497</button>
+        <button type="button" class="elicit-pill" data-value="low ticket (até R$47 / MX$300)"><i class="ti ti-coins" aria-hidden="true"></i> Baixo: até R$47 ou MX$300</button>
+        <button type="button" class="elicit-pill" data-value="Mid ticket (R$47 a R$497)"><i class="ti ti-stairs-up" aria-hidden="true"></i> Médio: R$47 a R$497</button>
+        <button type="button" class="elicit-pill" data-value="high ticket (acima de R$497)"><i class="ti ti-diamond" aria-hidden="true"></i> Alto: acima de R$497</button>
         <button type="button" class="elicit-pill" data-value="Qualquer ticket"><i class="ti ti-wand" aria-hidden="true"></i> Qualquer um</button>
         <button type="button" class="elicit-pill" data-value="Outro" data-other><i class="ti ti-pencil" aria-hidden="true"></i> Outra faixa</button>
       </div>
@@ -205,9 +205,9 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
   - Vizinho de oferta minha: ler a ficha da oferta (`ofertas/<id>/05-ficha/ficha.md`, ou `ofertas/<id>/ficha.md` em oferta antiga) e minerar públicos vizinhos, conteúdos próximos e datas seguintes do mesmo motor.
 - **Formato:** filtra o top e orienta as buscas. "Qualquer um" = sem filtro.
 - **Ticket:** define a faixa que a mineração procura. Preço da nova oferta só aparece depois, como preço sugerido nas modelagens. Mais de uma faixa marcada = uma tabela por faixa. A faixa muda palavras-chave, descartes, sinais, filtros da modelagem e o tipo de bônus e upsell:
-  - Ticket baixo: regras padrão. Oferta acima da faixa só entra se o motor couber recortado (ex.: 13 ebooks viram 1 volume).
-  - Ticket médio: aceita curso curto, kit grande, comunidade barata, desafio pago, bundle. Destino costuma ser página com VSL ou checkout direto.
-  - Ticket alto: aceita curso completo, mentoria, consultoria, imersão, comunidade cara e serviço. Destino costuma ser VSL longa, aula gratuita ou webinar. Não recortar a oferta pra caber em ticket baixo: modelar no mesmo patamar.
+  - low ticket: regras padrão. Oferta acima da faixa só entra se o motor couber recortado (ex.: 13 ebooks viram 1 volume).
+  - Mid ticket: aceita curso curto, kit grande, comunidade barata, desafio pago, bundle. Destino costuma ser página com VSL ou checkout direto.
+  - high ticket: aceita curso completo, mentoria, consultoria, imersão, comunidade cara e serviço. Destino costuma ser VSL longa, aula gratuita ou webinar. Não recortar a oferta pra caber em low ticket: modelar no mesmo patamar.
   - Qualquer ticket: não filtra por preço; anotar a faixa de cada achado na tabela.
 - **Sinal:** decide a ordem do ranking. "As duas separadas" = tabela de novas subindo e tabela de consolidadas.
 - **Orgânico:** quais fontes conferir na etapa 4. "Não, só a Biblioteca" pula a etapa 4 (a pesquisa de público é feita depois pelo GPS, sobre a modelagem escolhida).
@@ -244,10 +244,10 @@ País: Brasil. Ticket: qualquer um (anotar a faixa de cada achado), a não ser q
 Ler `references/palavras-chave.md`. Resumo do que importa:
 
 - Combinar **um termo de formato + um nicho + (às vezes) um termo de oferta ou domínio de página**.
-- Em ticket baixo, incluir algumas buscas só pelo termo de formato, sem nicho ("guia visual", "fichas de consulta", "fórmulas prontas", "configurações prontas", "resumos ilustrados"), pra achar concepção nova em qualquer nicho (filtro de concepção).
+- Em low ticket, incluir algumas buscas só pelo termo de formato, sem nicho ("guia visual", "fichas de consulta", "fórmulas prontas", "configurações prontas", "resumos ilustrados"), pra achar concepção nova em qualquer nicho (filtro de concepção).
 - 8 a 15 buscas por mercado (até 20 quando o nicho é aberto), variando os três eixos.
 - Busca sempre no idioma do país. Só a busca fica em espanhol; tudo que volta pro operador é traduzido.
-- Ticket médio e alto: trocar boa parte dos termos de formato e oferta pelos da seção 5.10 do arquivo.
+- Mid e high ticket: trocar boa parte dos termos de formato e oferta pelos da seção 5.10 do arquivo.
 - Data no radar: somar o termo da data às buscas.
 - Registrar cada busca (termo exato, tradução, país, idioma, data, nº de resultados, inclusive "0 resultados").
 
@@ -274,13 +274,13 @@ Pular se o operador marcou "só a Biblioteca". A Biblioteca mostra quem anuncia;
 - Google Trends (12 meses e 5 anos), autocomplete do Google, YouTube e TikTok, marketplaces de digital.
 - Download com `yt-dlp` só se o operador pediu ou se a profundidade vai até a ficha, e só como referência interna.
 
-Detalhes, campos a anotar e a tabela de sinais (fraco, bom, forte, e a régua de médio e ticket alto) estão em `references/sinais-e-pontuacao.md`. A régua é heurística da agência, não fato do mercado: escrever assim no relatório.
+Detalhes, campos a anotar e a tabela de sinais (fraco, bom, forte, e a régua de médio e high ticket) estão em `references/sinais-e-pontuacao.md`. A régua é heurística da agência, não fato do mercado: escrever assim no relatório.
 
 ## Etapa 5: validação, ranking e parada da escolha
 
 Nota de 1 a 5 e checagens que tiram ponto: `references/sinais-e-pontuacao.md`.
 
-Em ticket baixo, passar cada candidata pelos 7 testes do filtro de concepção. Oferta que reprova 3 ou mais perde ponto e entra com o motivo ("leitura pelo filtro de concepção: reprova em específico, fácil de começar e entrega"). Não descartar só por parecer "mais uma": julgar pela concepção. No top 5, cada linha pode levar a concepção no molde `necessidade + conteúdo organizado + forma de uso` quando couber.
+Em low ticket, passar cada candidata pelos 7 testes do filtro de concepção. Oferta que reprova 3 ou mais perde ponto e entra com o motivo ("leitura pelo filtro de concepção: reprova em específico, fácil de começar e entrega"). Não descartar só por parecer "mais uma": julgar pela concepção. No top 5, cada linha pode levar a concepção no molde `necessidade + conteúdo organizado + forma de uso` quando couber.
 
 Em todo achado separar com rótulo: **Observado**, **Alegação do anunciante**, **Leitura**, **Não consegui ver**. Sinal comercial não é venda: escrever "sinal" ou "indício", nunca "está vendendo X" ou "fatura Y".
 

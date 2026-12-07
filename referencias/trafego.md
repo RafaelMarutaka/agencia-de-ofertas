@@ -16,7 +16,7 @@ Os números aqui são o **padrão da agência**; a ficha de uma oferta pode troc
 - Uma campanha por criativo: 1 campanha, 1 conjunto, 1 anúncio. Orçamento na campanha (CBO).
 - Objetivo Vendas. Página e pixel novos começam otimizando pro evento disponível (ex.: visualização de página ou início de checkout); a otimização pra **compra** costuma liberar depois que o pixel junta eventos (o método fala em cerca de 100).
 - Público aberto: só o país (e idioma). Gênero ou idade só quando o produto pede de forma óbvia.
-- **Orçamento diário por campanha:** a ficha define. Ponto de partida: em ticket baixo, orçamento = ticket do produto (R$10 de ticket → R$10/dia); em ticket médio ou alto, de 1× a 2× o CPA máximo por dia.
+- **Orçamento diário por campanha:** a ficha define. Ponto de partida: em low ticket, orçamento = ticket do produto (R$10 de ticket → R$10/dia); em mid ou high ticket, de 1× a 2× o CPA máximo por dia.
 - Subir de 5 a 10 criativos de uma vez. Pouco criativo = pixel aprende pouco.
 - Rodar **3 dias no mínimo sem mexer**. Regra de corte antes disso só se o operador definir.
 

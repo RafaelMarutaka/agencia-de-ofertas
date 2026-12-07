@@ -1,6 +1,6 @@
 # Fórmulas de copy por seção
 
-Tirado de 10 páginas de produtos digitais de ticket baixo (dez/2026): massoterapiachinesa, vetilustrada, partituraspiano,
+Tirado de 10 páginas de produtos digitais de low ticket (dez/2026): massoterapiachinesa, vetilustrada, partituraspiano,
 fisioterapiahub (Netlify, do operador), regularizacaoimoveis.digitalrgm, atlasdasoldagemgold,
 reforma.mapavisual, guiasimples, infocenter (equipamentos hospitalares), mapa-da-aprovacao-ibge.
 Resumo da análise em `analise-10-paginas.md`.

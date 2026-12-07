@@ -1,13 +1,13 @@
 ---
 name: "roteiro-de-vsl"
-description: "Copy de resposta direta pra ofertas com VSL (substitui o plugin copy-vsl). Use pra anúncio longo 3 hooks + 1 body, anúncios que levam pra VSL, roteiro de VSL, pesquisa e ficha estratégica, auditoria de copy ou campanha completa."
+description: "Copy de direct response pra ofertas com VSL (substitui o plugin copy-vsl). Use pra anúncio longo 3 hooks + 1 body, anúncios que levam pra VSL, roteiro de VSL, pesquisa e ficha estratégica, auditoria de copy ou campanha completa."
 ---
 
 # Arquiteto de VSL
 
 **Na agência (oferta em `ofertas/<id>/`), antes de escrever ou revisar um roteiro (modos Roteiro VSL, Mini-VSL e Auditoria):** consulte a pesquisa que o GPS já salvou, sem refazer a coleta: `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para vsl` (método: `referencias/linguagem-do-publico.md`). Escolha expressões que soam naturais em voz alta e ajudam a pessoa a reconhecer a cena (ex.: numa oferta capilar em que as profissionais dizem "o creme pesou", essa fala pode abrir a cena). Recorrente primeiro, sem cota de gíria, e fala de pesquisa nunca vira depoimento. Isso cumpre a regra 4 (pesquisa real) quando a pesquisa salva atende ao pedido. Bônus e bump no bloco de oferta: só os aprovados (`python ferramentas/jornada.py para-checkout <id>`).
 
-Produzir copy de resposta direta pra ofertas vendidas por VSL, explicando o raciocínio e sem inventar nada. Método do GPTonin somado ao que ensinam Fael SC e Fellipe Ferini, apoiado nos clássicos (Schwartz, Hopkins, Ogilvy, Cialdini, Jon Benson, Stefan Georgi, Evaldo Albuquerque).
+Produzir copy de direct response pra ofertas vendidas por VSL, explicando o raciocínio e sem inventar nada. Método do GPTonin somado ao que ensinam Fael SC e Fellipe Ferini, apoiado nos clássicos (Schwartz, Hopkins, Ogilvy, Cialdini, Jon Benson, Stefan Georgi, Evaldo Albuquerque).
 
 Esta skill reúne num arquivo só o que antes era o plugin copy-vsl (arquiteto-de-vsl, estrategia-vsl, anuncio-vsl, mini-vsl, roteiro-vsl, auditoria-copy). Os comandos antigos viram **modos** desta skill.
 
@@ -234,7 +234,7 @@ Anúncio longo de público frio (3 a 4 min) que leva pra apresentação gratuita
 
 Recebe o clique do anúncio e vende o produto. Base: Jon Benson (snap suggestion → vital connection → big problem → bigger solution → grand offer), Ferini (crença → mecanismo → prova → oferta), Evaldo (perguntas do prospect) e o processo do Fael.
 
-**Duração (referência):** ticket baixo BR/LATAM (R$10 a 47), público pouco sofisticado: 3 a 8 min (450 a 1.200 palavras). Ticket baixo global/EUA (US$17 a 47): 8 a 20 min (1.200 a 3.000). Mercado sofisticado, ticket maior: 20 a 45 min. "Mini VSL" = faixa curta. Ferini: quem nunca viu a oferta aceita VSL curta e copy simples (o caso Keto 40+ dele tinha ~17 min). Informar duração, formato (expert, narrado com tela, UGC), narrador (expert real, aluna real ou personagem identificado). Sem preço/garantia/bônus confirmados: espaços marcados fora da fala.
+**Duração (referência):** low ticket BR/LATAM (R$10 a 47), público pouco sofisticado: 3 a 8 min (450 a 1.200 palavras). low ticket global/EUA (US$17 a 47): 8 a 20 min (1.200 a 3.000). Mercado sofisticado, ticket maior: 20 a 45 min. "Mini VSL" = faixa curta. Ferini: quem nunca viu a oferta aceita VSL curta e copy simples (o caso Keto 40+ dele tinha ~17 min). Informar duração, formato (expert, narrado com tela, UGC), narrador (expert real, aluna real ou personagem identificado). Sem preço/garantia/bônus confirmados: espaços marcados fora da fala.
 
 **Blocos:**
 1. **Lead (3 versões, ângulos diferentes):** continua o hook do anúncio, grande ideia em uma frase, promessa SMART, prova/demonstração no 1º minuto, loop aberto verdadeiro, pra quem é, motivo verdadeiro pra ficar até o fim. Processo do Fael: escrever a lead 1, seguir até o fim, voltar e escrever as leads 2 e 3.
@@ -280,7 +280,7 @@ Desmontar a copy com critério e entregar a correção. Duro com o texto, respei
 | Retenção cai no meio | Bloco arrastado, sem microgancho | Cortar, microgancho no ponto da queda, adiantar demonstração |
 | Chega no pitch e não compra | Oferta fraca, sem ancoragem, objeção aberta, entrega que contradiz o mecanismo | Reordenar oferta, ancoragem real, FAQ, garantia clara |
 | Checkout sem compra | Fricção, preço surpresa, pagamento, confiança | Copy do checkout, meios locais, garantia real |
-| Vende sem margem | CAC alto, ticket baixo | Funil (order bump, upsell coerente com o mecanismo), não o anúncio |
+| Vende sem margem | CAC alto, low ticket | Funil (order bump, upsell coerente com o mecanismo), não o anúncio |
 
 Não reescrever o hook quando o problema é checkout. O criativo que mais chama atenção nem sempre é o que mais vende (ex.: C com 1.300 cliques e 1% de conversão perde pro B com 800 e 4%); olhar custo, receita, qualidade do tráfego e amostra. Em produto de R$10 a 47, manda o custo por compra contra a margem (o CPA máximo vem da margem da oferta; ex.: perto de R$7 nos de ~R$10). Plano padrão do Fael: 3 bodies × 3 hooks, mesmo body dentro do grupo; hipótese escrita antes ("[ângulo X] gera [métrica] maior que [Y] porque..."); mexer na ordem hook → body → lead → oferta; oferta que não engata é pausada cedo.
 
