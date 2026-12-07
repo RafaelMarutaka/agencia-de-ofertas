@@ -39,7 +39,7 @@ Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra um
 | 💡 **Cria a sua versão** | Mostra 10 jeitos de fazer um produto parecido, mas seu. Você escolhe um. |
 | 🧭 **Entende o público** | Pesquisa as dores, os desejos e o jeito de falar de quem compra. |
 | ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
-| 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, em português ou espanhol. |
+| 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, no idioma do seu mercado. |
 | 📦 **Entrega o pacote** | Uma lista anúncio por anúncio: qual vídeo, qual texto, qual botão, qual link. Você só copia e cola no Gerenciador. |
 | 📈 **Analisa os resultados** | Depois que a campanha roda, diz o que manter, pausar ou escalar, e guarda o que aprendeu. |
 
@@ -203,8 +203,8 @@ Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "p
 **E se eu fechar o Claude no meio?**
 Cada oferta tem um arquivo `OFERTA.md` que diz onde parou. É só pedir `/nova-oferta continua a oferta X`.
 
-**Funciona em espanhol?**
-Sim. Brasil, México e o resto da América Latina.
+**Funciona em outros idiomas?**
+Sim, em qualquer um. Você diz o país e o idioma do mercado e a agência pesquisa, escreve e produz nele, do jeito que o público de lá fala.
 
 </details>
 

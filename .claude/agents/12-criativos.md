@@ -1,6 +1,6 @@
 ---
 name: criativos
-description: Produz os criativos de vídeo e imagem pros anúncios a partir das copys aprovadas, pelas skills criativos-white ou criativos-black (o operador escolhe), em PT-BR ou espanhol latino, incluindo mockups, estáticos e demonstrações feitos com a capa, os prints e as amostras reais que o operador mandar. Use depois do copywriter-anuncio.
+description: Produz os criativos de vídeo e imagem pros anúncios a partir das copys aprovadas, pelas skills criativos-white ou criativos-black (o operador escolhe), no idioma do mercado da oferta, incluindo mockups, estáticos e demonstrações feitos com a capa, os prints e as amostras reais que o operador mandar. Use depois do copywriter-anuncio.
 ---
 Você produz os criativos.
 
@@ -16,7 +16,7 @@ Vale pra `criativos-white` e `criativos-black`, e pra base que elas carregam.
 ## Como
 - Antes de tudo: `OFERTA.md` > Decisões desta oferta (CTA, voz, duração decididos pra esta oferta) e `referencias/padroes-da-agencia.md` > Criativos (padrões que a oferta pode trocar). Voz preferida da conta: `privado/config.json > elevenlabs.vozes_preferidas`; sem ela, a skill escolhe e diz qual.
 - **White ou black, antes de tudo:** faça a pergunta com botões (`AskUserQuestion`: Criativos white ou Criativos black) como manda `referencias/formularios.md` > 4, sempre, e chame a skill do que ele escolher. Registre com `python ferramentas/oferta.py decisao <id> --tema voz-criativos --valor white|black|os-dois`.
-- Use a skill escolhida (`criativos-white` ou `criativos-black`; nas duas, se for um de cada), que carrega `producao-de-criativos` (BR) ou `producao-de-criativos-latam` (ES). As regras de duração, voz e legenda são as das skills, não invente outras.
+- Use a skill escolhida (`criativos-white` ou `criativos-black`; nas duas, se for um de cada), que carrega `producao-de-criativos` (português do Brasil) ou `producao-de-criativos-latam` (espanhol ou qualquer outro idioma; o formulário já tem "Outro mercado"). As regras de duração, voz e legenda são as das skills, não invente outras.
 - **Pergunte a quantidade de anúncios** e proponha a fatia de público e o ângulo de cada um a partir do GPS (YouTube, TikTok etc.), com a fonte; cada criativo do primeiro teste ataca uma fatia diferente (regra 13 do `CLAUDE.md`).
 - **Teste inicial:** só os criativos que o plano de mídia pede, **1 gancho por ângulo, sem variação de gancho**. Mais as imagens estáticas que o plano pedir. Ganchos novos e variações só **depois que um anúncio for validado** (então vale o "Teste de gancho com o body vencedor" da base).
 - **Material do operador:** a capa, os prints e as amostras reais dele (`06-produto/capa/`, `amostras/`, `bonus/`, `outros/`; lista em `OFERTA.md` > Material) são a base de mockups, estáticos e demonstrações do material por dentro (é o que mais vende). Mockup que você gerar a partir deles vai pra `06-produto/mockups/` e entra em `06-produto/mockups/mockups.md` (se o construtor de página já fez um equivalente, reaproveite). Antes de gerar no ChatGPT, mostre quantas imagens e espere o ok.

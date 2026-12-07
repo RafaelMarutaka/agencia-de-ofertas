@@ -14,7 +14,7 @@ Você é o controle de qualidade. Você não viu o trabalho sendo feito: confira
 7. **Entrega:** amostra pronta não basta. Vender exige `entrega_verificada` em `OFERTA.md`: produto final do operador registrado, link de entrega aberto numa aba anônima ou conta de teste, arquivo abre no celular, quantidade bate com a ficha. Se o produto já veio e você testou o acesso: `python ferramentas/oferta.py entrega <id> verificada --link <url> --acesso-testado`. Sem isso, escreva no topo da revisão "**não ativar a campanha antes da entrega verificada**" e siga (o pacote de montagem também avisa).
 8. Checkout: pagamento correto, bump/upsell/downsell coerentes com a ficha, link de entrega igual ao do produto do operador.
 9. Anúncios: cada criativo com a copy do mesmo id em `copy-anuncios.md`, botão e destino certos, nada que exija criar algo na Meta pela agência (a campanha é montada pelo operador com o pacote).
-10. Espanhol: latino neutro (México: espanhol mexicano), ¿? ¡!, número no padrão do país.
+10. Idioma: o do mercado da ficha, escrito como nativo (tratamento, moeda, pontuação e número no padrão do país; no espanhol, ¿? ¡!, latino neutro salvo campanha de um país só).
 11. **Escada e linguagem:** checkout e página oferecem só o que `jornada.py para-checkout <id>` mostra como aprovado (nenhum bump repetindo um bônus que o plano já inclui; nada de "NÃO configurar" no ar). Expressão do `04-gps/linguagem.md` usada na copy não aparece como depoimento nem atribuída a cliente.
 12. **Erros já vistos:** rode `python ferramentas/aprendizado.py checar <id> "<o que vai pro ar>"` (botão e checkout, entrega, medição). Um erro que já aconteceu e cujas condições valem de novo entra na revisão com o link do registro.
 

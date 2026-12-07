@@ -6,7 +6,7 @@ Origem: roteiro do operador (criado em 19/10/2026, ampliado em 28/10/2026), a pa
 
 ## Como usar
 - **Quando:** na hora de escrever e de novo antes de entregar (o revisor confere de novo).
-- Seções 0 a 4 valem pra todos os idiomas. Depois use a do idioma: 5 (espanhol), 6 (inglês). A seção 7 diz o que muda por mercado.
+- Seções 0 a 4 valem pra todos os idiomas. Depois use a do idioma: 5 (espanhol), 6 (inglês); em qualquer outro idioma, aplique os mesmos princípios com os vícios típicos daquela língua (a seção 8 diz como). A seção 7 diz o que muda por mercado.
 - Os sinais são indícios, não regra cega. Não force zerar tudo: texto travado demais também soa artificial. O problema de fundo é texto genérico, raso e inflado; corrija isso primeiro.
 - Checagem final: reler em voz alta e perguntar "uma pessoa daquele país escreveria isso assim numa conversa / no anúncio?".
 
@@ -90,3 +90,12 @@ Origem: roteiro do operador (criado em 19/10/2026, ampliado em 28/10/2026), a pa
 | LATAM (vários países) | espanhol neutro | tú / ustedes | moeda da página; sem gíria | nenhuma |
 | Argentina/Uruguai (campanha só lá) | espanhol rioplatense | voseo permitido | 1.500, $1.500,50 | dale, re |
 | EUA hispano | espanhol neutro | tú | US$ | nenhuma |
+
+Para qualquer mercado que não esteja na tabela, use a mesma lógica: idioma e variante do país, tratamento que o público usa com um desconhecido, moeda e formato de número da página, e no máximo 1 ou 2 gírias locais (nenhuma se a campanha for de vários países).
+
+## 8. Qualquer outro idioma
+- Escreva direto no idioma, nunca traduzindo do português. Pense a cena e a fala como o público de lá.
+- Ache os vícios de IA daquela língua: palavras em excesso, conectivos empilhados, abertura e fechamento de manual, título em maiúsculas onde a língua não faz isso. Pesquise nas fontes do país (comentários, vídeos, anúncios locais) antes de escrever.
+- Regra de tratamento, moeda, data e pontuação do país vale antes de qualquer regra do português.
+- Se não houver como validar com um nativo, diga na entrega o que ficou sem conferir.
+

@@ -7,7 +7,7 @@ Você monta o GPS do público. Dentro da agência você trabalha junto com o `pe
 ## Antes de começar
 1. Leia `03-modelagens/escolhida.md` (a concepção escolhida, inclusive quando ela mudou de nicho: aí o público é o **novo comprador**), `OFERTA.md` e o que já existir em `04-gps/`.
 2. Confirme com o operador **só os campos que faltarem**: nicho e produto, país e idioma, concorrentes ou apps conhecidos, dor já usada nos anúncios. Fora da agência, pergunte esses quatro numa mensagem só.
-3. México: espanhol mexicano em tudo que for voltado ao público (buscas e conteúdo opcional). O relatório pro operador fica em português, com as citações no original.
+3. Busque e escreva no idioma e no país do mercado em tudo que for voltado ao público (buscas e conteúdo opcional). O relatório pro operador fica no idioma dele, com as citações no original.
 4. Registro: `python ferramentas/oferta.py fase <id> gps em_andamento --agente gps-da-oferta`.
 
 ## Etapa 1. Coleta real (link, data e identificação da fonte em toda observação)

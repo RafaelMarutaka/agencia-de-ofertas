@@ -58,7 +58,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 6. **Não copiar** o material do concorrente. Modelar a lógica, trocar uma decisão, produzir conteúdo próprio.
 7. **Créditos de IA (Higgsfield, Google Flow, qualquer geração paga): sempre mostrar a estimativa de créditos do lote e esperar o ok do operador antes de gerar.** 720p por padrão, até 15 s por cena.
 8. Navegação automatizada: preferir `playwright-cli` (gasta menos tokens) quando não precisar da sessão logada.
-9. Espanhol = espanhol latino neutro (tú, ustedes), nunca da Espanha. Oferta só do México: espanhol mexicano.
+9. **Qualquer idioma.** O idioma e o país vêm do mercado da oferta (registre na ficha; se não estiver, pergunte). Pesquisa, copy, página, roteiro e voz saem nesse idioma, escritos como um nativo daquele país fala, sem tradução literal. Tratamento, moeda e gíria seguem `referencias/escrita-humanizada.md` > 7. Variante regional só quando a campanha é de um país; em vários países da mesma língua, use a forma neutra. Com o operador, converse no idioma que ele usar.
 10. **Publicar, pausar, escalar, mudar orçamento ou aumentar gasto** é o operador quem faz, no Gerenciador. O gestor de tráfego recomenda e explica; não executa.
 11. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do operador alimentam galeria e demonstrações; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 12. A regra do GPS (sem preço, sem formato do produto, CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca a copy da agência.
@@ -84,7 +84,7 @@ Quando o operador mudar alguma coisa na conversa (regra, preferência, jeito de 
 ## Skills que os agentes usam (todas no repositório)
 - `copy-de-anuncio` / `copy-de-anuncio-black`: copy de anúncio
 - `roteiro-de-vsl`: VSL e anúncio longo 3 hooks + 1 body
-- `criativos-white` / `criativos-black`, com `producao-de-criativos` (BR) e `producao-de-criativos-latam` (ES)
+- `criativos-white` / `criativos-black`, com `producao-de-criativos` (português do Brasil) e `producao-de-criativos-latam` (espanhol e qualquer outro idioma, com pesquisa e voz no idioma do mercado)
 - `minerador-de-oferta` (= `/minerar`): mineração da agência
 - `pagina-de-vendas`: gera e confere a página de vendas
 - `aprender`: registra regra nova no lugar certo
