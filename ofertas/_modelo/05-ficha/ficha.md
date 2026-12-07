@@ -1,6 +1,6 @@
 # Ficha comercial da oferta
 
-Status: rascunho | aguardando aprovação do Rafael | aprovada
+Status: rascunho | aguardando aprovação do operador | aprovada
 Versão: v1 (a versão ativa e o histórico ficam em `../OFERTA.md`)
 Última atualização:
 
@@ -22,8 +22,8 @@ Versão: v1 (a versão ativa e o histórico ficam em `../OFERTA.md`)
 - One belief (do GPS):
 - Precisa de revisão profissional? (sim/não, qual parte)
 
-## O que o Rafael vai produzir (especificação do material)
-A agência define o que a oferta vende; o Rafael produz o material à mão a partir desta seção. Ele coloca os arquivos ou links em `06-produto/` (ver `06-produto/LEIA-ME.md`).
+## O que o operador vai produzir (especificação do material)
+A agência define o que a oferta vende; o operador produz o material à mão a partir desta seção. Ele coloca os arquivos ou links em `06-produto/` (ver `06-produto/LEIA-ME.md`).
 - Formato do entregável (PDF, fichas, moldes, planilha, app...):
 - Quantidade exata de unidades (o número que a página e os anúncios vão prometer):
 - O que vai em cada unidade (estrutura de uma unidade):
@@ -31,7 +31,7 @@ A agência define o que a oferta vende; o Rafael produz o material à mão a par
 - O que entra no Básico:
 - O que entra no Completo (Básico + 3 bônus abaixo):
 - Padrão visual sugerido (cores, capa, tom), alinhado à página:
-- **O que a agência precisa dele e quando:** capa (libera mockups), 3 páginas de amostra reais (liberam galeria, demonstrações e prévia do X1), produto final ou link (libera checkout, entrega do X1 e a venda), capas dos bônus (mockup do kit). Nada disso trava pesquisa, copy ou o esqueleto da página.
+- **O que a agência precisa dele e quando:** capa (libera mockups), 3 páginas de amostra reais (liberam galeria e demonstrações), produto final ou link (libera checkout, entrega e a venda), capas dos bônus (mockup do kit). Nada disso trava pesquisa, copy ou o esqueleto da página.
 
 ## Planos (preço sugerido na modelagem → preço confirmado aqui)
 | Plano | Preço confirmado | O que entra | Link de checkout |
@@ -58,12 +58,11 @@ A agência define o que a oferta vende; o Rafael produz o material à mão a par
 - Desejo principal:
 - Objeções principais:
 
-## Canal e mercado
-- Canal: X1 | Direct | os dois
-- Tipo de funil X1 (envia antes / paga antes / prévia):
-- Plataforma de checkout (Direct):
+## Destino e mercado
+- Destino: TSL | VSL | os dois (teste)
+- Plataforma de checkout:
 - Mercado, país e idioma:
-- Conta de anúncio: a definir pelo Rafael
+- Conta de anúncio: a definir pelo operador
 - Pixel:
 
 ## Números de mídia (o gestor de tráfego lê daqui)

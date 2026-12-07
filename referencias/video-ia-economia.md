@@ -1,7 +1,7 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
 Usado por: criativos, pesquisador-organico (na parte de "como recriar").
-Só usar se o Rafael tiver assinatura ativa. Se não tiver crédito, cair pra filmes-em-codigo + imagens do ChatGPT.
+Só usar se o operador tiver assinatura ativa. Se não tiver crédito, cair pra vídeos orgânicos, `biblioteca-cenas/` e imagens do ChatGPT.
 
 ## Ferramentas
 - **Higgsfield**: conector `Higgsfield` (generate_video, generate_image, estimate_video_cost, balance, upscale_video). Ver saldo com `balance` no começo da oferta.
@@ -12,7 +12,7 @@ Antes de gerar qualquer cena, imagem de IA paga ou UGC, o agente monta a lista d
 | Cena | Ferramenta/modelo | Resolução | Duração | Créditos estimados |
 |---|---|---|---|---|
 Total do lote: X créditos. Saldo atual: Y. Teto da oferta: Z.
-Mostra isso pro Rafael e espera o "pode gerar". Sem resposta, não gera. Vale pra Higgsfield (usar `estimate_video_cost` e `balance`) e pro Google Flow (calcular pelo preço de créditos da tela do Flow antes de clicar). Depois de gerar, anota o gasto real no `status.md` ao lado do estimado.
+Mostra isso pro operador e espera o "pode gerar". Sem resposta, não gera. Vale pra Higgsfield (usar `estimate_video_cost` e `balance`) e pro Google Flow (calcular pelo preço de créditos da tela do Flow antes de clicar). Depois de gerar, anota o gasto real no `status.md` ao lado do estimado.
 
 ## Regras de economia (valem sempre)
 1. **720p por padrão.** Nunca gerar em 1080p/4K direto. Se um clipe for aprovado e precisar de mais qualidade, fazer upscale só dele.

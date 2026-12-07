@@ -9,15 +9,15 @@
 - Produto (oferta principal deste cartão, traduzido pro português):
 - Produtos irmãos do mesmo anunciante (fora da contagem):
 - Mercado / país / moeda:
-- Canal: X1 (WhatsApp) | Direct (página)
+- Destino: TSL (página em texto) | VSL (página com vídeo)
 
 ## Fontes (links)
 - Biblioteca, página inteira: https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=
 - Anúncio mais antigo ativo deste produto: https://www.facebook.com/ads/library/?id=
 - Busca que achou: 
-- Destino (página ou WhatsApp):
+- Página de destino:
 - Checkout público (só olhar):
-- Material recebido do Rafael (prints, texto da página, transcrição do X1): `fontes/`
+- Material recebido do operador (prints, texto da página, transcrição da VSL): `fontes/`
 
 ## Evidências (deste produto, sem somar os irmãos)
 | Sinal | Valor | Rótulo |

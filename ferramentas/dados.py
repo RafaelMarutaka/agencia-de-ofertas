@@ -3,11 +3,11 @@
 das ofertas reais) e como guardar tudo no repositório PRIVADO, pra nada se perder quando a sessão do Claude fecha.
 
 O repositório público só tem a implementação, os modelos e exemplos fictícios. Os dados reais ficam num repositório
-git privado (recomendado: RafaelMarutaka/agencia-de-ofertas-dados), clonado AO LADO deste:
+git privado seu (ex.: <seu-usuario>/agencia-de-ofertas-dados), clonado AO LADO deste:
     ../agencia-de-ofertas-dados/
         acompanhadas.json      ofertas acompanhadas: conta, campanhas, mercado, moeda, fuso, destino, objetivo
         metricas/              base diária versionada (ferramentas/metricas.py)
-        entrada/<fonte>/       exportações que o Rafael solta pra importar (Meta CSV, Leona, Utmify, checkout, player)
+        entrada/<fonte>/       exportações que o operador solta pra importar (Meta CSV, Utmify, checkout, player)
         ofertas/<id>/          cópia das pastas das ofertas reais (histórico de aprendizado, linha do tempo, resultados)
 
 Uso (na raiz do repositório público):
@@ -27,7 +27,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 sys.path.insert(0, str(AQUI))
-REPO_PRIVADO = "RafaelMarutaka/agencia-de-ofertas-dados"
+REPO_PRIVADO = "<seu-usuario>/agencia-de-ofertas-dados"  # crie o seu repositório privado no GitHub
 _FORCADO = None  # testes
 
 

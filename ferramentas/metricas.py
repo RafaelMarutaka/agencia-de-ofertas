@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Métricas diárias por anúncio e por peça (X1 pelo WhatsApp e Direct com TSL ou VSL), com histórico de revisões.
+"""Métricas diárias por anúncio e por peça (direct response com página TSL ou VSL), com histórico de revisões.
 
 Os dados reais ficam no armazenamento PRIVADO (ferramentas/dados.py: ../agencia-de-ofertas-dados), nunca no repo público.
 Método, definições e fórmulas: referencias/metricas.md. Quem opera: gestor-de-trafego (skill /trafego).
 
 Cada linha guarda contagens e valores (nunca médias): uma linha por dia × anúncio × fonte. Reimportar o mesmo dado não
-duplica nada; se o valor mudou (compra atrasada, OXXO confirmado, reembolso), entra uma REVISÃO com o antes e o depois,
+duplica nada; se o valor mudou (compra atrasada, boleto confirmado, reembolso), entra uma REVISÃO com o antes e o depois,
 e a versão antiga continua lá. Assim dá pra responder "qual é o resultado hoje?" e "o que sabíamos no dia em que decidimos?".
 
 Montar e atualizar
   metricas.py acompanhar <oferta> --conta act_123 --campanha 1202... [--padrao-nome "MOLDES PET"] --mercado BR --moeda BRL
-              --fuso America/Sao_Paulo --canal direct|x1 --destino tsl|vsl|x1 [--destino-campanha 1202...=vsl]
+              --fuso America/Sao_Paulo --destino tsl|vsl [--destino-campanha 1202...=vsl]
               [--objetivo cpa|custo_comprador|margem|roas] [--cpa-alvo 7] [--custo-variavel 0.99]
               [--janela 7d_click_1d_view] [--dias-reconsulta 7] [--prazo-confirmacao-dias 3] [--desde 2026-10-01]
   metricas.py sincronizar [--oferta X] [--desde D] [--ate D]   # Meta API (dias pendentes + reconsulta) e arquivos de entrada/
   metricas.py importar-meta <arquivo.json|.csv> [--conta act_..] [--moeda BRL] [--fuso ..] [--janela ..] [--coletado-em ISO]
-  metricas.py importar <leona|utmify|checkout|player> <arquivo.json|.csv> [--oferta X] [--fonte xpag] [--coletado-em ISO]
+  metricas.py importar <utmify|checkout|player> <arquivo.json|.csv> [--oferta X] [--fonte xpag] [--coletado-em ISO]
   metricas.py status [--oferta X]                    # última sincronização boa, período coberto, dias pendentes e a reconsultar
 
 O que a pessoa viu (agente de criativos; uma leitura por versão do arquivo, reaproveitada em todos os anúncios)
@@ -27,12 +27,11 @@ O que a pessoa viu (agente de criativos; uma leitura por versão do arquivo, rea
 Perguntas
   metricas.py contas --oferta X                                  # em qual conta, campanha e período a oferta rodou
   metricas.py ranking --oferta X [--criterio auto|cpa|custo_comprador|ctr|gancho|compras|margem|roas] [--top 4]
-              [--por anuncio|peca] [--de D --ate D] [--conta act_..] [--pais MX] [--canal x1|direct] [--destino tsl]
+              [--por anuncio|peca] [--de D --ate D] [--conta act_..] [--pais MX] [--destino tsl]
   metricas.py comparar <anúncio ou peça> <...> [--de D --ate D]   # gasto, CTR de link, CPC, compras, CPA, receita, período e arquivos
   metricas.py gancho --oferta X [--por anuncio|peca]              # 3 s ÷ impressões, ThruPlay, 25..100% × compradores
   metricas.py diario <anúncio ou peça> [--de D --ate D]           # dia a dia, sinais de mudança e o que aconteceu perto
   metricas.py historia <anúncio>                                  # tudo desde o primeiro dia (contexto, peça, versões, dias, decisões)
-  metricas.py x1-conversas --oferta X                             # conversa barata e pouca compra confirmada
   metricas.py funil --oferta X [--anuncio A]                      # anúncio → página carregada → VSL → checkout → compra (verificável?)
   metricas.py reuso <peça ou anúncio>                             # a mesma peça em outras ofertas, contas e destinos
   metricas.py abandono <anúncio> [--oferta X]                     # por que paramos e o que sabemos hoje que não sabíamos
@@ -68,7 +67,6 @@ SOMAVEIS = ["gasto", "impressoes", "cliques_link", "cliques_todos", "reproducoes
 TIPOS = {
     "meta_dia": ("data", "conta_id", "anuncio_id", "asset"),
     "meta_periodo": ("de", "ate", "nivel", "id"),
-    "leona_dia": ("data", "anuncio_id"),
     "utmify_dia": ("data", "anuncio_id"),
     "player_dia": ("data", "video", "anuncio_id"),
     "venda": ("fonte", "pedido", "item"),
@@ -325,26 +323,20 @@ def destino_de(oid, linha):
     if ad and ad.get("destino"):
         return ad["destino"]
     c = cfg(oid)
-    return (c.get("destinos_campanha") or {}).get(str(linha.get("campanha_id"))) or c.get("destino") or (
-        "x1" if c.get("canal") == "x1" else None)
+    return (c.get("destinos_campanha") or {}).get(str(linha.get("campanha_id"))) or c.get("destino") or None
 
 
 def canal_de(destino, oid=None):
-    if destino == "x1":
-        return "x1"
-    if destino in ("tsl", "vsl"):
-        return "direct"
-    return cfg(oid).get("canal") if oid else None
+    return "direct"  # a agência só roda direct response (página TSL ou VSL)
 
 
 def versoes_em(oid, data, destino):
-    """versões de flow/página/VSL/checkout registradas no histórico de aprendizado da oferta naquela data."""
+    """versões de página/VSL/checkout registradas no histórico de aprendizado da oferta naquela data."""
     try:
         import aprendizado
         if not (aprendizado.arq_hist(oid)).exists():
             return []
-        tipos = {"x1": ("flow",), "tsl": ("pagina", "checkout"), "vsl": ("vsl", "pagina", "checkout")}.get(destino,
-                                                                                                         ("flow", "pagina", "vsl", "checkout"))
+        tipos = {"tsl": ("pagina", "checkout"), "vsl": ("vsl", "pagina", "checkout")}.get(destino, ("pagina", "vsl", "checkout"))
         return [aprendizado.rotulo_comp(c) for c in aprendizado.componentes_no_ar(oid, data) if c.get("componente") in tipos]
     except Exception:
         return []
@@ -711,7 +703,7 @@ def cmd_importar_meta(a):
     return 0
 
 
-# ---------------------------------------------------------------- importação: Leona, Utmify, checkout, player
+# ---------------------------------------------------------------- importação: Utmify, checkout, player
 def _ler_tabela(caminho):
     texto = Path(caminho).read_text(encoding="utf-8-sig")
     if Path(caminho).suffix.lower() == ".json":
@@ -936,7 +928,7 @@ def status_oferta(oid):
         ult = max(boas, key=lambda s: s["coletado_em"]) if boas else None
         janela = int(c.get("dias_reconsulta") or 7) + int(c.get("prazo_confirmacao_dias") or 0)
         reconsultar = []
-        if fonte in ("meta", "checkout", "leona", "utmify"):
+        if fonte in ("meta", "checkout", "utmify"):
             ultima_col = {}
             for s in boas:
                 for d in dias(s["de"], s["ate"]):
@@ -992,7 +984,7 @@ def cmd_status(a):
 def cmd_acompanhar(a):
     ofs = acompanhadas()
     c = ofs.get(a.oferta, {})
-    for k in ("conta_id", "padrao_nome", "mercado", "moeda", "fuso", "canal", "destino", "objetivo", "janela", "desde"):
+    for k in ("conta_id", "padrao_nome", "mercado", "moeda", "fuso", "destino", "objetivo", "janela", "desde"):
         v = getattr(a, k.replace("conta_id", "conta"))
         if v:
             c[k] = v
@@ -1098,8 +1090,6 @@ def resultado(oid, s, vs, extras=None, ofertas_vendas=True):
     else:
         r["fonte_compras"], r["compras_usadas"] = "sem dado", None
     r["cpa"] = div(gasto, r["compras_usadas"])
-    r["conversas"] = extras.get("leona_conversas") if extras.get("leona_conversas") is not None else s.get("conversas")
-    r["fonte_conversas"] = "Leona" if extras.get("leona_conversas") is not None else ("Meta" if s.get("conversas") is not None else None)
     r["margem"] = None if r["receita_liquida"] is None or gasto is None else \
         r["receita_liquida"] - (r["custos_variaveis"] or 0) - gasto
     r["roas"] = div(r["receita_liquida"], gasto)
@@ -1181,9 +1171,6 @@ def avaliar(oid, linhas, vs_todas, por_asset=False):
     ut = [u for u in atuais("utmify_dia") if u.get("anuncio_id") in ads and u.get("data") in set(l["data"] for l in linhas)]
     if ut:
         extras["utmify_vendas"] = sum(u.get("vendas") or 0 for u in ut)
-    le = [u for u in atuais("leona_dia") if u.get("anuncio_id") in ads and u.get("data") in set(l["data"] for l in linhas)]
-    if le:
-        extras["leona_conversas"] = sum(u.get("conversas") or 0 for u in le)
     r = resultado(oid, s, vs, extras, ofertas_vendas=tem)
     return s, derivadas(s), r
 
@@ -1263,7 +1250,7 @@ def eventos_do_anuncio(oid, linha):
     """registros do histórico que tocam este anúncio (pelo nome/id) ou o destino dele, inteiro."""
     out = []
     dest = ctx(linha).get("destino")
-    tipos = {"x1": ("flow",), "tsl": ("pagina", "checkout"), "vsl": ("vsl", "pagina", "checkout")}.get(dest, ())
+    tipos = {"tsl": ("pagina", "checkout"), "vsl": ("vsl", "pagina", "checkout")}.get(dest, ())
     for r in eventos(oid):
         if r["tipo"] in ("atualizacao", "releitura", "leitura"):
             continue  # atualizações e releituras vêm penduradas no registro principal (aprendizado.consolidado)
@@ -1320,8 +1307,7 @@ def criterio_auto(oid):
     c = cfg(oid)
     if c.get("objetivo"):
         return c["objetivo"], "objetivo registrado no acompanhamento da oferta"
-    return ("custo_comprador", "canal X1: custo por comprador confirmado") if c.get("canal") == "x1" else \
-        ("cpa", "canal Direct: CPA (gasto ÷ compras atribuídas)")
+    return "cpa", "CPA (gasto ÷ compras atribuídas)"
 
 
 ORDEM = {"cpa": ("cpa", False), "custo_comprador": ("cpa", False), "ctr": ("ctr_link", True), "gancho": ("gancho", True),
@@ -1362,7 +1348,7 @@ def linha_ranking(n, i, alvo):
 def cmd_ranking(a):
     oid = resolver_oferta(a.oferta)
     crit, motivo = (a.criterio, "pedido") if a.criterio != "auto" else criterio_auto(oid)
-    com, sem, fora, ls = ranking(oid, crit, a.por, a.de, a.ate, a.conta, a.pais, a.canal, a.destino)
+    com, sem, fora, ls = ranking(oid, crit, a.por, a.de, a.ate, a.conta, a.pais, None, a.destino)
     if not ls:
         print(f"{oid}: nenhuma linha de métrica no período/filtros pedidos (metricas.py status --oferta {oid})")
         return 1
@@ -1374,7 +1360,7 @@ def cmd_ranking(a):
     print(f"# Ranking por {'peça' if a.por == 'peca' else 'anúncio'} · {oid}")
     print(f"Critério: {rot} ({motivo}). Período: {_fmt_periodo(s_all)}. Gasto total: "
           f"{' + '.join(dinheiro(somar([l for l in ls if l.get('moeda') == m])['gasto'], m) for m in s_all['moedas'])}.")
-    filtros = [f"{k}={v}" for k, v in (("conta", a.conta), ("país", a.pais), ("canal", a.canal), ("destino", a.destino)) if v]
+    filtros = [f"{k}={v}" for k, v in (("conta", a.conta), ("país", a.pais), ("destino", a.destino)) if v]
     if filtros:
         print("Filtros: " + ", ".join(filtros))
     f = (com[0]["r"]["fonte_compras"] if com else sem[0]["r"]["fonte_compras"] if sem else "")
@@ -1508,21 +1494,16 @@ def serie(linhas, vs, oid):
     for l in linhas:
         por_dia.setdefault(l["data"], []).append(l)
     tem = tem_vendas_confirmadas(oid)
-    ads = {l["anuncio_id"] for l in linhas}
-    leona = {}
-    for u in atuais("leona_dia"):
-        if u.get("anuncio_id") in ads and u.get("conversas") is not None:
-            leona[u["data"]] = leona.get(u["data"], 0) + u["conversas"]
     out = []
     for d in sorted(por_dia):
         s = somar(por_dia[d])
         vd = [v for v in vs if v.get("data") == d]
-        r = resultado(oid, s, vd, {"leona_conversas": leona[d]} if d in leona else None, ofertas_vendas=tem)
+        r = resultado(oid, s, vd, None, ofertas_vendas=tem)
         out.append({"data": d, "s": s, "d": derivadas(s), "r": r})
     return out
 
 
-def sinais(ser, minimo_compras=3, x1=False):
+def sinais(ser, minimo_compras=3):
     """Primeiro dia a partir do qual CPM, CTR de link ou conversão (compras ÷ cliques no link) ficam 25% ou mais
     longe da base (3 primeiros dias com entrega), olhando a janela de 3 dias que começa nele e a seguinte.
     Conversão só entra quando a base tem pelo menos 3 compras: com 1 ou 2 por dia, a variação é ruído."""
@@ -1534,12 +1515,12 @@ def sinais(ser, minimo_compras=3, x1=False):
         g = sum(x["s"].get("gasto") or 0 for x in xs)
         im = sum(x["s"].get("impressoes") or 0 for x in xs)
         cl = sum(x["s"].get("cliques_link") or 0 for x in xs)
-        en = sum((x["r"].get("conversas") or 0) if x1 else (x["s"].get("cliques_link") or 0) for x in xs)
+        en = sum(x["s"].get("cliques_link") or 0 for x in xs)
         co = sum(x["r"].get("compras_usadas") or 0 for x in xs)
         return {"cpm": div(g * 1000, im), "ctr": div(cl, im), "conv": div(co, en)}[campo]
     out = []
     base = ser[:3]
-    for campo, nome in (("cpm", "CPM"), ("ctr", "CTR de link"), ("conv", "conversa→comprador" if x1 else "conversão clique→compra")):
+    for campo, nome in (("cpm", "CPM"), ("ctr", "CTR de link"), ("conv", "conversão clique→compra")):
         if campo == "conv" and sum(x["r"].get("compras_usadas") or 0 for x in base) < minimo_compras:
             continue
         b = janela(base, campo)
@@ -1551,7 +1532,7 @@ def sinais(ser, minimo_compras=3, x1=False):
                 continue
             var1, var2 = (v1 - b) / b, (v2 - b) / b
             if campo == "conv":  # poucas compras: a diferença em compras precisa passar da variação normal (Poisson)
-                cl = sum((x["r"].get("conversas") or 0) if x1 else (x["s"].get("cliques_link") or 0) for x in ser[i:i + 3])
+                cl = sum(x["s"].get("cliques_link") or 0 for x in ser[i:i + 3])
                 obs = sum(x["r"].get("compras_usadas") or 0 for x in ser[i:i + 3])
                 esperado = b * cl
                 if abs(obs - esperado) < max(2, 1.5 * esperado ** 0.5):
@@ -1583,7 +1564,7 @@ def leitura_sinais(sin):
                        "quem vê (cansaço ou público diferente)." if "cpm" not in m and not sobe else "."))
         else:
             out.append(f"{x['dia']}: {x['metrica']} {'subiu' if sobe else 'caiu'}" + (
-                " com o CTR de link estável: o que mudou está depois do clique (página, VSL, checkout, flow, conversa ou "
+                " com o CTR de link estável: o que mudou está depois do clique (página, VSL, checkout ou "
                 "pagamento)." if "ctr" not in m else ".") + " Veja abaixo o que mudou perto dessa data.")
     if len(sin) > 1:
         out.append("Mais de uma mudança: a que apareceu primeiro orienta a investigação.")
@@ -1604,8 +1585,7 @@ def cmd_diario(a, mostrar_contexto=False):
     inc = incidentes(oid, ls[0]) if tipo == "anuncio" else []
     evs = eventos_do_anuncio(oid, ls[0]) if tipo == "anuncio" else []
     cab = ["dia", "gasto", "impressões", "CPM", "cliques link", "CTR link", "CPC link",
-           "conversas (Leona)" if any(x["r"].get("fonte_conversas") == "Leona" for x in ser) else "conversas (Meta)"
-           if ctx(ls[0]).get("canal") == "x1" else "página carregada (Meta)", "compras", "CPA", "observação"]
+           "página carregada (Meta)", "compras", "CPA", "observação"]
     linhas = []
     gastos = [x["s"]["gasto"] for x in ser if x["s"].get("gasto")]
     med = statistics.median(gastos) if gastos else 0
@@ -1620,14 +1600,14 @@ def cmd_diario(a, mostrar_contexto=False):
         for e in evs:
             if data_evento(e) == x["data"] and e["tipo"] in ("mudanca", "componente", "decisao", "rodada", "teste"):
                 obs.append(f"{e['id']} {e['tipo']}")
-        entrada = r["conversas"] if ctx(ls[0]).get("canal") == "x1" else s["lp_views"]
+        entrada = s["lp_views"]
         linhas.append([x["data"], dinheiro(s["gasto"], m), inteiro(s["impressoes"]), dinheiro(d["cpm"], m), inteiro(s["cliques_link"]),
                        pct(d["ctr_link"], 2), dinheiro(d["cpc_link"], m), inteiro(entrada), inteiro(r["compras_usadas"]),
                        dinheiro(r["cpa"], m) if r["compras_usadas"] else "—", "; ".join(obs)])
     if not mostrar_contexto:
         print(f"# Dia a dia · {rotulo(k) if tipo == 'peca' else rotulo(ls[0])} · {oid}\n")
     print(tabela(cab, linhas))
-    sin = sinais(ser, x1=ctx(ls[0]).get("canal") == "x1")
+    sin = sinais(ser)
     print("\n## O que mudou e quando")
     for s_ in sin:
         fmt = (lambda v: dinheiro(v, m)) if s_["campo"] == "cpm" else pct
@@ -1672,7 +1652,7 @@ def cmd_historia(a):
     s, d, r = avaliar(oid, ls, vendas(oid))
     m = l0.get("moeda")
     print(f"# {rotulo(l0)} desde o primeiro dia\n")
-    print(f"- Oferta {oid} · mercado {c.get('mercado') or '—'} · canal {c.get('canal') or '—'} · destino {c.get('destino') or '—'} · moeda {m} · fuso {l0.get('fuso') or '—'}")
+    print(f"- Oferta {oid} · mercado {c.get('mercado') or '—'} · destino {c.get('destino') or '—'} · moeda {m} · fuso {l0.get('fuso') or '—'}")
     print(f"- Conta {l0.get('conta_nome') or ''} ({l0.get('conta_id')}) · campanha {l0.get('campanha_nome')} ({l0.get('campanha_id')}) · "
           f"conjunto {l0.get('conjunto_nome')} ({l0.get('conjunto_id')}) · criativo {(anuncio_reg(aid) or {}).get('criativo_id') or '—'}")
     print(f"- Primeiro dia {l0['data']} · último {max(l['data'] for l in ls)} · {_fmt_periodo(s)}")
@@ -1687,7 +1667,7 @@ def cmd_historia(a):
     print(f"- Versões no 1º dia: {', '.join(c.get('versoes') or []) or 'não registradas'} · no último: "
           f"{', '.join(ctx(ultimo).get('versoes') or []) or 'não registradas'}")
     print(f"- Total: gasto {dinheiro(s['gasto'], m)} · CTR link {pct(d['ctr_link'], 2)} · CPC {dinheiro(d['cpc_link'], m)} · "
-          f"{'conversas ' + inteiro(r['conversas']) + ' (' + str(r['fonte_conversas']) + ') · ' if c.get('canal') == 'x1' else 'páginas carregadas ' + inteiro(s['lp_views']) + ' · '}"
+          f"páginas carregadas {inteiro(s['lp_views'])} · "
           f"compras {inteiro(r['compras_usadas'])} ({r['fonte_compras']}) · CPA {dinheiro(r['cpa'], m)} · receita líquida "
           f"{dinheiro(r['receita_liquida'], m)} · margem {dinheiro(r['margem'], m)}"
           + (f" · pendentes {r['pendentes']}" if r["pendentes"] else ""))
@@ -1698,44 +1678,6 @@ def cmd_historia(a):
         print("\n## Decisões")
         for e in decs:
             print(f"- {e['id']} ({e.get('data')}): {e.get('titulo')}" + (f" · motivo: {e['motivo']}" if e.get("motivo") else ""))
-    return 0
-
-
-def cmd_x1(a):
-    oid = resolver_oferta(a.oferta)
-    ls = linhas_meta(oid, a.de, a.ate, canal="x1")
-    if not ls:
-        print(f"{oid}: sem anúncios de X1 com métrica")
-        return 1
-    grupos, _ = unidades(ls, "anuncio")
-    vs = vendas(oid)
-    itens = []
-    for (k, moeda), g in grupos.items():
-        s, d, r = avaliar(oid, g, vs)
-        itens.append((g[0], moeda, s, r, div(s["gasto"], r["conversas"]), div(r["compras_usadas"], r["conversas"])))
-    tot_g = sum(i[2]["gasto"] or 0 for i in itens)
-    tot_c = sum(i[3]["conversas"] or 0 for i in itens)
-    tot_b = sum(i[3]["compras_usadas"] or 0 for i in itens)
-    mc, mv = div(tot_g, tot_c), div(tot_b, tot_c)  # média ponderada da oferta (somando contagens, não média de taxas)
-    print(f"# X1 · {oid}: conversa × compra confirmada\n")
-    print(f"Conversa = {itens[0][3]['fonte_conversas'] or 'sem fonte'}. Compra = {itens[0][3]['fonte_compras']}. "
-          f"Oferta inteira no período: {dinheiro(mc, itens[0][1])} por conversa, {pct(mv)} das conversas viram comprador "
-          f"({inteiro(tot_b)} de {inteiro(tot_c)}).\n")
-    linhas = []
-    alerta = []
-    for l, moeda, s, r, cc, conv in sorted(itens, key=lambda i: (i[4] is None, i[4])):
-        flag = ""
-        if cc is not None and mc and cc <= mc and (conv is None or (mv and conv <= mv * 0.6)) and (r["conversas"] or 0) >= 20:
-            flag = "conversa barata, pouca compra"
-            alerta.append(rotulo(l))
-        linhas.append([rotulo(l), _fmt_periodo(s), dinheiro(s["gasto"], moeda), inteiro(r["conversas"]), dinheiro(cc, moeda),
-                       inteiro(r["compras_usadas"]), pct(conv), dinheiro(r["cpa"], moeda), inteiro(r["pendentes"]), flag])
-    print(tabela(["anúncio", "período", "gasto", "conversas", "custo/conversa", "compradores", "conversa→comprador",
-                  "custo/comprador", "pendentes", ""], linhas))
-    if alerta:
-        print(f"\n{', '.join(alerta)}: atrai conversa e não fecha. Antes de culpar o anúncio, confira pendentes dentro da janela "
-              "de confirmação (OXXO), a primeira mensagem do flow e o que o anúncio promete × o que a conversa entrega "
-              "(aprendizado.py explicar e objecoes).")
     return 0
 
 
@@ -1869,9 +1811,7 @@ def cmd_abandono(a):
     print(f"\n## Mesmo período ({de_} a {ate_}): o que tínhamos na decisão × o que sabemos hoje\n")
     linhas = [["gasto", dinheiro(sa["gasto"], m), dinheiro(sh["gasto"], m)],
               ["cliques no link", inteiro(sa["cliques_link"]), inteiro(sh["cliques_link"])],
-              ["conversas (Meta)" if ctx(l0).get("canal") == "x1" else "página carregada (Meta)",
-               inteiro(sa["conversas"] if ctx(l0).get("canal") == "x1" else sa["lp_views"]),
-               inteiro(sh["conversas"] if ctx(l0).get("canal") == "x1" else sh["lp_views"])],
+              ["página carregada (Meta)", inteiro(sa["lp_views"]), inteiro(sh["lp_views"])],
               ["compras confirmadas" if tem else "compras", inteiro(ra["compras_usadas"]), inteiro(rh["compras_usadas"])],
               ["pendentes", inteiro(ra["pendentes"]), inteiro(rh["pendentes"])],
               ["reembolsos", inteiro(ra["reembolsados"]), inteiro(rh["reembolsados"])],
@@ -1937,12 +1877,7 @@ def cmd_para_leitura(a):
                              "reembolsos": r["reembolsos"], "pendente": {"qtd": r["pendentes"], "valor": r["pendentes_valor"]}} if tem else None,
               "funil": {"cliques": s["cliques_link"], "visitas": s["lp_views"], "checkout_carregado": s["checkouts"],
                         "compra_aprovada": r["compradores"] if tem else s["compras"]}}
-        if ctx(g[0]).get("canal") == "x1":
-            it["entradas"] = {"conversas": r["conversas"], "fonte": (r["fonte_conversas"] or "").lower()}
-            it["x1"] = {"conversas": r["conversas"], "pagamentos_confirmados": r["compradores"] if tem else None,
-                        "pendentes": {"qtd": r["pendentes"], "valor": r["pendentes_valor"]}}
-        else:
-            it["entradas"] = {"visitas": s["lp_views"], "tipo": "sessao", "fonte": "meta (visualização da página de destino)"}
+        it["entradas"] = {"visitas": s["lp_views"], "tipo": "sessao", "fonte": "meta (visualização da página de destino)"}
         itens.append(it)
     sem_anuncio = [v for v in vs if not v.get("anuncio_id") and v.get("status") == "aprovada"]
     saida = {"oferta": oid, "canal": c.get("canal"), "destino": a.destino or c.get("destino"), "mercado": c.get("mercado"),
@@ -1977,7 +1912,7 @@ def main(argv=None):
     sp = p.add_subparsers(dest="cmd")
 
     s = sp.add_parser("acompanhar"); s.add_argument("oferta"); s.add_argument("--conta"); s.add_argument("--campanha", action="append")
-    for x in ("padrao-nome", "mercado", "moeda", "fuso", "canal", "destino", "objetivo", "janela", "desde"):
+    for x in ("padrao-nome", "mercado", "moeda", "fuso", "destino", "objetivo", "janela", "desde"):
         s.add_argument(f"--{x}")
     s.add_argument("--destino-campanha", action="append"); s.add_argument("--cpa-alvo", type=float)
     s.add_argument("--custo-variavel", type=float); s.add_argument("--dias-reconsulta", type=int)
@@ -1987,7 +1922,7 @@ def main(argv=None):
     for x in ("conta", "moeda", "fuso", "janela", "coletado-em"):
         s.add_argument(f"--{x}")
     s.set_defaults(f=cmd_importar_meta)
-    s = sp.add_parser("importar"); s.add_argument("tipo", choices=["leona", "utmify", "checkout", "player"]); s.add_argument("arquivo")
+    s = sp.add_parser("importar"); s.add_argument("tipo", choices=["utmify", "checkout", "player"]); s.add_argument("arquivo")
     s.add_argument("--oferta"); s.add_argument("--fonte"); s.add_argument("--coletado-em"); s.set_defaults(f=cmd_importar, fonte_tipo=None)
     s = sp.add_parser("sincronizar"); s.add_argument("--oferta"); s.add_argument("--desde"); s.add_argument("--ate")
     s.set_defaults(f=cmd_sincronizar)
@@ -2007,7 +1942,7 @@ def main(argv=None):
 
     def filtros(s):
         s.add_argument("--de"); s.add_argument("--ate"); s.add_argument("--conta"); s.add_argument("--pais")
-        s.add_argument("--canal", choices=["x1", "direct"]); s.add_argument("--destino", choices=["x1", "tsl", "vsl"])
+        s.add_argument("--destino", choices=["tsl", "vsl"])
     s = sp.add_parser("contas"); s.add_argument("--oferta", required=True); s.set_defaults(f=cmd_contas)
     s = sp.add_parser("ranking"); s.add_argument("--oferta", required=True); filtros(s)
     s.add_argument("--criterio", default="auto", choices=["auto"] + list(ORDEM)); s.add_argument("--top", type=int, default=4)
@@ -2018,14 +1953,12 @@ def main(argv=None):
     s.add_argument("--por", default="anuncio", choices=["anuncio", "peca"]); s.set_defaults(f=cmd_gancho)
     s = sp.add_parser("diario"); s.add_argument("item"); s.add_argument("--de"); s.add_argument("--ate"); s.set_defaults(f=cmd_diario)
     s = sp.add_parser("historia"); s.add_argument("item"); s.set_defaults(f=cmd_historia)
-    s = sp.add_parser("x1-conversas"); s.add_argument("--oferta", required=True); s.add_argument("--de"); s.add_argument("--ate")
-    s.set_defaults(f=cmd_x1)
     s = sp.add_parser("funil"); s.add_argument("--oferta", required=True); s.add_argument("--anuncio"); s.add_argument("--de")
     s.add_argument("--ate"); s.set_defaults(f=cmd_funil)
     s = sp.add_parser("reuso"); s.add_argument("item"); s.set_defaults(f=cmd_reuso)
     s = sp.add_parser("abandono"); s.add_argument("item"); s.add_argument("--oferta"); s.set_defaults(f=cmd_abandono)
     s = sp.add_parser("para-leitura"); s.add_argument("--oferta", required=True); s.add_argument("--de", required=True)
-    s.add_argument("--ate", required=True); s.add_argument("--destino", choices=["x1", "tsl", "vsl"])
+    s.add_argument("--ate", required=True); s.add_argument("--destino", choices=["tsl", "vsl"])
     s.add_argument("--forcar", action="store_true"); s.set_defaults(f=cmd_para_leitura)
 
     a = p.parse_args(argv)

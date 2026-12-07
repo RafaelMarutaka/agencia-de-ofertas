@@ -3,8 +3,8 @@
 
 Uso (na raiz do repositório):
   python ferramentas/config.py verificar              # o que está preenchido e o que cada etapa perde sem o resto
-  python ferramentas/config.py verificar --etapa x1   # só o que uma etapa precisa (x1, pagina, checkout, montagem, trafego, criativos, mineracao, modelagem, pesquisa)
-  python ferramentas/config.py pegar leona.pix_br.chave
+  python ferramentas/config.py verificar --etapa pagina   # só o que uma etapa precisa (pagina, checkout, montagem, trafego, criativos, mineracao, modelagem)
+  python ferramentas/config.py pegar checkout.plataforma_padrao
   python ferramentas/config.py iniciar                # cria privado/config.json a partir do modelo (não sobrescreve)
 
 Sem privado/config.json a agência continua: as etapas que só precisam do clone rodam normalmente,
@@ -20,7 +20,7 @@ MODELO = RAIZ / "config" / "privado.exemplo.json"
 ARQ = RAIZ / "privado" / "config.json"
 
 # o que cada etapa precisa: campos do config privado e conectores da sessão.
-# Não existe etapa de "criar campanha": quem cria é o Rafael, no Gerenciador (a agência só gera o pacote de montagem).
+# Não existe etapa de "criar campanha": quem cria é o operador, no Gerenciador (a agência só gera o pacote de montagem).
 NECESSIDADES = {
     "mineracao": {"campos": [], "conectores": ["Meta Ads (ads_library_search) ou navegador"],
                   "sem_eles": "minerar pelo navegador na Biblioteca de Anúncios pública"},
@@ -31,17 +31,11 @@ NECESSIDADES = {
     "pagina": {"campos": [], "conectores": [], "sem_eles": "roda só com o clone (Python + Playwright); links de checkout e pixel ficam pendentes"},
     "checkout": {"campos": ["checkout.plataforma_padrao", "checkout.email_suporte"], "conectores": ["Wiapy ou Hotmart"],
                  "sem_eles": "preparar o rascunho do cadastro em 08-checkout/checkout.md e marcar a etapa como bloqueada"},
-    "x1": {"campos": ["leona.conta_id", "leona.integracao_openai_id", "leona.pix_br.chave", "leona.pix_br.nome_exibido",
-                      "leona.pix_br.nome_completo_no_banco", "leona.templates.principal_br"],
-           "conectores": ["Leona"],
-           "sem_eles": "escrever 09-x1/mensagens.md e 09-x1/flow.md completos; a montagem na Leona fica bloqueada"},
     "criativos": {"campos": [], "conectores": ["ElevenLabs (voz)", "HyperFrames", "Higgsfield/Google Flow (opcional, pago)"],
                   "sem_eles": "entregar roteiros, cenas e legendas; geração de voz/vídeo bloqueada"},
     "montagem": {"campos": [], "conectores": [],
-                 "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro Rafael montar"},
-    "pesquisa": {"campos": ["pesquisa.canal_de_alerta"], "conectores": ["navegador integrado do Claude Desktop (YouTube, X)"],
-                 "sem_eles": "sem canal: perguntar uma vez ao Rafael e deixar o alerta no PAINEL.md; sem navegador: registrar pendência e processar o que já está em conhecimento/"},
-    "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "Leona", "Wiapy/Hotmart"],
+                 "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro operador montar"},
+    "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "plataforma de checkout"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
     "metricas": {"campos": ["meta_ads.token", "dados.pasta"], "conectores": ["API da Meta (token de leitura ads_read)",
                                                                               "repositório privado agencia-de-ofertas-dados"],

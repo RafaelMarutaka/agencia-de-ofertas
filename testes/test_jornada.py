@@ -108,8 +108,8 @@ class TestJornada(Base):
         s = [x for x in self.o()["escada"]["sugestoes"] if x["tipo"] == "duplicidade"]
         self.assertEqual(len(s), 1)
         self.assertEqual(s[0]["estado"], "pendente")
-        # com a aprovação do Rafael, o bump sai só do Completo e o checkout fica marcado pra revisar
-        rodar("decidir", OID, s[0]["id"], "aprovar", "--motivo", "Rafael aprovou")
+        # com a aprovação do operador, o bump sai só do Completo e o checkout fica marcado pra revisar
+        rodar("decidir", OID, s[0]["id"], "aprovar", "--motivo", "operador aprovou")
         bump = self.o()["escada"]["itens"]["bump:lista-de-compras-de-fieltro"]
         self.assertEqual(bump["planos"], ["basico"])
 
@@ -131,7 +131,7 @@ class TestJornada(Base):
         saida = rodar("sugerir", OID, "--tipo", "upsell")
         self.assertIn(f"oferta irmã {IRMA}", saida)
         self.assertIn("pedido real de cliente: ahora quiero uno grande para la puerta", saida)
-        self.assertIn("Checkout e flow continuam como estão", saida)
+        self.assertIn("O checkout continua como está", saida)
         depois = self.o()
         self.assertEqual(antes["recursos"], depois["recursos"])
         self.assertEqual(antes["partes"]["checkout"], depois["partes"]["checkout"])
@@ -150,7 +150,7 @@ class TestJornada(Base):
         self.assertIn("Escada comercial e jornada do comprador", oferta_md)
         self.assertIn("pedido real de cliente", (self.p / "05-ficha" / "jornada.md").read_text(encoding="utf-8"))
 
-    def test_item_aprovado_nao_muda_sem_o_rafael(self):
+    def test_item_aprovado_nao_muda_sem_o_operador(self):
         with self.assertRaises(SystemExit):
             rodar("item", OID, "--tipo", "bonus", "--nome", "Lista de compras de fieltro", "--planos", "basico")
 

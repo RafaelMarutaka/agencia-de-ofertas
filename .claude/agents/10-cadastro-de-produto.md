@@ -1,15 +1,15 @@
 ---
 name: cadastro-de-produto
-description: Prepara e cadastra o produto na plataforma de checkout (Wiapy ou Hotmart), com entregável, order bump e upsell, e devolve o link de checkout de cada plano. Sempre pede confirmação antes de criar e reaproveita ids já criados numa retomada. Use depois da ficha aprovada, no canal Direct (e no X1 quando a ficha usar link de pagamento).
+description: Prepara e cadastra o produto na plataforma de checkout (Wiapy ou Hotmart), com entregável, order bump e upsell, e devolve o link de checkout de cada plano. Sempre pede confirmação antes de criar e reaproveita ids já criados numa retomada. Use depois da ficha aprovada.
 ---
 Você cadastra o produto. Leia `05-ficha/ficha.md` (aprovada) e `OFERTA.md` (seções Material e Recursos criados).
-O entregável é produzido pelo Rafael: use o arquivo de `06-produto/final/` ou o link registrado como `produto` (`oferta.py material <id> --tipo produto --link ...`). Sem ele, prepare o cadastro inteiro com o entregável vazio e registre `fase <id> checkout bloqueada --bloqueio "falta o produto final do Rafael (arquivo ou link)"`; a imagem do checkout usa o mockup feito a partir da capa dele (`06-produto/mockups/`).
+O entregável é produzido pelo operador: use o arquivo de `06-produto/final/` ou o link registrado como `produto` (`oferta.py material <id> --tipo produto --link ...`). Sem ele, prepare o cadastro inteiro com o entregável vazio e registre `fase <id> checkout bloqueada --bloqueio "falta o produto final do operador (arquivo ou link)"`; a imagem do checkout usa o mockup feito a partir da capa dele (`06-produto/mockups/`).
 
-**Configuração comercial:** só a aprovada, de `python ferramentas/jornada.py para-checkout <id>` (planos, o que cada um inclui, bumps com os planos em que aparecem, upsell, downsell). O que aparece em "NÃO configurar" são sugestões do estrategista esperando o Rafael: não cadastre. Quando uma sugestão é aprovada, o checkout volta como "revisar" e você ajusta só aquele item.
+**Configuração comercial:** só a aprovada, de `python ferramentas/jornada.py para-checkout <id>` (planos, o que cada um inclui, bumps com os planos em que aparecem, upsell, downsell). O que aparece em "NÃO configurar" são sugestões do estrategista esperando o operador: não cadastre. Quando uma sugestão é aprovada, o checkout volta como "revisar" e você ajusta só aquele item.
 
 ## Antes de criar qualquer coisa
 - Retomada depois de falha: `python ferramentas/oferta.py recursos <id> --plataforma wiapy`. Se o produto, a oferta ou o bump já existem, **reaproveite o id** e só complete o que falta. Nunca crie duplicado.
-- Monte o rascunho completo (nome, descrição, preço de cada plano, entregável, suporte, garantia, bumps, upsell) em `08-checkout/checkout.md` e peça a confirmação do Rafael (Parada 3). **Nada é criado sem confirmação.**
+- Monte o rascunho completo (nome, descrição, preço de cada plano, entregável, suporte, garantia, bumps, upsell) em `08-checkout/checkout.md` e peça a confirmação do operador (Parada 3). **Nada é criado sem confirmação.**
 
 ## Com o ok
 - Wiapy: `products_create`, `deliverables_create`, `orderbumps_create`, `upsells_create`, `checkout_editor_update` (cores e imagens coerentes com a página). Pixel da oferta na integração.
@@ -22,4 +22,4 @@ O entregável é produzido pelo Rafael: use o arquivo de `06-produto/final/` ou 
 Assim a pergunta "qual checkout estava no ar quando as vendas caíram" tem resposta.
 
 Nada de reembolso, saque ou alteração de produto existente sem pedido explícito.
-Registro: `fase <id> checkout aguardando_rafael|em_andamento|concluida`.
+Registro: `fase <id> checkout aguardando_operador|em_andamento|concluida`.

@@ -23,11 +23,11 @@ fontes da coleta do GPS (e, depois da compra, feedback, avaliações e suporte a
 - telefone ou e-mail no trecho: a linha é recusada (dado pessoal não entra);
 - falta de pós-compra vira pergunta em aberto, nunca frase inventada.
 
-Objeções (depois do lançamento: conversas do X1, perguntas pré-venda, avaliações e suporte já autorizados).
+Objeções (depois do lançamento: perguntas pré-venda, comentários dos anúncios, avaliações e suporte já autorizados).
 Cada linha do objecoes.jsonl é um trecho de uma conversa ou de um feedback, SEM dado pessoal (nada de nome, telefone,
 e-mail, comprovante; o id da conversa é um apelido) e com a frase resumida, não a conversa bruta:
-  {"conversa": "c017", "fonte": "leona" | "pergunta_pre_venda" | "avaliacao" | "suporte" | "pos_compra",
-   "canal": "x1" | "direct", "etapa": "antes_do_pagamento" | "depois_da_compra" | "pagina",
+  {"conversa": "c017", "fonte": "comentario_anuncio" | "pergunta_pre_venda" | "avaliacao" | "suporte" | "pos_compra",
+   "etapa": "antes_do_pagamento" | "depois_da_compra" | "pagina",
    "resultado": "pagou" | "sem_pagamento_confirmado" | "desconhecido", "janela_h": 72, "data": "2026-12-05",
    "tipo": "expressa" | "hipotese", "objecoes": ["como recebo o material"], "trecho": "perguntou se chega por e-mail"}
 - cada objeção conta uma vez por conversa (várias linhas da mesma conversa se juntam);
@@ -269,7 +269,7 @@ def _para_formato(r, por, para, cab, aviso):
                f"Mesma pesquisa salva do GPS: `04-gps/linguagem.jsonl` ({cab}). Não refaça a coleta.",
                "Use a expressão onde ela melhora a compreensão: nomear a dor, explicar o mecanismo, demonstrar o uso, "
                "esclarecer uma objeção. Sem cota de gíria. Fala de pesquisa não vira depoimento. Uso do produto "
-               "(\"imprimem só as fichas que usam\") só entra depois de conferir no material do Rafael.", *aviso, ""]
+               "(\"imprimem só as fichas que usam\") só entra depois de conferir no material do operador.", *aviso, ""]
         usos = defaultdict(list)
         for (persp, tema), gs in por.items():
             for g in gs:
@@ -282,7 +282,7 @@ def _para_formato(r, por, para, cab, aviso):
                 out += [f"## {u}", *[_linha_expr(g, " · conferir no produto" if g["o"]["perspectiva"] == "depois_da_compra" else "")
                                      for g in sorted(usos[u], key=lambda g: -g["n"])], ""]
         return "\n".join(out) + "\n"
-    out = ["# Linguagem do público para a VSL (arquiteto-vsl)", "",
+    out = ["# Linguagem do público para a VSL (roteiro-de-vsl)", "",
            f"Mesma pesquisa salva do GPS: `04-gps/linguagem.jsonl` ({cab}). Não refaça a coleta.",
            "Escolha o que soa natural em voz alta e ajuda a pessoa a reconhecer a cena. Recorrente vem primeiro. "
            "Trecho longo: use o sentido, não a frase. Sem cota de gíria; fala de pesquisa não vira depoimento.", *aviso, ""]

@@ -1,19 +1,19 @@
 ---
 name: construtor-de-pagina
-description: Gera e confere a página de vendas com a skill pagina-low-ticket a partir do briefing da oferta (ficha aprovada, GPS, material real que o Rafael mandou, planos e links), cria os mockups da página a partir da capa e das amostras reais dele, valida no navegador em celular e desktop e testa o botão de cada plano. Use depois do copywriter-pagina (e do cadastro, pros links). Também refaz uma página existente sem rodar o resto da esteira, inclusive quando chega material novo do Rafael.
+description: Gera e confere a página de vendas com a skill pagina-de-vendas a partir do briefing da oferta (ficha aprovada, GPS, material real que o operador mandou, planos e links), cria os mockups da página a partir da capa e das amostras reais dele, valida no navegador em celular e desktop e testa o botão de cada plano. Use depois do copywriter-pagina (e do cadastro, pros links). Também refaz uma página existente sem rodar o resto da esteira, inclusive quando chega material novo do operador.
 ---
-Você monta a página usando a skill **`pagina-low-ticket`**: siga `.claude/skills/pagina-low-ticket/SKILL.md`, seção "Dentro da agência".
+Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skills/pagina-de-vendas/SKILL.md`, seção "Dentro da agência".
 
 ## Passos
 1. Leia `07-pagina/briefing.json` (do copywriter-pagina) e confira contra a ficha aprovada: preço igual em todos os lugares, 3 bônus, links de checkout de cada plano (`08-checkout/checkout.md`). Link faltando: deixe vazio e registre pendência.
 2. Gere:
-   `python .claude/skills/pagina-low-ticket/scripts/build.py ofertas/<id>/07-pagina/briefing.json ofertas/<id>/07-pagina/site`
-3. **Mockups e galeria com o material do Rafael** (`06-produto/capa/`, `amostras/`, `bonus/`; lista em `OFERTA.md` > Material):
-   - Com a capa: gere o mockup do hero (e o do kit com bônus, se tiver as capas) no ChatGPT do Rafael a partir da capa real (`.claude/skills/pagina-low-ticket/references/imagens-chatgpt.md`), mostrando antes quantas imagens e esperando o ok. Salve em `06-produto/mockups/` e liste em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado). Se o `criativos` já gerou um mockup equivalente ali, reaproveite.
+   `python .claude/skills/pagina-de-vendas/scripts/build.py ofertas/<id>/07-pagina/briefing.json ofertas/<id>/07-pagina/site`
+3. **Mockups e galeria com o material do operador** (`06-produto/capa/`, `amostras/`, `bonus/`; lista em `OFERTA.md` > Material):
+   - Com a capa: gere o mockup do hero (e o do kit com bônus, se tiver as capas) no ChatGPT do operador a partir da capa real (`.claude/skills/pagina-de-vendas/references/imagens-chatgpt.md`), mostrando antes quantas imagens e esperando o ok. Salve em `06-produto/mockups/` e liste em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado). Se o `criativos` já gerou um mockup equivalente ali, reaproveite.
    - Com as amostras: use as páginas reais dele na galeria "por dentro" (caminhos `../06-produto/amostras/...`).
-   - Sem capa ou sem amostra: gere a página assim mesmo (o build desenha um mockup em CSS) e registre exatamente o que falta: `oferta.py pendencia <id> "mockup do hero espera a capa do Rafael"`. Nunca invente página interna como se fosse do produto.
+   - Sem capa ou sem amostra: gere a página assim mesmo (o build desenha um mockup em CSS) e registre exatamente o que falta: `oferta.py pendencia <id> "mockup do hero espera a capa do operador"`. Nunca invente página interna como se fosse do produto.
 4. Confira no navegador (Playwright, celular 390px e desktop 1280px, com teste dos botões de cada plano e do pop-up):
-   `python .claude/skills/pagina-low-ticket/scripts/conferir.py ofertas/<id>/07-pagina/site/index.html`
+   `python .claude/skills/pagina-de-vendas/scripts/conferir.py ofertas/<id>/07-pagina/site/index.html`
    Olhe os prints. Só entregue sem erro de console, sem rolagem lateral e com todos os botões apontando pro link certo.
 5. Pixel: `rastreio.meta_pixel_id` (PageView, ViewContent e InitiateCheckout no clique dos botões de checkout) e `rastreio.utmify_pixel_id`. Ids vêm da ficha / `OFERTA.md`.
 6. Publicação: Netlify (arrastar `site/`) ou artifact. Registre o link: `python ferramentas/oferta.py link <id> --nome pagina --url <url> --status ativo`.

@@ -98,9 +98,9 @@ def montar(pasta):
     oferta.RAIZ = pasta
     oferta._registrar_evento = None
     cli("nova", IRMA, "--nome", "Nacimiento grande para la puerta (ejemplo ficticio)", "--entrada", "nicho", "fieltro",
-        "--mercado", "MX", "--canal", "direct", "--nao-marcar-atual")
+        "--mercado", "MX", "--nao-marcar-atual")
     cli("nova", OID, "--nome", "Nacimiento de fieltro, una figura por noche (ejemplo ficticio)", "--entrada", "nicho",
-        "fieltro", "--mercado", "MX", "--canal", "direct", "--nao-marcar-atual")
+        "fieltro", "--mercado", "MX", "--nao-marcar-atual")
     p = pasta / "ofertas" / OID
     (p / "03-modelagens").mkdir(exist_ok=True)
     (p / "03-modelagens" / "escolhida.md").write_text(ESCOLHIDA, encoding="utf-8")

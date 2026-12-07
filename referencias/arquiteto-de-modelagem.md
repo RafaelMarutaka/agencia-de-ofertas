@@ -1,8 +1,8 @@
-# Arquiteto de Modelagem (método do Rafael)
+# Arquiteto de Modelagem (método do operador)
 
 Usado por **analista-de-oferta** (parte 1, raio-X) e **gerador-de-ideias** (partes 2 e 3, dez concepções e escolha). Os dois trabalham na mesma análise e entregam **uma lista só de dez concepções** em `03-modelagens/modelagens.md`. Os seis pilares, as fontes de ideia, os filtros comerciais e o registro TROCADO / ADAPTADO / MANTIDO de `metodo-6-pilares.md` continuam valendo e entram dentro de cada ficha.
 
-Fonte do raio-X: a referência escolhida na mineração (`01-referencia/referencia.md` e `01-referencia/fontes/`). Se a página ou a transcrição já estiver salva, ler direto. Se o Rafael mandar em partes, esperar ele dizer que terminou. Se o material público não bastar, registrar o que deu pra ver e pedir só o trecho que falta.
+Fonte do raio-X: a referência escolhida na mineração (`01-referencia/referencia.md` e `01-referencia/fontes/`). Se a página ou a transcrição já estiver salva, ler direto. Se o operador mandar em partes, esperar ele dizer que terminou. Se o material público não bastar, registrar o que deu pra ver e pedir só o trecho que falta.
 
 ---
 
@@ -30,7 +30,7 @@ Fecha com **DNA a preservar**, uma frase operacional:
 
 Extrair o DNA de novo pra cada oferta. Ele orienta até as modelagens que mudam de nicho.
 
-Depois do DNA, o analista acrescenta o que já fazia: tabela dos 6 pilares (como aparece / preservar ou explorar troca), anúncios da referência (ganchos traduzidos, ângulos, formato) e, se for X1, o funil observado. Nada de texto da referência copiado pra entregável.
+Depois do DNA, o analista acrescenta o que já fazia: tabela dos 6 pilares (como aparece / preservar ou explorar troca), anúncios da referência (ganchos traduzidos, ângulos, formato) e o funil observado (página, VSL, checkout). Nada de texto da referência copiado pra entregável.
 
 ---
 
@@ -51,7 +51,7 @@ Calibragem: partindo de um guia que ajuda mecânicos a localizar falhas pelo sin
 
 ---
 
-## Parte 3. Mostrar as dez fichas e deixar o Rafael escolher
+## Parte 3. Mostrar as dez fichas e deixar o operador escolher
 
 ### Ordem da entrega (um arquivo só, e o mesmo conteúdo no chat)
 1. Tabela `Número e cor | Concepção | O que muda para o comprador` com as dez.
@@ -72,9 +72,9 @@ Nome dos campos em português. Zero travessão, escrita humanizada (`escrita-hum
 
 ### A escolha
 - Se houver seletor (AskUserQuestion aceita no máximo 4 opções; o formulário do visualizador aceita mais), usar escolha única com **número, cor e título** das dez. Sem seletor que comporte as dez, aceitar número ou título pelo chat.
-- Quando o Rafael responder "a 4": recuperar a ficha **exata** da opção 4 em `modelagens.md` e copiar pra `03-modelagens/escolhida.md` sem reescrever (redação, planos, preços sugeridos e bônus).
+- Quando o operador responder "a 4": recuperar a ficha **exata** da opção 4 em `modelagens.md` e copiar pra `03-modelagens/escolhida.md` sem reescrever (redação, planos, preços sugeridos e bônus).
 - Registrar: `python ferramentas/oferta.py escolha <id> modelagem 4 --cor amarela --titulo "<título>"`.
-- Se o Rafael delegar a escolha ("escolhe você"), escolher, registrar com `--delegada --motivo "<por quê>"` e dizer o motivo em uma linha.
+- Se o operador delegar a escolha ("escolhe você"), escolher, registrar com `--delegada --motivo "<por quê>"` e dizer o motivo em uma linha.
 - **A modelagem termina aí.** O GPS começa a partir da escolhida, inclusive quando ela mudou de nicho: aí o GPS pesquisa o novo comprador.
 
 ### Preços e bônus na modelagem

@@ -2,26 +2,26 @@
 """Histórico de aprendizado de cada oferta: testes, mudanças, erros, leituras e decisões num lugar só.
 
 Um histórico por oferta, em ofertas/<id>/14-aprendizado/historico.jsonl (só acrescenta, nunca apaga),
-com canal (x1 | direct) e destino (x1 | tsl | vsl) em cada registro. O legível é gerado em
+com o destino (tsl | vsl) em cada registro. O legível é gerado em
 14-aprendizado/APRENDIZADO.md e o resumo entra no OFERTA.md. Método e definições: referencias/aprendizado.md.
 
 O que estava no ar
-  componente <oferta> --tipo flow|pagina|vsl|checkout|planos|criativo|copy|anuncio --chave <nome> --versao v2 --desde 2026-12-05
+  componente <oferta> --tipo pagina|vsl|checkout|planos|criativo|copy|anuncio --chave <nome> --versao v2 --desde 2026-12-05
              [--ate D] [--descricao "..."] [--arquivo caminho] [--elemento chave=valor ...] [--mercado MX] [--parte pagina]
   veiculacao <oferta> --anuncio A1-G2 [--anuncio-id 120...] --arquivo 10-anuncios/criativos/A1-G2.mp4 --copy A1-G2
-             --destino x1|tsl|vsl [--destino-versao pagina-principal=v2] [--plano premium] --desde D [--ate D]
+             --destino tsl|vsl [--destino-versao pagina-principal=v2] [--plano premium] --desde D [--ate D]
              [--primeiro-frame ".."] [--primeira-frase ".."] [--demonstracao-s 4] [--promessa ".."] [--cta ".."]
   no-ar <oferta> [--data D]                     o que o público recebia naquela data (componentes e anúncios)
 
 Registrar sem abrir experimento ("troquei o gancho", "o checkout do Premium abria o Básico")
   registrar <oferta|termo> --tipo mudanca|erro|teste|decisao|aprendizado|limitacao|rodada --titulo "..."
-             [--canal x1|direct] [--destino x1|tsl|vsl] [--mercado MX] [--data D] [--inicio D] [--fim D]
+             [--destino tsl|vsl] [--mercado MX] [--data D] [--inicio D] [--fim D]
              [--motivo ".."] [--mudou ".."] [--comparavel ".."] [--evidencia ".."] [--limitacao ".." ...] [--decisao ".."]
-             [--origem rafael|agencia] [--componente tipo:chave=versao ...] [--anuncio A1-G2 ...] [--ref caminho ...]
+             [--origem operador|agencia] [--componente tipo:chave=versao ...] [--anuncio A1-G2 ...] [--ref caminho ...]
              erro:        [--sintoma ..] [--causa ..] [--causa-status confirmada|investigando] [--correcao ..] [--reconhecer ..]
              aprendizado: [--reaproveitar ..] [--contexto ..] [--origem-aprendizado <oferta>#A-0003]
              teste/hipótese: [--hipotese ..] [--observar ..] [--esforco ..] [--verba ..]
-             [--condicao chave=valor ...]   condições em que valeu (canal, destino, mercado, checkout.plataforma, flow.fluxo...)
+             [--condicao chave=valor ...]   condições em que valeu (destino, mercado, checkout.plataforma, pagina.modelo...)
   atualizar <oferta> <A-id> [--causa ..] [--causa-status ..] [--correcao ..] [--verificacao ..] [--status corrigido|verificado|aberto]
   decidir <oferta> <A-id> --decisao ".." --motivo ".."           decisão tomada a partir de uma leitura
   releitura <oferta> <A-id> --leitura ".." --categoria ... --por-que-parecia-razoavel ".."   nova leitura datada (a antiga fica)
@@ -30,16 +30,15 @@ Consultar
   historico <oferta> [--desde-rodada] [--tipo erro] [--anuncio A1-G2]   o que mudou (desde a última rodada)
   explicar <oferta> --anuncio A1-G1           por que mexemos nesse anúncio e se o problema estava nele ou depois do clique
   ver <oferta> <A-id>                         um registro, o que estava no ar, mudanças simultâneas e releituras
-  buscar "<texto>" [--tipo erro] [--canal x1] [--exemplos]          entre todas as ofertas
+  buscar "<texto>" [--tipo erro] [--exemplos]          entre todas as ofertas
   checar <oferta> "<o que vai fazer na rodada nova>" [--exemplos]   avisa se já deu errado, onde e se as condições ainda valem
   vsl <oferta> [--data D]                     em que minuto a VSL mostra o produto e quantos chegaram lá
   objecoes <oferta>                           dúvidas de quem pagou x quem ficou sem pagamento (04-gps/objecoes.jsonl)
-  transferir --de x1 --para direct [--exemplos]                    aprendizados de um canal e o que muda no outro
-  comparar <oferta> [<oferta> ...]             X1 x Direct com indicadores de mesma definição
+  comparar <oferta> [<oferta> ...]             ofertas lado a lado com indicadores de mesma definição
   proximos [--oferta X] [--exemplos]          até 3 próximos passos com evidência (CEO)
   gerar <oferta>                              reescreve 14-aprendizado/APRENDIZADO.md
 
-Ofertas de exemplo (pasta ofertas/_exemplo-*) ficam fora das buscas entre ofertas, a menos que se peça --exemplos:
+Ofertas de exemplo (pasta ofertas/_exemplo-*, se você criar alguma) ficam fora das buscas entre ofertas, a menos que se peça --exemplos:
 exemplo valida o fluxo, nunca sustenta conclusão comercial.
 """
 import argparse
@@ -61,11 +60,11 @@ ROTULO_TIPO = {"mudanca": "Mudança", "erro": "Erro", "teste": "Teste/hipótese"
 CATEGORIAS = {"desempenho": "desempenho com volume", "pouca-verba": "recebeu pouca verba / pouco volume",
               "pagamento-pendente": "pagamento ainda pendente", "erro-operacional": "erro operacional",
               "medicao": "falha de medição ou atribuição", "inconclusivo": "inconclusivo"}
-COMPONENTES = ["flow", "pagina", "vsl", "checkout", "planos", "criativo", "copy", "anuncio", "outro"]
+COMPONENTES = ["pagina", "vsl", "checkout", "planos", "criativo", "copy", "anuncio", "outro"]
 SINONIMOS = [{"gancho", "hook", "abertura", "primeira frase"}, {"checkout", "pagamento", "pagar"},
-             {"botao", "cta", "link"}, {"previa", "amostra", "demonstracao", "por dentro"}, {"pix", "spei", "oxxo"},
+             {"botao", "cta", "link"}, {"previa", "amostra", "demonstracao", "por dentro"}, {"pix", "boleto", "cartao"},
              {"premium", "completo"}, {"basico", "simples"}, {"preco", "valor", "ticket"}, {"pixel", "utm", "atribuicao", "rastreio"},
-             {"flow", "fluxo", "mensagem", "whatsapp"}, {"pagina", "tsl", "landing"}, {"vsl", "video de vendas", "player"}]
+             {"pagina", "tsl", "landing"}, {"vsl", "video de vendas", "player"}]
 VAZIAS = {"o", "a", "os", "as", "de", "do", "da", "dos", "das", "e", "em", "no", "na", "um", "uma", "que", "pra", "para", "com",
           "por", "se", "ja", "foi", "vai", "vou", "eu", "nos", "mais", "mas", "sem", "nao", "esse", "essa", "isso", "ao", "como"}
 
@@ -371,8 +370,8 @@ def cmd_registrar(a):
     oid = resolver(a.oferta)
     i = info(oid)
     data = a.data or a.inicio or hoje()
-    canal = a.canal or (i["canal"] if i["canal"] in ("x1", "direct") else "")
-    destino = a.destino or ("x1" if canal == "x1" else "")
+    canal = "direct"
+    destino = a.destino or ""
     reg = {"tipo": a.tipo, "titulo": a.titulo, "data": data, "periodo": {"inicio": a.inicio or data, "fim": a.fim},
            "mercado": a.mercado or i["mercado"], "canal": canal, "destino": destino, "origem": a.origem,
            "motivo": a.motivo, "mudou": a.mudou, "comparavel": a.comparavel, "evidencia": a.evidencia,
@@ -497,7 +496,7 @@ def registrar_leitura(arq_json, dados, saida):
                                  "abriu": c["abriu"]})
     reg = {"tipo": "leitura", "titulo": f"Leitura {dados['periodo']['inicio']} a {dados['periodo']['fim']}",
            "data": dados["periodo"]["fim"], "periodo": dados["periodo"], "canal": dados.get("canal"),
-           "destino": dados.get("destino") or ("x1" if dados.get("canal") == "x1" else ""),
+           "destino": dados.get("destino") or "",
            "mercado": dados.get("mercado") or info(oid)["mercado"], "moeda": dados.get("moeda"),
            "janela_confirmacao_h": dados.get("janela_confirmacao_h"), "cobertura": dados.get("cobertura"),
            "vendas_sem_anuncio": dados.get("vendas_sem_anuncio"), "itens": itens, "gargalos": gargalos,
@@ -776,7 +775,7 @@ def cmd_explicar(a):
             cv = [i["conversao"] for i in outros if i.get("conversao") is not None]
             if meu["custo_entrada"] <= ce and cv and meu["conversao"] < 0.6 * min(cv):
                 print("  → o anúncio trouxe entradas baratas e converteu menos que os outros: a perda está depois do clique "
-                      "(flow, página, pagamento ou medição), não no gancho")
+                      "(página, checkout, pagamento ou medição), não no gancho")
             elif meu["custo_entrada"] > ce:
                 print("  → entrada mais cara que a dos outros: o problema começa no anúncio (gancho, público ou criativo)")
         for d in r.get("decisoes", []):
@@ -825,8 +824,6 @@ def cmd_buscar(a):
             if r["tipo"] in ("componente", "veiculacao"):
                 continue
             if a.tipo and r["tipo"] != a.tipo:
-                continue
-            if a.canal and r.get("canal") != a.canal:
                 continue
             p, comum = pontuar(a.consulta, r)
             if p >= max(1, min(2, len(palavras(a.consulta)) // 2)):
@@ -941,39 +938,6 @@ def cmd_objecoes(a):
     sys.stdout.write(gps_contagem.relatorio_objecoes(gps_contagem.contar_objecoes(linhas, etapa=a.etapa)))
 
 
-def cmd_transferir(a):
-    ctx = {"x1": "X1 (WhatsApp: conversa, prévia ou envia antes, Pix/SPEI/OXXO manual)",
-           "direct": "Direct (página TSL ou VSL, checkout, cartão/Pix automático)"}
-    print(f"Aprendizados do {ctx[a.de]} que merecem ser considerados no {ctx[a.para]}:\n")
-    achou = False
-    for oid in todas_ofertas(a.exemplos):
-        for r in consolidado(oid).values():
-            if r["tipo"] != "aprendizado" or r.get("canal") != a.de:
-                continue
-            achou = True
-            print(f"- {oid} {r['id']}: {r.get('reaproveitar') or r.get('titulo')}" + (" (EXEMPLO)" if r.get("exemplo") else ""))
-            if r.get("contexto"):
-                print(f"    valeu em: {r['contexto']}")
-            usado = [f"{o2} {x['id']}" for o2 in todas_ofertas(a.exemplos) for x in consolidado(o2).values()
-                     if x.get("origem_aprendizado") == f"{oid}#{r['id']}"]
-            print("    já levado para: " + (", ".join(usado) if usado else "ainda não testado em outro contexto"))
-            print(f"    registro: ofertas/{oid}/14-aprendizado/APRENDIZADO.md#{r['id'].lower()}")
-    if not achou:
-        print("- nenhum aprendizado registrado nesse canal ainda" + ("" if a.exemplos else " (exemplos fora; --exemplos inclui)"))
-    print("\nO que muda entre os contextos (ver referencias/aprendizado.md > Transferir entre canais):")
-    for linha in DIFERENCAS:
-        print(f"- {linha}")
-
-
-DIFERENCAS = [
-    "Unidade de entrada: conversa no X1, visita no Direct. Taxas por 100 não se comparam entre canais; custo por comprador e margem após mídia por comprador sim.",
-    "Prova: no X1 a prévia ou o envio antes acontece na conversa; no Direct a amostra precisa estar visível na página (no celular) ou na VSL.",
-    "Objeção: no X1 a dúvida aparece escrita na conversa; no Direct quase sempre só vemos a etapa onde a pessoa parou, que é hipótese, não objeção.",
-    "Pagamento: no X1 instrução, comprovante e confirmação são etapas separadas (OXXO demora); no Direct checkout carregado, pagamento iniciado e compra aprovada.",
-    "Preço: contribuição variável e negociação existem no X1; no Direct os planos e o checkout de cada botão são fixos.",
-]
-
-
 def leituras_do_ultimo_periodo(oid):
     ls = [r for r in ler(oid) if r["tipo"] == "leitura"]
     if not ls:
@@ -984,7 +948,7 @@ def leituras_do_ultimo_periodo(oid):
 
 def cmd_comparar(a):
     ofertas_ = [resolver(x) for x in a.ofertas]
-    print("| Oferta | Canal/destino | Período | Moeda | Compradores atribuídos | Gasto | Custo por comprador | Margem após mídia por comprador | Entrada (só diagnóstico do canal) | Cobertura |")
+    print("| Oferta | Canal/destino | Período | Moeda | Compradores atribuídos | Gasto | Custo por comprador | Margem após mídia por comprador | Entrada (só diagnóstico do funil) | Cobertura |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     vistos = set()
     for oid, r in [(o, r) for o in ofertas_ for r in (leituras_do_ultimo_periodo(o) or [None])]:
@@ -1009,8 +973,8 @@ def cmd_comparar(a):
         print("\nAtenção: moedas ou mercados diferentes. Não compare os valores diretamente.")
     if len({v[2] for v in vistos}) > 1 or len({v[3] for v in vistos}) > 1:
         print("\nAtenção: períodos ou janelas de confirmação diferentes. Compare com cuidado (ou leia o mesmo período).")
-    print("\nCompare X1 e Direct por custo por comprador e margem após mídia por comprador, com volume e cobertura. "
-          "\"Por 100 conversas\" e \"por 100 visitas\" medem etapas diferentes da jornada: servem pra diagnosticar cada canal.")
+    print("\nCompare as ofertas por custo por comprador e margem após mídia por comprador, com volume e cobertura. "
+          "\"Por 100 visitas\" serve pra diagnosticar cada funil.")
 
 
 # ---------------------------------------------------------------- próximos passos (CEO)
@@ -1045,7 +1009,7 @@ def candidatos(oid):
         if med:
             out.append({"prio": 1, "tipo": "corrigir a medição", "oferta": oid, "canal": canal,
                         "evidencia": f"{r['id']}: " + "; ".join(f"{i['item']} ({i['categoria_motivo']})" for i in med[:3]), "link": link(r),
-                        "acao": "fechar o vínculo entre anúncio e pagamento (UTM, etiqueta na Leona, janela do OXXO) antes de concluir que o criativo trouxe público ruim",
+                        "acao": "fechar o vínculo entre anúncio e pagamento (UTM, parâmetros do checkout, janela de confirmação do boleto) antes de concluir que o criativo trouxe público ruim",
                         "observar": "compradores com anúncio identificado na próxima leitura", "esforco": "baixo", "verba": "nenhuma",
                         "busca": "atribuição pagamento", "data": data_de(r)})
         for g in r.get("gargalos", []):
@@ -1152,7 +1116,7 @@ def main(argv=None):
     s.add_argument("--origem"); s.set_defaults(f=cmd_componente)
 
     s = sp.add_parser("veiculacao"); s.add_argument("oferta"); s.add_argument("--anuncio", required=True); s.add_argument("--anuncio-id")
-    s.add_argument("--arquivo"); s.add_argument("--copy"); s.add_argument("--destino", required=True, choices=["x1", "tsl", "vsl"])
+    s.add_argument("--arquivo"); s.add_argument("--copy"); s.add_argument("--destino", required=True, choices=["tsl", "vsl"])
     s.add_argument("--destino-versao"); s.add_argument("--plano"); s.add_argument("--desde"); s.add_argument("--ate")
     s.add_argument("--mercado"); s.add_argument("--primeiro-frame"); s.add_argument("--primeira-frase")
     s.add_argument("--demonstracao-s", type=float); s.add_argument("--promessa"); s.add_argument("--cta"); s.set_defaults(f=cmd_veiculacao)
@@ -1160,11 +1124,11 @@ def main(argv=None):
     s = sp.add_parser("registrar"); s.add_argument("oferta")
     s.add_argument("--tipo", required=True, choices=["mudanca", "erro", "teste", "decisao", "aprendizado", "limitacao", "rodada"])
     s.add_argument("--titulo", required=True)
-    for x in ("canal", "destino", "mercado", "data", "inicio", "fim", "motivo", "mudou", "comparavel", "evidencia", "metricas",
+    for x in ("destino", "mercado", "data", "inicio", "fim", "motivo", "mudou", "comparavel", "evidencia", "metricas",
               "decisao", "sintoma", "causa", "correcao", "verificacao", "reconhecer", "reaproveitar", "contexto",
               "origem-aprendizado", "hipotese", "observar", "esforco", "verba", "resultado"):
         s.add_argument(f"--{x}")
-    s.add_argument("--origem", choices=["rafael", "agencia"]); s.add_argument("--categoria", choices=list(CATEGORIAS))
+    s.add_argument("--origem", choices=["operador", "agencia"]); s.add_argument("--categoria", choices=list(CATEGORIAS))
     s.add_argument("--causa-status", choices=["confirmada", "investigando"])
     for x in ("limitacao", "anuncio", "ref", "condicao", "componente"):
         s.add_argument(f"--{x}", action="append")
@@ -1189,15 +1153,12 @@ def main(argv=None):
     s = sp.add_parser("explicar"); s.add_argument("oferta"); s.add_argument("--anuncio", required=True); s.set_defaults(f=cmd_explicar)
     s = sp.add_parser("ver"); s.add_argument("oferta"); s.add_argument("rid"); s.set_defaults(f=cmd_ver)
     s = sp.add_parser("no-ar"); s.add_argument("oferta"); s.add_argument("--data"); s.set_defaults(f=cmd_no_ar)
-    s = sp.add_parser("buscar"); s.add_argument("consulta"); s.add_argument("--tipo", choices=TIPOS); s.add_argument("--canal")
+    s = sp.add_parser("buscar"); s.add_argument("consulta"); s.add_argument("--tipo", choices=TIPOS)
     s.add_argument("--exemplos", action="store_true"); s.set_defaults(f=cmd_buscar)
     s = sp.add_parser("checar"); s.add_argument("oferta"); s.add_argument("plano"); s.add_argument("--exemplos", action="store_true")
     s.set_defaults(f=cmd_checar)
     s = sp.add_parser("vsl"); s.add_argument("oferta"); s.add_argument("--data"); s.set_defaults(f=cmd_vsl)
     s = sp.add_parser("objecoes"); s.add_argument("oferta"); s.add_argument("--etapa"); s.set_defaults(f=cmd_objecoes)
-    s = sp.add_parser("transferir"); s.add_argument("--de", required=True, choices=["x1", "direct"])
-    s.add_argument("--para", required=True, choices=["x1", "direct"]); s.add_argument("--exemplos", action="store_true")
-    s.set_defaults(f=cmd_transferir)
     s = sp.add_parser("comparar"); s.add_argument("ofertas", nargs="+"); s.set_defaults(f=cmd_comparar)
     s = sp.add_parser("proximos"); s.add_argument("--oferta"); s.add_argument("--exemplos", action="store_true")
     s.set_defaults(f=cmd_proximos)

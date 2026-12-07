@@ -8,6 +8,5 @@ privado/
 ofertas/*
 !ofertas/_modelo/
 !ofertas/_mineracao/
-!ofertas/_exemplo-*/
 !ofertas/README.md
 ofertas/_indice.json

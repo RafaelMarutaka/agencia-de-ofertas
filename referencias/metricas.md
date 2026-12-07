@@ -8,8 +8,8 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 
 | O quê | Onde |
 |---|---|
-| Implementação, modelos e exemplos fictícios | este repositório (`ferramentas/metricas.py`, `exemplos/metricas/`) |
-| Métricas reais, IDs de conta, campanha e anúncio, vendas e histórico financeiro | repositório **privado** `RafaelMarutaka/agencia-de-ofertas-dados`, clonado ao lado deste (`../agencia-de-ofertas-dados`) |
+| Implementação e modelos | este repositório (`ferramentas/metricas.py`) |
+| Métricas reais, IDs de conta, campanha e anúncio, vendas e histórico financeiro | um repositório git **privado** seu (ex.: `<seu-usuario>/agencia-de-ofertas-dados`), clonado ao lado deste (`../agencia-de-ofertas-dados`) |
 | Pastas das ofertas reais (histórico de aprendizado, linha do tempo, leituras) | `ofertas/<id>/` local + cópia no repositório privado (`python ferramentas/dados.py salvar`) |
 | Token da Meta | `privado/config.json` (`meta_ads.token`) ou variável `META_ACCESS_TOKEN`; nunca em repositório |
 
@@ -26,7 +26,6 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 |---|---|---|
 | `meta_dia` | dia, conta, anúncio, asset (quando a Meta detalha) | API da Meta (`sincronizar`) ou CSV do Gerenciador (`importar-meta`) |
 | `meta_periodo` | início, fim, nível, ID | alcance e impressões do período, consultados nesse nível |
-| `leona_dia` | dia, anúncio | conversas atribuídas ao anúncio |
 | `utmify_dia` | dia, anúncio | vendas e receita reportadas pela Utmify |
 | `venda` | fonte, pedido, item | checkout: status, método, valor, taxa, reembolso, anúncio (ou desconhecido) |
 | `player_dia` | dia, vídeo, anúncio | player da VSL: visitas, carregou, plays, alcance por segundo, compras com e sem play |
@@ -34,8 +33,8 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 | `peca` | `P-` + hash do arquivo | arquivo, versão, IDs de vídeo na Meta e **a leitura do criativo** |
 
 - **Toda linha guarda contagens e valores, nunca taxa ou média:** gasto, impressões, cliques no link, cliques (todos), reproduções, 3 s, ThruPlay, 25/50/75/95/100%, conversas, páginas carregadas, checkouts, compras e receita.
-- **Contexto de cada linha:** conta, campanha, conjunto, anúncio, criativo, oferta, mercado, moeda, fuso, janela de atribuição, destino, as versões de flow, página, VSL e checkout no ar naquele dia (tiradas do histórico da oferta), e as peças.
-- **Importar de novo não duplica.** Se nada mudou, a linha conta como "igual". Se mudou (compra atrasada, OXXO confirmado, reembolso, ajuste da Meta), entra uma **revisão** com o antes e o depois, e a versão anterior continua guardada.
+- **Contexto de cada linha:** conta, campanha, conjunto, anúncio, criativo, oferta, mercado, moeda, fuso, janela de atribuição, destino, as versões de página, VSL e checkout no ar naquele dia (tiradas do histórico da oferta), e as peças.
+- **Importar de novo não duplica.** Se nada mudou, a linha conta como "igual". Se mudou (compra atrasada, boleto compensado, reembolso, ajuste da Meta), entra uma **revisão** com o antes e o depois, e a versão anterior continua guardada.
 - **Isso responde duas perguntas:**
   - "qual é o resultado consolidado hoje?" usa a última versão;
   - "o que tínhamos quando decidimos?" usa `ate_coleta` = momento da decisão, e é o que o `abandono` mostra.
@@ -52,7 +51,7 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
   - Soma os anúncios em que a peça aparece **sozinha** e as linhas por asset, quando a Meta as fornece (`video_asset`, `image_asset`).
   - Anúncio dinâmico, ou com várias peças, que só tem resultado do anúncio inteiro fica fora da soma da peça e aparece listado à parte. **Nunca se atribui o resultado inteiro a cada vídeo.**
   - Venda não tem asset. No nível de asset, a compra confirmada não é dividida.
-- **Filtros:** `--conta`, `--pais`, `--canal`, `--destino`, `--de`, `--ate`. Moedas diferentes nunca se somam: viram linhas separadas.
+- **Filtros:** `--conta`, `--pais`, `--destino`, `--de`, `--ate`. Moedas diferentes nunca se somam: viram linhas separadas.
 - **O mesmo arquivo em outra conta** tem outro ID de vídeo. A peça guarda todos os IDs (`--meta-video-id` repetido) e é identificada pelo hash do arquivo.
 
 ## 4. Fórmulas (sempre somando contagens do período)
@@ -67,7 +66,6 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 | Retenção 25…100% (vídeo do anúncio) | visualizações até X% ÷ reproduções do vídeo |
 | Tempo médio assistido | média ponderada pelas reproduções |
 | Página carregada | visualizações da página de destino ÷ cliques no link (clique não é carregamento) |
-| Custo por conversa (X1) | gasto ÷ conversas (Leona quando houver; senão Meta; a fonte aparece) |
 | Compras usadas | compradores únicos confirmados no checkout com anúncio identificado; sem vendas importadas, Utmify; senão Meta (a fonte aparece) |
 | CPA / custo por comprador | gasto ÷ compras usadas; zero compras = **sem valor calculável** (o gasto continua visível) |
 | Receita líquida | recebida (aprovadas + reembolsadas) − taxas − reembolsos |
@@ -88,11 +86,11 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 - **Base:** os 3 primeiros dias com entrega. Um **sinal** é o primeiro dia a partir do qual CPM, CTR de link ou conversão ficam 25% ou mais longe da base, na janela de 3 dias que começa nele e na seguinte.
 - **Conversão:**
   - Só entra quando a base tem 3 compras ou mais e a diferença em compras passa da variação normal. Isso evita chamar de mudança uma compra a mais.
-  - No X1, a conversão é conversa → comprador. No Direct, clique no link → compra.
+  - A conversão é clique no link → compra.
 - **Como cada padrão orienta a investigação:**
   - CPM subiu com CTR estável: leilão ou público. Ver frequência do período e concorrência.
   - CTR caiu com CPM estável: o anúncio perdeu força com quem vê.
-  - Cliques no mesmo ritmo e conversão caiu: depois do clique (página, VSL, checkout, flow, pagamento).
+  - Cliques no mesmo ritmo e conversão caiu: depois do clique (página, VSL, checkout, pagamento).
 - **Marcas nos dias:**
   - erro do histórico da oferta, do início até a correção (por exemplo, "botão do Premium abria o Básico");
   - mudanças e versões perto do sinal, com quantos dias antes ou depois;
@@ -109,19 +107,18 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 - O primeiro lugar com pouca evidência ganha um aviso: "posição numérica, não evidência pra receber mais verba".
 - Anúncio com gasto e zero compra aparece com o gasto visível e o CPA "— (sem compra)".
 - **"Qual foi o melhor?"** usa o objetivo do acompanhamento (`--objetivo`) e diz qual é:
-  - sem objetivo registrado, no X1 o critério é o custo por comprador;
-  - sem objetivo registrado, no Direct o critério é o CPA.
+  - sem objetivo registrado, o critério é o CPA.
 
 ## 8. Rotina
 1. **Uma vez por oferta:**
-   - `metricas.py acompanhar <oferta> --conta act_... --campanha ... --mercado --moeda --fuso --canal --destino [--destino-campanha ID=vsl] --objetivo --cpa-alvo --custo-variavel --janela 7d_click_1d_view --dias-reconsulta 7 --prazo-confirmacao-dias 3 --desde <1º dia>`;
-   - a campanha é a que o Rafael criou; a agência não cria nem altera campanha.
+   - `metricas.py acompanhar <oferta> --conta act_... --campanha ... --mercado --moeda --fuso --destino [--destino-campanha ID=vsl] --objetivo --cpa-alvo --custo-variavel --janela 7d_click_1d_view --dias-reconsulta 7 --prazo-confirmacao-dias 3 --desde <1º dia>`;
+   - a campanha é a que o operador criou; a agência não cria nem altera campanha.
 2. **Primeira vez:**
    - `metricas.py sincronizar --oferta <id>` importa o histórico acessível desde `--desde` (padrão: 90 dias) e mostra o período coberto;
    - sem token, use a exportação CSV do Gerenciador (nível Anúncio, detalhamento por Dia) em `entrada/meta/` do repositório privado.
 3. **Todo dia:**
    - `metricas.py sincronizar` baixa os dias que faltam e **reconsulta** os últimos dias da janela de atribuição mais o prazo de confirmação;
-   - também importa os arquivos novos de `entrada/leona`, `entrada/utmify`, `entrada/checkout` e `entrada/player`;
+   - também importa os arquivos novos de `entrada/utmify`, `entrada/checkout` e `entrada/player`;
    - depois rode `python ferramentas/dados.py salvar`.
 4. **Conferir:**
    - `metricas.py status` mostra a última sincronização boa, o período coberto, os dias pendentes, os dias a reconsultar e a última falha;
@@ -129,7 +126,7 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 5. **Leitura semanal:** `metricas.py para-leitura --oferta <id> --de D --ate D [--destino vsl]` grava `13-resultados/<período>-metricas.json`, e `trafego.py ... --salvar --registrar` leva a leitura ao histórico de aprendizado.
 
 ## 9. O que cada agente faz
-- **gestor-de-trafego:** acompanha, sincroniza, confere status, monta leituras, responde ranking, comparar, diário, funil e X1. Registra decisões no histórico com `aprendizado.py decidir` e `--anuncio`.
+- **gestor-de-trafego:** acompanha, sincroniza, confere status, monta leituras, responde ranking, comparar, diário e funil. Registra decisões no histórico com `aprendizado.py decidir` e `--anuncio`.
 - **criativos:**
   - registra cada arquivo com `peca registrar` (hash do arquivo e IDs de vídeo da Meta) e faz **uma leitura por versão** com `peca ler` (primeiro frame, primeira frase, tipo de gancho, produto aparece em, demonstração, CTA, marcos);
   - liga os anúncios com `anuncio <id> --peca`;

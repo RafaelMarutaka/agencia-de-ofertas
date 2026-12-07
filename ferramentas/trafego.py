@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leitura de desempenho do gestor de tráfego: junta Meta Ads, Utmify, Leona e checkout num período só
+"""Leitura de desempenho do gestor de tráfego: junta Meta Ads, Utmify e checkout num período só
 e diz, item por item, o que manter, pausar, retestar ou escalar (com justificativa).
 
 Uso:
@@ -9,50 +9,45 @@ Uso:
 
 Entrada (JSON montado pelo gestor-de-trafego a partir dos conectores, mesmo período, moeda e fuso):
 {
-  "oferta": "atlas-mx", "canal": "direct" | "x1",
+  "oferta": "atlas-mx",
   "periodo": {"inicio": "2026-12-01", "fim": "2026-12-03"}, "moeda": "BRL", "fuso": "America/Sao_Paulo",
   "economia": {"cpa_maximo": 7.0, "custo_variavel_por_venda": 0.99},
   "regras": {"min_vendas_para_decidir": 3, "gasto_sem_venda_pausa_em_x_cpa": 1.5, "escala_se_cpa_ate_x_cpa": 0.7},
-  "cobertura": {"meta": "ok", "utmify": "ok", "checkout": "sem acesso", "leona": "sem dados por etapa"},
+  "cobertura": {"meta": "ok", "utmify": "ok", "checkout": "sem acesso"},
   "itens": [
     {"nivel": "anuncio", "id": "120...", "nome": "A1-G2", "campanha": "...", "conjunto": "...", "criativo": "A1-G2",
      "gasto": 21.4,
-     "vendas": {"meta": 2, "utmify": 3, "checkout": null, "leona": null},
+     "vendas": {"meta": 2, "utmify": 3, "checkout": null},
      "receita": {"utmify": 29.7, "checkout": null},
-     "funil": {"cliques": 120, "lp_views": 90, "checkouts": 12, "compras": 3},
-     "x1": {"conversas": 40, "pagamentos_confirmados": 3, "etapas": {"apresentacao": 40, "preco": 31, "pix_enviado": 12}}}
+     "funil": {"cliques": 120, "lp_views": 90, "checkouts": 12, "compras": 3}}
   ]
 }
 null = dado ausente (não é zero). 0 = zero de verdade.
-Prioridade da venda usada na decisão: checkout > utmify > leona > meta (a fonte usada aparece no relatório).
+Prioridade da venda usada na decisão: checkout > utmify > meta (a fonte usada aparece no relatório).
 
 Campos opcionais pra aprender com o percurso (todos com null = sem dado). Definições: referencias/aprendizado.md.
-  topo: "destino": "x1" | "tsl" | "vsl", "mercado": "MX", "janela_confirmacao_h": 72,
+  topo: "destino": "tsl" | "vsl", "mercado": "MX", "janela_confirmacao_h": 72,
         "vendas_sem_anuncio": {"compradores": 2, "receita": 200.0, "origem": "checkout sem utm"}   # entra só no total da oferta
-  item: "entradas": {"conversas": 80, "fonte": "leona"} (X1) | {"visitas": 300, "tipo": "sessao"|"visitante_unico", "fonte": "utmify"} (Direct)
+  item: "entradas": {"visitas": 300, "tipo": "sessao"|"visitante_unico", "fonte": "utmify"}
         "compradores_unicos": 6,
         "financeiro": {"receita_recebida": 72.0, "ja_liquida": false, "taxas": 4.1, "reembolsos": 0.0,
                        "outros_custos_variaveis": null, "bumps_upsells_incluidos": 12.0,
                        "pendente": {"qtd": 3, "valor": 30.0}},
-        "percursos": {"anuncio→página→checkout": 4, "anuncio→whatsapp→link de checkout": 1},
-        Direct: "funil": {"cliques": 400, "visitas": 300, "secao_vista": {"secao": "amostra", "n": 60, "posicao": "fim da página"},
+        "percursos": {"anuncio→página→checkout": 4, "anuncio→vsl→checkout": 1},
+        Página: "funil": {"cliques": 400, "visitas": 300, "secao_vista": {"secao": "amostra", "n": 60, "posicao": "fim da página"},
                           "clique_cta": 40, "checkout_carregado": 30, "pagamento_iniciado": 12, "compra_aprovada": 6},
                 "cliques_cta": {"premium": 30, "basico": 10},
                 "checkout_planos": [{"botao": "premium", "abriu": "basico", "conferido": "2026-12-05 celular"}],
         VSL:    "vsl": {"versao": "vsl-v2", "carregamentos": 280, "plays": 140, "alcance": {"30": 90, "74": 35, "300": 12},
                         "marcos": {"primeira_demonstracao": 74, "oferta": 300, "preco": 320, "cta": 330},
-                        "compras_com_play": 5, "compras_sem_play": 1},
-        X1:     "x1": {"fluxo": "paga_antes"|"envia_antes"|"previa", "conversas": 80, "etapas": {...},
-                       "instrucao_pagamento": 30, "material_recebido": null, "pagamentos_confirmados": 6,
-                       "pendentes": {"qtd": 4, "metodo": "oxxo", "valor": 400.0},
-                       "contribuicao_variavel": {"recebido_total": 690.0, "pagantes": 6}}
+                        "compras_com_play": 5, "compras_sem_play": 1}
   --registrar grava a leitura no histórico de aprendizado da oferta (ferramentas/aprendizado.py).
 """
 import json
 import sys
 from pathlib import Path
 
-PRIORIDADE = ["checkout", "utmify", "leona", "meta"]
+PRIORIDADE = ["checkout", "utmify", "meta"]
 REGRAS = {"min_vendas_para_decidir": 3, "gasto_sem_venda_pausa_em_x_cpa": 1.5, "escala_se_cpa_ate_x_cpa": 0.7,
           "pausa_se_cpa_acima_x_cpa": 1.3, "roas_minimo": 1.6}  # padrão de referencias/trafego.md
 
@@ -140,39 +135,18 @@ def perda_funil(item):
     return pares, pior
 
 
-def perda_x1(item):
-    x = item.get("x1") or {}
-    conv, pag = x.get("conversas"), x.get("pagamentos_confirmados")
-    taxa = (pag / conv) if conv and pag is not None else None
-    etapas = list((x.get("etapas") or {}).items())
-    pior = None
-    for (e1, v1), (e2, v2) in zip(etapas, etapas[1:]):
-        if v1:
-            q = 1 - v2 / v1
-            if pior is None or q > pior[1]:
-                pior = (f"{e1} → {e2}", q)
-    return conv, pag, taxa, pior
-
-
 # ---------------------------------------------------------------- indicadores por unidade de entrada
 def pct(a, b):
     return f"{round(100 * a / b)}%" if (a is not None and b) else "sem base"
 
 
 def destino_de(d):
-    c = d.get("canal", "")
-    return d.get("destino") or ("x1" if c == "x1" else "")
+    return d.get("destino") or ""
 
 
-def entradas_de(item, canal):
-    """Unidade de entrada do item e a definição dela (conversa no X1, visita no Direct)."""
+def entradas_de(item):
+    """Unidade de entrada do item (visita na página) e a definição dela."""
     e = item.get("entradas") or {}
-    if canal == "x1":
-        n = e.get("conversas")
-        if n is None:
-            n = (item.get("x1") or {}).get("conversas")
-        fonte = e.get("fonte") or (item.get("x1") or {}).get("fonte_conversas")
-        return n, f"conversas ({'contatos identificados na Leona' if fonte == 'leona' else 'conversas iniciadas da Meta' if fonte == 'meta' else 'fonte não informada'})"
     f = item.get("funil") or {}
     n, defin = e.get("visitas"), None
     if n is not None:
@@ -224,9 +198,8 @@ def margem_de(item, eco, compradores, gasto, fonte_vendas):
 
 
 def indicadores(item, d, eco):
-    canal = d.get("canal", "")
     gasto = item.get("gasto")
-    n, defin = entradas_de(item, canal)
+    n, defin = entradas_de(item)
     comp, aviso_comp = compradores_de(item)
     _v, fonte = vendas_de(item)
     m, ausentes, avisos = margem_de(item, eco, comp, gasto, fonte)
@@ -235,7 +208,7 @@ def indicadores(item, d, eco):
     rec = (item.get("financeiro") or {}).get("receita_recebida")
     if rec is None:
         rec = receita_de(item, comp, fonte)
-    pend = (item.get("financeiro") or {}).get("pendente") or (item.get("x1") or {}).get("pendentes") or {}
+    pend = (item.get("financeiro") or {}).get("pendente") or {}
     ind = {"entradas": n, "definicao_entrada": defin, "compradores": comp, "gasto": gasto, "receita": rec, "margem": m,
            "custo_entrada": (gasto / n) if (gasto is not None and n) else None,
            "conversao": (comp / n) if (comp is not None and n) else None,
@@ -350,35 +323,13 @@ def bloco_vsl(v, visitas):
     return out
 
 
-def bloco_x1(item, d):
-    x = item.get("x1") or {}
-    nome = item.get("nome") or item.get("id")
-    out = [f"### {nome}" + (f" (flow {x['fluxo'].replace('_', ' ')})" if x.get("fluxo") else "")]
-    conv = x.get("conversas")
-    for chave, rot in (("instrucao_pagamento", "receberam a instrução de pagamento"),
-                       ("material_recebido", "receberam o material (envia antes / prévia)"),
-                       ("pagamentos_confirmados", "pagamento confirmado (financeiro)")):
-        if chave in x:
-            out.append(f"- {rot}: {fmt(x.get(chave))}" + (f" ({pct(x.get(chave), conv)} das conversas)" if x.get(chave) is not None else ""))
-    p = x.get("pendentes") or {}
-    if p.get("qtd"):
-        jan = d.get("janela_confirmacao_h")
-        out.append(f"- pendentes: {p['qtd']} ({p.get('metodo') or 'método não informado'})"
-                   + (f", valor {fmt(float(p['valor']))}" if p.get("valor") is not None else "")
-                   + (f"; dentro da janela de {jan} h ainda não contam como perda" if jan else "; janela de confirmação não informada"))
-    cv = x.get("contribuicao_variavel") or {}
-    if cv.get("recebido_total") is not None:
-        out.append(f"- contribuição variável: recebido {fmt(float(cv['recebido_total']))} de {fmt(cv.get('pagantes'))} pagantes"
-                   + (f" (média {fmt(cv['recebido_total'] / cv['pagantes'])})" if cv.get("pagantes") else ""))
-    return out
-
 def analisar(d):
     eco, reg = d.get("economia") or {}, {**REGRAS, **(d.get("regras") or {})}
     m = d.get("moeda", "")
     linhas = [f"# Resultados {d.get('oferta', '')}: {d['periodo']['inicio']} a {d['periodo']['fim']}", "",
-              f"Moeda {m} · fuso {d.get('fuso', '')} · canal {d.get('canal', '')} · CPA máximo {fmt(eco.get('cpa_maximo'), m)}",
+              f"Moeda {m} · fuso {d.get('fuso', '')} · CPA máximo {fmt(eco.get('cpa_maximo'), m)}",
               "Cobertura: " + (", ".join(f"{k}: {v}" for k, v in (d.get("cobertura") or {}).items()) or "não informada"),
-              "Critérios: referencias/trafego.md. Decisões abaixo são recomendações: quem pausa, escala ou mexe em orçamento é o Rafael, no Gerenciador de Anúncios.", "",
+              "Critérios: referencias/trafego.md. Decisões abaixo são recomendações: quem pausa, escala ou mexe em orçamento é o operador, no Gerenciador de Anúncios.", "",
               "| Nível | Item | Gasto | Vendas (fonte) | CPA | Receita | Margem | Decisão | Por quê |", "|---|---|---|---|---|---|---|---|---|"]
     tot = {"gasto": 0.0, "vendas": 0, "receita": 0.0, "sem_receita": False, "sem_vendas": False}
     divergencias, saida = [], []
@@ -423,31 +374,17 @@ def analisar(d):
         linhas.append("- Margem: não dá pra calcular inteira com os dados disponíveis")
     linhas += ["", "## Divergência entre plataformas", ""] + (divergencias or ["- nenhuma (ou só uma fonte com dado)"])
     linhas += secao_indicadores(d, saida, eco)
-    if d.get("canal") == "direct":
-        linhas += ["", "## Onde o Direct perde (clique → página → checkout → compra)", ""]
-        for it in d.get("itens", []):
-            pares, pior = perda_funil(it)
-            if not it.get("funil"):
-                continue
-            txt = " · ".join(f"{p}: {round(v * 100)}%" if v is not None else f"{p}: sem dado" for p, v in pares)
-            linhas.append(f"- {it.get('nome') or it.get('id')}: {txt}" + (f" → maior perda em **{pior[0]}**" if pior else ""))
-    if d.get("canal") == "x1":
-        linhas += ["", "## X1: conversas que viraram pagamento", ""]
-        for it in d.get("itens", []):
-            if not it.get("x1"):
-                continue
-            conv, pag, taxa, pior = perda_x1(it)
-            linhas.append(f"- {it.get('nome') or it.get('id')}: {fmt(conv)} conversas, {fmt(pag)} pagamentos confirmados"
-                          + (f" ({round(taxa * 100)}%)" if taxa is not None else "")
-                          + (f"; mais gente para em **{pior[0]}** ({round(pior[1] * 100)}% saem)" if pior else "; sem dados por etapa"))
-        detalhes = [l for it in d.get("itens", []) if it.get("x1") for l in bloco_x1(it, d)]
-        if detalhes:
-            linhas += ["", "## X1: instrução de pagamento, material e confirmação (separados)", ""] + detalhes
-    if d.get("canal") == "direct":
-        detalhes = [l for it in d.get("itens", []) if (it.get("funil") or it.get("vsl") or it.get("checkout_planos"))
-                    for l in bloco_direct(it, d) + [""]]
-        if detalhes:
-            linhas += ["", f"## Direct ({destino_de(d) or 'TSL ou VSL'}): etapas observáveis com denominador", ""] + detalhes
+    linhas += ["", "## Onde a venda se perde (clique → página → checkout → compra)", ""]
+    for it in d.get("itens", []):
+        pares, pior = perda_funil(it)
+        if not it.get("funil"):
+            continue
+        txt = " · ".join(f"{p}: {round(v * 100)}%" if v is not None else f"{p}: sem dado" for p, v in pares)
+        linhas.append(f"- {it.get('nome') or it.get('id')}: {txt}" + (f" → maior perda em **{pior[0]}**" if pior else ""))
+    detalhes = [l for it in d.get("itens", []) if (it.get("funil") or it.get("vsl") or it.get("checkout_planos"))
+                for l in bloco_direct(it, d) + [""]]
+    if detalhes:
+        linhas += ["", f"## Página ({destino_de(d) or 'TSL ou VSL'}): etapas observáveis com denominador", ""] + detalhes
     perc = {}
     for it in d.get("itens", []):
         for k, v in (it.get("percursos") or {}).items():
@@ -463,8 +400,7 @@ def analisar(d):
 
 def secao_indicadores(d, saida, eco):
     m = d.get("moeda", "")
-    canal = d.get("canal", "")
-    unidade = "conversas" if canal == "x1" else "visitas"
+    unidade = "visitas"
     out = ["", f"## Indicadores por unidade de entrada ({unidade})", "",
            f"Mercado {d.get('mercado') or 'não informado'} · moeda {m} · janela de confirmação "
            f"{(str(d['janela_confirmacao_h']) + ' h') if d.get('janela_confirmacao_h') else 'não informada'}. "
@@ -510,7 +446,7 @@ def secao_indicadores(d, saida, eco):
         out.append("- Itens com definições de entrada diferentes: não somei as entradas (não são a mesma unidade)")
     if tot["ok_m"] and tot["compradores"]:
         out.append(f"- Margem após mídia por comprador atribuído: {fmt(tot['margem'] / tot['compradores'], m)} "
-                   f"(compara X1 com Direct; por 100 {unidade} só diagnostica este canal)")
+                   f"(compara ofertas e funis; por 100 {unidade} só diagnostica este funil)")
     pend = sum((x["indicadores"].get("pendentes") or 0) for x in saida)
     if pend:
         out.append(f"- Pagamentos pendentes no período: {pend} (não contam como venda nem como perda até a janela fechar)")

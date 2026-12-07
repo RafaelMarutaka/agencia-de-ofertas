@@ -28,8 +28,8 @@ class TestGPS(unittest.TestCase):
 
 
 class TestTrafego(unittest.TestCase):
-    def base(self, itens, canal="direct"):
-        return {"oferta": "x", "canal": canal, "periodo": {"inicio": "2026-12-01", "fim": "2026-12-03"}, "moeda": "R$",
+    def base(self, itens):
+        return {"oferta": "x", "periodo": {"inicio": "2026-12-01", "fim": "2026-12-03"}, "moeda": "R$",
                 "economia": {"cpa_maximo": 7.0, "custo_variavel_por_venda": 1.0}, "itens": itens}
 
     def test_dado_ausente_nao_e_zero(self):
@@ -56,15 +56,10 @@ class TestTrafego(unittest.TestCase):
         self.assertIn("total incompleto", md)
         self.assertAlmostEqual(s[0]["margem"], 60 - 12 - 4)
 
-    def test_funil_direct_e_x1(self):
+    def test_funil_da_pagina(self):
         md, _ = trafego.analisar(self.base([{"id": "a", "gasto": 10.0, "vendas": {"checkout": 2},
                                              "funil": {"cliques": 100, "lp_views": 80, "checkouts": 10, "compras": 2}}]))
         self.assertIn("maior perda em **página → checkout**", md)
-        md, _ = trafego.analisar(self.base([{"id": "a", "gasto": 10.0, "vendas": {"leona": 3},
-                                             "x1": {"conversas": 40, "pagamentos_confirmados": 3,
-                                                    "etapas": {"apresentacao": 40, "preco": 30, "pix_enviado": 6}}}], canal="x1"))
-        self.assertIn("40 conversas, 3 pagamentos confirmados (8%)", md)
-        self.assertIn("preco → pix_enviado", md)
 
 
 if __name__ == "__main__":
@@ -75,7 +70,7 @@ class TestPaginaIdioma(unittest.TestCase):
     def test_pagina_em_espanhol_nao_deixa_texto_fixo_em_portugues(self):
         import json, subprocess, tempfile
         raiz = Path(__file__).resolve().parent.parent
-        skill = raiz / ".claude/skills/pagina-low-ticket"
+        skill = raiz / ".claude/skills/pagina-de-vendas"
         cfg = json.loads((skill / "exemplos/atlas-costura.json").read_text(encoding="utf-8"))
         cfg["idioma"] = "es-MX"
         d = Path(tempfile.mkdtemp())

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Jornada do comprador: etapa do estrategista-de-oferta dentro da ficha (método: referencias/jornada-do-comprador.md).
 
-Parte da concepção que o Rafael escolheu e da ficha atual. Não cria concepção, não refaz a lista de bônus do
+Parte da concepção que o operador escolheu e da ficha atual. Não cria concepção, não refaz a lista de bônus do
 Completo (isso é do gerador-de-ideias, pelo Arquiteto de Modelagem) e não abre outra aprovação: os achados entram
 na ficha que o estrategista já fecha. Com a escada aprovada, o que a análise encontra vira SUGESTÃO pendente e só
-substitui a escolha anterior quando o Rafael aprovar (`decidir ... aprovar`). O checkout e o flow X1 só recebem a
+substitui a escolha anterior quando o operador aprovar (`decidir ... aprovar`). O checkout e a página só recebem a
 configuração aprovada (`para-checkout`).
 
 Os itens da escada (bônus, bump, upsell, downsell) ficam em `oferta.json > escada`, cada um com a justificativa e
@@ -14,13 +14,13 @@ Uso (na raiz do repositório):
   python ferramentas/jornada.py carregar <id>          # traz planos, preços sugeridos, bônus e escada da escolhida e da ficha
   python ferramentas/jornada.py item <id> --tipo bonus|bump|upsell|downsell --nome "..." [--planos completo]
         [--preco ...] [--momento "..."] [--necessidade "..."] [--funcao "..."] [--essencial] [--irma <oferta>]
-        [--origem modelagem|ficha|rafael] [--estado aprovado|proposto|aberto] [--mesmo-que <chave>] [--evidencia "forca: texto"]
+        [--origem modelagem|ficha|operador] [--estado aprovado|proposto|aberto] [--mesmo-que <chave>] [--evidencia "forca: texto"]
   python ferramentas/jornada.py planos <id> basico completo     # ordem dos planos (cada um inclui o anterior)
   python ferramentas/jornada.py analisar <id>          # "revise a jornada do comprador": só achados e lacunas
   python ferramentas/jornada.py sugerir <id> --tipo upsell|bump  # "me sugira um upsell": ofertas irmãs + feedback
   python ferramentas/jornada.py decidir <id> <S-id> aprovar|recusar|aplicar [--motivo "..."]
   python ferramentas/jornada.py ver <id>               # retomada: o que foi escolhido, a evidência, o que está pendente
-  python ferramentas/jornada.py para-checkout <id>     # só o aprovado (cadastro-de-produto e montador-x1)
+  python ferramentas/jornada.py para-checkout <id>     # só o aprovado (cadastro-de-produto e construtor-de-pagina)
 """
 import argparse
 import hashlib
@@ -274,7 +274,7 @@ def analisar(o):
                            "o Básico precisa cumprir a promessa sozinho; se o cliente só precisa disso porque faltou uma instrução, "
                            "é melhoria do produto, não bônus", _ev_curta(ligados) or [{"forca": "hipotese", "texto": "marcado como essencial pelo estrategista", "fonte": "", "nota": ""}],
                            item=i["chave"])
-            achados.append(f"{i['nome']}: o Básico depende dele → melhoria do produto pro Rafael ({s['id']})")
+            achados.append(f"{i['nome']}: o Básico depende dele → melhoria do produto pro operador ({s['id']})")
             novas += [s] if nova else []
     dif = [x for x in evs if x["perspectiva"] == "depois_da_compra" and x["tema"] == "dificuldade"]
     for x in dif[:3]:
@@ -410,7 +410,7 @@ def escrever_md(o, achados=None, lacunas=None):
     pv = preservado_txt(o)
     out = [f"# Jornada do comprador: {o.get('nome') or o['id']}", "",
            "> Gerado por `ferramentas/jornada.py` (etapa do estrategista dentro da ficha). Não edite à mão. "
-           "A concepção, os planos e os bônus escolhidos continuam valendo; sugestão só substitui algo com a aprovação do Rafael.", "",
+           "A concepção, os planos e os bônus escolhidos continuam valendo; sugestão só substitui algo com a aprovação do operador.", "",
            f"- Concepção escolhida: {pv['concepcao']}", f"- Ficha: {pv['ficha']}",
            f"- Planos: {' · '.join(pv['planos']) or 'a definir'}", ""]
     out += ["## Itens da escada (o que foi escolhido e por quê)", "",
@@ -425,7 +425,7 @@ def escrever_md(o, achados=None, lacunas=None):
         out += ["## Última análise", "", *([f"- {a}" for a in achados] or ["- nenhum achado"]), "",
                 "### Lacunas", "", *([f"- {x}" for x in lacunas] or ["- nenhuma"]), ""]
     pend = [s for s in e["sugestoes"] if s["estado"] == "pendente"]
-    out += ["## Sugestões pendentes (esperam o Rafael; checkout e flow não mudam até a aprovação)", ""]
+    out += ["## Sugestões pendentes (esperam o operador; checkout e página não mudam até a aprovação)", ""]
     for s in pend:
         out.append(f"- **{s['id']}** {s['texto']}. Motivo: {s['motivo']}.")
         out += [f"  - {FORCA.get(v['forca'], v['forca'])}{(' (' + v['nota'] + ')') if v.get('nota') else ''}: {v['texto']} {v.get('fonte', '')}".rstrip()
@@ -483,7 +483,7 @@ def upsert_item(o, tipo, nome, **kw):
         if v is None or v == i.get(c):
             continue
         if not nova and i.get("estado") == "aprovado" and c in ("nome", "planos", "preco") and ficha_aprovada(o) and not kw.get("_decidido"):
-            raise SystemExit(f"{i['nome']} está aprovado na ficha. Mudança vira sugestão (jornada.py analisar/sugerir) e só vale com o ok do Rafael.")
+            raise SystemExit(f"{i['nome']} está aprovado na ficha. Mudança vira sugestão (jornada.py analisar/sugerir) e só vale com o ok do operador.")
         mudou[c] = [i.get(c), v]
         i[c] = v
     ev = kw.get("evidencias") or []
@@ -641,7 +641,7 @@ def cmd_analisar(a):
     print("\n".join(f"- {x}" for x in lacunas) or "- nenhuma")
     pend = [s for s in e["sugestoes"] if s["estado"] == "pendente"]
     if pend:
-        print("\n" + ("Sugestões pendentes (valem só com o seu ok; checkout e flow ficam como estão):" if ficha_aprovada(o)
+        print("\n" + ("Sugestões pendentes (valem só com o seu ok; checkout fica como está):" if ficha_aprovada(o)
                       else "Sugestões pra fechar a ficha (entram na ficha que você vai aprovar):"))
         for s in pend:
             print(f"- {s['id']} {s['texto']}")
@@ -667,8 +667,8 @@ def cmd_sugerir(a):
     print(f"Por quê: {s['motivo']}")
     for v in s["evidencias"]:
         print(f"- {FORCA.get(v['forca'], v['forca'])}{(' (' + v['nota'] + ')') if v.get('nota') else ''}: {v['texto']} {v.get('fonte', '')}".rstrip())
-    print(f"Checkout e flow continuam como estão. Pra valer: `python ferramentas/jornada.py decidir {o['id']} {s['id']} aprovar` "
-          "(com o seu ok); depois o cadastro-de-produto ou o montador-x1 configura.")
+    print(f"O checkout continua como está. Pra valer: `python ferramentas/jornada.py decidir {o['id']} {s['id']} aprovar` "
+          "(com o seu ok); depois o cadastro-de-produto configura.")
 
 
 def cmd_decidir(a):
@@ -681,7 +681,7 @@ def cmd_decidir(a):
         print(f"{s['id']} já está {s['estado']}")
         return
     if a.decisao == "aplicar" and ficha_aprovada(o):
-        raise SystemExit("A ficha já está aprovada: só o Rafael aprova a mudança (decidir ... aprovar, com o ok dele).")
+        raise SystemExit("A ficha já está aprovada: só o operador aprova a mudança (decidir ... aprovar, com o ok dele).")
     s.update(estado={"aprovar": "aprovada", "recusar": "recusada", "aplicar": "aplicada_na_ficha"}[a.decisao],
              decidida=agora(), decisao_motivo=a.motivo or "")
     afetadas = []
@@ -708,9 +708,9 @@ def cmd_decidir(a):
             if not any(p.get("texto") == txt for p in oferta_pend):
                 oferta_pend.append({"texto": txt, "origem": "estrategista-de-oferta", "quando": agora()})
         if a.decisao == "aprovar" and s["tipo"] != "melhoria_produto":
-            for parte in ("checkout", "x1", "pagina"):
+            for parte in ("checkout", "pagina"):
                 info = o["partes"][parte]
-                if info["estado"] in ("concluida", "aprovada", "em_andamento", "aguardando_rafael"):
+                if info["estado"] in ("concluida", "aprovada", "em_andamento", "aguardando_operador"):
                     info.update(estado="desatualizada", nota=f"revisar: escada mudou ({s['id']})")
                     afetadas.append(parte)
     _salvar(o, f"sugestão {s['id']} {s['estado']}: {s['texto']}" + (f" ({a.motivo})" if a.motivo else ""))
@@ -729,7 +729,7 @@ def cmd_para_checkout(a):
     e = escada(o)
     print(f"# Configuração comercial aprovada: {o.get('nome') or o['id']}")
     if not ficha_aprovada(o):
-        print("ATENÇÃO: a ficha ainda não foi aprovada. Nada vai pro checkout ou pro flow antes disso.")
+        print("ATENÇÃO: a ficha ainda não foi aprovada. Nada vai pro checkout antes disso.")
     for p in ordem_planos(o):
         v = (o.get("planos") or {}).get(p) or {}
         bon = [i["nome"] for i in incluidos(o, p) if i.get("estado") == "aprovado"]
@@ -741,7 +741,7 @@ def cmd_para_checkout(a):
                   + f" · oferecer a: {', '.join(i.get('planos') or []) or 'todos os planos'}")
     pend = [s for s in e["sugestoes"] if s["estado"] == "pendente"]
     if pend:
-        print("NÃO configurar (sugestões esperando o Rafael): " + "; ".join(f"{s['id']} {s['texto']}" for s in pend))
+        print("NÃO configurar (sugestões esperando o operador): " + "; ".join(f"{s['id']} {s['texto']}" for s in pend))
 
 
 def main(argv=None):
@@ -752,7 +752,7 @@ def main(argv=None):
     s.add_argument("--nome", required=True); s.add_argument("--chave"); s.add_argument("--planos")
     s.add_argument("--preco"); s.add_argument("--momento"); s.add_argument("--necessidade"); s.add_argument("--funcao")
     s.add_argument("--essencial", action="store_true"); s.add_argument("--irma"); s.add_argument("--mesmo-que", dest="mesmo_que")
-    s.add_argument("--origem", choices=["modelagem", "ficha", "rafael", "sugestao"]); s.add_argument("--estado", choices=ESTADOS)
+    s.add_argument("--origem", choices=["modelagem", "ficha", "operador", "sugestao"]); s.add_argument("--estado", choices=ESTADOS)
     s.add_argument("--justificativa"); s.add_argument("--evidencia", action="append")
     s.set_defaults(f=cmd_item)
     s = sp.add_parser("planos"); s.add_argument("id"); s.add_argument("planos", nargs="+"); s.set_defaults(f=cmd_planos)

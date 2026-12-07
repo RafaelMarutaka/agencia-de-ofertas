@@ -1,14 +1,14 @@
 # Material do produto (quem produz é você)
 
 A agência define **o que** a oferta vende (ficha aprovada em `05-ficha/ficha.md`: produto, formato, quantidade, planos e bônus).
-**Você produz o material.** Esta pasta é onde ele entra. Nada aqui trava a agência: página, X1, copy e criativos andam sem ele e
+**Você produz o material.** Esta pasta é onde ele entra. Nada aqui trava a agência: página, copy e criativos andam sem ele e
 o que depender do material fica marcado como pendente até você mandar.
 
 | Pasta | O que colocar | A agência usa pra |
 |---|---|---|
-| `capa/` | capa do produto (PNG/JPG) | mockups da página, dos criativos, do X1 e do checkout |
-| `amostras/` | páginas reais do material (prints ou PDFs de 3 páginas, por exemplo) | galeria "por dentro", demonstrações nos criativos, prévia no X1 |
-| `final/` | o arquivo final (ou deixe vazio e mande só o link) | entregável do checkout e link de entrega do X1 |
+| `capa/` | capa do produto (PNG/JPG) | mockups da página, dos criativos e do checkout |
+| `amostras/` | páginas reais do material (prints ou PDFs de 3 páginas, por exemplo) | galeria "por dentro", demonstrações nos criativos |
+| `final/` | o arquivo final (ou deixe vazio e mande só o link) | entregável do checkout e link de entrega |
 | `bonus/` | arquivos ou capas dos bônus | capas dos bônus e mockup do kit |
 | `outros/` | vídeos ou prints do material em uso | criativos |
 | `mockups/` | **gerado pela agência** a partir do que você mandou | página, criativos, checkout |

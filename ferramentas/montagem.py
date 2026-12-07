@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pacote de montagem manual: tudo que o Rafael precisa pra criar a campanha no Gerenciador de Anúncios da Meta.
+"""Pacote de montagem manual: tudo que o operador precisa pra criar a campanha no Gerenciador de Anúncios da Meta.
 
 A agência NÃO cria campanha, conjunto, anúncio nem rascunho na Meta. Ela prepara criativos, textos, botão,
 destino e UTMs; este script junta tudo, confere o que dá pra conferir e escreve um resumo por anúncio.
@@ -12,17 +12,15 @@ Lê ofertas/<id>/11-campanha/anuncios.json (escrito pelo gestor-de-trafego a par
 de 10-anuncios/copy-anuncios.md e de 10-anuncios/criativos/criativos.md). Formato:
 
 {
-  "conta": "CA 2 (ou 'a definir pelo Rafael')",
-  "canal": "direct | x1",
-  "campanha": {"nome": "[ATLAS] [MX] [DIRECT] - TESTE - 2026-12-03", "objetivo": "Vendas", "estrutura": "1-1-1 CBO",
+  "conta": "CA 2 (ou 'a definir pelo operador')",
+  "campanha": {"nome": "[ATLAS] [MX] [TSL] - TESTE - 2026-12-03", "objetivo": "Vendas", "estrutura": "1-1-1 CBO",
                "orcamento_diario": "MX$100 por campanha", "observacoes": "..."},
   "pixel": "id ou 'o da oferta'",
   "utm": "utm_source=FB&utm_campaign=...",          (opcional; padrão Utmify abaixo)
-  "whatsapp": "número da página, só X1",             (opcional)
   "anuncios": [
     {"id": "A1-G1", "conjunto": "ABERTO - dor nas costas", "arquivo": "10-anuncios/criativos/A1-G1.mp4",
      "formato": "vídeo 9:16", "texto_principal": "...", "titulo": "...", "descricao": "...",
-     "botao": "Saiba mais", "destino": "https://pagina.com/  (Direct)  |  whatsapp  (X1)", "canal": "direct"}
+     "botao": "Saiba mais", "destino": "https://pagina.com/"}
   ]
 }
 Sai com código 1 se faltar alguma coisa pra subir (arquivo, copy, destino ou botão).
@@ -37,9 +35,8 @@ import oferta  # noqa: E402
 
 UTM_PADRAO = ("utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}"
               "&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}")
-BOTOES = {"x1": ["Enviar mensagem", "Enviar mensaje"],
-          "direct": ["Saiba mais", "Más información", "Comprar agora", "Comprar", "Compra ahora"]}
-BOTAO_PADRAO = {"x1": "Enviar mensagem", "direct": "Saiba mais"}
+BOTOES = ["Saiba mais", "Más información", "Learn more", "Comprar agora", "Comprar", "Compra ahora", "Shop now"]
+BOTAO_PADRAO = "Saiba mais"
 
 
 def _bloco(txt):
@@ -54,7 +51,6 @@ def montar(oid):
         raise SystemExit(f"Falta ofertas/{oid}/11-campanha/anuncios.json (o gestor-de-trafego escreve a partir do plano, da copy e dos criativos).")
     d = json.loads(arq.read_text(encoding="utf-8"))
     anuncios = [a for a in d.get("anuncios", []) if a.get("id")]
-    canal_oferta = (d.get("canal") or o.get("canal") or "").lower()
     utm = d.get("utm") or UTM_PADRAO
     faltas, avisos, vistos = [], [], set()
 
@@ -72,8 +68,6 @@ def montar(oid):
         if aid in vistos:
             faltas.append(f"{aid}: id repetido (cada anúncio precisa de um nome único pra UTM e leitura)")
         vistos.add(aid)
-        canal = (a.get("canal") or canal_oferta or "direct").lower()
-        canal = "x1" if canal == "x1" else "direct"
 
         arquivo = a.get("arquivo") or ""
         caminho = base / arquivo if arquivo else None
@@ -96,25 +90,20 @@ def montar(oid):
 
         botao = a.get("botao") or ""
         if not botao:
-            faltas.append(f"{aid}: sem botão (padrão {canal.upper()}: {BOTAO_PADRAO[canal]})")
-        elif botao not in BOTOES[canal]:
-            avisos.append(f"{aid}: botão \"{botao}\" fora do padrão {canal.upper()} ({' / '.join(BOTOES[canal])}); confira a decisão da oferta")
+            faltas.append(f"{aid}: sem botão (padrão: {BOTAO_PADRAO})")
+        elif botao not in BOTOES:
+            avisos.append(f"{aid}: botão \"{botao}\" fora do padrão ({' / '.join(BOTOES)}); confira a decisão da oferta")
 
         destino = (a.get("destino") or "").strip()
-        if canal == "x1":
-            numero = a.get("whatsapp") or d.get("whatsapp") or "o número da página ligado à Leona"
-            destino_txt = f"WhatsApp: {numero} (anúncio de mensagem; o flow da Leona responde)"
-            url_final = ""
+        if not destino.startswith("http"):
+            faltas.append(f"{aid}: sem link de destino (página publicada)")
+            destino_txt, url_final = "FALTA o link da página", ""
         else:
-            if not destino.startswith("http"):
-                faltas.append(f"{aid}: sem link de destino (página publicada)")
-                destino_txt, url_final = "FALTA o link da página", ""
-            else:
-                destino_txt = destino
-                url_final = destino + ("&" if "?" in destino else "?") + utm
+            destino_txt = destino
+            url_final = destino + ("&" if "?" in destino else "?") + utm
 
         linhas_resumo.append(f"| {n} | `{aid}` | {a.get('conjunto', '')} | `{arquivo or '-'}` ({ok_arq}) | {aid} | {botao or 'FALTA'} | "
-                             f"{'WhatsApp' if canal == 'x1' else (destino or 'FALTA')} |")
+                             f"{destino or 'FALTA'} |")
         b = [f"### Anúncio {n} · `{aid}`", "",
              f"- **Conjunto:** {a.get('conjunto') or 'o único da campanha'}",
              f"- **Nome do anúncio (use exatamente):** `{aid}`",
@@ -123,7 +112,7 @@ def montar(oid):
              f"- **Copy:** variação `{aid}` de `10-anuncios/copy-anuncios.md`",
              f"- **Botão (chamada pra ação):** {botao or '**FALTA**'}",
              f"- **Clique leva pra:** {destino_txt}"]
-        if canal == "direct" and url_final:
+        if url_final:
             b += [f"- **Site (URL do anúncio):** {destino}", "- **Parâmetros de URL** (campo \"Parâmetros de URL\" do anúncio):", _bloco(utm),
                   f"- URL final de conferência: {url_final}"]
         b += ["", "**Texto principal**", _bloco(a.get("texto_principal")), "",
@@ -147,13 +136,12 @@ def montar(oid):
     linhas += [f"- [ ] **Falta:** {f}" for f in faltas] or ["- Nada faltando pra montar."]
     linhas += [f"- Aviso: {x}" for x in avisos]
     linhas += ["", "## Campanha", "", "| | |", "|---|---|",
-               f"| Conta | {d.get('conta') or 'a definir pelo Rafael'} |",
+               f"| Conta | {d.get('conta') or 'a definir pelo operador'} |",
                f"| Nome | `{camp.get('nome', '')}` |",
                f"| Objetivo | {camp.get('objetivo', '')} |",
                f"| Estrutura | {camp.get('estrutura', '')} |",
                f"| Orçamento | {camp.get('orcamento_diario', '')} |",
-               f"| Pixel | {d.get('pixel') or 'o da oferta (OFERTA.md > Recursos)'} |",
-               f"| Canal | {canal_oferta.upper() or 'ver anúncio'} |"]
+               f"| Pixel | {d.get('pixel') or 'o da oferta (OFERTA.md > Recursos)'} |"]
     if camp.get("observacoes"):
         linhas.append(f"| Observações | {camp['observacoes']} |")
     linhas += ["", f"Conjuntos ({len(conjuntos)}): " + " · ".join(f"`{c}`" for c in conjuntos), "",

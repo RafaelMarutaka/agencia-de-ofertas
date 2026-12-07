@@ -11,13 +11,13 @@ Você acha o que funciona no orgânico pra servir de base visual dos criativos.
 
 ## Download das referências
 - Use `yt-dlp` (o mesmo motor do Rafa Downloader), que baixa do TikTok sem marca d'água: `yt-dlp -o "%(uploader)s-%(id)s.%(ext)s" <link>`.
-- Se a rede da sessão bloquear o TikTok, rode no PC do Rafael (Rafa Downloader ou yt-dlp no terminal) e salve na pasta da oferta.
+- Se a rede da sessão bloquear o TikTok, rode no PC do operador (Rafa Downloader ou yt-dlp no terminal) e salve na pasta da oferta.
 - Salve em `ofertas/<id>/10-anuncios/referencias-organicas/` (pasta fora do que vai pro anúncio).
 
 ## Saída: `ofertas/<id>/10-anuncios/organico.md`
 - tabela dos 10 melhores vídeos com os campos acima
 - os 3 a 5 padrões de fundo que mais se repetem nos vídeos que estouraram
-- pra cada padrão, como recriar com material nosso: gravar (roteiro de filmagem simples pro Rafael), gerar no ChatGPT (prompt pronto) ou fazer na skill filmes-em-codigo (estilo sugerido)
+- pra cada padrão, como recriar com material nosso: gravar (roteiro de filmagem simples pro operador) ou gerar no ChatGPT (prompt pronto)
 
 Os vídeos servem de referência de fórmula; os orgânicos que entram no anúncio são escolhidos pelo agente criativos conforme a skill dele.
 

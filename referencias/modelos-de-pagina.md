@@ -1,7 +1,7 @@
-# Modelos de página que o Rafael gosta
+# Modelos de página que o operador gosta
 
-Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com o material do Rafael).
-**A página é gerada pela skill `pagina-low-ticket`** (`.claude/skills/pagina-low-ticket/`), que já traz a estrutura que se repete nas páginas analisadas, os estilos e as paletas. Este arquivo serve de referência de estilo, preço de planos e mockup: escolha 1 ou 2 modelos parecidos com o nicho e use o que combinar no `briefing.json` (estilo, cores, planos). Onde este arquivo e a skill divergirem, vale a skill.
+Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com o material do operador).
+**A página é gerada pela skill `pagina-de-vendas`** (`.claude/skills/pagina-de-vendas/`), que já traz a estrutura que se repete nas páginas analisadas, os estilos e as paletas. Este arquivo serve de referência de estilo, preço de planos e mockup: escolha 1 ou 2 modelos parecidos com o nicho e use o que combinar no `briefing.json` (estilo, cores, planos). Onde este arquivo e a skill divergirem, vale a skill.
 
 ## Os modelos
 | Página | Produto | Tema (theme-color) | Mockup | Planos e preço | Garantia |
@@ -19,7 +19,7 @@ Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com
 | marufy.netlify.app | Painel Marufy (próprio) | #0B0E13 | mockup de notificação "Venda aprovada" + card de lucro | sem preço (login) | n/a |
 | universodoconhecimento.shop/codigo-penal | 361 artigos do Código Penal explicados | (não extraído) | (não extraído) | (não extraído) | (não extraído) |
 
-## Padrão "Rafael" de página low ticket (o que se repete nos modelos dele)
+## Padrão de página de ticket baixo (o que se repete nos modelos analisados)
 1. **Faixa de urgência no topo** ("OFERTA VÁLIDA SOMENTE HOJE" com a data do dia gerada por script).
 2. **Selo de público** acima do H1 ("FEITO PARA INICIANTES", "PARA ESTUDANTES DE VETERINÁRIA").
 3. **Hero:** H1 em caixa alta com uma palavra-chave em itálico, subtítulo, mockup grande, CTA, microprovas com ✓ (acesso imediato, pagamento único, garantia).
@@ -41,7 +41,7 @@ Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com
 
 **Variação "app/painel"** (FisioHub, Atlas 120, Planner, Marufy): mockup de celular com 2-3 telas reais do app e "dados de exemplo" na legenda.
 
-**Variação "concurso/prova"** (Mapa do Recenseador): contador de dias até a prova, dado do edital, teste grátis de questões, objeções em formato de conversa de WhatsApp.
+**Variação "concurso/prova"** (Mapa do Recenseador): contador de dias até a prova, dado do edital, teste grátis de questões, objeções em formato de conversa.
 
 ## Não copiar desses modelos (regra da agência)
 - Notificação falsa de compra ("Fulana comprou há 3 minutos"), contador inventado de clientes ("+3.200") e depoimento repetido ou inventado. Só entra se for real.

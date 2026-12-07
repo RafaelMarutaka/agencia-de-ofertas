@@ -1,4 +1,4 @@
-"""Testes do histórico de aprendizado (X1, TSL e VSL). Rodar na raiz: python -m unittest discover -s testes"""
+"""Testes do histórico de aprendizado (TSL e VSL). Rodar na raiz: python -m unittest discover -s testes"""
 import contextlib
 import io
 import json
@@ -25,8 +25,8 @@ class Base(unittest.TestCase):
         self._raiz, self._ev = oferta.RAIZ, oferta._registrar_evento
         oferta.RAIZ = self.tmp
         oferta._registrar_evento = None
-        self.cli_oferta("nova", "kit-mx", "--nome", "Kit MX", "--entrada", "nicho", "kit", "--mercado", "MX", "--canal", "x1")
-        self.cli_oferta("nova", "guia-br", "--nome", "Guia BR", "--entrada", "nicho", "guia", "--mercado", "BR", "--canal", "direct")
+        self.cli_oferta("nova", "kit-mx", "--nome", "Kit MX", "--entrada", "nicho", "kit", "--mercado", "MX")
+        self.cli_oferta("nova", "guia-br", "--nome", "Guia BR", "--entrada", "nicho", "guia", "--mercado", "BR")
 
     def tearDown(self):
         oferta.RAIZ, oferta._registrar_evento = self._raiz, self._ev
@@ -51,7 +51,7 @@ class TestHistorico(Base):
         self.ap("componente", "guia-br", "--tipo", "pagina", "--chave", "tsl", "--versao", "v1", "--desde", "2026-11-01",
                 "--elemento", "botao_premium=premium")
         self.ap("registrar", "guia-br", "--tipo", "mudanca", "--titulo", "troquei o link do Premium", "--data", "2026-11-05",
-                "--origem", "rafael", "--componente", "pagina:tsl=v2")
+                "--origem", "operador", "--componente", "pagina:tsl=v2")
         self.assertIn("pagina:tsl=v1", self.ap("no-ar", "guia-br", "--data", "2026-11-03"))
         saida = self.ap("no-ar", "guia-br", "--data", "2026-11-06")
         self.assertIn("pagina:tsl=v2", saida)
@@ -89,7 +89,6 @@ class TestHistorico(Base):
         self.assertTrue(avisos)
         self.assertIn("canal=direct (vale de novo)", avisos[0])
         self.assertIn("destino=vsl (hoje é tsl)", avisos[0])
-        self.assertEqual(aprendizado.checar("kit-mx", "trocar o link do botão Premium"), [])  # outro canal não entra
         self.ap("registrar", "guia-br", "--tipo", "mudanca", "--titulo", "gancho novo", "--data", "2026-11-10")
         self.ap("registrar", "guia-br", "--tipo", "mudanca", "--titulo", "preço novo", "--data", "2026-11-10")
         regs = aprendizado._ler_aplicado("guia-br")
@@ -118,27 +117,6 @@ class TestLeituras(Base):
         arq.write_text(json.dumps(dados), encoding="utf-8")
         _md, saida = trafego.analisar(dados)
         return aprendizado.registrar_leitura(arq, dados, saida), saida
-
-    def test_x1_indicadores_pendente_e_margem(self):
-        d = {"oferta": "kit-mx", "canal": "x1", "mercado": "MX", "periodo": {"inicio": "2026-11-01", "fim": "2026-11-07"},
-             "moeda": "MX$", "janela_confirmacao_h": 72, "economia": {"cpa_maximo": 60.0, "custo_variavel_por_venda": 0.0},
-             "itens": [{"id": "A1", "nome": "A1", "gasto": 300.0, "vendas": {"leona": 2},
-                        "entradas": {"conversas": 150, "fonte": "leona"}, "compradores_unicos": 2,
-                        "financeiro": {"receita_recebida": 230.0, "ja_liquida": True, "reembolsos": 0.0},
-                        "x1": {"fluxo": "paga_antes", "conversas": 150, "instrucao_pagamento": 70, "pagamentos_confirmados": 2,
-                               "pendentes": {"qtd": 5, "metodo": "oxxo", "valor": 500.0}}}]}
-        rid, saida = self.leitura("kit-mx", "a.json", d)
-        ind = saida[0]["indicadores"]
-        self.assertAlmostEqual(ind["custo_entrada"], 2.0)
-        self.assertAlmostEqual(ind["custo_comprador"], 150.0)
-        self.assertAlmostEqual(ind["margem"], -70.0)
-        self.assertAlmostEqual(ind["margem_100"], -70.0 / 150 * 100)
-        self.assertEqual(saida[0]["leitura"], "pagamento-pendente")  # não é desempenho ruim ainda
-        md, _ = trafego.analisar(d)
-        self.assertIn("dentro da janela de 72 h ainda não contam como perda", md)
-        self.assertIn("conversas (contatos identificados na Leona)", md)
-        r = next(x for x in self.regs("kit-mx") if x["id"] == rid)
-        self.assertEqual(r["destino"], "x1")
 
     def test_tsl_erro_de_checkout_so_cliques_e_venda_sem_anuncio(self):
         d = {"oferta": "guia-br", "canal": "direct", "destino": "tsl", "periodo": {"inicio": "2026-11-01", "fim": "2026-11-07"},
@@ -177,10 +155,10 @@ class TestLeituras(Base):
 
     def test_proximos_poe_medicao_antes_de_hipotese(self):
         self.ap("registrar", "kit-mx", "--tipo", "teste", "--titulo", "gancho novo", "--hipotese", "abrir com prévia")
-        self.ap("registrar", "kit-mx", "--tipo", "erro", "--titulo", "pagamento OXXO não marca pago", "--causa", "webhook",
+        self.ap("registrar", "kit-mx", "--tipo", "erro", "--titulo", "pagamento no boleto não marca pago", "--causa", "webhook",
                 "--causa-status", "confirmada")
         prox = self.ap("proximos", "--oferta", "kit-mx")
-        self.assertLess(prox.index("OXXO"), prox.index("abrir com prévia"))
+        self.assertLess(prox.index("boleto"), prox.index("abrir com prévia"))
 
 
 class TestObjecoes(unittest.TestCase):

@@ -44,7 +44,7 @@ class Base(unittest.TestCase):
 
 class TestFluxo(Base):
     def test_nova_por_nicho_cria_estrutura_indice_e_atual(self):
-        self.run_cli("nova", "atlas-mx", "--entrada", "nicho", "atlas fisioterapia", "--mercado", "MX", "--canal", "os-dois")
+        self.run_cli("nova", "atlas-mx", "--entrada", "nicho", "atlas fisioterapia", "--mercado", "MX")
         p = self.tmp / "ofertas" / "atlas-mx"
         for pasta in ("01-referencia", "02-raio-x", "03-modelagens", "04-gps", "05-ficha", "06-produto", "07-pagina", "13-resultados"):
             self.assertTrue((p / pasta).is_dir(), pasta)
@@ -56,11 +56,11 @@ class TestFluxo(Base):
         self.assertIn("inicio", self.eventos.read_text())
 
     def test_nova_por_link_ja_registra_referencia(self):
-        self.run_cli("nova", "ref-link", "--entrada", "link", "https://exemplo.com/oferta", "--canal", "direct")
+        self.run_cli("nova", "ref-link", "--entrada", "link", "https://exemplo.com/oferta")
         o = self.o("ref-link")
         self.assertEqual(o["decisoes"]["referencia"]["link"], "https://exemplo.com/oferta")
         self.assertEqual(o["partes"]["referencia"]["estado"], "concluida")
-        self.assertEqual(o["partes"]["x1"]["estado"], "nao_se_aplica")
+        self.assertEqual(o["canal"], "direct")
         self.assertEqual(oferta.proxima(o), "raio-x")
 
     def test_escolhas_separadas_e_delegada_exige_motivo(self):
@@ -110,16 +110,14 @@ class TestFluxo(Base):
         site = self.tmp / "ofertas/atlas-mx/07-pagina/site"
         site.mkdir(parents=True)
         (site / "index.html").write_text("<p>por R$ 19,90</p>\n<p>outro</p>")
-        (self.tmp / "ofertas/atlas-mx/09-x1/mensagens.md").write_text("Fica 19,90 no Pix")
         self.run_cli("recurso", "atlas-mx", "--tipo", "checkout", "--plataforma", "wiapy", "--id", "77", "--nome", "Completo")
         self.run_cli("fase", "atlas-mx", "pagina", "concluida", "--sem-evento")
         saida = self.run_cli("preco", "atlas-mx", "--plano", "completo", "--valor", "R$ 24,90")
         o = self.o()
         self.assertIn("07-pagina/site/index.html:1", saida)
-        self.assertIn("09-x1/mensagens.md:1", saida)
         textos = " ".join(x["texto"] for x in o["pendencias"])
         self.assertIn("wiapy checkout 77", textos)
-        self.assertEqual(o["partes"]["ficha"]["estado"], "aguardando_rafael")
+        self.assertEqual(o["partes"]["ficha"]["estado"], "aguardando_operador")
         self.assertEqual(o["partes"]["ficha"]["versao"], 2)
         self.assertEqual(o["partes"]["pagina"]["estado"], "desatualizada")
 
@@ -164,15 +162,15 @@ class TestFluxo(Base):
 
 
 class TestMaterialECampanhaManuais(Base):
-    """O entregável e a campanha na Meta são do Rafael; a agência especifica, prepara e analisa."""
+    """O entregável e a campanha na Meta são do operador; a agência especifica, prepara e analisa."""
 
     def test_material_nao_trava_a_esteira(self):
-        self.run_cli("nova", "atlas-mx", "--canal", "direct")
+        self.run_cli("nova", "atlas-mx")
         for p in ("referencia", "raio-x", "modelagens", "modelagem-escolhida", "gps"):
             self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
         self.run_cli("aprovar", "atlas-mx", "ficha")
         o = self.o()
-        self.assertEqual(o["partes"]["produto"]["agente"], "rafael")
+        self.assertEqual(o["partes"]["produto"]["agente"], "operador")
         self.assertNotEqual(oferta.proxima(o), "produto")
         self.assertEqual(oferta.proxima(o), "checkout")
         for p in ("checkout", "copy-anuncios", "organico", "plano-de-midia"):
@@ -184,7 +182,7 @@ class TestMaterialECampanhaManuais(Base):
         self.assertTrue((self.tmp / "ofertas/atlas-mx/06-produto/capa").is_dir())
         self.assertTrue((self.tmp / "ofertas/atlas-mx/06-produto/LEIA-ME.md").exists())
 
-    def test_material_do_rafael_atualiza_so_o_que_usa(self):
+    def test_material_do_operador_atualiza_so_o_que_usa(self):
         self.run_cli("nova", "atlas-mx")
         for p in ("pagina", "criativos", "copy-anuncios", "revisao"):
             self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
@@ -219,19 +217,19 @@ class TestMaterialECampanhaManuais(Base):
         with self.assertRaises(SystemExit):
             self.run_cli("fase", "atlas-mx", "campanha", "concluida")
 
-    def test_pacote_pronto_espera_o_rafael_e_campanha_vinculada_vai_pra_analise(self):
-        self.run_cli("nova", "atlas-mx", "--canal", "x1")
+    def test_pacote_pronto_espera_o_operador_e_campanha_vinculada_vai_pra_analise(self):
+        self.run_cli("nova", "atlas-mx")
         for p in oferta.ORDEM:
-            if p not in ("resultados", "produto", "pagina"):
+            if p not in ("resultados", "produto"):
                 self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
         r = oferta.resumo_para_indice(self.o())
-        self.assertEqual((r["estado"], r["agente"]), ("aguardando_rafael", "rafael"))
+        self.assertEqual((r["estado"], r["agente"]), ("aguardando_operador", "operador"))
         self.assertIn("Próximo passo é seu", (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text())
         self.run_cli("campanha", "atlas-mx", "--id", "120200", "--nome", "[ATLAS] TESTE")
         self.run_cli("campanha", "atlas-mx", "--id", "120200")  # idempotente
         o = self.o()
         self.assertEqual(len(oferta.campanhas_vinculadas(o)), 1)
-        self.assertEqual(o["recursos"][0]["origem"], "criada pelo Rafael no Gerenciador")
+        self.assertEqual(o["recursos"][0]["origem"], "criada pelo operador no Gerenciador")
         self.assertEqual(o["partes"]["resultados"]["estado"], "em_andamento")
         self.assertEqual(oferta.proxima(o), "resultados")
         r = oferta.resumo_para_indice(o)
@@ -269,15 +267,15 @@ class TestPacoteDeMontagem(Base):
         montagem.RAIZ = self._raiz_m
         super().tearDown()
 
-    def escrever(self, anuncios, canal="direct"):
+    def escrever(self, anuncios):
         arq = self.tmp / "ofertas/atlas-mx/11-campanha/anuncios.json"
         d = json.loads(arq.read_text())
-        d.update(conta="CA 2", canal=canal, anuncios=anuncios,
+        d.update(conta="CA 2", anuncios=anuncios,
                  campanha={"nome": "[ATLAS] [MX] - TESTE", "objetivo": "Vendas", "estrutura": "1-1-1 CBO", "orcamento_diario": "MX$100"})
         arq.write_text(json.dumps(d, ensure_ascii=False))
 
     def test_pacote_por_anuncio_com_arquivo_copy_botao_e_utm(self):
-        self.run_cli("nova", "atlas-mx", "--canal", "direct")
+        self.run_cli("nova", "atlas-mx")
         crit = self.tmp / "ofertas/atlas-mx/10-anuncios/criativos"
         (crit / "A1-G1.mp4").write_bytes(b"v")
         self.escrever([
@@ -297,7 +295,7 @@ class TestPacoteDeMontagem(Base):
         self.assertIn("A2-G1: sem link de destino", md)
         self.assertIn("não criou nada na Meta", md)
         self.assertEqual(self.o()["partes"]["montagem"]["estado"], "bloqueada")
-        # Rafael manda o arquivo e a página é publicada: pacote fica completo
+        # O operador manda o arquivo e a página é publicada: pacote fica completo
         (crit / "A2-G1.mp4").write_bytes(b"v")
         self.escrever([
             {"id": "A1-G1", "arquivo": "10-anuncios/criativos/A1-G1.mp4", "texto_principal": "Texto A1", "titulo": "Título A1",
@@ -308,17 +306,6 @@ class TestPacoteDeMontagem(Base):
         with contextlib.redirect_stdout(io.StringIO()):
             montagem.main(["atlas-mx", "--registrar"])
         self.assertEqual(self.o()["partes"]["montagem"]["estado"], "concluida")
-
-    def test_x1_usa_enviar_mensagem_e_whatsapp(self):
-        self.run_cli("nova", "atlas-mx", "--canal", "x1")
-        (self.tmp / "ofertas/atlas-mx/10-anuncios/criativos/B1.mp4").write_bytes(b"v")
-        self.escrever([{"id": "B1", "arquivo": "10-anuncios/criativos/B1.mp4", "texto_principal": "Oi", "titulo": "T",
-                        "botao": "Saiba mais", "destino": "whatsapp"}], canal="x1")
-        _, _, faltas, avisos = montagem.montar("atlas-mx")
-        self.assertEqual(faltas, [])
-        self.assertTrue(any("fora do padrão X1" in x for x in avisos))
-        md = (self.tmp / "ofertas/atlas-mx/11-campanha/montagem-manual.md").read_text()
-        self.assertIn("WhatsApp:", md)
 
 
 class TestPortabilidade(Base):
@@ -360,16 +347,10 @@ class TestPortabilidade(Base):
             oferta.RAIZ = self.tmp
             shutil.rmtree(outra)
 
-    def test_flows_lista_os_recursos_de_todas_as_ofertas(self):
-        self.run_cli("nova", "a")
-        self.run_cli("recurso", "a", "--tipo", "flow", "--plataforma", "leona", "--id", "999", "--nome", "FUNIL A - BR")
-        saida = self.run_cli("flows")
-        self.assertIn("999\tFUNIL A - BR\toferta a", saida)
-
     def test_idioma_pelo_mercado_e_escolha_limpa_bloqueio(self):
         self.run_cli("nova", "x-mx", "--mercado", "MX")
         self.assertEqual(self.o("x-mx")["idioma"], "es-MX")
-        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_rafael", "--bloqueio", "Qual das 10?", "--sem-evento")
+        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_operador", "--bloqueio", "Qual das 10?", "--sem-evento")
         self.run_cli("escolha", "x-mx", "modelagem", "4", "--titulo", "Guia")
         self.assertEqual(self.o("x-mx")["partes"]["modelagem-escolhida"]["bloqueio"], "")
 

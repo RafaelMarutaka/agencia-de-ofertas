@@ -1,6 +1,6 @@
 # Linguagem do público (fonte única)
 
-Dono: `gps-da-oferta` (com o `pesquisador-de-publico`). Quem consulta: `copywriter-pagina` (TSL), skill `arquiteto-vsl` (roteiro de VSL), `estrategista-de-oferta` (jornada do comprador). Comandos: `ferramentas/gps_contagem.py --linguagem`.
+Dono: `gps-da-oferta` (com o `pesquisador-de-publico`). Quem consulta: `copywriter-pagina` (TSL), skill `roteiro-de-vsl` (roteiro de VSL), `estrategista-de-oferta` (jornada do comprador). Comandos: `ferramentas/gps_contagem.py --linguagem`.
 
 ## 1. O que é e quando entra
 Durante a coleta normal do GPS, nas **mesmas fontes** (YouTube, comentários em anúncios, TikTok, avaliações de apps), o GPS anota como o público fala: palavras do nicho, verbos, gírias, expressões regionais, comparações e ditados. Não é outra pesquisa: é uma seção a mais do relatório que já existe (`04-gps/gps.md` > "Linguagem do público"), com os trechos em `04-gps/linguagem.jsonl`.
@@ -27,7 +27,7 @@ Durante a coleta normal do GPS, nas **mesmas fontes** (YouTube, comentários em 
 ## 3. Duas perspectivas
 - **Antes da compra (lead):** como descreve o problema, o que já tentou, as dúvidas, o resultado que deseja.
 - **Depois da compra (cliente):** o que só percebeu ao usar, o que surpreendeu, a expectativa que estava errada, onde teve dificuldade, que tarefa passou a querer fazer, o que pediu.
-- Fontes de pós-compra: feedback, avaliações e suporte **que o Rafael autorizou**, e conversas da Leona só leitura. Conversa bruta, comprovante e dado pessoal não entram em arquivo nenhum; o trecho é a expressão, não a conversa. As ofertas reais ficam fora do repositório público (`referencias/portabilidade.md`); a ferramenta recusa linha com telefone ou e-mail.
+- Fontes de pós-compra: feedback, avaliações e suporte **que o operador autorizou**. Conversa bruta, comprovante e dado pessoal não entram em arquivo nenhum; o trecho é a expressão, não a conversa. As ofertas reais ficam fora do repositório público (`referencias/portabilidade.md`); a ferramenta recusa linha com telefone ou e-mail.
 - **Sem pós-compra:** a ferramenta escreve as perguntas em aberto. Nunca preencha com hipótese nem invente frase de cliente.
 
 ## 4. Como gerar
@@ -39,10 +39,10 @@ A seção "Linguagem do público" do `gps.md` resume o `linguagem.md`: as expres
 ## 5. Como os autores usam (sem refazer a coleta)
 ```bash
 python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para tsl   # copywriter-pagina
-python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para vsl   # arquiteto-vsl
+python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para vsl   # roteiro-de-vsl
 ```
 Mesma evidência, uso do formato:
-- **TSL (lida):** a expressão ajuda a nomear a dor, explicar o mecanismo, demonstrar o uso ou esclarecer uma objeção. O que veio do pós-compra ("imprimem só as fichas que usam mais") só entra depois de conferir no material do Rafael que aquilo é possível.
+- **TSL (lida):** a expressão ajuda a nomear a dor, explicar o mecanismo, demonstrar o uso ou esclarecer uma objeção. O que veio do pós-compra ("imprimem só as fichas que usam mais") só entra depois de conferir no material do operador que aquilo é possível.
 - **VSL (ouvida):** o roteirista escolhe o que soa natural em voz alta e faz a pessoa reconhecer a cena ("o creme pesou" na abertura de uma oferta capilar). Recorrente primeiro; trecho longo vira o sentido, não a frase.
 - Vale também quando o pedido é só **revisar** uma página ou um roteiro existente.
 - Sem cota de gíria. Fala de pesquisa **não vira depoimento**: não se atribui a "uma cliente", não ganha aspas de prova social e não leva nome.

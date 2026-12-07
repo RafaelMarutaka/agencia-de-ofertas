@@ -9,22 +9,22 @@ Pra cada busca: país do mercado, só anúncios ativos. Abrir os anunciantes que
 - Nº de anúncios ativos do mesmo produto, e quantos repetem o mesmo criativo ou a mesma página de destino (duplicação = sinal de escala).
 - Data de início do anúncio ativo mais antigo daquele produto e dias no ar. Avisar que a busca traz os mais recentes, então "dias no ar" é mínimo e pode ser maior.
 - Variações: quantos textos, ganchos e formatos diferentes pro mesmo produto (muitas variações = teste ativo e verba).
-- Outras páginas rodando o mesmo criativo ou o mesmo domínio (páginas espelho; rodízio de página é padrão de X1).
+- Outras páginas rodando o mesmo criativo ou o mesmo domínio (páginas espelho).
 - Países e moedas em que aparece (mesmo criativo em dois países = teste de mercado).
-- Botão e destino: WhatsApp ("Enviar mensagem") = X1; "Saiba mais", "Comprar", "Baixar" = Direct. Domínio da página.
+- Botão e destino ("Saiba mais", "Comprar", "Baixar"), se a página é TSL ou VSL, e o domínio da página.
 - Preço, se aparece no anúncio ou na página.
 - Formato do produto, nicho, público.
 - Estimativa de alcance ou impressões, quando a Biblioteca mostrar (anúncio novo com menos de 100 impressões é teste, não escala).
 - Link da Biblioteca da página E link do anúncio mais antigo ou mais representativo (obrigatório, ver `links-biblioteca.md`).
-- Médio e high ticket: tipo de funil (aula gratuita, webinar, aplicação, call, WhatsApp de closer) e faixa de preço se aparecer.
+- Ticket médio e alto: tipo de funil (VSL longa, aula gratuita, webinar, aplicação, call) e faixa de preço se aparecer.
 
 ## 2. Descartes imediatos
 
-Valem pra qualquer faixa: marca grande; app de assinatura de software; oferta de renda ou saúde com promessa absurda; anúncio com 1 dia e um único criativo (fica como "observar", não entra no top); produto físico; dropshipping; nicho que o Rafael mandou excluir.
+Valem pra qualquer faixa: marca grande; app de assinatura de software; oferta de renda ou saúde com promessa absurda; anúncio com 1 dia e um único criativo (fica como "observar", não entra no top); produto físico; dropshipping; nicho que o operador mandou excluir.
 
-Só no low ticket: curso caro, mentoria, infoproduto acima da faixa sem recorte possível, oferta que depende da fama de um expert.
+Só no ticket baixo: curso caro, mentoria, infoproduto acima da faixa sem recorte possível, oferta que depende da fama de um expert.
 
-No médio e high ticket esses quatro NÃO são descarte, são o alvo. Ali o descarte é: promessa de ganho financeiro garantido, esquema de pirâmide ou "renda passiva" sem produto, saúde com cura prometida, e oferta que só funciona pela fama de uma celebridade que o Rafael não tem como substituir (expert de nicho dá pra modelar com outro expert ou com a marca dele).
+No ticket médio e alto esses quatro NÃO são descarte, são o alvo. Ali o descarte é: promessa de ganho financeiro garantido, esquema de pirâmide ou "renda passiva" sem produto, saúde com cura prometida, e oferta que só funciona pela fama de uma celebridade que o operador não tem como substituir (expert de nicho dá pra modelar com outro expert ou com a marca dele).
 
 ## 3. Sinais fora da Biblioteca
 
@@ -36,7 +36,7 @@ A Biblioteca mostra quem está anunciando. O orgânico mostra se o público proc
 - Vários vídeos de perfis diferentes estourando no mesmo tema = demanda orgânica. Um vídeo só pode ser sorte.
 - Anotar por vídeo: link, plataforma, perfil, seguidores, views, curtidas, comentários, data, duração, gancho dos 3 primeiros segundos (traduzido), se vende algo (link na bio, "comenta EU QUERO", produto fixado).
 - Perfis que vendem produto digital no orgânico com link na bio são concorrentes também: anotar produto, preço e link e procurar a página deles na Biblioteca.
-- Download (só referência interna, nunca pra subir em anúncio): `yt-dlp -o "%(uploader)s-%(id)s.%(ext)s" <link>` no PC do Rafael, salvando na pasta da mineração. Só baixar se o Rafael pediu ou se a profundidade vai até a ficha.
+- Download (só referência interna, nunca pra subir em anúncio): `yt-dlp -o "%(uploader)s-%(id)s.%(ext)s" <link>` no PC do operador, salvando na pasta da mineração. Só baixar se o operador pediu ou se a profundidade vai até a ficha.
 
 ### Comentários (YouTube, TikTok, anúncios na Biblioteca)
 O sinal mais forte de procura: gente pedindo o material. Procurar comentários tipo "como consigo o molde", "vende o PDF?", "onde compro", "manda o link", "quiero los moldes", "¿cómo puedo adquirir?". Contar quantos aparecem nos 3 a 6 vídeos mais vistos do tema. Anotar até 10 frases, cada uma com o link do vídeo, traduzidas pro português no relatório (ex.: "¿cómo puedo adquirir los moldes?" vira "como eu consigo os moldes? (tradução)"). Isso alimenta a validação e, depois, o público.
@@ -52,7 +52,7 @@ O sinal mais forte de procura: gente pedindo o material. Procurar comentários t
 |---|---|---|---|
 | Anúncios ativos do mesmo produto | 1 a 3 | 4 a 14 | 15 ou mais |
 | Duplicação do mesmo criativo ou página | não | 2 a 4 cópias | 5 ou mais, ou páginas espelho |
-| Dias no ar do anúncio mais antigo ativo | menos de 7 | 7 a 29 | 30 ou mais (60+ é a régua do método X1) |
+| Dias no ar do anúncio mais antigo ativo | menos de 7 | 7 a 29 | 30 ou mais (60+ é escala firme) |
 | Variações de texto e gancho | 1 | 2 a 5 | 6 ou mais, ou vários países e moedas |
 | Anunciantes diferentes no mesmo motor | 1 | 2 a 3 | 4 ou mais |
 | Orgânico | nada | 1 vídeo acima da régua | vários perfis acima da régua nos últimos 60 dias |
@@ -61,7 +61,7 @@ O sinal mais forte de procura: gente pedindo o material. Procurar comentários t
 
 Essa régua é heurística da agência, não fato do mercado. Escrever assim no relatório.
 
-**Médio e high ticket:** a régua de volume cai. Anunciante de high ticket costuma ter menos anúncios e menos duplicação, então ali pesa: tempo no ar (30+ dias rodando o mesmo funil é forte), constância (criativo novo toda semana pro mesmo funil), vários formatos pro mesmo funil (aula, depoimento, VSL, corte de live), anúncio de remarketing visível ("última chamada", "turma fecha hoje") e expert com audiência orgânica real no nicho.
+**Ticket médio e alto:** a régua de volume cai. Anunciante de ticket alto costuma ter menos anúncios e menos duplicação, então ali pesa: tempo no ar (30+ dias rodando o mesmo funil é forte), constância (criativo novo toda semana pro mesmo funil), vários formatos pro mesmo funil (aula, depoimento, VSL, corte de live), anúncio de remarketing visível ("última chamada", "turma fecha hoje") e expert com audiência orgânica real no nicho.
 
 ## 5. Nota de 1 a 5 por achado
 

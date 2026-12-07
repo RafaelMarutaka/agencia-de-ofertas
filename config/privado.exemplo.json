@@ -4,18 +4,29 @@
     "nome": "",
     "idioma_de_conversa": "pt-BR",
     "fuso": "America/Sao_Paulo",
-    "navegador_logado": "Brave",
-    "_navegador": "Navegador com as contas logadas (ChatGPT, Google Flow, Meta). O navegador próprio do Claude vem primeiro; este só quando precisa de login. Nunca o Chrome, a não ser que o operador troque aqui."
+    "navegador_logado": "",
+    "_navegador": "Navegador com as suas contas logadas (ChatGPT, Google Flow, Meta), ex.: Chrome, Edge ou outro. O navegador próprio do Claude vem primeiro; este só quando precisa de login."
   },
   "meta_ads": {
     "contas": [
-      {"apelido": "CA 1", "id": "", "obs": ""}
+      {
+        "apelido": "CA 1",
+        "id": "",
+        "obs": ""
+      }
     ],
     "paginas": [
-      {"nome": "", "id": ""}
+      {
+        "nome": "",
+        "id": ""
+      }
     ],
     "pixels": [
-      {"nome": "", "id": "", "oferta": ""}
+      {
+        "nome": "",
+        "id": "",
+        "oferta": ""
+      }
     ],
     "_regra": "Todas as contas rodam qualquer país e oferta. A conta de cada oferta é escolha do operador; sempre listar pelo conector antes.",
     "token": "",
@@ -23,43 +34,7 @@
   },
   "dados": {
     "pasta": "",
-    "_pasta": "Onde ficam as métricas reais e a cópia das ofertas (repositório PRIVADO RafaelMarutaka/agencia-de-ofertas-dados). Vazio = ../agencia-de-ofertas-dados se existir. Ver ferramentas/dados.py."
-  },
-  "leona": {
-    "conta_id": "",
-    "integracao_openai_id": "",
-    "modelo_ia_padrao": "gpt-6-luna",
-    "modelo_ia_complexo": "gpt-6.1-sol",
-    "integracao_xpag_id": "",
-    "integracao_leona_pay_id": "",
-    "integracao_utmify_id": "",
-    "etiquetas": {
-      "PARTE 1": "",
-      "PARTE 2": "",
-      "TENTOU ENGANAR": "",
-      "NAO COMPROU": "",
-      "FINAL": ""
-    },
-    "templates": {
-      "principal_br": "",
-      "envia_antes": "",
-      "paga_antes": "",
-      "previa": "",
-      "teste_ab": "",
-      "mexico_base": "",
-      "mexico_otimizado": ""
-    },
-    "pix_br": {
-      "tipo_chave": "telefone",
-      "chave": "",
-      "nome_exibido": "",
-      "nome_completo_no_banco": "",
-      "_uso": "Vai nas mensagens de pagamento, no botão Pix e no prompt da IA validadora de comprovante."
-    },
-    "mexico": {
-      "beneficiario_spei_exibido": "",
-      "_obs": "No México o pagamento é SPEI/OXXO pela integração (XPag ou Leona Pay); confirma sozinho, não pede comprovante."
-    }
+    "_pasta": "Onde ficam as métricas reais e a cópia das ofertas (um repositório git PRIVADO seu, ex.: <seu-usuario>/agencia-de-ofertas-dados). Vazio = ../agencia-de-ofertas-dados se existir. Ver ferramentas/dados.py."
   },
   "checkout": {
     "plataforma_padrao": "wiapy",
@@ -72,13 +47,14 @@
   },
   "elevenlabs": {
     "vozes_preferidas": [
-      {"nome": "", "voice_id": "", "idioma": "pt-BR", "uso": "atendente de WhatsApp / narração"}
+      {
+        "nome": "",
+        "voice_id": "",
+        "idioma": "pt-BR",
+        "uso": "narração de criativos e VSL"
+      }
     ],
     "_regra": "Sem voz preferida, a skill de criativo escolhe pelo critério dela e diz qual escolheu."
-  },
-  "persona_atendente_padrao": {
-    "nome": "",
-    "_regra": "Nome da atendente nos flows (ex.: [NOME DA ATENDENTE]). Uma oferta pode trocar na ficha."
   },
   "google_drive": {
     "pasta_entregaveis_id": "",
@@ -90,10 +66,6 @@
       "doc_leia_primeiro_id": "",
       "_regra": "Se ativo, ao instalar/editar skill: subir o .zip e anotar no doc com a data."
     }
-  },
-  "pesquisa": {
-    "canal_de_alerta": "",
-    "_canais": "Como o pesquisador-de-mercado avisa o que vale testar. Vazio = ele pergunta uma vez. Ex.: 'notificacao-claude-desktop' (aviso do app, chega no celular com o Remote Control), 'email:<endereço>' (pelo conector do Gmail), 'so-no-painel' (sem aviso; fica em conhecimento/PAINEL.md)."
   },
   "repositorio_privado_ofertas": {
     "url": "",
