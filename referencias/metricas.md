@@ -133,4 +133,4 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
   - a leitura vale para todos os anúncios da mesma peça.
 - **GPS:** objeções e feedback real de compradores (`gps_contagem.py --objecoes`) ao lado do funil. Abandono de página é hipótese, não objeção.
 - **pesquisador de mercado:** uma referência externa pertinente quando os números levantam dúvida. É hipótese, não regra.
-- **CEO:** `aprendizado.py proximos` já inclui "recuperar uma informação" quando as métricas estão atrasadas ou a sincronização falhou. Combina isso com os números de `ranking`, `diario` e `abandono` e recomenda até 3 ações.
+- **Próximos passos:** `aprendizado.py proximos` já inclui "recuperar uma informação" quando as métricas estão atrasadas ou a sincronização falhou. Combina isso com os números de `ranking`, `diario` e `abandono` e recomenda até 3 ações.

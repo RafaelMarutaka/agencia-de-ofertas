@@ -12,7 +12,6 @@ A agência não depende da memória pessoal de nenhuma conta do Claude. Tudo que
 | Página de vendas | skill `pagina-de-vendas` | sim (Python, Pillow, Playwright) |
 | Estado das ofertas, versões, decisões, retomada, material do operador, vínculo da campanha | `ferramentas/oferta.py` | sim |
 | Pacote de montagem manual da campanha | `ferramentas/montagem.py` | sim |
-| Registro de eventos | `escritorio/evento.py` | sim |
 
 ## O que exige conectar alguma coisa
 | Etapa | Precisa | Sem isso, a agência… |

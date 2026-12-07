@@ -37,9 +37,9 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Portabilidade, config privada, transporte de ofertas | `referencias/portabilidade.md` | qualquer agente numa conta nova |
 | Mudanças de regra | `referencias/registro-de-regras.md` | quem muda regra (skill `/aprender`) |
 | Linguagem do público (palavras, gírias, expressões, antes e depois da compra) e como a TSL e a VSL usam | `referencias/linguagem-do-publico.md` (comandos: `ferramentas/gps_contagem.py --linguagem`) | GPS e pesquisador-de-publico (donos), copywriter-pagina (TSL), skill roteiro-de-vsl (VSL), estrategista |
-| Jornada do comprador: bônus, order bump, upsell e downsell avaliados pela jornada, dentro da ficha | `referencias/jornada-do-comprador.md` (comandos: `ferramentas/jornada.py`) | estrategista-de-oferta (dono); cadastro-de-produto só lê o aprovado; revisor, CEO |
-| Métricas diárias por anúncio e por peça (Meta, Utmify, checkout, player), revisões, rankings, onde ficam os dados reais | `referencias/metricas.md` (comandos: `ferramentas/metricas.py`, `ferramentas/dados.py`, skill `/trafego`) | gestor de tráfego (dono), criativos (leitura da peça), GPS, pesquisador, CEO |
-| Aprender com as nossas ofertas (TSL e VSL): histórico de mudanças, erros, leituras e decisões | `referencias/aprendizado.md` (comandos: `ferramentas/aprendizado.py`, skill `/aprendizado`) | gestor de tráfego (dono), GPS, criativos, copywriter-pagina, construtor, cadastro, revisor, CEO; antes de qualquer rodada nova |
+| Jornada do comprador: bônus, order bump, upsell e downsell avaliados pela jornada, dentro da ficha | `referencias/jornada-do-comprador.md` (comandos: `ferramentas/jornada.py`) | estrategista-de-oferta (dono); cadastro-de-produto só lê o aprovado; revisor |
+| Métricas diárias por anúncio e por peça (Meta, Utmify, checkout, player), revisões, rankings, onde ficam os dados reais | `referencias/metricas.md` (comandos: `ferramentas/metricas.py`, `ferramentas/dados.py`, skill `/trafego`) | gestor de tráfego (dono), criativos (leitura da peça), GPS, pesquisador |
+| Aprender com as nossas ofertas (TSL e VSL): histórico de mudanças, erros, leituras e decisões | `referencias/aprendizado.md` (comandos: `ferramentas/aprendizado.py`, skill `/aprendizado`) | gestor de tráfego (dono), GPS, criativos, copywriter-pagina, construtor, cadastro, revisor; antes de qualquer rodada nova |
 
 ## O negócio
 - Produtos digitais de qualquer ticket (ebook, curso, kit, guia, mentoria, assinatura). O preço e o CPA máximo de cada oferta ficam na ficha; se a ficha não disser, pergunte ao operador. Teste barato, mata rápido o que não converte.
@@ -77,7 +77,7 @@ Quando o operador mudar alguma coisa na conversa (regra, preferência, jeito de 
 - Material do operador: `python ferramentas/oferta.py material <id> --tipo capa|amostra|produto|bonus|outro --arquivo <caminho> | --link <url>` (copia pra `06-produto/`, marca pra revisar só o que usa aquele material; sem `--tipo` lista o que chegou e o que falta).
 - Campanha que o operador criou: `python ferramentas/oferta.py campanha <id> --id <id da campanha>` (vincula pra análise). Pacote de montagem: `python ferramentas/montagem.py <id> --registrar`.
 - `05-ficha/ficha.md` aprovada é a fonte da verdade comercial. Todo agente lê antes de trabalhar e nunca contradiz. Se achar que está errada: `python ferramentas/oferta.py pendencia <id> "..."`.
-- Cada agente salva só nos arquivos da parte dele e registra o andamento: `python ferramentas/oferta.py fase <id> <parte> em_andamento|aguardando_operador|concluida|bloqueada [--nota|--bloqueio "..."]` (isso também registra o evento em `escritorio/eventos.jsonl`).
+- Cada agente salva só nos arquivos da parte dele e registra o andamento: `python ferramentas/oferta.py fase <id> <parte> em_andamento|aguardando_operador|concluida|bloqueada [--nota|--bloqueio "..."]`.
 - Refazer: `python ferramentas/oferta.py versao <id> <parte> --motivo "..."` guarda a versão anterior e marca pra revisar só o que depende dela. Preço: `preco`. Ids criados em plataformas (produto, checkout, pixel): `recurso` na hora em que forem criados; numa retomada, `recursos` antes de criar qualquer coisa. Campanha da Meta não é recurso criado pela agência: entra só pelo `campanha` (vínculo).
 - Ofertas no formato antigo (com `status.md` e arquivos soltos): `python ferramentas/oferta.py migrar ofertas/<pasta>`; os arquivos continuam onde estão.
 
@@ -99,12 +99,5 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 
-## Registro de eventos
-Todo agente registra o que está fazendo, pro CEO acompanhar. O jeito principal é o `oferta.py fase ...` (já gera o evento). Pra conversa entre agentes e avisos soltos:
-- Ao começar: `python escritorio/evento.py <agente> inicio "<o que vai fazer>" --oferta <slug>`
-- Ao passar algo pra outro agente ou questionar o trabalho dele: `python escritorio/evento.py <agente> conversa "<mensagem>" --para <outro-agente> --oferta <slug>`
-- Ao parar esperando o operador: `... parada "<o que precisa dele>"`
-- Ao terminar: `... fim "<o que entregou e onde>"`
-- Se travar: `... erro "<o que deu errado>"`
-Mensagens curtas (até 1 frase), em português, sem dado sensível. Se o Python não estiver disponível, acrescente a linha JSON direto em `escritorio/eventos.jsonl`.
-O agente `ceo` coordena e resume; pergunte a ele "como tá" a qualquer momento. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o operador criou. São 15 agentes (CEO + 14 especialistas).
+## Como os agentes trabalham juntos
+Os agentes são chamados direto no chat com o operador, que acompanha tudo ali. O andamento de cada oferta fica em `ofertas/<id>/OFERTA.md` (pelo `oferta.py fase ...`): quem retoma lê lá onde parou. Pra saber como anda uma oferta, é só perguntar no chat ("como tá a oferta X?") ou rodar `/oferta`. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o operador criou. São 14 agentes especialistas.

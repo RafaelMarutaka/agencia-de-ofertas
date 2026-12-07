@@ -1,6 +1,6 @@
 # Jornada do comprador (fonte única)
 
-Dono: `estrategista-de-oferta`, **dentro da etapa em que ele já fecha a ficha**. Comandos: `ferramentas/jornada.py`. Quem só lê o resultado: `cadastro-de-produto` (só o aprovado), `revisor`, `ceo`.
+Dono: `estrategista-de-oferta`, **dentro da etapa em que ele já fecha a ficha**. Comandos: `ferramentas/jornada.py`. Quem só lê o resultado: `cadastro-de-produto` (só o aprovado), `revisor`.
 
 ## 1. O que não muda
 - O **Arquiteto de Modelagem** (`gerador-de-ideias` + `analista-de-oferta`, `referencias/arquiteto-de-modelagem.md`) continua criando as concepções e os 3 bônus do Completo.

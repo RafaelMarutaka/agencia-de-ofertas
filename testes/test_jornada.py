@@ -31,7 +31,7 @@ def rodar(*args):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        self._raiz, self._ev = oferta.RAIZ, oferta._registrar_evento
+        self._raiz = oferta.RAIZ
         self.tmp = Path(tempfile.mkdtemp())
         dados._FORCADO = str(self.tmp / "dados")
         metricas._CACHE.clear()
@@ -41,7 +41,7 @@ class Base(unittest.TestCase):
         self.p = self.tmp / "ofertas" / OID
 
     def tearDown(self):
-        oferta.RAIZ, oferta._registrar_evento = self._raiz, self._ev
+        oferta.RAIZ = self._raiz
         dados._FORCADO = None
         metricas._CACHE.clear()
         shutil.rmtree(self.tmp)

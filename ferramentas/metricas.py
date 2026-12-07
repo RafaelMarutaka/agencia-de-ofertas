@@ -945,7 +945,7 @@ def status_oferta(oid):
 
 
 def resumo_status(oid):
-    """bloco curto pro índice da oferta e pro escritório."""
+    """bloco curto pro índice da oferta."""
     if not cfg(oid) and not any(s["escopo"] == oid for s in syncs()):
         return None
     s = status_oferta(oid)

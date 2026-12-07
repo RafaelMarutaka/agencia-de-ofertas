@@ -25,7 +25,7 @@ Tudo roda na raiz do repositório. Exemplos:
   python ferramentas/oferta.py entrega atlas-fisio-mx verificada --link https://drive... --acesso-testado
   python ferramentas/oferta.py pendencia atlas-fisio-mx "Conta de anúncio a definir"
   python ferramentas/oferta.py caminho atlas-fisio-mx gps     # onde ficam os arquivos daquela parte
-  python ferramentas/oferta.py atual [id]                    # mostra ou marca a oferta atual (escritório)
+  python ferramentas/oferta.py atual [id]                    # mostra ou marca a oferta atual (oferta atual)
   python ferramentas/oferta.py lista
   python ferramentas/oferta.py migrar ofertas/<pasta-antiga> # cria oferta.json pra oferta no formato antigo
   python ferramentas/oferta.py indice                         # regera OFERTA.md de todas e o _indice.json
@@ -46,12 +46,7 @@ from datetime import datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "escritorio"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-try:
-    from evento import registrar as _registrar_evento  # noqa: E402
-except Exception:  # pragma: no cover
-    _registrar_evento = None
 
 
 def pasta_ofertas():
@@ -116,8 +111,6 @@ FEITO = {"concluida", "aprovada", "nao_se_aplica"}
 ROTULO = {"pendente": "pendente", "em_andamento": "em andamento", "aguardando_operador": "esperando o operador",
           "concluida": "concluída", "aprovada": "aprovada", "desatualizada": "revisar (algo antes mudou)",
           "bloqueada": "bloqueada", "nao_se_aplica": "não se aplica"}
-EVENTO_POR_ESTADO = {"em_andamento": "inicio", "concluida": "fim", "aprovada": "fim", "aguardando_operador": "parada",
-                     "bloqueada": "erro"}
 
 
 def agora():
@@ -197,14 +190,6 @@ def salvar(o, msg_hist=None):
     (pasta(o["id"]) / "oferta.json").write_text(json.dumps(o, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     escrever_indice_oferta(o)
     atualizar_indice_geral()
-
-
-def evento(agente, tipo, msg, oid, para=""):
-    if _registrar_evento:
-        try:
-            _registrar_evento(agente, tipo, msg, para=para, oferta=oid)
-        except Exception:
-            pass
 
 
 def caminhos_da_parte(o, parte):
@@ -494,8 +479,7 @@ def cmd_nova(a):
     else:
         atualizar_indice_geral(atual=oid)
         if anterior and anterior != oid:
-            print(f"(oferta atual do escritório trocada de {anterior} pra {oid}; use --nao-marcar-atual pra manter)", file=sys.stderr)
-    evento("ceo", "inicio", f"Nova oferta {oid}: {a.entrada[0]} {a.entrada[1]}"[:200], oid)
+            print(f"(oferta atual trocada de {anterior} pra {oid}; use --nao-marcar-atual pra manter)", file=sys.stderr)
     print(oid)
 
 
@@ -576,14 +560,11 @@ def cmd_fase(a):
         o.setdefault("pendencias", []).append({"texto": aviso, "origem": "fase", "quando": agora()})
         print("aviso: " + aviso, file=sys.stderr)
     salvar(o, f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}" + (f" ({a.nota or a.bloqueio})" if (a.nota or a.bloqueio) else ""))
-    if not a.sem_evento and a.estado in EVENTO_POR_ESTADO:
-        msg = a.bloqueio or a.nota or f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}"
-        evento(info.get("agente") or PARTES[a.parte]["agente"], EVENTO_POR_ESTADO[a.estado], msg, o["id"])
     print(f"{o['id']} · {a.parte} → {a.estado}")
 
 
 def cmd_aprovar(a):
-    a.estado, a.agente, a.bloqueio, a.sem_evento = "aprovada", None, "", False
+    a.estado, a.agente, a.bloqueio = "aprovada", None, ""
     a.nota = a.nota if a.nota is not None else f"aprovada pelo operador (v{carregar(a.id)['partes'][a.parte].get('versao', 1)})"
     cmd_fase(a)
 
@@ -619,7 +600,6 @@ def cmd_escolha(a):
     if a.delegada:
         txt += f" (delegada ao Claude: {a.motivo})"
     salvar(o, txt)
-    evento("ceo", "info", txt[:200], o["id"])
     print(txt)
 
 
@@ -669,7 +649,6 @@ def cmd_versao(a):
     info.update(estado="em_andamento", nota=f"v{info['versao']}: {a.motivo}", atualizada=agora())
     afetadas = [] if a.sem_cascata else marcar_dependentes(o, a.parte, f"{PARTES[a.parte]['nome']} foi pra v{info['versao']} ({a.motivo})")
     salvar(o, f"{PARTES[a.parte]['nome']}: nova versão v{info['versao']} ({a.motivo})")
-    evento(PARTES[a.parte]["agente"], "info", f"Abrindo v{info['versao']} de {PARTES[a.parte]['nome']}: {a.motivo}"[:200], o["id"])
     print(f"{PARTES[a.parte]['nome']} agora na v{info['versao']}. Versão anterior guardada: {', '.join(copiados) or 'sem arquivos ainda'}.")
     if afetadas:
         print("Marcadas pra revisar: " + ", ".join(PARTES[x]["nome"] for x in afetadas))
@@ -866,7 +845,6 @@ def cmd_material(a):
                 afetadas.append(parte)
     onde = ", ".join(x["arquivo"] or x["link"] for x in itens)
     salvar(o, f"material do operador recebido: {info['rotulo'].lower()} ({onde})" + (f" · {a.nota}" if a.nota else ""))
-    evento("ceo", "info", f"operador mandou {info['rotulo'].lower()}: atualizar " + (", ".join(afetadas) or "nada ainda")[:150], o["id"])
     print(f"registrado: {info['rotulo']} → {onde}")
     if afetadas:
         print("Atualizar com o material novo: " + ", ".join(PARTES[x]["nome"] for x in afetadas))
@@ -890,7 +868,6 @@ def cmd_campanha(a):
     if res["estado"] in ("pendente", "nao_se_aplica"):
         res.update(estado="em_andamento", agente="gestor-de-trafego", nota=f"campanha {a.cid} vinculada: ler resultados", atualizada=agora())
     salvar(o, f"campanha criada pelo operador vinculada: {a.cid} {a.nome or ''}".strip())
-    evento("gestor-de-trafego", "inicio", f"Campanha {a.cid} do operador vinculada; lendo resultados.", o["id"])
     print(f"vinculada: {a.cid}. Próximo: o gestor-de-trafego lê o período pedido (padrão: últimos 3 dias completos).")
 
 
@@ -1073,7 +1050,7 @@ def main(argv=None):
 
     s = sp.add_parser("fase"); s.add_argument("id"); s.add_argument("parte"); s.add_argument("estado", choices=ESTADOS)
     s.add_argument("--agente"); s.add_argument("--nota"); s.add_argument("--bloqueio", default="")
-    s.add_argument("--sem-evento", action="store_true"); s.set_defaults(f=cmd_fase)
+    s.set_defaults(f=cmd_fase)
 
     s = sp.add_parser("aprovar"); s.add_argument("id"); s.add_argument("parte"); s.add_argument("--nota"); s.set_defaults(f=cmd_aprovar)
 

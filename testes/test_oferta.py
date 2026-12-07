@@ -10,7 +10,6 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
-sys.path.insert(0, str(RAIZ / "escritorio"))
 import oferta  # noqa: E402
 import montagem  # noqa: E402
 
@@ -22,14 +21,9 @@ class Base(unittest.TestCase):
         shutil.copytree(RAIZ / "ofertas" / "_modelo", self.tmp / "ofertas" / "_modelo")
         self._raiz = oferta.RAIZ
         oferta.RAIZ = self.tmp
-        self.eventos = self.tmp / "eventos.jsonl"
-        self._ev = oferta._registrar_evento
-        import evento
-        oferta._registrar_evento = lambda *a, **k: evento.registrar(*a, arquivo=self.eventos, **k)
 
     def tearDown(self):
         oferta.RAIZ = self._raiz
-        oferta._registrar_evento = self._ev
         shutil.rmtree(self.tmp)
 
     def run_cli(self, *args):
@@ -53,7 +47,6 @@ class TestFluxo(Base):
         idx = json.loads((self.tmp / "ofertas" / "_indice.json").read_text())
         self.assertEqual(idx["atual"], "atlas-mx")
         self.assertEqual(idx["ofertas"][0]["parte"], "referencia")
-        self.assertIn("inicio", self.eventos.read_text())
 
     def test_nova_por_link_ja_registra_referencia(self):
         self.run_cli("nova", "ref-link", "--entrada", "link", "https://exemplo.com/oferta")
@@ -89,7 +82,7 @@ class TestFluxo(Base):
     def test_refazer_so_a_pagina_nao_mexe_em_gps_nem_criativos(self):
         self.run_cli("nova", "atlas-mx")
         for p in ("referencia", "raio-x", "modelagens", "gps", "ficha", "criativos", "pagina", "revisao", "montagem"):
-            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+            self.run_cli("fase", "atlas-mx", p, "concluida")
         pag = self.tmp / "ofertas/atlas-mx/07-pagina/site"
         pag.mkdir(parents=True)
         (pag / "index.html").write_text("<h1>v1</h1>")
@@ -111,7 +104,7 @@ class TestFluxo(Base):
         site.mkdir(parents=True)
         (site / "index.html").write_text("<p>por R$ 19,90</p>\n<p>outro</p>")
         self.run_cli("recurso", "atlas-mx", "--tipo", "checkout", "--plataforma", "wiapy", "--id", "77", "--nome", "Completo")
-        self.run_cli("fase", "atlas-mx", "pagina", "concluida", "--sem-evento")
+        self.run_cli("fase", "atlas-mx", "pagina", "concluida")
         saida = self.run_cli("preco", "atlas-mx", "--plano", "completo", "--valor", "R$ 24,90")
         o = self.o()
         self.assertIn("07-pagina/site/index.html:1", saida)
@@ -167,14 +160,14 @@ class TestMaterialECampanhaManuais(Base):
     def test_material_nao_trava_a_esteira(self):
         self.run_cli("nova", "atlas-mx")
         for p in ("referencia", "raio-x", "modelagens", "modelagem-escolhida", "gps"):
-            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+            self.run_cli("fase", "atlas-mx", p, "concluida")
         self.run_cli("aprovar", "atlas-mx", "ficha")
         o = self.o()
         self.assertEqual(o["partes"]["produto"]["agente"], "operador")
         self.assertNotEqual(oferta.proxima(o), "produto")
         self.assertEqual(oferta.proxima(o), "checkout")
         for p in ("checkout", "copy-anuncios", "organico", "plano-de-midia"):
-            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+            self.run_cli("fase", "atlas-mx", p, "concluida")
         self.assertEqual(oferta.proxima(self.o()), "pagina")  # página não espera o material
         md = (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text()
         self.assertIn("Material (produção sua", md)
@@ -185,7 +178,7 @@ class TestMaterialECampanhaManuais(Base):
     def test_material_do_operador_atualiza_so_o_que_usa(self):
         self.run_cli("nova", "atlas-mx")
         for p in ("pagina", "criativos", "copy-anuncios", "revisao"):
-            self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+            self.run_cli("fase", "atlas-mx", p, "concluida")
         fora = self.tmp / "downloads"; fora.mkdir()
         for n in ("capa.png", "p1.png", "p2.png", "p3.png"):
             (fora / n).write_bytes(b"img")
@@ -221,7 +214,7 @@ class TestMaterialECampanhaManuais(Base):
         self.run_cli("nova", "atlas-mx")
         for p in oferta.ORDEM:
             if p not in ("resultados", "produto"):
-                self.run_cli("fase", "atlas-mx", p, "concluida", "--sem-evento")
+                self.run_cli("fase", "atlas-mx", p, "concluida")
         r = oferta.resumo_para_indice(self.o())
         self.assertEqual((r["estado"], r["agente"]), ("aguardando_operador", "operador"))
         self.assertIn("Próximo passo é seu", (self.tmp / "ofertas/atlas-mx/OFERTA.md").read_text())
@@ -350,7 +343,7 @@ class TestPortabilidade(Base):
     def test_idioma_pelo_mercado_e_escolha_limpa_bloqueio(self):
         self.run_cli("nova", "x-mx", "--mercado", "MX")
         self.assertEqual(self.o("x-mx")["idioma"], "es-MX")
-        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_operador", "--bloqueio", "Qual das 10?", "--sem-evento")
+        self.run_cli("fase", "x-mx", "modelagem-escolhida", "aguardando_operador", "--bloqueio", "Qual das 10?")
         self.run_cli("escolha", "x-mx", "modelagem", "4", "--titulo", "Guia")
         self.assertEqual(self.o("x-mx")["partes"]["modelagem-escolhida"]["bloqueio"], "")
 

@@ -10,7 +10,7 @@ Nicho (ou "qualquer coisa boa"), país/mercado, destino (TSL ou VSL, se já soub
 ## Registro
 - Começo: `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`
 - Parada da escolha: `... fase <id> referencia aguardando_operador --bloqueio "escolher a oferta original no top 5"`
-- Sem id (mineração solta): só `python escritorio/evento.py minerador inicio|fim "..."`.
+- Sem id (mineração solta): salve só em `ofertas/_mineracao/`, sem registro de fase.
 
 ## Saída
 - `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no formato de `references/formatos-de-saida.md` da skill.

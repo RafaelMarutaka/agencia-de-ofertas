@@ -35,7 +35,7 @@ Consultar
   vsl <oferta> [--data D]                     em que minuto a VSL mostra o produto e quantos chegaram lá
   objecoes <oferta>                           dúvidas de quem pagou x quem ficou sem pagamento (04-gps/objecoes.jsonl)
   comparar <oferta> [<oferta> ...]             ofertas lado a lado com indicadores de mesma definição
-  proximos [--oferta X] [--exemplos]          até 3 próximos passos com evidência (CEO)
+  proximos [--oferta X] [--exemplos]          até 3 próximos passos com evidência
   gerar <oferta>                              reescreve 14-aprendizado/APRENDIZADO.md
 
 Ofertas de exemplo (pasta ofertas/_exemplo-*, se você criar alguma) ficam fora das buscas entre ofertas, a menos que se peça --exemplos:
@@ -182,16 +182,8 @@ def atualizar_oferta(oid, reg):
             oferta.atualizar_indice_geral()
         else:
             oferta.salvar(o, f"aprendizado {reg['id']}: {ROTULO_TIPO.get(reg['tipo'], reg['tipo'])} · {reg.get('titulo', '')}"[:200])
-            if not info(oid)["exemplo"]:
-                oferta.evento(agente_do(reg), "info",
-                              f"{ROTULO_TIPO.get(reg['tipo'], reg['tipo'])} registrado: {reg.get('titulo', '')}"[:200], oid)
     except SystemExit:
         pass
-
-
-def agente_do(reg):
-    return {"erro": "gestor-de-trafego", "leitura": "gestor-de-trafego", "decisao": "gestor-de-trafego",
-            "aprendizado": "ceo"}.get(reg.get("tipo"), "gestor-de-trafego")
 
 
 def kv(lista):
@@ -648,7 +640,7 @@ def gerar_md(oid):
 
 
 def resumo(oid):
-    """Pro OFERTA.md e o escritório."""
+    """Pro OFERTA.md."""
     if not arq_hist(oid).exists():
         return None
     base = consolidado(oid)
@@ -977,7 +969,7 @@ def cmd_comparar(a):
           "\"Por 100 visitas\" serve pra diagnosticar cada funil.")
 
 
-# ---------------------------------------------------------------- próximos passos (CEO)
+# ---------------------------------------------------------------- próximos passos
 def candidatos(oid):
     base = consolidado(oid)
     out = []

@@ -6,7 +6,7 @@ Copie e cole um de cada vez. Espere terminar antes de mandar o próximo.
 
 **Conhecer a base**
 ```
-Leia o CLAUDE.md, o README.md, os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 15), quais skills estão em .claude/skills e quais conectores você enxerga (Meta Ads, checkout, Google Drive, ElevenLabs, Utmify, Higgsfield). Não execute nada ainda.
+Leia o CLAUDE.md, o README.md, os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 14), quais skills estão em .claude/skills e quais conectores você enxerga (Meta Ads, checkout, Google Drive, ElevenLabs, Utmify, Higgsfield). Não execute nada ainda.
 ```
 
 **Instalar as ferramentas**
@@ -157,5 +157,5 @@ Ele cruza Meta Ads, Utmify e checkout no mesmo período, separa dado ausente de 
 
 ## Status
 ```
-Bom dia, CEO. Como tá tudo?
+Como tá a oferta do Atlas? O que já foi feito e o que falta?
 ```

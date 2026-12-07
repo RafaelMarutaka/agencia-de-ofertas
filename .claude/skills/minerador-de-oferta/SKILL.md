@@ -237,7 +237,7 @@ País: Brasil. Ticket: qualquer um (anotar a faixa de cada achado), a não ser q
    - Navegador: o próprio do Claude desktop (`Claude_Browser__*`); o navegador logado do operador (`privado/config.json > operador.navegador_logado`) só quando precisar de login ou quando o navegador do Claude for bloqueado; nunca o Chrome. Página sem login e nenhum navegador do Claude: `playwright-cli`.
    - Download de vídeo: `yt-dlp` no PC do operador. Na nuvem costuma não ter.
    - A nuvem não abre `*.netlify.app` e às vezes bloqueia TikTok: abrir pelo PC dele. O que não der vira "não consegui ver". Nunca travar a mineração por uma fonte.
-4. Registro: com oferta, `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`; sem oferta, `python escritorio/evento.py minerador inicio "<tema>"`.
+4. Registro: com oferta, `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`; sem oferta, só salve em `ofertas/_mineracao/`.
 
 ## Etapa 2: plano de busca
 
@@ -306,7 +306,7 @@ Assim que o operador escolher (número do top 5, link, texto da página, prints 
 1. Registrar a escolha: `python ferramentas/oferta.py escolha <id> referencia "<link da Biblioteca ou do destino>" --titulo "<produto traduzido> (<anunciante>)"` (com `--delegada --motivo "<por quê>"` se ele delegou).
 2. Preencher `ofertas/<id>/01-referencia/referencia.md` (modelo em `ofertas/_modelo/01-referencia/`): identificação, **fontes** (Biblioteca da página, anúncio mais antigo ativo, busca que achou, destino, checkout público), **destino** (página TSL ou VSL, com link), **evidências só deste produto** (ativos, duplicação, dias no ar, variações, espelhos, orgânico, preço visto) com os rótulos Observado / Alegação do anunciante / Leitura / Não consegui ver, e o que o raio-X ainda precisa ver.
 3. Material que o operador mandou (texto da página, prints, transcrição da VSL) vai pra `ofertas/<id>/01-referencia/fontes/` sem edição. Se ele estiver mandando em partes, esperar ele dizer que terminou.
-4. `python ferramentas/oferta.py fase <id> referencia concluida --nota "<produto> escolhido"` e passar a bola: `python escritorio/evento.py minerador conversa "referência pronta pro raio-X" --para analista-de-oferta --oferta <id>`.
+4. `python ferramentas/oferta.py fase <id> referencia concluida --nota "<produto> escolhido"` e passar a bola pro analista de oferta (raio-X).
 
 Daqui em diante a esteira segue conforme a profundidade (etapa 1): só a lista para aqui; "+ raio-X" vai até as 10 modelagens; "esteira completa" segue o `/nova-oferta`.
 

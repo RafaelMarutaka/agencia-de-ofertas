@@ -16,7 +16,7 @@ Leia: `05-ficha/ficha.md` (título, nicho, comunicação, entrega, público, mec
 
 Sem depoimento inventado. Sem prova social real, a página se sustenta em demonstração do material.
 **Amostra real só se veio do operador.** Sem as páginas dele, escreva a seção "por dentro" e a galeria com legendas e deixe as imagens vazias (o build desenha cards ilustrativos, sem fingir ser o material) e registre `oferta.py pendencia <id> "galeria da página espera as amostras do operador"`. Nunca invente página interna e apresente como amostra do produto.
-Registro: `fase <id> pagina em_andamento --agente copywriter-pagina --nota "briefing da página"`; ao entregar o JSON, passe pro construtor (`evento.py copywriter-pagina conversa "briefing pronto" --para construtor-de-pagina`).
+Registro: `fase <id> pagina em_andamento --agente copywriter-pagina --nota "briefing da página"`; ao entregar o JSON, avise que o briefing está pronto pro construtor de página.
 
 ## Aprendizado: o que o público recebeu (TSL e VSL)
 Método: `referencias/aprendizado.md` > 4.

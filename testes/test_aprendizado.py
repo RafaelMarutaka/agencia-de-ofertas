@@ -10,7 +10,6 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
-sys.path.insert(0, str(RAIZ / "escritorio"))
 import oferta  # noqa: E402
 import aprendizado  # noqa: E402
 import trafego  # noqa: E402
@@ -22,14 +21,13 @@ class Base(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         (self.tmp / "ofertas").mkdir()
         shutil.copytree(RAIZ / "ofertas" / "_modelo", self.tmp / "ofertas" / "_modelo")
-        self._raiz, self._ev = oferta.RAIZ, oferta._registrar_evento
+        self._raiz = oferta.RAIZ
         oferta.RAIZ = self.tmp
-        oferta._registrar_evento = None
         self.cli_oferta("nova", "kit-mx", "--nome", "Kit MX", "--entrada", "nicho", "kit", "--mercado", "MX")
         self.cli_oferta("nova", "guia-br", "--nome", "Guia BR", "--entrada", "nicho", "guia", "--mercado", "BR")
 
     def tearDown(self):
-        oferta.RAIZ, oferta._registrar_evento = self._raiz, self._ev
+        oferta.RAIZ = self._raiz
         shutil.rmtree(self.tmp)
 
     def cli_oferta(self, *args):

@@ -36,7 +36,7 @@ Tire da frase o que der e pergunte só o que faltar pra recuperar depois: a data
 | "Qual versão da TSL e qual checkout estavam no ar quando as vendas caíram?" | `no-ar <id> --data <dia da queda>` (e `historico <id> --tipo leitura`) | versões, para onde ia cada botão, anúncios e mudanças ou erros a até 3 dias |
 | "Em que minuto a VSL mostra o produto e quantos chegaram lá?" | `vsl <id> [--data D]` | minuto e segundo, quantos chegaram ÷ plays (e ÷ visitas), a abertura do anúncio ao lado da abertura da VSL |
 | "Já tivemos esse erro em outra oferta? Como resolvemos?" | `buscar "<sintoma>" --tipo erro` e `checar <id> "<o que vai fazer>"` | oferta, data, causa, correção, verificação e se as condições valem hoje |
-| "Com os dados de hoje, qual decisão você tomaria primeiro?" | `proximos [--oferta <id>]` (o CEO responde) | até 3 passos com evidência e link, ação, o que observar, esforço e verba |
+| "Com os dados de hoje, qual decisão você tomaria primeiro?" | `proximos [--oferta <id>]` (o chat responde) | até 3 passos com evidência e link, ação, o que observar, esforço e verba |
 | "Qual dessas ofertas está dando mais dinheiro?" | `comparar <oferta-a> <oferta-b>` | custo por comprador e margem após mídia por comprador, com volume e cobertura; avise moeda, mercado ou período diferentes |
 
 ## 4. Regras

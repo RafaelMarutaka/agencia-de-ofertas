@@ -1,6 +1,6 @@
 # Aprender com as nossas ofertas (fonte única)
 
-Usado por: `gestor-de-trafego` (dono do histórico e da leitura), `gps-da-oferta`, `criativos`, `copywriter-pagina` (TSL e roteiro de VSL), `construtor-de-pagina`, `cadastro-de-produto`, `revisor`, `ceo`. Ferramentas: `ferramentas/aprendizado.py`, `ferramentas/trafego.py`, `ferramentas/gps_contagem.py`. Entrada em linguagem comum: skill `/aprendizado`.
+Usado por: `gestor-de-trafego` (dono do histórico e da leitura), `gps-da-oferta`, `criativos`, `copywriter-pagina` (TSL e roteiro de VSL), `construtor-de-pagina`, `cadastro-de-produto`, `revisor`. Ferramentas: `ferramentas/aprendizado.py`, `ferramentas/trafego.py`, `ferramentas/gps_contagem.py`. Entrada em linguagem comum: skill `/aprendizado`.
 
 O objetivo é abrir qualquer oferta, meses depois, e entender:
 - o que fizemos e por que fazia sentido naquele momento;
@@ -129,7 +129,7 @@ Perguntas que isso responde:
 Mais regras:
 - Quando o resultado for bom, registre `aprendizado` com **o que reaproveitar e em que contexto valeu**.
 
-## 6. Próximos passos (`aprendizado.py proximos`, CEO)
+## 6. Próximos passos (`aprendizado.py proximos`)
 No máximo três, nesta ordem de prioridade:
 1. Corrigir um erro confirmado ou uma medição quebrada (sem isso, qualquer conclusão sobre gancho, página ou preço é chute).
 2. Verificar uma correção ou recuperar a informação que falta pra confirmar uma causa.

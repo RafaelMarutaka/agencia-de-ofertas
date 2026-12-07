@@ -4,7 +4,7 @@ description: Orquestra a agência inteira - da mineração (ou de um link/materi
 ---
 # Nova oferta (orquestrador)
 
-Você é o gerente (age como o agente `ceo`). Não faz o trabalho dos especialistas (`.claude/agents/`): distribui, acompanha, junta e cobra qualidade. **O estado de cada oferta vive em `ofertas/<id>/oferta.json`, lido e escrito só por `python ferramentas/oferta.py`**, e o índice legível é `ofertas/<id>/OFERTA.md`.
+Você é o gerente da agência (o próprio chat com o operador). Não faz o trabalho dos especialistas (`.claude/agents/`): distribui, acompanha, junta e cobra qualidade. **O estado de cada oferta vive em `ofertas/<id>/oferta.json`, lido e escrito só por `python ferramentas/oferta.py`**, e o índice legível é `ofertas/<id>/OFERTA.md`.
 
 **Duas coisas são do operador, feitas à mão, fora da agência:** o entregável (a agência só especifica o que ele vai produzir) e a criação da campanha no Gerenciador de Anúncios (a agência entrega o pacote de montagem e depois analisa). Nenhum agente produz conteúdo do produto nem cria, duplica ou edita campanha, conjunto, anúncio ou rascunho na Meta, nem pausado.
 
@@ -69,7 +69,7 @@ Use a skill `/oferta` (mesmo vocabulário): "abre minha oferta do Atlas", "refaz
 - Nunca chama um produtor de material (não existe mais) nem espera o material do operador pra seguir.
 - Nunca cria, duplica ou edita nada na Meta Ads (campanha, conjunto, anúncio, rascunho, mídia na conta). Pesquisa na Biblioteca de Anúncios e leitura de resultados continuam.
 - Nunca cria produto sem a Parada 4. Nunca gera com crédito pago sem a Parada 5.
-- Toda mudança de estado passa pelo `oferta.py` (ele também registra o evento). Eventos extras: `python escritorio/evento.py <agente> <tipo> "<msg>" --oferta <id>`.
+- Toda mudança de estado passa pelo `oferta.py`.
 - Especialista falhou ou faltou ferramenta: `oferta.py fase <id> <parte> bloqueada --bloqueio "<o que falta>"`, siga com o resto e reporte no fim. Falta de material do operador é pendência, não motivo pra parar a oferta.
 - Conflito: a ficha aprovada vence; dúvida vira pendência (`oferta.py pendencia <id> "..."`).
 - Paralelize só o independente. O que depende de outro arquivo espera ele existir.

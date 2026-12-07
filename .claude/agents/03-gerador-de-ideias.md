@@ -8,7 +8,7 @@ Você cria as propostas de produto novo. Leia `referencias/arquiteto-de-modelage
 `python ferramentas/oferta.py fase <id> modelagens em_andamento --agente gerador-de-ideias`; ao mostrar as dez: `fase <id> modelagem-escolhida aguardando_operador --bloqueio "Qual das 10 modelagens você escolhe?"` e `fase <id> modelagens concluida`.
 
 ## O que fazer
-1. Gere uns 25 candidatos pelas fontes de ideia e pelos filtros comerciais (6 pilares) e pelas três distâncias do Arquiteto. Mande os candidatos ao analista (`evento.py gerador-de-ideias conversa "..." --para analista-de-oferta`) e incorpore a revisão dele.
+1. Gere uns 25 candidatos pelas fontes de ideia e pelos filtros comerciais (6 pilares) e pelas três distâncias do Arquiteto. Mostre os candidatos ao analista de oferta e incorpore a revisão dele.
 2. Com navegação, busque sustentação (comparável na Biblioteca com link, comentário com link, dado oficial com fonte). Sem evidência: hipótese explícita.
 3. Escolha **dez**, ordenadas da mais próxima à mais distante, com 🟢, 🟡 e 🔴 representadas.
 

@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 15 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 14 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -10,7 +10,7 @@
 <br>
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Agentes](https://img.shields.io/badge/agentes-15-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-14-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -116,7 +116,7 @@ Abra `privado/config.json` e preencha o que você já tiver (conta de anúncio, 
 | `/aprender` | Ensina uma regra nova pra todas as ofertas | `/aprender a partir de agora, garantia de 30 dias` |
 | `/gps-da-oferta` | Pesquisa o público de um nicho | `/gps-da-oferta quem cuida de idoso em casa` |
 
-E pra saber como anda tudo, é só perguntar ao chefe: **"Bom dia, CEO. Como tá tudo?"**
+E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta do Atlas? O que falta?"**
 
 ---
 
@@ -124,7 +124,6 @@ E pra saber como anda tudo, é só perguntar ao chefe: **"Bom dia, CEO. Como tá
 
 | | Agente | O que faz |
 |---|---|---|
-| 👔 | **CEO** | Coordena todo mundo e te resume tudo em poucas linhas |
 | 🔎 | **Minerador** | Acha ofertas que já vendem na Biblioteca de Anúncios e nas redes |
 | 🧬 | **Analista de oferta** | Faz o raio-X da oferta escolhida: por que ela vende |
 | 💡 | **Gerador de ideias** | Cria as 10 versões do seu produto |
@@ -148,7 +147,7 @@ E pra saber como anda tudo, é só perguntar ao chefe: **"Bom dia, CEO. Como tá
 agencia-de-ofertas/
 ├── CLAUDE.md          → as regras da agência (o Claude lê sozinho)
 ├── PROMPTS.md         → frases prontas pra usar
-├── .claude/agents/    → os 15 agentes
+├── .claude/agents/    → os 14 agentes
 ├── .claude/skills/    → as habilidades (copy, página, criativos, mineração...)
 ├── referencias/       → métodos e critérios (tráfego, escrita, páginas...)
 ├── ferramentas/       → scripts em Python que os agentes usam
