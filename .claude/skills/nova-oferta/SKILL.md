@@ -1,12 +1,12 @@
 ---
 name: nova-oferta
-description: Orquestra a agência inteira - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro operador montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável e a campanha na Meta são feitos à mão pelo operador; a agência especifica o produto, faz página (TSL ou VSL), checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de VSL ou "continua a oferta X". Use quando o operador pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
+description: Orquestra a agência inteira - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro operador montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável sai como webapp gerado no Codex a partir do prompt que a agência escreve; a campanha na Meta é feita à mão pelo operador; a agência especifica o produto, faz página (TSL ou VSL), checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de VSL ou "continua a oferta X". Use quando o operador pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
 ---
 # Nova oferta (orquestrador)
 
 Você é o gerente da agência (o próprio chat com o operador). Não faz o trabalho dos especialistas (`.claude/agents/`): distribui, acompanha, junta e cobra qualidade. **O estado de cada oferta vive em `ofertas/<id>/oferta.json`, lido e escrito só por `python ferramentas/oferta.py`**, e o índice legível é `ofertas/<id>/OFERTA.md`.
 
-**Duas coisas são do operador, feitas à mão, fora da agência:** o entregável (a agência só especifica o que ele vai produzir) e a criação da campanha no Gerenciador de Anúncios (a agência entrega o pacote de montagem e depois analisa). Nenhum agente produz conteúdo do produto nem cria, duplica ou edita campanha, conjunto, anúncio ou rascunho na Meta, nem pausado.
+**Duas coisas são do operador, feitas à mão, fora da agência:** o entregável (a agência escreve o prompt pro Codex gerar o webapp do produto, `06-produto/prompt-codex.md`; o operador roda no Codex) e a criação da campanha no Gerenciador de Anúncios (a agência entrega o pacote de montagem e depois analisa). Nenhum agente produz conteúdo do produto nem cria, duplica ou edita campanha, conjunto, anúncio ou rascunho na Meta, nem pausado.
 
 ## Passo 0: registrar a oferta (sempre, antes de qualquer outra coisa)
 1. Descubra o tipo de entrada:
@@ -21,7 +21,7 @@ Você é o gerente da agência (o próprio chat com o operador). Não faz o trab
 ## Fluxo principal
 Mineração → **escolha da referência (O operador)** → raio-X → 10 modelagens → **escolha da modelagem (O operador)** → GPS → **ficha aprovada (O operador)** → página, checkout e criativos → revisão → **pacote pronto pro operador montar a campanha** → análise depois que ele rodar.
 
-Em paralelo, a partir da ficha aprovada: **o operador produz o entregável** (pasta `06-produto/`). A esteira não espera por ele. Quem depende do material avança no que dá e registra exatamente o que falta.
+Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt-codex.md`** (ver `referencias/entregavel-codex.md`) e o operador roda no Codex pra gerar o webapp do entregável (pasta `06-produto/`). A esteira não espera por ele. Quem depende do material avança no que dá e registra exatamente o que falta.
 
 ### Fase 1: Inteligência
 1. **Referência.** Com nicho: o agente `minerador` executa a skill `minerador-de-oferta` (a mesma de `/minerar`: uma rodada de buscas, uma oferta por linha). Ela mostra o top 5 com links e destino e **para: "Qual eu destrincho?"**. Com link ou material: pule a mineração; o minerador só monta o cartão `01-referencia/referencia.md`.
@@ -34,10 +34,10 @@ Em paralelo, a partir da ficha aprovada: **o operador produz o entregável** (pa
 ### Fase 2: Oferta
 4. **gps-da-oferta** com o **pesquisador-de-publico** → `04-gps/gps.md` (uma pesquisa só por oferta, país e idioma, sobre a **modelagem escolhida**, inclusive quando ela mudou de nicho).
 5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados, números de mídia e a seção **"O que o operador vai produzir"**: produto, nicho, público, mecanismo, formato, quantidade, planos e bônus).
-   **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL ou VSL), mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
+   **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL ou VSL), mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
-- **copywriter-anuncio** (antes, pergunte white, black ou um de cada, como em `referencias/formularios.md` > 4; depois pelas skills `criativos-white`/`-black`, que puxam o `copy-de-anuncio`; teste inicial sem variação de gancho; pergunta a quantidade de anúncios e propõe uma fatia de público por criativo a partir do GPS, regra 13), **pesquisador-organico**
+- **copywriter-anuncio** (antes, pergunte white, black ou um de cada, como em `referencias/formularios.md` > 4; depois **PARADA 4.5 (formulário de criativos)**: abra o formulário da `criativos-white`/`-black` e espere a resposta "Detalhes do criativo"; nenhum agente escreve copy ou roteiro antes. Só então as skills `criativos-white`/`-black`, que puxam o `copy-de-anuncio`; teste inicial sem variação de gancho; pergunta a quantidade de anúncios e propõe uma fatia de público por criativo a partir do GPS, regra 13), **pesquisador-organico**
 - **copywriter-pagina** → `07-pagina/briefing.json`
 - **cadastro-de-produto** prepara o rascunho
 - **gestor-de-trafego** escreve `11-campanha/plano-de-midia.md`

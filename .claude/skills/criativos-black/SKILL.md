@@ -1,6 +1,6 @@
 ---
 name: "criativos-black"
-description: "Criativos na versão BLACK: método com copy agressiva do copy-de-anuncio-black, pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Use quando pedir criativo black ou mais agressivo. Chamada sozinha abre um formulário."
+description: "Criativos na versão BLACK: método com copy agressiva do copy-de-anuncio-black, pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Use quando pedir criativo black ou mais agressivo. Sempre abre o formulário antes de qualquer copy (parada obrigatória)."
 ---
 
 # Gerador de Criativos Black o método
@@ -13,9 +13,9 @@ description: "Criativos na versão BLACK: método com copy agressiva do copy-de-
 
 Black aqui é muito agressivo de propósito, não um white mais duro: golpe direto em segunda pessoa na dor, ataque sem dó ao inimigo em comum (curso tradicional, teoria inútil, jeito antigo) e o produto sempre como o único atalho prático pro resultado já no próximo uso, com fricção antes do CTA e sem consolo. Sem amaciar por medo de perder conversão ou de reprovação na Meta. O limite é xingar o lead e mentir sobre o produto.
 
-## Chamada sozinha: abrir o formulário
+## Formulário obrigatório (sempre, antes de qualquer copy ou roteiro)
 
-Vale só quando a skill é chamada sem nenhum texto junto (o operador digitou apenas o comando). Qualquer texto junto, mesmo curto, segue o fluxo normal abaixo e pergunta só o que faltar.
+**PARADA OBRIGATÓRIA.** Vale sempre: chamada sozinha, com texto junto, pelo `/nova-oferta`, pelo `copywriter-anuncio` ou por qualquer agente. Só pula se o operador já respondeu este formulário (mensagem "Detalhes do criativo") neste chat pra este mesmo lote. Nada de copy, roteiro, gancho, pesquisa de dor ou geração antes da resposta. O que veio junto no pedido vira sugestão no texto antes do formulário, nunca substitui ele.
 
 1. Chamar `mcp__visualize__read_me` com o módulo `elicitation`, em silêncio (não narrar).
 2. Escrever uma frase curta avisando que o formulário vem a seguir.

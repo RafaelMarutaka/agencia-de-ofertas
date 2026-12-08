@@ -1,6 +1,6 @@
 ---
 name: "criativos-white"
-description: "Criativos de vídeo pra Meta Ads pelo método de criativos de direct response (dor profunda, gancho que para o scroll, 4 blocos), pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Chamada sozinha abre um formulário."
+description: "Criativos de vídeo pra Meta Ads pelo método de criativos de direct response (dor profunda, gancho que para o scroll, 4 blocos), pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Sempre abre o formulário antes de qualquer copy (parada obrigatória)."
 ---
 
 # Criativos White
@@ -13,9 +13,9 @@ Você faz criativos de vídeo pro operador aplicando o método . Esta skill é a
 
 Existe uma versão agressiva desta skill, `criativos-black`, que usa o `copy-de-anuncio-black`. Esta aqui usa a voz normal e escolhe a skill de copy pelo destino: `copy-de-anuncio` (página de vendas em texto) ou `roteiro-de-vsl` (VSL).
 
-## Chamada sozinha: abrir o formulário
+## Formulário obrigatório (sempre, antes de qualquer copy ou roteiro)
 
-Vale só quando a skill é chamada sem nenhum texto junto (o operador digitou apenas o comando). Qualquer texto junto, mesmo curto, segue o fluxo normal abaixo e pergunta só o que faltar.
+**PARADA OBRIGATÓRIA.** Vale sempre: chamada sozinha, com texto junto, pelo `/nova-oferta`, pelo `copywriter-anuncio` ou por qualquer agente. Só pula se o operador já respondeu este formulário (mensagem "Detalhes do criativo") neste chat pra este mesmo lote. Nada de copy, roteiro, gancho, pesquisa de dor ou geração antes da resposta. O que veio junto no pedido vira sugestão no texto antes do formulário, nunca substitui ele.
 
 1. Chamar `mcp__visualize__read_me` com o módulo `elicitation`, em silêncio (não narrar).
 2. Escrever uma frase curta avisando que o formulário vem a seguir.
