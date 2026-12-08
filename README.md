@@ -129,7 +129,11 @@ Quem faz é o **Gestor de tráfego**, pelo conector da Meta. Você fala "sobe a 
 1. **Reaproveitar?** Só aparece se você já criou uma campanha neste chat ou nesta oferta: criar do zero ou copiar a configuração. A cópia se ajusta: era `CBO 1-1-5` e agora são 2 anúncios, vira `CBO 1-1-2`.
 2. **Conta(s) de anúncio.** A lista vem da Meta na hora. Marque mais de uma pra fazer um **teste de conta** (a mesma campanha na CA1 e na CA2 pra ver onde a oferta vai melhor).
 3. **Página e pixel de cada conta.** Só aparecem os daquela conta. Dá pra pedir um pixel novo pra oferta (ela cria) ou uma página nova (ela abre no seu navegador e você conclui).
-4. **Nome, estrutura, evento, orçamento, país e público.** Vem com a sugestão do plano de mídia marcada.
+4. **Estrutura:** CBO ou ABO e os números de campanhas, conjuntos e anúncios (ex.: CBO 1-1-10).
+5. **Orçamento e lance:** diário ou total, valor, estratégia de lance (volume, CPA alvo, ROAS mínimo, lance máximo), início e fim.
+6. **Público e anúncio:** localizações, idade mínima, idiomas, exclusões, posicionamentos, botão, UTMs e aprimoramentos.
+
+Sempre fixo: objetivo Vendas, evento Compra, público aberto Advantage+ e mídia sem IA.
 
 Antes de criar, ela mostra os nomes e o custo do teste e espera o seu "pode". Tudo fica em **rascunho** no Gerenciador. Ela só ativa se você pedir com todas as letras ("pode ativar").
 
