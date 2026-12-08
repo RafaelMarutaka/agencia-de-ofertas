@@ -30,7 +30,28 @@
     ],
     "_regra": "Todas as contas rodam qualquer país e oferta. A conta de cada oferta é escolha do operador; sempre listar pelo conector antes.",
     "token": "",
-    "_token": "Token de LEITURA (ads_read) de um usuário do sistema do Business Manager, só pra metricas.py sincronizar. Também vale a variável META_ACCESS_TOKEN. Nunca no repositório."
+    "_token": "Token de LEITURA (ads_read) de um usuário do sistema do Business Manager, só pra metricas.py sincronizar. Também vale a variável META_ACCESS_TOKEN. Nunca no repositório.",
+    "padrao_campanha": {
+      "_leia": "Preenchido uma vez pelo chat na primeira /subir-campanha. Tudo fica em rascunho; a agência nunca publica.",
+      "conta": "CA1",
+      "pagina_id": "",
+      "instagram_id": "",
+      "pixel_id": "",
+      "estrutura": "CBO 1-1-1",
+      "objetivo": "OUTCOME_SALES",
+      "evento": "PURCHASE",
+      "orcamento_diario": 0,
+      "paises": [
+        "BR"
+      ],
+      "idade_min": 18,
+      "genero": "todos",
+      "botao": "LEARN_MORE",
+      "utms": "utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}",
+      "nomenclatura": "",
+      "_nomenclatura": "Vazio = [conta] - [nome da campanha] - [nº do ad] - [tipo] - [dd/mm], ex.: CA1 - AD TESTE - ad01 - CBO 1-1-1 - 06/12",
+      "ia_divulgacao": ""
+    }
   },
   "dados": {
     "pasta": "",

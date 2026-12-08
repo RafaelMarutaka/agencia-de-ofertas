@@ -6,7 +6,7 @@ Você está trabalhando numa agência de ofertas de **direct response** para pro
 
 **Duas coisas o operador faz à mão, fora da agência:**
 - **O entregável.** A agência define o que a oferta vende (produto, nicho, público, mecanismo, formato, planos e bônus, na ficha aprovada) e o operador produz o material. Nenhum agente gera o conteúdo do produto, unidades de exemplo, capítulos, módulos, bônus ou o arquivo final. Ele coloca os arquivos em `ofertas/<id>/06-produto/` ou manda o link; a agência usa a capa, os prints e as amostras reais dele pra mockups, galeria, demonstrações e criativos.
-- **A campanha na Meta.** A agência prepara criativos, textos, títulos, descrições, botão, destino, UTMs e o resumo de montagem por anúncio; o operador cria a campanha no Gerenciador. Depois manda o ID e o `gestor-de-trafego` analisa.
+- **A campanha na Meta.** A agência prepara criativos, textos, títulos, descrições, botão, destino, UTMs e o resumo de montagem por anúncio, e pode deixar a campanha montada em rascunho (`/subir-campanha`); o operador revisa e publica no Gerenciador. Depois manda o ID e o `gestor-de-trafego` analisa.
 
 ## Este repositório é a memória da agência
 Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à raiz. **Não use a memória pessoal da conta do Claude nem histórico de conversas como fonte de regra, e não salve conhecimento da agência lá**: outra conta que clonar o repositório tem que chegar às mesmas decisões. Dados da conta (ids, pixels, vozes, contas de anúncio, checkout) ficam em `privado/config.json` (fora do git; modelo em `config/privado.exemplo.json`). Ofertas reais ficam em `ofertas/<id>/` (fora do git; transporte em `referencias/portabilidade.md`).
@@ -51,7 +51,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 
 ## Regras que valem pra todos os agentes
 1. **Humanizar todo texto** (copy, página, roteiro, legenda) seguindo `referencias/escrita-humanizada.md`. Zero travessão em copy. Nada de "não é só X, é Y".
-2. **A agência não cria nada na Meta Ads.** Nenhum agente cria, duplica ou edita campanha, conjunto, anúncio ou rascunho (nem pausado), nem sobe mídia pra conta. O fim da fase de lançamento é o pacote `11-campanha/montagem-manual.md`; o operador monta no Gerenciador. A pesquisa na Biblioteca de Anúncios e a leitura de resultados (só leitura) continuam.
+2. **A agência nunca publica nada na Meta Ads.** O fim da fase de lançamento é o pacote `11-campanha/montagem-manual.md`. Se o operador pedir, a skill `/subir-campanha` monta a campanha pelo conector da Meta **só como rascunho** (padrão configurado uma vez, nomenclatura `CA1 - AD TESTE - ad01 - CBO 1-1-1 - 06/12`); publicar, ativar, pausar ou mudar orçamento é sempre com o operador, no Gerenciador. Nenhum agente chama `ads_activate_entity`. A pesquisa na Biblioteca de Anúncios e a leitura de resultados (só leitura) continuam.
 3. **Cadastro de produto, checkout e qualquer coisa que gere cobrança real**: preparar tudo e pedir confirmação antes de criar.
 4. **Navegador**: o próprio do Claude sempre que der. O navegador logado do operador (`privado/config.json > operador.navegador_logado`) só quando precisar entrar numa conta (ChatGPT, Meta logada) ou quando o site bloquear o navegador do Claude.
 5. **Nunca inventar** prova social, depoimento, número de vendas, dado de público ou promessa de saúde/renda. O que não foi verificado vira "não consegui ver".
@@ -96,6 +96,7 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/minerar` ou `/minerador-de-oferta`: a mesma mineração (uma implementação só).
 - `/oferta`: abrir, retomar ou refazer parte de uma oferta ("refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o produto, usa essa capa", "me mostra tudo que preciso pra subir na Meta").
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
+- `/subir-campanha`: monta a campanha na Meta como rascunho (nunca publica) a partir do pacote; na primeira vez pergunta o padrão (conta, pixel, estrutura, orçamento, país) e guarda.
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 

@@ -51,7 +51,7 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 1. **Escolher.** Ela para e pergunta nos momentos certos: em qual oferta se inspirar, qual das 10 versões seguir, se a ficha do produto está boa.
 2. **Produzir o produto.** A agência diz exatamente o que fazer (formato, quantidade, bônus). Você cria e coloca os arquivos numa pasta.
-3. **Subir a campanha.** A agência nunca mexe na sua conta de anúncios. Ela te entrega o pacote e você monta no Gerenciador da Meta.
+3. **Publicar a campanha.** A agência te entrega o pacote e, se você quiser, já deixa a campanha montada **em rascunho** na Meta (`/subir-campanha`). Quem revisa e clica em Publicar é sempre você.
 
 > 🛡️ Nada que custa dinheiro (créditos de IA, cadastro de produto, campanha) acontece sem o seu "pode".
 
@@ -111,6 +111,7 @@ Abra `privado/config.json` e preencha o que você já tiver (conta de anúncio, 
 | `/nova-oferta` | Começa uma oferta do zero (ou continua uma) | `/nova-oferta planner de casamento, México` |
 | `/minerar` | Só procura ofertas que estão vendendo | `/minerar receitas fit, Brasil, qualquer ticket` |
 | `/oferta` | Abre, muda ou refaz uma parte de uma oferta | `/oferta refaz só a página do Planner` |
+| `/subir-campanha` | Deixa a campanha montada em rascunho na Meta (nunca publica) | `/subir-campanha Planner, CA1, 1-1-1` |
 | `/trafego` | Analisa a campanha depois que você subiu | `/trafego Planner, últimos 3 dias` |
 | `/aprendizado` | Conta uma mudança ou pergunta ao histórico | `/aprendizado troquei o gancho do A1 hoje` |
 | `/aprender` | Ensina uma regra nova pra todas as ofertas | `/aprender a partir de agora, garantia de 30 dias` |
@@ -197,7 +198,7 @@ Não. Você conversa com o Claude em português. Os comandos acima são tudo que
 Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
 
 **Ela vai gastar meu dinheiro sozinha?**
-Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E ela nunca cria nada na sua conta de anúncios.
+Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E na sua conta de anúncios ela no máximo deixa rascunho; publicar é sempre com você.
 
 **E se eu fechar o Claude no meio?**
 Cada oferta tem um arquivo `OFERTA.md` que diz onde parou. É só pedir `/nova-oferta continua a oferta X`.

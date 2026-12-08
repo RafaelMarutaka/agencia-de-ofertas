@@ -17,4 +17,4 @@ description: Chama o gestor de tráfego pra uma oferta - plano de mídia e pacot
      - perguntas → `contas`, `ranking` (critério, período, gasto, volume, evidência), `comparar`, `gancho`, `diario`, `historia`, `funil`, `reuso`, `abandono`;
      - leitura da semana → `metricas.py para-leitura` e depois `trafego.py --registrar`.
 3. Resposta ao operador: até 10 linhas, com o que teve venda e a que custo, onde perde, o que é inconclusivo, gasto x entrada x margem calculável e a recomendação (manter / pausar / retestar / escalar) com o porquê. Divergência entre plataformas e dado ausente ditos com todas as letras.
-4. A agência só lê a Meta. Criar, duplicar, publicar, pausar ou mudar orçamento é com o operador, no Gerenciador.
+4. A agência só lê a Meta, fora o rascunho da `/subir-campanha` ("sobe pra mim" → chame essa skill). Publicar, pausar ou mudar orçamento é com o operador, no Gerenciador.

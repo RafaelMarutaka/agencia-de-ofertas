@@ -1,7 +1,7 @@
 # Critérios de tráfego (fonte única)
 
 Usado por: `gestor-de-trafego` (plano de mídia, pacote de montagem manual e leitura), `ferramentas/montagem.py`, `ferramentas/trafego.py`.
-Quem cria a campanha é o operador, à mão, no Gerenciador de Anúncios. A agência não cria, duplica nem edita campanha, conjunto, anúncio ou rascunho na Meta.
+Quem publica a campanha é o operador, no Gerenciador de Anúncios. A agência só monta rascunho, quando ele pede (`/subir-campanha`), e nunca publica.
 Os números aqui são o **padrão da agência**; a ficha de uma oferta pode trocar (ex.: CPA máximo, orçamento) e aí vale a ficha.
 
 ## Antes de subir

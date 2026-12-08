@@ -26,7 +26,7 @@ Depois: `python ferramentas/oferta.py atual <id>` (marca como atual) e `python f
 ## 2c. Campanha na Meta (o operador cria à mão)
 - **"Me mostra tudo que preciso pra subir essa oferta na Meta"**: `python ferramentas/montagem.py <id>` (reconfere arquivos e links) e mostre `ofertas/<id>/11-campanha/montagem-manual.md` (por anúncio: arquivo, copy, botão, destino com UTMs). Se ainda não existe `11-campanha/anuncios.json`, chame o `gestor-de-trafego` pra montar o pacote (passo 2 do agente). Resposta curta: onde está o arquivo, quantos anúncios, o que falta.
 - **"Já subi a campanha, esse é o ID. Analisa os últimos três dias"**: chame o `gestor-de-trafego` (skill `/trafego`): ele vincula com `oferta.py campanha <id> --id <ID>` e começa pela leitura.
-- A agência não cria, duplica nem edita campanha, conjunto, anúncio ou rascunho na Meta.
+- **"Sobe a campanha pra mim"**: skill `/subir-campanha` (monta em rascunho, nunca publica). Fora dela a agência não cria nem edita nada na Meta.
 
 ## 2d. Mudanças, erros e o que aprendemos
 "Troquei o gancho", "o checkout do Premium estava abrindo o Básico", "abre o histórico e mostra o que mudou desde a última rodada", "por que abandonamos esse gancho?": siga a skill `/aprendizado`. Tudo vai pro histórico único da oferta (`14-aprendizado/`). A seção "Aprendizado" do `OFERTA.md` mostra os erros abertos e o que está no ar.
