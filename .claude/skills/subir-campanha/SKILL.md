@@ -23,9 +23,9 @@ Antes de cada campanha, abra o formulário com `AskUserQuestion` (até 4 pergunt
 - para cada conta: `ads_get_ad_account_pages` (páginas que ela pode usar) e `ads_get_datasets` (pixels ligados a ela)
 Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta escolhida: pixel ligado só à CA1 não aparece quando a escolhida é a CA2.
 
-**Fixo, sem pergunta (sempre):** objetivo **Vendas** (`OUTCOME_SALES`), tipo de compra Leilão, conversão no **Site**, meta "Maximizar o número de conversões", evento **Compra** (`PURCHASE`), atribuição padrão, **público aberto Advantage+** (sem interesses, sem idade, gênero ou exclusões), posicionamentos Advantage+, mídia **sem IA** (`self_ai_disclosure: OPT_OUT`, aprimoramentos do criativo desligados), sem anúncio em parceria, orçamento **diário** e **sem data de término** (a campanha roda até o operador pausar).
+**Fixo, sem pergunta (sempre):** objetivo **Vendas** (`OUTCOME_SALES`), tipo de compra Leilão, conversão no **Site**, meta "Maximizar o número de conversões", evento **Compra** (`PURCHASE`), atribuição padrão, **público aberto Advantage+** (sem interesses, sem idade, gênero ou exclusões), posicionamentos Advantage+, mídia **sem IA** (`self_ai_disclosure: OPT_OUT`, aprimoramentos do criativo desligados), sem anúncio em parceria, orçamento **diário**, **sem data de término** (a campanha roda até o operador pausar) e localização = **país da oferta** (`oferta.json`; a pergunta de localização volta numa versão futura).
 
-**Formulário completo** em 6 etapas, na ordem do Gerenciador de Anúncios (Campanha → Conjunto → Anúncio). Cada etapa depende da anterior; quando uma resposta abre um campo novo, pergunte esse campo logo em seguida.
+**Formulário completo** em 5 etapas, na ordem do Gerenciador de Anúncios (Campanha → Conjunto → Anúncio). Cada etapa depende da anterior; quando uma resposta abre um campo novo, pergunte esse campo logo em seguida.
 
 *Etapa 1. Conta(s) de anúncio* (`multiSelect: true`, sempre). Uma conta = campanha normal. **Duas ou mais = teste de conta**: a mesma campanha, com a mesma configuração, em cada conta marcada. Cada opção mostra apelido, id, moeda e se tem pixel; conta desativada ou com pagamento pendente aparece marcada e sem "(Recomendado)".
 
@@ -48,13 +48,9 @@ Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta 
   - **Meta de ROAS**: pede o **ROAS mínimo** (ex.: 1,5)
   - **Limite de lance** (bid cap, em "Outras opções"): pede o **lance máximo** (R$)
   No CBO a estratégia é escolhida na campanha e o valor vai em cada conjunto (é assim no Gerenciador); use o mesmo valor em todos os conjuntos, salvo se o operador der um por conjunto.
-- **Início:** agora (fica no rascunho, então só começa quando publicar) ou data e hora.
+- **Início:** assim que publicar (fica no rascunho, então só começa quando o operador publicar) ou **data e hora** (abre o campo de data e hora, fuso da conta).
 
-*Etapa 5. Localização* (único controle de público; o resto é Advantage+ aberto):
-- **Incluir**: país da oferta (Recomendado), vários países, estados/regiões, ou cidades com **raio** (km). Aceite também lista colada ("adicionar em massa").
-- **Excluir** (opcional): países, estados ou cidades que não entram (ex.: região onde o frete não chega).
-
-*Etapa 6. Anúncio* (um bloco por anúncio do pacote; o que for igual para todos pergunte uma vez):
+*Etapa 5. Anúncio* (um bloco por anúncio do pacote; o que for igual para todos pergunte uma vez):
 - **Configuração do anúncio**: **criar anúncio** com a mídia do pacote (upload; imagem ou vídeo, até 10 mídias por anúncio) ou **usar post existente** (lista puxada da página/Instagram escolhidos; com post existente, mídia e texto vêm do post e não se pergunta mais nada de criativo)
 - **Destino: URL do site** (obrigatório): link da página da oferta (`oferta.json`), outro link digitado, ou link diferente por anúncio
 - **Link de exibição** (opcional): ex. `seusite.com.br`
@@ -72,7 +68,7 @@ Sugira como "(Recomendado)" o que o `plano-de-midia.md`, a ficha ou `referencias
 
 **Ao copiar, adapte ao que mudou; não copie às cegas.** Puxe a Meta de novo e confira se a conta, a página e o pixel copiados ainda existem e continuam ligados entre si. A estrutura segue o número de anúncios desta rodada: a anterior era `CBO 1-1-5` e agora são 2 ads → `CBO 1-1-2`; `ABO 1-5-1` com 3 ads → `ABO 1-3-1`. Orçamento por campanha no CBO não muda sozinho; no ABO é por conjunto. Se algo copiado não fizer sentido (pixel de outra conta, orçamento abaixo do mínimo da moeda, data de início que já passou, URL de destino diferente da oferta), avise e pergunte só esse ponto.
 
-Depois de confirmado, grave a configuração da oferta em `ofertas/<id>/11-campanha/config-campanha.json` (tudo das etapas 1 a 6; a estrutura com CBO/ABO e os 3 números). Isso fica só nessa oferta.
+Depois de confirmado, grave a configuração da oferta em `ofertas/<id>/11-campanha/config-campanha.json` (tudo das etapas 1 a 5; a estrutura com CBO/ABO e os 3 números). Isso fica só nessa oferta.
 
 ## 2. Nomenclatura (quando o operador não der nome)
 Cada parte entre colchetes:
@@ -81,7 +77,7 @@ Exemplo: `[CA1] - [AD TESTE] - [ad01] - [CBO 1-1-1] - [06/12]`.
 - nº do ad: `ad01`, `ad02`... na ordem do `anuncios.json`; vários ads na mesma campanha: `[ad01-ad05]`
 - tipo: estrutura com os números reais desta campanha (`[CBO 1-1-2]`)
 - data: dia da montagem
-Cópias (nº de campanhas > 1): nome + ` - [C01]`, ` - [C02]`... Conjunto: nome da campanha + ` - [CJ01]`. Anúncio: o `id` do pacote (ex.: `A1-G2`), que liga a leitura ao criativo e à copy.
+Cópias (nº de campanhas > 1) levam o mesmo nome; o primeiro número do tipo já mostra quantas são (`[CBO 3-1-2]`). Conjunto: nome da campanha + ` - [CJ01]`. Anúncio: o `id` do pacote (ex.: `A1-G2`), que liga a leitura ao criativo e à copy.
 
 ## 3. Antes de criar
 1. Ache a oferta (`python ferramentas/oferta.py encontrar "<termo>"`) e confira o pacote: `python ferramentas/montagem.py <id>`. Sem `11-campanha/anuncios.json` ou com algo bloqueado, faça o pacote primeiro (passo 2 do agente).
@@ -91,7 +87,7 @@ Cópias (nº de campanhas > 1): nome + ` - [C01]`, ` - [C02]`... Conjunto: nome 
 Mesmo `client_conversation_id` em todas as chamadas, `advertiser_job: create_and_launch_new_ads`, `hide_ui: true`. Valores de orçamento × `currency_offset` da conta.
 1. **Mídia:** `ads_create_upload_url` → enviar o arquivo → `ads_finalize_upload` (ou `ads_creative_upload_media` com URL pública). Vídeo: espere `ads_get_ad_videos` = `ready`. Mídia já enviada nesta oferta (`rascunho-meta.json`) é reaproveitada.
 2. **Campanha:** `ads_create_campaign` (`objective: OUTCOME_SALES`, `buying_type: AUCTION`, `special_ad_categories: "[]"`); CBO → `campaign_daily_budget` + `bid_strategy`; ABO → sem orçamento. Lance: Volume mais alto = `LOWEST_COST_WITHOUT_CAP`; Meta de custo = `COST_CAP`; Meta de ROAS = `LOWEST_COST_WITH_MIN_ROAS`; Limite de lance = `LOWEST_COST_WITH_BID_CAP`. Repita a campanha inteira (2 a 5) para cada cópia.
-3. **Conjunto:** `ads_create_ad_set` com `promoted_object` `{"pixel_id": "...", "custom_event_type": "PURCHASE"}` (sempre Compra), valor do lance da etapa 4 (`bid_amount` × `currency_offset` para Meta de custo e Limite de lance; `bid_constraints: {"roas_average_floor": ROAS × 10000}` para ROAS), `start_time`, sem `end_time`, `optimization_goal: OFFSITE_CONVERSIONS`, `billing_event: IMPRESSIONS`, `destination_type: WEBSITE`, `targeting` só com `geo_locations` (incluir) e `excluded_geo_locations` (excluir; cidades com `radius` e `distance_unit: kilometer`), sem `targeting_automation` (Advantage+ ligado), sem idade/gênero/interesses; ABO → `daily_budget` + `bid_strategy`.
+3. **Conjunto:** `ads_create_ad_set` com `promoted_object` `{"pixel_id": "...", "custom_event_type": "PURCHASE"}` (sempre Compra), valor do lance da etapa 4 (`bid_amount` × `currency_offset` para Meta de custo e Limite de lance; `bid_constraints: {"roas_average_floor": ROAS × 10000}` para ROAS), `start_time`, sem `end_time`, `optimization_goal: OFFSITE_CONVERSIONS`, `billing_event: IMPRESSIONS`, `destination_type: WEBSITE`, `targeting` só com `geo_locations: {"countries": ["<país da oferta>"]}`, sem `targeting_automation` (Advantage+ ligado), sem idade/gênero/interesses; ABO → `daily_budget` + `bid_strategy`.
 4. **Criativo:** post existente → `object_story_id` (ou `source_instagram_media_id`) e pule o resto; senão `ads_create_creative` com `page_id`, `instagram_user_id`, mídia, `primary_texts`/`headlines`/`descriptions` exatos do pacote, `link_url` (URL de destino), `display_link` se houver, `call_to_action_type`, `url_tags` (UTMs Utmify de `referencias/trafego.md`), `self_ai_disclosure: OPT_OUT` (sempre sem IA).
 5. **Anúncio:** `ads_create_ad` com `{"creative_id": "..."}`.
 6. Depois de cada criação confira `status: DRAFT` e `active_errors`; corrija erro bloqueante com `ads_update_entity`.

@@ -130,11 +130,10 @@ Quem faz é o **Gestor de tráfego**, pelo conector da Meta. Você fala "sobe a 
 2. **Conta(s) de anúncio.** A lista vem da Meta na hora. Marque mais de uma pra fazer um **teste de conta** (a mesma campanha na CA1 e na CA2 pra ver onde a oferta vai melhor).
 3. **Página e pixel de cada conta.** Só aparecem os daquela conta. Dá pra pedir um pixel novo pra oferta (ela cria) ou uma página nova (ela abre no seu navegador e você conclui).
 4. **Estrutura:** CBO ou ABO, quantas cópias da campanha, conjuntos por campanha e anúncios por conjunto (ex.: CBO 1-1-10).
-5. **Orçamento e lance:** orçamento diário e a estratégia de lance. Cada estratégia pede o valor dela: Meta de custo pede o custo por compra, Meta de ROAS pede o ROAS mínimo e Limite de lance pede o lance máximo. Volume mais alto não pede nada.
-6. **Localização:** país, estados ou cidades com raio pra incluir, e o que excluir.
-7. **Anúncio:** criar com a mídia do pacote ou usar um post que já existe, URL de destino, link de exibição, textos, botão e UTMs.
+5. **Orçamento e lance:** orçamento diário, estratégia de lance e início (assim que publicar ou data e hora). Cada estratégia pede o valor dela: Meta de custo pede o custo por compra, Meta de ROAS pede o ROAS mínimo e Limite de lance pede o lance máximo. Volume mais alto não pede nada.
+6. **Anúncio:** criar com a mídia do pacote ou usar um post que já existe, URL de destino, link de exibição, textos, botão e UTMs.
 
-Sempre fixo: objetivo Vendas, evento Compra, público aberto Advantage+ (sem idade, gênero ou exclusões), posicionamentos automáticos, mídia sem IA e sem data de término.
+Sempre fixo: objetivo Vendas, evento Compra, público aberto Advantage+ (sem idade, gênero ou exclusões), posicionamentos automáticos, país da oferta, mídia sem IA e sem data de término.
 
 Antes de criar, ela mostra os nomes e o custo do teste e espera o seu "pode". Tudo fica em **rascunho** no Gerenciador. Ela só ativa se você pedir com todas as letras ("pode ativar").
 
