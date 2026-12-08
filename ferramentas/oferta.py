@@ -709,7 +709,7 @@ def cmd_preco(a):
 def cmd_recurso(a):
     o = carregar(a.id)
     if a.plataforma == "meta" and a.tipo in ("campanha", "conjunto", "anuncio", "rascunho"):
-        raise SystemExit("A agência não cria campanha, conjunto, anúncio nem rascunho na Meta: quem cria é o operador, no Gerenciador. "
+        raise SystemExit("Campanha da Meta não entra como recurso (a /subir-campanha grava em 11-campanha/rascunho-meta.json). "
                          f"Pra ligar uma campanha que ele já criou à oferta: python ferramentas/oferta.py campanha {a.id} --id <id da campanha>")
     for r in o["recursos"]:
         if r.get("plataforma") == a.plataforma and r.get("tipo") == a.tipo and str(r.get("id")) == str(a.rid):

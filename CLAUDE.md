@@ -96,7 +96,7 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/minerar` ou `/minerador-de-oferta`: a mesma mineração (uma implementação só).
 - `/oferta`: abrir, retomar ou refazer parte de uma oferta ("refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o produto, usa essa capa", "me mostra tudo que preciso pra subir na Meta").
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
-- `/subir-campanha`: monta a campanha na Meta como rascunho a partir do pacote (agente: `gestor-de-trafego`). Formulário toda vez; copia a configuração só de campanha criada no mesmo chat ou da mesma oferta, ajustando a estrutura ao nº de anúncios. Ativa só se o operador pedir.
+- `/subir-campanha`: monta a campanha na Meta como rascunho a partir do pacote (agente: `gestor-de-trafego`). Formulário toda vez, com contas, páginas e pixels puxados da Meta na hora (cada conta mostra só os dela); dá pra subir em mais de uma conta pra comparar (teste de conta) e criar pixel ou página da oferta com o ok do operador; copia a configuração só de campanha criada no mesmo chat ou da mesma oferta, ajustando a estrutura ao nº de anúncios. Ativa só se o operador pedir.
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 

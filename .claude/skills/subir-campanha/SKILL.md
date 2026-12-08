@@ -16,16 +16,27 @@ Antes de cada campanha, abra o formulário com `AskUserQuestion` (até 4 pergunt
 - Nenhum dos dois: vá direto ao formulário completo.
 - Copiar só vale dentro do mesmo chat ou da mesma oferta. Configuração de outra oferta nunca é oferecida.
 
-**Formulário completo** (liste as opções reais pelo conector antes: `ads_get_ad_accounts`, `ads_get_ad_account_pages`, `ads_get_datasets`):
-1. Conta de anúncio (apelido + id, ex. `CA1`), página e pixel
-2. Nome da campanha: `AD TESTE`, `PRE ESCALA`, `ESCALA` ou outro
-3. Estrutura: `CBO 1-1-N`, `ABO 1-N-1`, `CBO 1-1-1 (uma campanha por ad)` ou outra; evento (Compra, ou Início de checkout se o pixel é novo)
-4. Orçamento diário (por campanha no CBO, por conjunto no ABO), país, idade/gênero (padrão: aberto), botão, se a mídia foi feita com IA
+**Antes de todo formulário, puxe tudo de novo da Meta** (nunca use lista guardada; podem ter entrado contas, páginas ou pixels):
+- `ads_get_ad_accounts` → contas (apelido, id, moeda, status; conta desativada ou com pagamento pendente aparece marcada e não é recomendada)
+- para cada conta: `ads_get_ad_account_pages` (páginas que ela pode usar) e `ads_get_datasets` (pixels ligados a ela)
+Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta escolhida: pixel ligado só à CA1 não aparece quando a escolhida é a CA2.
+
+**Formulário completo**, em etapas (o que vem depois depende do que foi escolhido antes):
+1. **Conta(s) de anúncio** (`multiSelect`): uma ou mais. Escolher mais de uma = **teste de conta**: a mesma configuração vira uma campanha em cada conta, para comparar onde a oferta performa melhor.
+2. **Página e pixel de cada conta escolhida**: só as opções daquela conta, mais "Criar pixel novo pra oferta" e "Criar página nova". Com várias contas, uma pergunta por conta.
+3. Nome da campanha: `AD TESTE`, `PRE ESCALA`, `ESCALA` ou outro
+4. Estrutura: `CBO 1-1-N`, `ABO 1-N-1`, `CBO 1-1-1 (uma campanha por ad)` ou outra; evento (Compra, ou Início de checkout se o pixel é novo)
+5. Orçamento diário (por campanha no CBO, por conjunto no ABO; no teste de conta, o mesmo em cada conta), país, idade/gênero (padrão: aberto), botão, se a mídia foi feita com IA
+
+**Criar pixel ou página (só com o ok do operador):**
+- Pixel: mostre nome (`[nome da oferta] - pixel`) e conta, e com o "pode" crie com `ads_dataset_create` ligado à conta. Registre com `python ferramentas/oferta.py recurso <id> --plataforma meta --tipo pixel --id <id> --nome "..."` e, se usar Utmify, lembre de pôr o pixel lá e no checkout.
+- Página: o conector não cria página. Com o "pode", abra a criação de página do Facebook no navegador logado do operador (`privado/config.json > operador.navegador_logado`), preencha nome e categoria da oferta e deixe o operador concluir (criar página é criar uma identidade na conta dele). Depois puxe as páginas de novo e siga.
+
 Sugira como "(Recomendado)" o que o `plano-de-midia.md`, a ficha ou `referencias/trafego.md` indicam.
 
-**Ao copiar, adapte ao que mudou; não copie às cegas.** A estrutura segue o número de anúncios desta rodada: a anterior era `CBO 1-1-5` e agora são 2 ads → `CBO 1-1-2`; `ABO 1-5-1` com 3 ads → `ABO 1-3-1`. Orçamento por campanha no CBO não muda sozinho; no ABO é por conjunto. Se algo copiado não fizer sentido (pixel de outra conta, orçamento abaixo do mínimo da moeda, data antiga), avise e pergunte só esse ponto.
+**Ao copiar, adapte ao que mudou; não copie às cegas.** Puxe a Meta de novo e confira se a conta, a página e o pixel copiados ainda existem e continuam ligados entre si. A estrutura segue o número de anúncios desta rodada: a anterior era `CBO 1-1-5` e agora são 2 ads → `CBO 1-1-2`; `ABO 1-5-1` com 3 ads → `ABO 1-3-1`. Orçamento por campanha no CBO não muda sozinho; no ABO é por conjunto. Se algo copiado não fizer sentido (pixel de outra conta, orçamento abaixo do mínimo da moeda, data antiga), avise e pergunte só esse ponto.
 
-Depois de confirmado, grave a configuração da oferta em `ofertas/<id>/11-campanha/config-campanha.json` (conta, página, pixel, nome, tipo de estrutura sem o N, evento, orçamento, país, público, botão, IA). Isso fica só nessa oferta.
+Depois de confirmado, grave a configuração da oferta em `ofertas/<id>/11-campanha/config-campanha.json` (conta(s), e página e pixel de cada uma, nome, tipo de estrutura sem o N, evento, orçamento, país, público, botão, IA). Isso fica só nessa oferta.
 
 ## 2. Nomenclatura (quando o operador não der nome)
 Cada parte entre colchetes:
@@ -48,10 +59,11 @@ Mesmo `client_conversation_id` em todas as chamadas, `advertiser_job: create_and
 4. **Criativo:** `ads_create_creative` com `page_id`, `instagram_user_id`, mídia, `primary_texts`/`headlines`/`descriptions` exatos do pacote, `link_url`, `call_to_action_type`, `url_tags` (UTMs Utmify de `referencias/trafego.md`), `self_ai_disclosure` escolhido.
 5. **Anúncio:** `ads_create_ad` com `{"creative_id": "..."}`.
 6. Depois de cada criação confira `status: DRAFT` e `active_errors`; corrija erro bloqueante com `ads_update_entity`.
-7. Estruturas: 1-1-N = 1 campanha, 1 conjunto, N ads; ABO 1-N-1 = 1 campanha, N conjuntos; 1-1-1 por ad = N campanhas.
+7. **Teste de conta:** repita 1 a 6 em cada conta escolhida, com a página, o pixel e a mídia daquela conta (mídia sobe em cada conta; `image_hash`/`video_id` não valem entre contas). Os nomes mudam só no `[conta]`, para a leitura comparar `[CA1]` com `[CA2]`.
+8. Estruturas: 1-1-N = 1 campanha, 1 conjunto, N ads; ABO 1-N-1 = 1 campanha, N conjuntos; 1-1-1 por ad = N campanhas.
 
 ## 5. Registro e resposta
-- `ofertas/<id>/11-campanha/rascunho-meta.json`: data, conta, por campanha/conjunto/anúncio o nome, id e status, e os `image_hash`/`video_id`.
+- `ofertas/<id>/11-campanha/rascunho-meta.json`: data, conta (uma entrada por conta no teste de conta), por campanha/conjunto/anúncio o nome, id e status, e os `image_hash`/`video_id`.
 - Vincule para leitura: `python ferramentas/oferta.py campanha <id> --id <id da campanha> --nome "<nome>" --conta "<conta>"`.
 - `python ferramentas/oferta.py fase <id> montagem concluida --nota "rascunho na Meta: <n> campanhas"`.
 - Resposta em até 6 linhas: o que ficou em rascunho, custo do teste, erros restantes e "Está em Rascunhos no Gerenciador. Revise e publique, ou me diga 'pode ativar'".
