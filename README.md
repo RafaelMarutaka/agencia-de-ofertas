@@ -58,47 +58,20 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 ---
 
-## 🗺️ O caminho de uma oferta
-
-```mermaid
-flowchart LR
-    A([🔎 Achar ofertas]) --> P1{{"🙋 você escolhe"}}
-    P1 --> B([🧬 Raio-X]) --> C([💡 10 versões])
-    C --> P2{{"🙋 você escolhe"}}
-    P2 --> D([🧭 Pesquisa de público]) --> E([📋 Ficha do produto])
-    E --> P3{{"🙋 você aprova"}}
-    P3 --> F([✍️ Página + anúncios]) --> G([✅ Revisão]) --> H([📦 Pacote pronto])
-    H --> R([🚀 Rascunho na Meta]) --> P4{{"🙋 você publica"}}
-    P4 --> I([📈 Análise])
-```
-
----
-
 ## 🚀 Como começar
 
-**Você vai precisar de:** [Claude Code](https://claude.com/claude-code), [Python 3.10+](https://www.python.org/downloads/) e [Git](https://git-scm.com/).
+Abra o [Claude Code](https://claude.com/claude-code) na pasta onde você quer a agência e mande esta mensagem:
 
-**1. Baixe a agência**
-```bash
-git clone <url-deste-repositório> agencia-de-ofertas
-cd agencia-de-ofertas
+```
+Instala este repo nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
 ```
 
-**2. Instale o que ela usa**
-```bash
-pip install -r requirements.txt
-python -m playwright install chromium
-```
+O Claude baixa a agência, instala o que ela usa (Python, Playwright), cria a sua configuração e te pergunta o que faltar (conta de anúncio, checkout, vozes). A configuração fica em `privado/config.json`, só no seu computador, e nunca vai pro GitHub.
 
-**3. Crie a sua configuração** (fica só no seu computador, nunca vai pro GitHub)
-```bash
-python ferramentas/config.py iniciar
-```
-Abra `privado/config.json` e preencha o que você já tiver (conta de anúncio, plataforma de checkout, vozes). Pode deixar em branco e preencher depois. Pra ver o que falta: `python ferramentas/config.py verificar`.
+Depois é só pedir:
 
-**4. Abra o Claude Code na pasta e comece**
 ```
-/nova-oferta <seu nicho ou o link de um concorrente>
+/nova-oferta curso de confeitaria para iniciantes, Brasil
 ```
 
 > 💡 Não sabe o que pedir? O arquivo [PROMPTS.md](PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
@@ -119,25 +92,6 @@ Abra `privado/config.json` e preencha o que você já tiver (conta de anúncio, 
 | `/gps-da-oferta` | Pesquisa o público de um nicho | `/gps-da-oferta quem cuida de idoso em casa` |
 
 E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta do Atlas? O que falta?"**
-
----
-
-## 🚀 Subir a campanha na Meta (`/subir-campanha`)
-
-Quem faz é o **Gestor de tráfego**, pelo conector da Meta. Você fala "sobe a campanha do Planner pra mim" e recebe um formulário com botões:
-
-1. **Reaproveitar?** Só aparece se você já criou uma campanha neste chat ou nesta oferta: criar do zero ou copiar a configuração. A cópia se ajusta: era `CBO 1-1-5` e agora são 2 anúncios, vira `CBO 1-1-2`.
-2. **Conta(s) de anúncio.** A lista vem da Meta na hora. Marque mais de uma pra fazer um **teste de conta** (a mesma campanha na CA1 e na CA2 pra ver onde a oferta vai melhor).
-3. **Página e pixel de cada conta.** Só aparecem os daquela conta. Dá pra pedir um pixel novo pra oferta (ela cria) ou uma página nova (ela abre no seu navegador e você conclui).
-4. **Estrutura:** CBO ou ABO, quantas cópias da campanha, conjuntos por campanha e anúncios por conjunto (ex.: CBO 1-1-10).
-5. **Orçamento e lance:** orçamento diário, estratégia de lance e início (assim que publicar ou data e hora). Cada estratégia pede o valor dela: Meta de custo pede o custo por compra, Meta de ROAS pede o ROAS mínimo e Limite de lance pede o lance máximo. Volume mais alto não pede nada.
-6. **Anúncio:** criar com a mídia do pacote ou usar um post que já existe, URL de destino, link de exibição, textos, botão e UTMs.
-
-Sempre fixo: objetivo Vendas, evento Compra, público aberto Advantage+ (sem idade, gênero ou exclusões), posicionamentos automáticos, país da oferta, mídia sem IA e sem data de término.
-
-Antes de criar, ela mostra os nomes e o custo do teste e espera o seu "pode". Tudo fica em **rascunho** no Gerenciador. Ela só ativa se você pedir com todas as letras ("pode ativar").
-
-Nome padrão, quando você não der um: `[CA1] - [AD TESTE] - [ad01] - [CBO 1-1-1] - [06/12]` (conta, nome da campanha, anúncio, estrutura, data).
 
 ---
 
