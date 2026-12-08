@@ -1,161 +1,169 @@
-# Prompts prontos (na ordem)
+# Frases prontas (na ordem)
 
-Copie e cole um de cada vez. Espere terminar antes de mandar o próximo.
+Copie e cole uma de cada vez e espere terminar antes de mandar a próxima. Não precisa decorar nada: fale normal e a agência entende o que fazer. Troque "Atlas" pelo nome da sua oferta.
 
-## Etapa 1: configurar (uma vez só)
+## 1. Instalar (uma vez só)
 
-**Conhecer a base**
 ```
-Leia o CLAUDE.md, o README.md, os agentes em .claude/agents e as referências em referencias/. Depois me diga em poucas linhas: quais agentes você reconhece (são 14), quais skills estão em .claude/skills e quais conectores você enxerga (Meta Ads, checkout, Google Drive, ElevenLabs, Utmify, Higgsfield). Não execute nada ainda.
+Instala este repositório do GitHub nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
+```
+O Claude baixa a agência, instala o que ela precisa e pergunta o que faltar (conta de anúncio, checkout, vozes).
+
+```
+Instala também os extras recomendados: humanizer, hyperframes e playwright-cli
 ```
 
-**Instalar as ferramentas**
 ```
-Instale as dependências do repositório (`pip install -r requirements.txt` e `python -m playwright install chromium`) e as ferramentas recomendadas no README: o plugin humanizer, o plugin hyperframes e o playwright-cli. Depois rode `python ferramentas/config.py iniciar` e `python ferramentas/config.py verificar` e me diga o que falta configurar.
+O que já está configurado e o que ainda falta?
 ```
 
-## Etapa 2: primeiro teste sem gastar nada
+## 2. Primeiro teste, sem gastar nada
 
-**Só minerar** (`/minerar` e `/minerador-de-oferta` são o mesmo comando)
 ```
-/minerar devocional e oração, Brasil, qualquer ticket
+Acha ofertas de devocional e oração que estão vendendo no Brasil, de qualquer preço
 ```
-Ele mostra as melhores ofertas com links e destino (TSL ou VSL) e pergunta qual destrinchar.
+A agência mostra as melhores ofertas, com links e se a página é em texto ou vídeo, e pergunta qual analisar.
 
-## Etapa 3: oferta completa
+## 3. Oferta completa
 
-**Iniciar**
+**Começar**
 ```
-/nova-oferta atlas visual de fisioterapia, mercado MX, página com VSL
-```
-```
-/nova-oferta https://www.facebook.com/ads/library/?id=123456 (essa é a oferta que eu quero modelar)
+Quero montar uma oferta de atlas visual de fisioterapia pro México, com página em vídeo
 ```
 ```
-/nova-oferta vou colar o texto da página do concorrente em partes, espera eu dizer "terminei"
+Monta uma oferta parecida com esta: https://www.facebook.com/ads/library/?id=123456
+```
+```
+Vou colar o texto da página de um concorrente em partes. Espera eu dizer "terminei"
 ```
 
 **Escolher** (cada escolha é sua)
-- Oferta original: `Destrincha a 3.` ou `Escolhe você.` (ele escolhe e registra o motivo)
-- Modelagem: `A 4.` ou `Quero a vermelha das impressoras.`
-- Ficha: `Ficha aprovada, pode seguir.` ou `Muda o preço do Completo pra R$47 e segue.`
-- Cadastro: `Pode cadastrar o produto no checkout.`
-- Créditos: `Pode gerar.` ou `Corta as cenas X e Y e gera o resto.`
+- Oferta de inspiração: "Analisa a 3." ou "Escolhe você."
+- Versão do produto: "A 4." ou "Quero a vermelha das impressoras."
+- Ficha do produto: "Ficha aprovada, pode seguir." ou "Muda o preço do Completo pra R$47 e segue."
+- Cadastro: "Pode cadastrar o produto no checkout."
+- Créditos de IA: "Pode gerar." ou "Corta as cenas X e Y e gera o resto."
 
-**Seu material** (depois da ficha aprovada, quando quiser; a agência não espera)
+**Seu material** (quando quiser, depois da ficha aprovada; a agência não fica parada esperando)
 ```
-/oferta Atlas: já fiz o PDF, usa essa capa e essas três páginas na página de vendas
+Já fiz o PDF do Atlas, usa essa capa e essas três páginas na página de vendas
 ```
-Anexe os arquivos na conversa ou coloque em `ofertas/<id>/06-produto/` (`capa/`, `amostras/`, `final/`, `bonus/`). A agência registra, faz os mockups e troca só as peças que usam esse material.
+Anexe os arquivos na conversa. A agência guarda, faz os mockups e troca só o que usa esse material.
 ```
-/oferta Atlas: o que ainda falta de material meu?
+O que ainda falta de material meu no Atlas?
 ```
 
 **Retomar**
 ```
-/nova-oferta continua a oferta do Atlas
-```
-```
-/oferta abre minha oferta do Atlas
+Abre minha oferta do Atlas, onde a gente parou?
 ```
 
 **Refazer só uma parte**
 ```
-/oferta refaz só a página do Atlas, troca a imagem do topo pelo mockup novo
+Refaz só a página do Atlas e troca a imagem do topo pelo mockup novo
 ```
 ```
-/oferta troca o preço do Premium do Atlas pra R$97
+Troca o preço do Premium do Atlas pra R$97
 ```
 ```
-/oferta cria outra versão dos anúncios do Atlas com ganchos de dor
+Cria outra versão dos anúncios do Atlas, com ganchos de dor
 ```
 ```
-/oferta volta pra modelagem 4 no Atlas
-```
-
-**Escada e jornada do comprador**
-```
-/oferta Atlas: revise a jornada do comprador
-```
-```
-/oferta Atlas: me sugira um upsell
-```
-Ele olha as ofertas irmãs e o feedback de quem comprou, diz a força da evidência e deixa o checkout como está até você aprovar.
-
-**Linguagem do público na copy**
-```
-/oferta Atlas: revisa a TSL usando a linguagem que o GPS achou
+Volta pra versão 4 do Atlas
 ```
 
-**Subir na Meta (você cria a campanha no Gerenciador)**
+**Upsell e jornada do comprador**
 ```
-/oferta Atlas: me mostra tudo que preciso para subir essa oferta na Meta
+Revisa a jornada do comprador do Atlas
 ```
-Ele abre `ofertas/<id>/11-campanha/montagem-manual.md`: por anúncio, qual arquivo usar, qual copy, qual botão e pra onde o clique leva (com as UTMs). A agência não cria nada no Gerenciador.
+```
+Me sugere um upsell pro Atlas
+```
+A agência olha as ofertas parecidas e o que os compradores disseram, diz o quanto confia na sugestão e não mexe no checkout até você aprovar.
 
-## Etapa 4: depois que você subir a campanha
-
-**Vincular e analisar**
+**Linguagem do público**
 ```
-/trafego Atlas: já subi a campanha, esse é o ID 120212345678. Analisa os últimos três dias.
-```
-```
-/trafego Atlas: qual anúncio vendeu e a que custo?
-```
-Ele cruza Meta Ads, Utmify e checkout no mesmo período, separa dado ausente de zero venda e recomenda manter, pausar, retestar ou escalar. Só lê: quem pausa, escala ou muda orçamento é você.
-
-**Contar o que mudou ou o que deu errado** (vai pro histórico da oferta)
-```
-/aprendizado Atlas: troquei o gancho do A1 hoje, agora abre mostrando o produto no celular
-```
-```
-/aprendizado Atlas: o checkout do Premium estava abrindo o Básico desde terça
+Revisa a página do Atlas usando as palavras que o público usa
 ```
 
-**Métricas diárias por anúncio**
+**Subir na Meta**
 ```
-/trafego os dados estão em dia? Qual foi a última sincronização e que dias faltam?
+Sobe a campanha do Atlas pra mim
+```
+Abre um formulário (conta, página, pixel, estrutura, orçamento, lance e anúncio) e monta tudo **em rascunho** no Gerenciador. Você revisa e publica. Ela só ativa se você pedir: "pode ativar".
+```
+Me mostra tudo que preciso pra subir o Atlas na Meta eu mesmo
+```
+A agência lista, anúncio por anúncio, qual vídeo, qual texto, qual botão e pra onde o clique leva.
+
+## 4. Depois que a campanha estiver rodando
+
+**Analisar**
+```
+Já subi a campanha do Atlas, o ID é 120212345678. Analisa os últimos 3 dias
 ```
 ```
-/trafego Quais foram os quatro melhores criativos por CPA? Compara por gasto, CTR de link, CPC, compras e receita.
+Qual anúncio do Atlas vendeu e a que custo?
+```
+A agência junta Meta, Utmify e checkout no mesmo período e recomenda manter, pausar, testar de novo ou escalar. Quem pausa, escala ou muda orçamento é você.
+
+**Contar o que mudou ou deu errado** (vai pro histórico da oferta)
+```
+Troquei o gancho do anúncio 1 do Atlas hoje, agora abre mostrando o produto no celular
 ```
 ```
-/trafego Esse criativo sempre foi caro ou perdeu desempenho depois? Mostra dia a dia.
+O checkout do Premium do Atlas estava abrindo o Básico desde terça
+```
+
+**Números do dia a dia**
+```
+Os dados do Atlas estão em dia? Que dias faltam?
 ```
 ```
-/trafego O problema apareceu no anúncio, no carregamento da página, na VSL ou no checkout?
+Quais foram os 4 melhores anúncios por custo por venda? Compara gasto, cliques, vendas e faturamento
+```
+```
+Esse anúncio sempre foi caro ou piorou com o tempo? Mostra dia a dia
+```
+```
+Onde as pessoas estão desistindo: no anúncio, na página, no vídeo ou no checkout?
 ```
 
 **Perguntar ao histórico**
 ```
-/aprendizado Atlas: mostra o que mudou desde a última rodada
+O que mudou no Atlas desde a última rodada?
 ```
 ```
-/aprendizado Atlas: qual versão da TSL e qual checkout estavam no ar quando as vendas caíram dia 12?
+Qual versão da página e qual checkout estavam no ar quando as vendas caíram dia 12?
 ```
 ```
-/aprendizado Atlas: em que minuto a VSL mostra o produto e quantas pessoas chegaram até lá?
+Em que minuto o vídeo de vendas mostra o produto e quantas pessoas chegam até lá?
 ```
 ```
-/aprendizado já tivemos esse erro em outra oferta? Como resolvemos?
+Já tivemos esse erro em outra oferta? Como resolvemos?
 ```
 
-**Nova rodada de criativos**
+**Mais anúncios**
 ```
-/oferta Atlas: gera mais 6 criativos baseados nos 2 anúncios com melhor CPA. Me mostra a estimativa de créditos e me dá um pacote de montagem novo só com eles.
+Faz mais 6 anúncios baseados nos 2 que venderam mais barato no Atlas. Me mostra quanto vai gastar de crédito antes
 ```
 
 **Oferta irmã**
 ```
-/nova-oferta a partir da oferta do Atlas (que está vendendo): gera as 10 modelagens pro mesmo público
+O Atlas está vendendo. Cria 10 ideias de produto novo pro mesmo público
 ```
 
-**GPS solto**
+**Pesquisa de público**
 ```
-/gps-da-oferta acha as dores de quem cuida de idoso em casa, Brasil
+Pesquisa as dores de quem cuida de idoso em casa, no Brasil
 ```
 
-## Status
+**Ensinar uma regra nova**
+```
+A partir de agora, toda oferta tem garantia de 30 dias
+```
+
+## Como anda a oferta
 ```
 Como tá a oferta do Atlas? O que já foi feito e o que falta?
 ```
