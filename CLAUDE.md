@@ -15,7 +15,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 - Faltou um dado da conta ou um conector: `python ferramentas/config.py verificar --etapa <etapa>`, registre o bloqueio exato e siga com as etapas independentes.
 
 ## Ordem de prioridade (quando duas instruções conflitam)
-1. Regras gerais abaixo (nunca inventar, nada criado na Meta pela agência, confirmação antes de cobrança real, créditos, humanização): nada sobrescreve.
+1. Regras gerais abaixo (nunca inventar, nada publicado na Meta sem pedido explícito do operador, confirmação antes de cobrança real, créditos, humanização): nada sobrescreve.
 2. Pedido do operador na conversa atual.
 3. Decisões registradas na oferta (`OFERTA.md` > Decisões desta oferta).
 4. Ficha aprovada (`05-ficha/ficha.md`).
@@ -51,7 +51,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 
 ## Regras que valem pra todos os agentes
 1. **Humanizar todo texto** (copy, página, roteiro, legenda) seguindo `referencias/escrita-humanizada.md`. Zero travessão em copy. Nada de "não é só X, é Y".
-2. **A agência nunca publica nada na Meta Ads.** O fim da fase de lançamento é o pacote `11-campanha/montagem-manual.md`. Se o operador pedir, a skill `/subir-campanha` monta a campanha pelo conector da Meta **só como rascunho** (padrão configurado uma vez, nomenclatura `CA1 - AD TESTE - ad01 - CBO 1-1-1 - 06/12`); publicar, ativar, pausar ou mudar orçamento é sempre com o operador, no Gerenciador. Nenhum agente chama `ads_activate_entity`. A pesquisa na Biblioteca de Anúncios e a leitura de resultados (só leitura) continuam.
+2. **A agência não publica nada na Meta Ads por conta própria.** O fim da fase de lançamento é o pacote `11-campanha/montagem-manual.md`. Se o operador pedir, a skill `/subir-campanha` monta a campanha pelo conector da Meta **como rascunho** (formulário a cada campanha, nomenclatura `[CA1] - [AD TESTE] - [ad01] - [CBO 1-1-1] - [06/12]`). Ativar só quando o operador pedir com todas as letras no chat; pausar, escalar ou mudar orçamento é sempre com ele, no Gerenciador. A pesquisa na Biblioteca de Anúncios e a leitura de resultados (só leitura) continuam.
 3. **Cadastro de produto, checkout e qualquer coisa que gere cobrança real**: preparar tudo e pedir confirmação antes de criar.
 4. **Navegador**: o próprio do Claude sempre que der. O navegador logado do operador (`privado/config.json > operador.navegador_logado`) só quando precisar entrar numa conta (ChatGPT, Meta logada) ou quando o site bloquear o navegador do Claude.
 5. **Nunca inventar** prova social, depoimento, número de vendas, dado de público ou promessa de saúde/renda. O que não foi verificado vira "não consegui ver".
@@ -59,7 +59,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 7. **Créditos de IA (Higgsfield, Google Flow, qualquer geração paga): sempre mostrar a estimativa de créditos do lote e esperar o ok do operador antes de gerar.** 720p por padrão, até 15 s por cena.
 8. Navegação automatizada: preferir `playwright-cli` (gasta menos tokens) quando não precisar da sessão logada.
 9. **Qualquer idioma.** O idioma e o país vêm do mercado da oferta (registre na ficha; se não estiver, pergunte). Pesquisa, copy, página, roteiro e voz saem nesse idioma, escritos como um nativo daquele país fala, sem tradução literal. Tratamento, moeda e gíria seguem `referencias/escrita-humanizada.md` > 7. Variante regional só quando a campanha é de um país; em vários países da mesma língua, use a forma neutra. Com o operador, converse no idioma que ele usar.
-10. **Publicar, pausar, escalar, mudar orçamento ou aumentar gasto** é o operador quem faz, no Gerenciador. O gestor de tráfego recomenda e explica; não executa.
+10. **Publicar (fora do pedido explícito na `/subir-campanha`), pausar, escalar, mudar orçamento ou aumentar gasto** é o operador quem faz, no Gerenciador. O gestor de tráfego recomenda e explica; não executa.
 11. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do operador alimentam galeria e demonstrações; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 12. A regra do GPS (sem preço, sem formato do produto, CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca a copy da agência.
 13. **Copy de anúncio e criativos: sempre pelas skills `criativos-white` ou `criativos-black`**, que puxam o `copy-de-anuncio` (ou o black) conforme o criativo. Nunca rode o `copy-de-anuncio` sozinho pra anúncio. Cumpra tudo o que essas duas skills mandam; o que não der, diga qual item e por quê. O teste inicial leva só os criativos necessários pra validar, 1 gancho por ângulo. Ganchos novos e variações só depois que um anúncio for validado. **Antes de abrir a skill de criativo, sempre mostre a pergunta com botões "Criativos white ou Criativos black" (`AskUserQuestion`, `referencias/formularios.md` > 4) e chame a skill do que o operador escolher.** A quantidade de anúncios sai do formulário da própria skill. No primeiro teste, **cada criativo ataca uma fatia de público diferente, com ângulo tirado da pesquisa de público** (`04-gps/gps.md`). Proponha as fatias e os ângulos com a fonte de cada um e deixe o operador escolher.
@@ -96,7 +96,7 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/minerar` ou `/minerador-de-oferta`: a mesma mineração (uma implementação só).
 - `/oferta`: abrir, retomar ou refazer parte de uma oferta ("refaz só a página", "troca o preço do Premium", "volta pra modelagem 4", "já fiz o produto, usa essa capa", "me mostra tudo que preciso pra subir na Meta").
 - `/gps-da-oferta`: pesquisa de público (dentro ou fora da agência).
-- `/subir-campanha`: monta a campanha na Meta como rascunho (nunca publica) a partir do pacote; na primeira vez pergunta o padrão (conta, pixel, estrutura, orçamento, país) e guarda.
+- `/subir-campanha`: monta a campanha na Meta como rascunho a partir do pacote (agente: `gestor-de-trafego`). Formulário toda vez; copia a configuração só de campanha criada no mesmo chat ou da mesma oferta, ajustando a estrutura ao nº de anúncios. Ativa só se o operador pedir.
 - `/trafego`: plano de mídia, pacote de montagem manual e leitura de resultados ("já subi a campanha, esse é o ID, analisa os últimos três dias").
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 

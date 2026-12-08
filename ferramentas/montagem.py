@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pacote de montagem manual: tudo que o operador precisa pra criar a campanha no Gerenciador de Anúncios da Meta.
 
-A agência NÃO publica nada na Meta (rascunho só pela skill /subir-campanha, que lê este pacote). Ela prepara criativos, textos, botão,
+Este pacote serve à montagem manual e à skill /subir-campanha (rascunho na Meta; ativa só a pedido do operador). Ela prepara criativos, textos, botão,
 destino e UTMs; este script junta tudo, confere o que dá pra conferir e escreve um resumo por anúncio.
 
 Uso (na raiz do repositório):
