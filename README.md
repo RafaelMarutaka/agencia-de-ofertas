@@ -18,10 +18,10 @@
 <br>
 
 ```
-/nova-oferta curso de confeitaria para iniciantes, Brasil
+Quero montar uma oferta de curso de confeitaria pra iniciantes, no Brasil
 ```
 
-*Uma linha. O resto é com a agência.*
+*Uma frase. O resto é com a agência.*
 
 </div>
 
@@ -52,7 +52,7 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 1. **Escolher.** Ela para e pergunta nos momentos certos: em qual oferta se inspirar, qual das 10 versões seguir, se a ficha do produto está boa.
 2. **Produzir o produto.** A agência diz exatamente o que fazer (formato, quantidade, bônus). Você cria e coloca os arquivos numa pasta.
-3. **Publicar a campanha.** A agência te entrega o pacote e, se você quiser, já deixa a campanha montada **em rascunho** na Meta (`/subir-campanha`). Ela só ativa se você pedir com todas as letras.
+3. **Publicar a campanha.** A agência te entrega o pacote e, se você quiser, já deixa a campanha montada **em rascunho** na Meta. Ela só ativa se você pedir com todas as letras.
 
 > 🛡️ Nada que custa dinheiro (créditos de IA, cadastro de produto, campanha) acontece sem o seu "pode".
 
@@ -63,35 +63,31 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 Abra o [Claude Code](https://claude.com/claude-code) na pasta onde você quer a agência e mande esta mensagem:
 
 ```
-Instala este repo nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
+Instala este repositório do GitHub nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
 ```
 
-O Claude baixa a agência, instala o que ela usa (Python, Playwright), cria a sua configuração e te pergunta o que faltar (conta de anúncio, checkout, vozes). A configuração fica em `privado/config.json`, só no seu computador, e nunca vai pro GitHub.
-
-Depois é só pedir:
-
-```
-/nova-oferta curso de confeitaria para iniciantes, Brasil
-```
-
-> 💡 Não sabe o que pedir? O arquivo [PROMPTS.md](PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
+O Claude baixa a agência, instala tudo que ela precisa e te pergunta o que faltar (conta de anúncio, plataforma de checkout, vozes). Essas informações ficam só no seu computador e nunca vão pro GitHub.
 
 ---
 
-## 💬 Os comandos
+## 💬 Como pedir
 
-| Comando | O que faz | Exemplo |
-|---|---|---|
-| `/nova-oferta` | Começa uma oferta do zero (ou continua uma) | `/nova-oferta planner de casamento, México` |
-| `/minerar` | Só procura ofertas que estão vendendo | `/minerar receitas fit, Brasil, qualquer ticket` |
-| `/oferta` | Abre, muda ou refaz uma parte de uma oferta | `/oferta refaz só a página do Planner` |
-| `/subir-campanha` | Deixa a campanha montada em rascunho na Meta (só ativa se você pedir) | `/subir-campanha Planner` |
-| `/trafego` | Analisa a campanha depois que você subiu | `/trafego Planner, últimos 3 dias` |
-| `/aprendizado` | Conta uma mudança ou pergunta ao histórico | `/aprendizado troquei o gancho do A1 hoje` |
-| `/aprender` | Ensina uma regra nova pra todas as ofertas | `/aprender a partir de agora, garantia de 30 dias` |
-| `/gps-da-oferta` | Pesquisa o público de um nicho | `/gps-da-oferta quem cuida de idoso em casa` |
+Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e a agência entende o que fazer:
 
-E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta do Atlas? O que falta?"**
+| Você quer | Mande algo como |
+|---|---|
+| Começar uma oferta do zero | "Quero montar uma oferta de planner de casamento pro México" |
+| Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
+| Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
+| Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
+| Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
+| Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
+| Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
+| Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
+| Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
+| Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
+
+> 💡 Quer mais exemplos? O arquivo [PROMPTS.md](PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
 
 ---
 
@@ -112,25 +108,13 @@ E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta
 | 🛒 | **Cadastro de produto** | Prepara o produto no checkout (Hotmart, Kiwify, Wiapy...) |
 | 🎬 | **Criativos** | Produz os vídeos e as imagens dos anúncios, no tom que você escolher: white (acolhe) ou black (confronta) |
 | ✅ | **Revisor** | Confere tudo antes de ir pro ar: links, preços, regras da Meta |
-| 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta (`/subir-campanha`) e analisa os resultados |
+| 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta e analisa os resultados |
 
 ---
 
-## 🗂️ Onde fica cada coisa
+## 🔒 Seus dados
 
-```
-agencia-de-ofertas/
-├── CLAUDE.md          → as regras da agência (o Claude lê sozinho)
-├── PROMPTS.md         → frases prontas pra usar
-├── .claude/agents/    → os 14 agentes
-├── .claude/skills/    → as habilidades (copy, página, criativos, mineração...)
-├── referencias/       → métodos e critérios (tráfego, escrita, páginas...)
-├── ferramentas/       → scripts em Python que os agentes usam
-├── ofertas/           → suas ofertas, uma pasta por oferta (só no seu computador)
-└── privado/           → sua configuração e chaves (só no seu computador)
-```
-
-> 🔒 **Suas ofertas e suas chaves nunca vão pro GitHub.** As pastas `ofertas/` e `privado/` ficam fora do repositório. Pra guardar uma cópia, use um repositório **privado** seu (veja `referencias/portabilidade.md`).
+Suas ofertas, suas contas e suas chaves ficam só no seu computador e nunca vão pro GitHub. Se quiser guardar uma cópia na nuvem, peça pro Claude salvar num repositório **privado** seu no GitHub.
 
 ---
 
@@ -150,13 +134,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 | **Google Drive** | Ler materiais de apoio |
 | **Higgsfield / Google Flow** | Vídeos com IA (pago, sempre com o seu ok) |
 
-**Plugins recomendados do Claude Code:**
-
-| Plugin | Pra quê | Instalar |
-|---|---|---|
-| [humanizer](https://github.com/blader/humanizer) | Tira a "cara de IA" dos textos | `/plugin marketplace add blader/humanizer` · `/plugin install humanizer@humanizer` |
-| [hyperframes](https://github.com/heygen-com/hyperframes) | Monta e legenda os vídeos | `claude plugin marketplace add heygen-com/hyperframes` · `claude plugin install hyperframes@hyperframes` |
-| [playwright-cli](https://github.com/microsoft/playwright-cli) | Navega na internet gastando menos | `npm install -g @playwright/cli@latest` · `playwright-cli install --skills` |
+**Extras recomendados:** peça pro Claude instalar o **humanizer** (tira a "cara de IA" dos textos), o **hyperframes** (monta e legenda os vídeos) e o **playwright-cli** (navega na internet gastando menos).
 
 </details>
 
@@ -166,7 +144,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 <br>
 
 **Preciso saber programar?**
-Não. Você conversa com o Claude em português. Os comandos acima são tudo que precisa.
+Não. Você conversa com o Claude em português, do jeito que falaria com uma pessoa.
 
 **Funciona pra produto caro?**
 Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
@@ -175,7 +153,7 @@ Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sug
 Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E na sua conta de anúncios ela deixa rascunho e só ativa se você pedir.
 
 **E se eu fechar o Claude no meio?**
-Cada oferta tem um arquivo `OFERTA.md` que diz onde parou. É só pedir `/nova-oferta continua a oferta X`.
+A agência guarda onde cada oferta parou. É só pedir "continua a oferta do Planner".
 
 **Funciona em outros idiomas?**
 Sim, em qualquer um. Você diz o país e o idioma do mercado e a agência pesquisa, escreve e produz nele, do jeito que o público de lá fala.
