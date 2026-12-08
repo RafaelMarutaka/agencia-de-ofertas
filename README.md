@@ -41,6 +41,7 @@ Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra um
 | ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
 | 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, no idioma do seu mercado. |
 | 📦 **Entrega o pacote** | Uma lista anúncio por anúncio: qual vídeo, qual texto, qual botão, qual link. Você só copia e cola no Gerenciador. |
+| 🚀 **Monta a campanha pra você** | Se você quiser, sobe tudo na Meta em **rascunho**: você escolhe conta, página, pixel e estrutura num formulário e só revisa e publica. |
 | 📈 **Analisa os resultados** | Depois que a campanha roda, diz o que manter, pausar ou escalar, e guarda o que aprendeu. |
 
 ---
@@ -67,7 +68,7 @@ flowchart LR
     P2 --> D([🧭 Pesquisa de público]) --> E([📋 Ficha do produto])
     E --> P3{{"🙋 você aprova"}}
     P3 --> F([✍️ Página + anúncios]) --> G([✅ Revisão]) --> H([📦 Pacote pronto])
-    H --> P4{{"🙋 você sobe na Meta"}}
+    H --> R([🚀 Rascunho na Meta]) --> P4{{"🙋 você publica"}}
     P4 --> I([📈 Análise])
 ```
 
@@ -121,6 +122,21 @@ E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta
 
 ---
 
+## 🚀 Subir a campanha na Meta (`/subir-campanha`)
+
+Quem faz é o **Gestor de tráfego**, pelo conector da Meta. Você fala "sobe a campanha do Planner pra mim" e recebe um formulário com botões:
+
+1. **Reaproveitar?** Só aparece se você já criou uma campanha neste chat ou nesta oferta: criar do zero ou copiar a configuração. A cópia se ajusta: era `CBO 1-1-5` e agora são 2 anúncios, vira `CBO 1-1-2`.
+2. **Conta(s) de anúncio.** A lista vem da Meta na hora. Marque mais de uma pra fazer um **teste de conta** (a mesma campanha na CA1 e na CA2 pra ver onde a oferta vai melhor).
+3. **Página e pixel de cada conta.** Só aparecem os daquela conta. Dá pra pedir um pixel novo pra oferta (ela cria) ou uma página nova (ela abre no seu navegador e você conclui).
+4. **Nome, estrutura, evento, orçamento, país e público.** Vem com a sugestão do plano de mídia marcada.
+
+Antes de criar, ela mostra os nomes e o custo do teste e espera o seu "pode". Tudo fica em **rascunho** no Gerenciador. Ela só ativa se você pedir com todas as letras ("pode ativar").
+
+Nome padrão, quando você não der um: `[CA1] - [AD TESTE] - [ad01] - [CBO 1-1-1] - [06/12]` (conta, nome da campanha, anúncio, estrutura, data).
+
+---
+
 ## 👥 A equipe
 
 | | Agente | O que faz |
@@ -138,7 +154,7 @@ E pra saber como anda uma oferta, é só perguntar no chat: **"Como tá a oferta
 | 🛒 | **Cadastro de produto** | Prepara o produto no checkout (Hotmart, Kiwify, Wiapy...) |
 | 🎬 | **Criativos** | Produz os vídeos e as imagens dos anúncios, no tom que você escolher: white (acolhe) ou black (confronta) |
 | ✅ | **Revisor** | Confere tudo antes de ir pro ar: links, preços, regras da Meta |
-| 📈 | **Gestor de tráfego** | Monta o pacote da campanha e analisa os resultados |
+| 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta (`/subir-campanha`) e analisa os resultados |
 
 ---
 
