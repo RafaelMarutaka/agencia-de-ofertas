@@ -4,6 +4,8 @@ description: Chama o gestor de tráfego pra uma oferta - plano de mídia e pacot
 ---
 # Tráfego
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 4 (Gestão de campanha) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 1. Ache a oferta: `python ferramentas/oferta.py encontrar "<termo>"` (ou o id que ele passou) e leia `OFERTA.md`.
 2. Siga o agente `gestor-de-trafego` (`.claude/agents/17-gestor-de-trafego.md`):
    - sem plano ainda → plano de mídia (`11-campanha/plano-de-midia.md`);

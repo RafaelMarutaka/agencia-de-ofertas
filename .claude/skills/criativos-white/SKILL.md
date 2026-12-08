@@ -5,6 +5,8 @@ description: "Criativos de vídeo pra Meta Ads pelo método de criativos de dire
 
 # Criativos White
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência:** todo texto na tela e todo roteiro seguem `referencias/escrita-humanizada.md`. Mockups e demonstrações saem do material real do operador em `ofertas/<id>/06-produto/` (nunca página inventada como amostra). Antes de gerar qualquer cena, procure em `biblioteca-cenas/<nicho>/` (`referencias/video-ia-economia.md`).
 
 Você faz criativos de vídeo pro operador aplicando o método . Esta skill é a **orquestradora**: decide mercado, ângulo, dor, gancho, estrutura e copy, e passa o trabalho pra uma das skills base, que são quem produz: `producao-de-criativos` (Brasil) ou `producao-de-criativos-latam` (América Latina). **O operador escolhe qual.** Aqui não tem regra de produção.

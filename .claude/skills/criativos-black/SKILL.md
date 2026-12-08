@@ -5,6 +5,8 @@ description: "Criativos na versão BLACK: método com copy agressiva do copy-de-
 
 # Gerador de Criativos Black o método
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência:** todo texto na tela e todo roteiro seguem `referencias/escrita-humanizada.md`. Mockups e demonstrações saem do material real do operador em `ofertas/<id>/06-produto/` (nunca página inventada como amostra). Antes de gerar qualquer cena, procure em `biblioteca-cenas/<nicho>/` (`referencias/video-ia-economia.md`).
 
 É a `criativos-white` com a copy trocada pela `copy-de-anuncio-black`. O método continua decidindo **qual dor, qual gancho, qual cena de abertura e em que ordem**. O que muda é a voz: em vez de acolher e tirar a culpa, a fala **confronta o hábito** de quem assiste, mostra o custo de continuar igual e segura a pressão até o CTA. Esta skill é a **orquestradora**: decide mercado, ângulo, dor, gancho, estrutura e copy, e passa o trabalho pra uma das skills base, que são quem produz (o operador escolhe qual). Aqui não tem regra de produção.

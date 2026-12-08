@@ -5,6 +5,8 @@ description: "Copy de direct response pra ofertas com VSL (substitui o plugin co
 
 # Arquiteto de VSL
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência (oferta em `ofertas/<id>/`), antes de escrever ou revisar um roteiro (modos Roteiro VSL, Mini-VSL e Auditoria):** consulte a pesquisa que o GPS já salvou, sem refazer a coleta: `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para vsl` (método: `referencias/linguagem-do-publico.md`). Escolha expressões que soam naturais em voz alta e ajudam a pessoa a reconhecer a cena (ex.: numa oferta capilar em que as profissionais dizem "o creme pesou", essa fala pode abrir a cena). Recorrente primeiro, sem cota de gíria, e fala de pesquisa nunca vira depoimento. Isso cumpre a regra 4 (pesquisa real) quando a pesquisa salva atende ao pedido. Bônus e bump no bloco de oferta: só os aprovados (`python ferramentas/jornada.py para-checkout <id>`).
 
 Produzir copy de direct response pra ofertas vendidas por VSL, explicando o raciocínio e sem inventar nada. Método do GPTonin somado ao que ensinam Fael SC e Fellipe Ferini, apoiado nos clássicos (Schwartz, Hopkins, Ogilvy, Cialdini, Jon Benson, Stefan Georgi, Evaldo Albuquerque).

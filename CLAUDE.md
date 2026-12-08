@@ -31,6 +31,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Raio-X e 10 modelagens | `referencias/arquiteto-de-modelagem.md` (+ `metodo-6-pilares.md`) | analista e gerador, fase 1 |
 | Mineração e palavras-chave | `.claude/skills/minerador-de-oferta/` | minerador, fase 1 |
 | Página e modelos | `.claude/skills/pagina-de-vendas/`, `referencias/modelos-de-pagina.md` | copywriter-pagina e construtor, produção |
+| Algoritmo da Meta 2026 (criativo como segmentação, sinais da Biblioteca, página, medição e escala) | `referencias/meta-ads-2026.md` (uma seção por área) | criativos, copywriters, minerador, construtor/copywriter-pagina, gestor de tráfego |
 | Tráfego (teste, pacote de montagem, leitura, escala) | `referencias/trafego.md`, `ferramentas/montagem.py` | gestor de tráfego |
 | Imagens e vídeo de IA (mockups a partir do material do operador) | `referencias/imagens-chatgpt.md`, `referencias/video-ia-economia.md` | construtor-de-pagina, criativos |
 | Material do produto (o que o operador manda e onde) | `ofertas/_modelo/06-produto/LEIA-ME.md` | estrategista (ficha), página, checkout, criativos, revisor |
@@ -67,6 +68,8 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 
 ## Mudança do operador vai pro repositório
 Quando o operador mudar alguma coisa na conversa (regra, preferência, jeito de um agente ou skill trabalhar, termo de busca, fonte, ferramenta), a mudança é gravada no repositório no mesmo trabalho. Nunca na memória da conta, nunca só na conversa. Regra geral passa pela skill `/aprender`. Decisão de uma oferta só vai por `oferta.py decisao`, que fica em `ofertas/<id>/`, fora do git. Commit e push seguem o fluxo de git do próprio operador.
+
+**Skill com cópia fora do repositório** (instalada na conta, em `.claude/skills` de outra pasta ou em plugin): toda vez que uma for atualizada, a versão dela neste repositório é atualizada no mesmo trabalho, com commit e push. Se a skill só existe aqui, edite aqui.
 
 ## Onde as coisas ficam
 - Cada oferta tem um **id estável** e uma pasta `ofertas/<id>/`, criada só por `python ferramentas/oferta.py nova ...` (nunca copie pasta à mão, nunca renomeie: o nome comercial fica no `oferta.json`).

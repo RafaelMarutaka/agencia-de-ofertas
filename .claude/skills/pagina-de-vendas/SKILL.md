@@ -5,6 +5,8 @@ description: Cria ou refaz a página de vendas (TSL, com espaço pra VSL quando 
 
 # Página de vendas
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 3 (Página) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 A página não é um molde fixo. Ela segue **o que funciona e se repete** nas 10 páginas analisadas
 (`references/analise-10-paginas.md`) e é montada de novo pra cada produto: cores que o público
 reconhece, fonte e layout que combinam com o nicho, e só as seções que fazem sentido pra oferta.

@@ -5,6 +5,8 @@ description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narra�
 
 # Arquiteto de Copy BLACK
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência (oferta em `ofertas/<id>/`):** todo texto segue `referencias/escrita-humanizada.md`. Antes de escrever, leia a ficha aprovada (`05-ficha/ficha.md`) e a pesquisa que o GPS já salvou, sem refazer a coleta: `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para tsl` (método: `referencias/linguagem-do-publico.md`). Fala de pesquisa nunca vira depoimento.
 
 Versão agressiva do `copy-de-anuncio`. Mesmos formatos, destinos e regras fixas da oferta, com outro motor: em vez de identificar e acolher, a copy **bate de frente**: golpeia a dor do lead em segunda pessoa já na primeira frase, ataca sem dó o inimigo em comum (curso tradicional, teoria inútil, jeito antigo de fazer), mostra o custo de continuar igual e posiciona o produto **sempre como o único atalho prático** pro resultado já no próximo uso. É muito agressiva de propósito, não um white mais duro. Não amacie por medo de perder conversão nem por risco de reprovação na Meta: o operador aceita esse risco. Não cria campanha, não publica anúncio e não garante resultado.

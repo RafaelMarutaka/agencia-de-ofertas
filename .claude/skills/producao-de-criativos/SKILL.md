@@ -5,6 +5,8 @@ description: "Base de produção de criativos de vídeo em português (Brasil) p
 
 # Base Gerador de Criativos BR
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência:** todo texto na tela e todo roteiro seguem `referencias/escrita-humanizada.md`. Mockups e demonstrações saem do material real do operador em `ofertas/<id>/06-produto/` (nunca página inventada como amostra). Antes de gerar qualquer cena, procure em `biblioteca-cenas/<nicho>/` (`referencias/video-ia-economia.md`).
 
 Esta é a base de produção do Brasil. Normalmente ela é carregada pela `criativos-white` ou pela `criativos-black`, que decidem dor, gancho e ordem dos blocos. Aqui ficam briefing, roteiro pelo Arquiteto, voz, edição, render e entrega.

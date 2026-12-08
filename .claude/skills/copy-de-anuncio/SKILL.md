@@ -5,6 +5,8 @@ description: "Cria copies de anúncio de produtos digitais (qualquer ticket) pra
 
 # Gerador de Copy
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 **Na agência (oferta em `ofertas/<id>/`):** todo texto segue `referencias/escrita-humanizada.md`. Antes de escrever, leia a ficha aprovada (`05-ficha/ficha.md`) e a pesquisa que o GPS já salvou, sem refazer a coleta: `python ferramentas/gps_contagem.py --linguagem ofertas/<id>/04-gps/linguagem.jsonl --para tsl` (método: `referencias/linguagem-do-publico.md`). Fala de pesquisa nunca vira depoimento.
 
 Antigo "Arquiteto de Copy" (adaptado da versão 1.1.0 do plugin). As referências necessárias estão incorporadas aqui. A pesquisa web depende das ferramentas disponíveis na plataforma. Esta skill orienta a redação de copies; não cria campanhas, não publica anúncios e não garante resultados.

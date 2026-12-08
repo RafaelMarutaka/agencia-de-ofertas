@@ -5,6 +5,8 @@ description: "Minera ofertas na Biblioteca de Anúncios da Meta e no orgânico (
 
 # Minerador de oferta (versão da agência)
 
+**Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 2 (Mineração) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
+
 Implementação única da mineração da agência. `/minerar`, `/minerador-de-oferta`, o agente `minerador` e a fase 1 do `/nova-oferta` chegam todos aqui: **uma rodada de buscas, uma lista, uma escolha**. Não rodar as buscas duas vezes.
 
 O que esta skill faz:
