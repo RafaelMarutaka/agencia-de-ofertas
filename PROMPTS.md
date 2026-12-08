@@ -22,13 +22,13 @@ O que já está configurado e o que ainda falta?
 ```
 Acha ofertas de devocional e oração que estão vendendo no Brasil, de qualquer preço
 ```
-A agência mostra as melhores ofertas, com links e se a página é em texto ou vídeo, e pergunta qual analisar.
+A agência mostra as melhores ofertas, com links e se o destino é TSL ou VSL, e pergunta qual analisar.
 
 ## 3. Oferta completa
 
 **Começar**
 ```
-Quero montar uma oferta de atlas visual de fisioterapia pro México, com página em vídeo
+Quero montar uma oferta de atlas visual de fisioterapia pro México, com VSL
 ```
 ```
 Monta uma oferta parecida com esta: https://www.facebook.com/ads/library/?id=123456
@@ -38,8 +38,8 @@ Vou colar o texto da página de um concorrente em partes. Espera eu dizer "termi
 ```
 
 **Escolher** (cada escolha é sua)
-- Oferta de inspiração: "Analisa a 3." ou "Escolhe você."
-- Versão do produto: "A 4." ou "Quero a vermelha das impressoras."
+- Oferta original: "Destrincha a 3." ou "Escolhe você."
+- Modelagem: "A 4." ou "Quero a vermelha das impressoras."
 - Ficha do produto: "Ficha aprovada, pode seguir." ou "Muda o preço do Completo pra R$47 e segue."
 - Cadastro: "Pode cadastrar o produto no checkout."
 - Créditos de IA: "Pode gerar." ou "Corta as cenas X e Y e gera o resto."
@@ -69,7 +69,7 @@ Troca o preço do Premium do Atlas pra R$97
 Cria outra versão dos anúncios do Atlas, com ganchos de dor
 ```
 ```
-Volta pra versão 4 do Atlas
+Volta pra modelagem 4 do Atlas
 ```
 
 **Upsell e jornada do comprador**
@@ -83,7 +83,7 @@ A agência olha as ofertas parecidas e o que os compradores disseram, diz o quan
 
 **Linguagem do público**
 ```
-Revisa a página do Atlas usando as palavras que o público usa
+Revisa a TSL do Atlas usando a linguagem que o GPS achou
 ```
 
 **Subir na Meta**
@@ -109,7 +109,7 @@ A agência junta Meta, Utmify e checkout no mesmo período e recomenda manter, p
 
 **Contar o que mudou ou deu errado** (vai pro histórico da oferta)
 ```
-Troquei o gancho do anúncio 1 do Atlas hoje, agora abre mostrando o produto no celular
+Troquei o gancho do A1 do Atlas hoje, agora abre mostrando o produto no celular
 ```
 ```
 O checkout do Premium do Atlas estava abrindo o Básico desde terça
@@ -120,13 +120,13 @@ O checkout do Premium do Atlas estava abrindo o Básico desde terça
 Os dados do Atlas estão em dia? Que dias faltam?
 ```
 ```
-Quais foram os 4 melhores anúncios por custo por venda? Compara gasto, cliques, vendas e faturamento
+Quais foram os 4 melhores criativos por CPA? Compara gasto, CTR de link, CPC, compras e receita
 ```
 ```
-Esse anúncio sempre foi caro ou piorou com o tempo? Mostra dia a dia
+Esse criativo sempre foi caro ou piorou com o tempo? Mostra dia a dia
 ```
 ```
-Onde as pessoas estão desistindo: no anúncio, na página, no vídeo ou no checkout?
+Onde as pessoas estão desistindo: no anúncio, na página, na VSL ou no checkout?
 ```
 
 **Perguntar ao histórico**
@@ -134,10 +134,10 @@ Onde as pessoas estão desistindo: no anúncio, na página, no vídeo ou no chec
 O que mudou no Atlas desde a última rodada?
 ```
 ```
-Qual versão da página e qual checkout estavam no ar quando as vendas caíram dia 12?
+Qual versão da TSL e qual checkout estavam no ar quando as vendas caíram dia 12?
 ```
 ```
-Em que minuto o vídeo de vendas mostra o produto e quantas pessoas chegam até lá?
+Em que minuto a VSL mostra o produto e quantas pessoas chegam até lá?
 ```
 ```
 Já tivemos esse erro em outra oferta? Como resolvemos?
@@ -145,17 +145,17 @@ Já tivemos esse erro em outra oferta? Como resolvemos?
 
 **Mais anúncios**
 ```
-Faz mais 6 anúncios baseados nos 2 que venderam mais barato no Atlas. Me mostra quanto vai gastar de crédito antes
+Gera mais 6 criativos baseados nos 2 anúncios com melhor CPA do Atlas. Me mostra quanto vai gastar de crédito antes
 ```
 
 **Oferta irmã**
 ```
-O Atlas está vendendo. Cria 10 ideias de produto novo pro mesmo público
+O Atlas está vendendo. Gera as 10 modelagens pro mesmo público
 ```
 
-**Pesquisa de público**
+**GPS da oferta**
 ```
-Pesquisa as dores de quem cuida de idoso em casa, no Brasil
+Faz o GPS: acha as dores de quem cuida de idoso em casa, no Brasil
 ```
 
 **Ensinar uma regra nova**
