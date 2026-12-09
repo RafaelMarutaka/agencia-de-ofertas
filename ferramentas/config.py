@@ -24,8 +24,8 @@ ARQ = RAIZ / "privado" / "config.json"
 NECESSIDADES = {
     "mineracao": {"campos": [], "conectores": ["Meta Ads (ads_library_search) ou navegador"],
                   "sem_eles": "minerar pelo navegador na Biblioteca de Anúncios pública"},
-    "modelagem": {"campos": ["google_drive.pdf_metodo_6_pilares_id"], "conectores": ["Google Drive (opcional)"],
-                  "sem_eles": "seguir referencias/arquiteto-de-modelagem.md e o resumo de metodo-6-pilares.md; avisar que o PDF não foi lido"},
+    "modelagem": {"campos": [], "conectores": [],
+                  "sem_eles": ""},
     "gps": {"campos": [], "conectores": ["navegador (YouTube, TikTok, lojas de app)", "Meta Ads (Biblioteca)"],
             "sem_eles": "registrar a fonte como inacessível e seguir com as outras"},
     "pagina": {"campos": [], "conectores": [], "sem_eles": "roda só com o clone (Python + Playwright); links de checkout e pixel ficam pendentes"},

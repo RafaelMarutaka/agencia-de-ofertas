@@ -121,6 +121,8 @@ Em vídeo mais longo que 45s, escale os tempos e use o tempo a mais pra aprofund
 
 ### 6.4.1 Estrutura AIDA BLACK com hook de 10s e 2 CTAs (testada, deu bom)
 
+**Modelo base:** siga os tipos de hook e o body de `referencias/modelo-hook-aida.md` (modelar o tipo, nunca copiar a frase).
+
 Alternativa à progressão acima. Funcionou no Atlas 120 · Massoterapia Chinesa (nov/2026), nas versões normal e BLACK; os vencedores ficaram entre 82 e 98s. Use quando o operador (ou a skill que te chamou) pedir "AIDA", "hook de 10 segundos", "micro públicos" ou "2 CTAs", ou quando você escolher por servir melhor à oferta (diga em meia linha por quê).
 
 | Bloco | O que a fala faz no BLACK |

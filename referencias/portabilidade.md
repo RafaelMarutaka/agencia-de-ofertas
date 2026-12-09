@@ -17,7 +17,6 @@ A agência não depende da memória pessoal de nenhuma conta do Claude. Tudo que
 | Etapa | Precisa | Sem isso, a agência… |
 |---|---|---|
 | Mineração | conector Meta Ads (`ads_library_search`) ou navegador | minera pela Biblioteca pública no navegador |
-| Modelagem (PDF dos 6 pilares) | Google Drive + id do PDF no config | segue `arquiteto-de-modelagem.md` e avisa que o PDF não foi lido |
 | GPS | navegador (YouTube, TikTok, lojas de app) e Meta Ads | marca a fonte como inacessível e segue |
 | Cadastro e checkout | Wiapy ou Hotmart | deixa o rascunho em `08-checkout/` e marca bloqueado |
 | Mockups (a partir da capa e das amostras do operador) | ChatGPT no navegador logado | entrega os prompts; a página usa desenho em CSS |

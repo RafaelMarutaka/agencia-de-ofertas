@@ -297,6 +297,8 @@ Para 20s, adapte proporcionalmente. Conte só a narração, sem cabeçalho, trad
 
 ### Estrutura AIDA com hook de 10s e 2 CTAs (testada, deu bom)
 
+**Modelo base:** siga os tipos de hook e o body de `referencias/modelo-hook-aida.md` (modelar o tipo, nunca copiar a frase).
+
 Alternativa aos 7 movimentos. Funcionou no Atlas 120 · Massoterapia Chinesa (nov/2026): o vencedor ficou entre 82 e 98s e virou o body dos testes de gancho. Use quando o operador (ou a skill que te chamou) pedir "AIDA", "hook de 10 segundos", "micro públicos" ou "2 CTAs", ou quando você escolher por servir melhor à oferta (diga em meia linha por quê).
 
 | Bloco | O que a fala faz |
