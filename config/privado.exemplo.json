@@ -38,7 +38,6 @@
   },
   "checkout": {
     "plataforma_padrao": "wiapy",
-    "email_suporte": "",
     "garantia_dias": 7
   },
   "utmify": {

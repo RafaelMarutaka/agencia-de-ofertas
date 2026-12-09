@@ -29,17 +29,17 @@ NECESSIDADES = {
     "gps": {"campos": [], "conectores": ["navegador (YouTube, TikTok, lojas de app)", "Meta Ads (Biblioteca)"],
             "sem_eles": "registrar a fonte como inacessível e seguir com as outras"},
     "pagina": {"campos": [], "conectores": [], "sem_eles": "roda só com o clone (Python + Playwright); links de checkout e pixel ficam pendentes"},
-    "checkout": {"campos": ["checkout.plataforma_padrao", "checkout.email_suporte"], "conectores": ["Wiapy ou Hotmart"],
+    "checkout": {"campos": ["checkout.plataforma_padrao"], "conectores": ["Wiapy ou Hotmart"],
                  "sem_eles": "preparar o rascunho do cadastro em 08-checkout/checkout.md e marcar a etapa como bloqueada"},
     "criativos": {"campos": [], "conectores": ["ElevenLabs (voz)", "HyperFrames", "Higgsfield/Google Flow (opcional, pago)"],
                   "sem_eles": "entregar roteiros, cenas e legendas; geração de voz/vídeo bloqueada"},
     "montagem": {"campos": [], "conectores": [],
                  "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro operador montar"},
-    "trafego": {"campos": ["meta_ads.contas"], "conectores": ["Meta Ads (só leitura)", "Utmify", "plataforma de checkout"],
+    "trafego": {"campos": [], "conectores": ["MCP da Meta Ads (contas listadas na hora)", "Utmify", "plataforma de checkout"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
-    "metricas": {"campos": ["meta_ads.token", "dados.pasta"], "conectores": ["API da Meta (token de leitura ads_read)",
+    "metricas": {"campos": ["dados.pasta"], "conectores": ["MCP da Meta Ads (token opcional, só pro sincronizar automático)",
                                                                               "repositório privado agencia-de-ofertas-dados"],
-                 "sem_eles": "sem token: importar a exportação CSV do Gerenciador (entrada/meta/); sem repositório privado: "
+                 "sem_eles": "puxar os números pelo MCP da Meta; sem MCP: importar a exportação CSV do Gerenciador (entrada/meta/); sem repositório privado: "
                              "os dados ficam só nesta máquina (python ferramentas/dados.py onde)"},
 }
 
