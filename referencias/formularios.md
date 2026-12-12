@@ -1,16 +1,16 @@
-# Skills à risca e formulários (fonte única)
+# Formulários e decisões no chat
 
 Usado por: todos os agentes e skills que carregam outra skill. Vale pra `criativos-white`, `criativos-black`, `roteiro-de-vsl`, `minerador-de-oferta` e qualquer skill que tenha formulário.
 
-## 1. Skill puxada = skill cumprida à risca
+## 1. Briefing por etapa
 - O CEO recolhe as escolhas no chat principal e distribui o briefing aos especialistas. Leia os documentos correspondentes à etapa, sem exigir uma leitura global. A única entrada para variações é a peça validada, conforme variacoes.md.
-- Faça **exatamente** o que ela manda, na ordem dela: formulário, perguntas, paradas pra aprovação, pesquisa, conferências e formato de entrega. Não resuma, não junte etapas, não pule a pergunta "porque já dá pra deduzir".
-- Quem delega pra um agente não corta etapas da skill no pedido. O agente que recebe cumpre a skill inteira mesmo assim.
-- O que não der pra cumprir: pare, diga qual item e por quê. Nunca pule calado.
-- Monte a lista das etapas e exigências da skill e marque uma por uma. A lista vai no relatório da entrega.
+- Aplique o pedido atual do operador antes dos padrões das skills. Preserve aprovações, formatos e verificações exigidas. Reaproveite respostas do mesmo lote.
+- O CEO registra escolhas e repassa o arquivo da rodada. O especialista só devolve perguntas sobre decisões pendentes.
+- Se um recurso faltar, informe a limitação e avance nas frentes independentes.
+- Na entrega mostre o resultado verificado e as pendências que mudam a próxima decisão.
 
 ## 2. Formulário: as três formas, nesta ordem
-A skill diz qual HTML de formulário mostrar. O conteúdo é sempre **o do formulário original**: as mesmas perguntas, as mesmas opções, a mesma ordem e as mesmas condições. Muda só a forma de mostrar.
+Preserve campos, alternativas, condições e formato de saída do formulário da skill. Preencha o que já estiver claro. Apresente ao operador as decisões em aberto com o motivo da recomendação.
 
 1. **Formulário visual:** se `mcp__visualize__show_widget` existir na sessão, faça como a skill manda (read_me `elicitation`, depois o HTML exatamente como está).
 2. **Perguntas com botões:** se não existir o formulário visual, mas existir `AskUserQuestion`, transforme o HTML em rodadas de perguntas:

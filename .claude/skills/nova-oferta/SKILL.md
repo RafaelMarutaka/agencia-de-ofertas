@@ -1,6 +1,6 @@
 ---
 name: nova-oferta
-description: Orquestra a agência inteira - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro operador montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável sai como webapp gerado no Codex a partir do prompt que a agência escreve; a campanha na Meta é feita à mão pelo operador; a agência especifica o produto, faz página (TSL ou VSL), checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de VSL ou "continua a oferta X". Use quando o operador pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
+description: "Use para “nova oferta”, “minera e monta” ou transformar link, nicho ou material em uma oferta por WhatsApp X1, página TSL ou VSL. Coordena escolhas, ficha, produção e pacote de campanha. Para retomar uma oferta identificada use /oferta."
 ---
 
 Use referencias/coordenacao.md. O agente principal controla escolhas e a fila. Pedidos específicos de variação seguem referencias/variacoes.md, sem abrir nova oferta. Nas fases 3 e 4 do X1 direto substitua a página por conversa e aponte para o CTA WhatsApp. Em qualquer canal preserve revisão antes da publicação.
@@ -40,7 +40,7 @@ Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt
    **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL ou VSL), mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
-- **copywriter-anuncio** (antes, pergunte white, black ou um de cada, como em `referencias/formularios.md` > 4; depois **PARADA 4.5 (formulário de criativos)**: abra o formulário da `criativos-white`/`-black` e espere a resposta "Detalhes do criativo"; nenhum agente escreve copy ou roteiro antes. Só então as skills `criativos-white`/`-black`, que puxam o `copy-de-anuncio`; teste inicial sem variação de gancho; pergunta a quantidade de anúncios e propõe uma fatia de público por criativo a partir do GPS, regra 13), **pesquisador-organico**
+- **copywriter-anuncio** recebe a escolha White, Black ou um de cada e os detalhes do lote conforme referencias/formularios.md. Use criativos-white com copy-de-anuncio ou criativos-black com copy-de-anuncio-black. Reaproveite o mesmo briefing na produção. Teste inicial sem variar ganchos salvo pedido ou formato 3 hooks + 1 body.
 - **copywriter-pagina** → `07-pagina/briefing.json`
 - **cadastro-de-produto** prepara o rascunho
 - **gestor-de-trafego** escreve `11-campanha/plano-de-midia.md`

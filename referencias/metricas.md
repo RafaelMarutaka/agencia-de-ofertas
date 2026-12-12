@@ -113,7 +113,7 @@ Para localizar os dados use `python ferramentas/dados.py pasta`.
    - a campanha é a que o operador criou; a agência não cria nem altera campanha.
 2. **Primeira vez:**
    - Consultar o MCP da Meta e importar os relatórios diários disponíveis com importar-meta, preservando recortes brutos na pasta privada.
-   - sem token, use a exportação CSV do Gerenciador (nível Anúncio, detalhamento por Dia) em `entrada/meta/` na pasta de dados externa.
+   - se o conector falhar, use a exportação CSV do Gerenciador (nível Anúncio, detalhamento por Dia) em `entrada/meta/` na pasta de dados externa.
 3. **Todo dia:**
    - Reconsultar as janelas recentes pelo MCP da Meta e importar os dados completos.
    - também importa os arquivos novos de `entrada/utmify`, `entrada/checkout` e `entrada/player`;

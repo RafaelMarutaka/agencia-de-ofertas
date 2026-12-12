@@ -66,7 +66,7 @@ def main(argv=None):
         raise SystemExit("Use status, pasta ou migrar [--confirmar].")
     antiga = RAIZ / "ofertas"
     origens = [p for p in antiga.iterdir() if p.is_dir() and
-               ((p / "oferta.json").is_file() or p.name == "_mineracao")]
+               ((p / "oferta.json").is_file() or (p / "status.md").is_file() or p.name == "_mineracao")]
     for p in origens:
         print(p.name, "já existe, preservada" if (base / p.name).exists() else "copiar para " + str(base))
     if "--confirmar" not in args:

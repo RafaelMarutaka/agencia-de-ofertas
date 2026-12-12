@@ -5,3 +5,13 @@ Pedido de variação tem prioridade sobre o formulário de criação e sobre a e
 1. Preserve os originais. Associe aos arquivos e IDs de mídia, verifique todas as veiculações e aplique a análise integral. Nome de arquivo não prova correspondência. Compare janelas, mercados, versões e públicos equivalentes. Sem vínculo seguro, produza hipóteses exploratórias sem atribuir causa ou inventar métricas.
 2. Herde idioma, canal, oferta e voz. Analise primeira cena, gancho, corpo, demonstração, áudio e CTA. Escolha automaticamente o que testar e quantas peças cabem. Retenção inicial fraca e vendas eficientes sugerem 3 a 5 aberturas. Queda no meio sugere reposicionar demonstração. Fadiga com custo crescente sugere renovar enquadramento ou testar avatar autorizado. Muitas conversas e poucos pagamentos pedem verificar atendimento, preço e rastreamento antes de mudar o anúncio. Use 3 hooks e 1 body quando essa for a hipótese, preservando o corpo.
 3. Gere os roteiros e arquivos de edição possíveis por conta própria. Use uma variável principal por comparação. Em 10-anuncios/variacoes, registrar original, ID C/H, hipótese, métrica de sucesso, mudança, elementos mantidos, janela e resultado de cada peça. Retorne versões e motivo. Não aguarde nova instrução para rascunhos locais. Só autorizações específicas liberam mídia paga, publicação, alteração de conta ou mensagens.
+
+## Auxílio local
+
+O analista monta a lista privada depois da coleta em referencias/analise-integral.md. Execute `python ferramentas/operacao.py variar <arquivo.json>`. Exemplo fictício de entrada
+
+```json
+[{"id":"C01","comparavel":true,"gancho":0.22,"retencao":0.35,"referencia":{"grupo":"mesmo público e janela","gancho":0.31,"retencao":0.34}}]
+```
+
+Use taxas entre 0 e 1 e, para X1, conversa_pagamento quando a atribuição permitir. Omitir campos desconhecidos. Só marque comparavel se volume, objetivos, método de cálculo, janela e rastreamento sustentarem a comparação. O resultado sugere um teste. Não declara vencedor nem libera gastos. Com gargalo em pagamento, entregue também rascunhos exploratórios sem publicar.

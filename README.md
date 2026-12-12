@@ -66,6 +66,7 @@ Use Python 3.12 ou superior e Git. Na raiz do clone, execute os comandos abaixo 
 
 ```sh
 python -m pip install -r requirements.txt
+python -m playwright install chromium
 python ferramentas/dados.py pasta
 python ferramentas/config.py iniciar
 python -m unittest discover -s testes

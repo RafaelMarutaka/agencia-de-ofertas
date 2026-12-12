@@ -16,7 +16,7 @@ Ler `references/palavras-chave.md`. Resumo do que importa:
 - Combinar **um termo de formato + um nicho + (às vezes) um termo de oferta ou domínio de página**.
 - Em low ticket, incluir algumas buscas só pelo termo de formato, sem nicho ("guia visual", "fichas de consulta", "fórmulas prontas", "configurações prontas", "resumos ilustrados"), pra achar concepção nova em qualquer nicho (filtro de concepção).
 - 8 a 15 buscas por mercado (até 20 quando o nicho é aberto), variando os três eixos.
-- Busca sempre no idioma do país. Só a busca fica em espanhol; tudo que volta pro operador é traduzido.
+- Busca sempre no idioma do país. Localize os termos no idioma do público; tudo que volta pro operador é traduzido.
 - Mid e high ticket: trocar boa parte dos termos de formato e oferta pelos da seção 5.10 do arquivo.
 - Data no radar: somar o termo da data às buscas.
 - Registrar cada busca (termo exato, tradução, país, idioma, data, nº de resultados, inclusive "0 resultados").

@@ -58,7 +58,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 5. **Nunca inventar** prova social, depoimento, número de vendas, dado de público ou promessa de saúde/renda. O que não foi verificado vira "não consegui ver".
 6. **Não copiar** o material do concorrente. Modelar a lógica, trocar uma decisão, produzir conteúdo próprio.
 7. **Créditos de IA (Higgsfield, Google Flow, qualquer geração paga): sempre mostrar a estimativa de créditos do lote e esperar o ok do operador antes de gerar.** 720p por padrão, até 15 s por cena.
-8. Navegação automatizada: preferir `playwright-cli` (gasta menos tokens) quando não precisar da sessão logada.
+8. Quando o navegador do Claude não der conta de uma verificação local, use Playwright sem perfil pessoal.
 9. **Qualquer idioma.** O idioma e o país vêm do mercado da oferta (registre na ficha; se não estiver, pergunte). Pesquisa, copy, página, roteiro e voz saem nesse idioma, escritos como um nativo daquele país fala, sem tradução literal. Tratamento, moeda e gíria seguem `referencias/escrita-humanizada.md` > 7. Variante regional só quando a campanha é de um país; em vários países da mesma língua, use a forma neutra. Com o operador, converse no idioma que ele usar.
 10. **Publicar (fora do pedido explícito na `/subir-campanha`), pausar, escalar, mudar orçamento ou aumentar gasto** é o operador quem faz, no Gerenciador. O gestor de tráfego recomenda e explica; não executa.
 11. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do operador alimentam galeria e demonstrações; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
@@ -70,7 +70,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 ## Decisões e privacidade
 Mudanças específicas ficam na oferta. /aprender propõe regras gerais sem dados pessoais. Publicar no GitHub ou substituir arquivos externos exige autorização própria. Confirme antes de credenciais, cadastros, pagamentos, exclusões, publicações, mensagens em nome do operador e ações irreversíveis.
 
-**Skill com cópia fora do repositório** (instalada na conta, em `.claude/skills` de outra pasta ou em plugin): toda vez que uma for atualizada, a versão dela neste repositório é atualizada no mesmo trabalho, com commit e push. Se a skill só existe aqui, edite aqui.
+Ao revisar uma skill também usada fora do projeto, entregue o pacote separado e indique diferenças. Só publique alterações autorizadas. Mantenha dados e configurações pessoais fora do Git.
 
 ## Onde as coisas ficam
 - Execute `python ferramentas/dados.py pasta`. Em todos os comandos e textos ofertas/<id> significa a pasta privada retornada mais o ID. Substitua o prefixo pelo caminho absoluto. Para criar, use oferta.py nova com --canal, --mercado, --idioma, --moeda, --moeda-midia, --moeda-recebimento e --fuso.

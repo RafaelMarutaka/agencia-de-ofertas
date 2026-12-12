@@ -300,7 +300,18 @@ def salvar_acomp(ofs):
 
 
 def cfg(oid):
-    return acompanhadas().get(oid, {})
+    c = dict(acompanhadas().get(oid, {}))
+    if oid and re.fullmatch(r"[A-Za-z0-9_-]+", oid):
+        base = (dados.raiz() / "ofertas").resolve()
+        arq = base / oid / "oferta.json"
+        if arq.is_file() and arq.resolve().is_relative_to(base):
+            o = json.loads(arq.read_text(encoding="utf-8-sig"))
+            for k in ("mercado", "moeda_midia", "fuso"):
+                if o.get(k):
+                    c.setdefault(k, o[k])
+            if o.get("canal") in ("tsl","vsl","whatsapp") and not c.get("destino"):
+                c["destino"] = o["canal"]
+    return c
 
 
 def _campanhas_das_pastas():
@@ -1119,7 +1130,7 @@ def resultado(oid, s, vs, extras=None, ofertas_vendas=True):
     else:
         r["fonte_compras"], r["compras_usadas"] = "sem dado", None
     r["cpa"] = div(gasto, r["compras_usadas"])
-    r["margem"] = None if r["receita_liquida"] is None or gasto is None else \
+    r["margem"] = None if r["receita_liquida"] is None or gasto is None or cv is None else \
         r["receita_liquida"] - (r["custos_variaveis"] or 0) - gasto
     r["roas"] = div(r["receita_liquida"], gasto)
     r["receita_plataforma"] = s.get("receita")
@@ -1199,8 +1210,8 @@ def avaliar(oid, linhas, vs_todas, por_asset=False):
     tem = tem_vendas_confirmadas(oid,vs)
     extras = {}
     ut = [u for u in atuais("utmify_dia") if u.get("anuncio_id") in ads and u.get("data") in set(l["data"] for l in linhas)]
-    if ut:
-        extras["utmify_vendas"] = sum(u.get("vendas") or 0 for u in ut)
+    if ut and all(u.get("vendas") is not None for u in ut):
+        extras["utmify_vendas"] = sum(u["vendas"] for u in ut)
     r = resultado(oid, s, vs, extras, ofertas_vendas=tem)
     return s, derivadas(s), r
 
@@ -1712,16 +1723,16 @@ def cmd_historia(a):
 
 def cmd_funil(a):
     oid = resolver_oferta(a.oferta)
-    ls = linhas_meta(oid, a.de, a.ate, canal="direct")
+    ls = linhas_meta(oid, a.de, a.ate)
     if a.anuncio:
         ls = [l for l in ls if l["anuncio_id"] == achar_anuncio(a.anuncio)]
     if not ls:
-        print(f"{oid}: sem anúncios Direct com métrica")
+        print(f"{oid}: sem anúncios com métrica")
         return 1
     grupos, _ = unidades(ls, "anuncio")
     vs = vendas(oid)
     players = atuais("player_dia")
-    print(f"# Funil Direct · {oid}: anúncio → página carregada → VSL → checkout → compra\n")
+    print(f"# Funil · {oid} · etapas por destino\n")
     for (k, moeda), g in grupos.items():
         s, d, r = avaliar(oid, g, vs)
         c = ctx(g[0])
@@ -1730,6 +1741,14 @@ def cmd_funil(a):
         pl_ad = [p for p in pl if p.get("anuncio_id") == k]
         pl = pl_ad or pl
         print(f"## {rotulo(g[0])} → {c.get('destino') or '?'} · {_fmt_periodo(s)} · gasto {dinheiro(s['gasto'], moeda)}")
+        if c.get("canal") == "whatsapp" or c.get("destino") in ("whatsapp","x1"):
+            conv, pagos = s["conversas"], r["compradores"]
+            print(f"- WhatsApp X1 · conversas {inteiro(conv)} · custo por conversa {dinheiro(div(s['gasto'],conv),moeda)}")
+            print(f"- Pagantes confirmados {inteiro(pagos)} · pagantes/conversas {pct(div(pagos,conv))}")
+            print(f"- Compras para análise {inteiro(r['compras_usadas'])} · {r['fonte_compras']}")
+            if pagos is None:
+                print("- Sem confirmação de pagamento vinculada. Conferir X1 e plataforma.")
+            continue
         etapas = [("impressões", s["impressoes"], None, None, "Meta"),
                   ("cliques no link", s["cliques_link"], s["impressoes"], "das impressões", "Meta"),
                   ("página carregada", s["lp_views"], s["cliques_link"], "dos cliques no link",
@@ -1740,7 +1759,7 @@ def cmd_funil(a):
             etapas.append(("deu play na VSL", plays, visitas, "das visitas contadas pelo player",
                            "player" + ("" if pl_ad else " (página inteira, não só deste anúncio)")))
         etapas += [("checkout iniciado", s["checkouts"], s["lp_views"], "das páginas carregadas", "Meta (pixel)"),
-                   ("compra confirmada", r["compras_usadas"], s["checkouts"], "dos checkouts iniciados", r["fonte_compras"])]
+                   ("compra segundo a fonte", r["compras_usadas"], s["checkouts"], "dos checkouts iniciados", r["fonte_compras"])]
         for nome, v, base, rot, fonte in etapas:
             print(f"- {nome}: {inteiro(v)}" + (f" = {pct(div(v, base))} {rot}" if base else "") + f" · fonte {fonte}"
                   + (" · SEM DADO" if v is None else ""))
@@ -2002,7 +2021,11 @@ def main(argv=None):
 
     a = p.parse_args(argv)
     if a.dados:
-        dados._FORCADO = a.dados
+        alvo = Path(a.dados).expanduser().resolve()
+        if alvo.is_relative_to(dados.RAIZ) or dados.RAIZ.is_relative_to(alvo) or any(
+                (p / ".git").exists() for p in (alvo,*alvo.parents)):
+            raise SystemExit("Use --dados fora de uma árvore Git.")
+        dados._FORCADO = alvo
         _CACHE.clear()
     if not getattr(a, "f", None):
         p.print_help()

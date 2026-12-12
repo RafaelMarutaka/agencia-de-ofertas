@@ -962,7 +962,9 @@ def cmd_indice(a):
 
 def cmd_migrar(a):
     p = Path(a.pasta)
-    p = p if p.is_absolute() else RAIZ / p
+    p = (p if p.is_absolute() else area() / p).resolve()
+    if not p.is_dir() or p != pasta(p.name).resolve():
+        raise SystemExit("Migre uma pasta existente da área privada de ofertas.")
     oid = p.name
     if (p / "oferta.json").exists():
         print("já está no formato novo")

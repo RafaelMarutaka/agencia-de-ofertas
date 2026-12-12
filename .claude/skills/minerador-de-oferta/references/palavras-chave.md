@@ -12,7 +12,7 @@ A busca rende mais com **um termo de formato + um nicho + (às vezes) um termo d
 
 Montar de 8 a 15 buscas por mercado (até 20 quando o nicho é aberto). Variar os três eixos: não fazer 10 buscas com o mesmo formato. Depois aplicar a regra do `api` (5.0) conforme o canal.
 
-As buscas são sempre no idioma do país (espanhol pro México e LATAM), porque é assim que o anúncio está escrito. Só a busca fica em espanhol: tudo o que volta pro operador é traduzido pro português.
+As buscas são sempre no idioma do país (espanhol pro México e LATAM), porque é assim que o anúncio está escrito. Localize os termos no idioma do público: tudo o que volta pro operador é traduzido pro português.
 
 ## 5.2 Formatos (PT)
 

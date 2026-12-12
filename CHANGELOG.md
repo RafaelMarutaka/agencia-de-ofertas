@@ -1,0 +1,112 @@
+# Mudanças da Agência de Ofertas • 12/12/2026
+
+Base eab8522. Os nomes dos comandos, agentes e skills existentes foram preservados. A distribuição tem quatro lotes cumulativos. Valide cada lote em uma cópia limpa com dados fictícios. Não misture diretórios privados com o clone.
+
+1. Dados e cálculos. Verifique a pasta de saída, o isolamento do Git, a importação e a revisão de preço.
+2. Coordenação. Confira o CEO e os seis especialistas no chat principal.
+3. Produção. Teste o mesmo briefing White e Black, uma busca X1 e uma página com moeda local.
+4. Operação. Teste o funil de conversa, a coleta sem dados e as variações com as mesmas peças.
+
+Execute python -m unittest discover -s testes. Para testes com conectores, comece em leitura. Confirme os custos e as permissões em cada ação externa. A atualização do Git não migra os arquivos da máquina. Consulte o README para a prévia.
+
+## Arquivos
+
+| Lote | Caminho | Alteração e motivo |
+|---|---|---|
+| 2 | `.claude/agents/00-ceo.md` | Coordena a operação no chat principal. |
+| 2 | `.claude/agents/07-copywriter-anuncio.md` | Recebe o briefing escolhido pelo operador e diferencia criação de variação. |
+| 2 | `.claude/agents/09-construtor-de-pagina.md` | Separa a prévia local da publicação autorizada. |
+| 2, 3 | `.claude/agents/10-cadastro-de-produto.md` | Protege cadastro de produto e cobrança por confirmação específica. |
+| 2 | `.claude/agents/12-criativos.md` | Usa o briefing da rodada e regras de voz e variações. |
+| 2 | `.claude/agents/17-gestor-de-trafego.md` | Cruza resultados completos e protege a etapa de rascunho. |
+| 2 | `.claude/agents/18-validador-de-oferta.md` | Verifica força da evidência antes do investimento. |
+| 2 | `.claude/agents/19-expansao-internacional.md` | Adapta o teste ao mercado escolhido. |
+| 2 | `.claude/agents/20-financeiro.md` | Avalia margem e limite de aquisição por moeda. |
+| 2 | `.claude/agents/21-experimentos.md` | Isola variáveis no próximo teste. |
+| 2 | `.claude/agents/22-especialista-x1.md` | Valida conversa, atribuição e pagamento no X1. |
+| 2 | `.claude/agents/23-curador-de-aprendizados.md` | Separa evidências da oferta de lições generalizáveis. |
+| 2 | `.claude/settings.json` | Seleciona o CEO como agente principal sem mudar permissões. |
+| 3 | `.claude/skills/aprender/SKILL.md` | Distingue registro privado de publicação de regra geral. |
+| 3 | `.claude/skills/copy-de-anuncio-black/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/copy-de-anuncio/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/criativos-black/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/criativos-black/references/etapa-direcao.md` | Separa a etapa de direcao para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-black/references/etapa-entrega.md` | Separa a etapa de entrega para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-black/references/etapa-formulario.md` | Separa a etapa de formulario para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-black/references/etapa-pesquisa.md` | Separa a etapa de pesquisa para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-black/references/etapa-roteiro.md` | Separa a etapa de roteiro para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-black/references/etapa-variar.md` | Separa a etapa de variar para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/criativos-white/references/etapa-direcao.md` | Separa a etapa de direcao para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/references/etapa-entrega.md` | Separa a etapa de entrega para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/references/etapa-formulario.md` | Separa a etapa de formulario para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/references/etapa-pesquisa.md` | Separa a etapa de pesquisa para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/references/etapa-roteiro.md` | Separa a etapa de roteiro para consulta somente quando necessária. |
+| 3 | `.claude/skills/criativos-white/references/etapa-variar.md` | Separa a etapa de variar para consulta somente quando necessária. |
+| 3 | `.claude/skills/minerador-de-oferta/SKILL.md` | Separa etapas da mineração e define consulta X1 e localidade. |
+| 3 | `.claude/skills/minerador-de-oferta/references/etapa-concepcao.md` | Separa a etapa de concepcao para consulta somente quando necessária. |
+| 3 | `.claude/skills/minerador-de-oferta/references/etapa-formulario.md` | Separa a etapa de formulario para consulta somente quando necessária. |
+| 3, 4 | `.claude/skills/minerador-de-oferta/references/etapa-pesquisa.md` | Separa a etapa de pesquisa para consulta somente quando necessária. |
+| 3 | `.claude/skills/minerador-de-oferta/references/etapa-ranking.md` | Separa a etapa de ranking para consulta somente quando necessária. |
+| 3, 4 | `.claude/skills/minerador-de-oferta/references/palavras-chave.md` | Localiza consultas e diferencia busca por página e X1. |
+| 3 | `.claude/skills/minerar/SKILL.md` | Encaminha filtros de canal e mercado à mineração. |
+| 3, 4 | `.claude/skills/nova-oferta/SKILL.md` | Integra o briefing inicial, as escolhas e o canal ao CEO. |
+| 3 | `.claude/skills/pagina-de-vendas/SKILL.md` | Integra localização, prévia e validação da página. |
+| 1, 3 | `.claude/skills/pagina-de-vendas/scripts/build.py` | Localiza textos e valores e incorpora o repasse de parâmetros e evento de checkout. |
+| 1, 3 | `.claude/skills/pagina-de-vendas/scripts/conferir.py` | Confere a página local com isolamento das chamadas externas. |
+| 1 | `.claude/skills/pagina-de-vendas/scripts/da_oferta.py` | Distingue prévia de entrega final, validando preço e destino de pagamento. |
+| 1 | `.claude/skills/pagina-de-vendas/scripts/valores.py` | Interpreta preços com precisão decimal e separadores locais. |
+| 3 | `.claude/skills/producao-de-criativos-latam/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-audio.md` | Separa a etapa de audio para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-briefing.md` | Separa a etapa de briefing para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-conferencia.md` | Separa a etapa de conferencia para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-edicao.md` | Separa a etapa de edicao para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-materiais.md` | Separa a etapa de materiais para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-variacoes.md` | Separa a etapa de variacoes para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos-latam/references/etapa-vsl.md` | Separa a etapa de vsl para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-audio.md` | Separa a etapa de audio para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-briefing.md` | Separa a etapa de briefing para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-conferencia.md` | Separa a etapa de conferencia para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-edicao.md` | Separa a etapa de edicao para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-materiais.md` | Separa a etapa de materiais para consulta somente quando necessária. |
+| 3 | `.claude/skills/producao-de-criativos/references/etapa-variacoes.md` | Separa a etapa de variacoes para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/SKILL.md` | Ajusta o encaminhamento da etapa para preservar o briefing e consultar regras específicas sob demanda. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-anuncios.md` | Separa a etapa de anuncios para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-auditoria.md` | Separa a etapa de auditoria para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-entrada.md` | Separa a etapa de entrada para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-estrategia.md` | Separa a etapa de estrategia para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-exemplo.md` | Separa a etapa de exemplo para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-formulario.md` | Separa a etapa de formulario para consulta somente quando necessária. |
+| 3 | `.claude/skills/roteiro-de-vsl/references/etapa-vsl.md` | Separa a etapa de vsl para consulta somente quando necessária. |
+| 3 | `.claude/skills/subir-campanha/SKILL.md` | Separa autorização para rascunhos de qualquer ativação. |
+| 3 | `.claude/skills/trafego/SKILL.md` | Exige cobertura das fontes e reconciliação antes de recomendar ações. |
+| 1 | `.gitignore` | Evita versionar ofertas, credenciais e configurações locais. |
+| 2, 3, 4 | `CLAUDE.md` | Centraliza a prioridade do pedido atual, as aprovações e a coordenação. |
+| 4 | `PROMPTS.md` | Inclui pedidos globais e X1 e substitui o ID de exemplo por um campo. |
+| 3, 4 | `README.md` | Explica a inicialização e onde ficam as ofertas privadas. |
+| 1 | `config/privado.exemplo.json` | Atualiza os padrões sem inserir dados de conta. |
+| 1 | `ferramentas/config.py` | Lê e inicializa parâmetros privados fora do clone. |
+| 1, 4 | `ferramentas/dados.py` | Move o armazenamento para fora do clone, com cópia explícita e proteção contra gravações concorrentes. |
+| 1 | `ferramentas/jornada.py` | Usa a área privada na jornada de compra. |
+| 1, 4 | `ferramentas/metricas.py` | Associa dados à oferta, confere moeda e fuso e distingue conversas, compras reportadas e pagamentos. |
+| 1 | `ferramentas/montagem.py` | Valida os arquivos e diferencia o destino WhatsApp do checkout na montagem. |
+| 1, 4 | `ferramentas/oferta.py` | Separa mercados e canais, controla dependências da ficha, revisões e importações privadas. |
+| 4 | `ferramentas/operacao.py` | Normaliza buscas X1 e sugere hipóteses de variação com dados comparáveis. |
+| 1 | `ferramentas/trafego.py` | Confere a leitura financeira por destino e evita inferir valores ausentes. |
+| 3 | `ofertas/README.md` | Explica a inicialização e onde ficam as ofertas privadas. |
+| 2 | `referencias/analise-integral.md` | Define a coleta completa e a conciliação das fontes, começando pela Meta. |
+| 3 | `referencias/aprendizado.md` | Mantém decisões da oferta fora do repositório público. |
+| 2, 3 | `referencias/coordenacao.md` | Define a passagem de contexto entre o CEO e os especialistas. |
+| 3, 4 | `referencias/formularios.md` | Reaproveita escolhas da rodada e mantém alternativas quando o widget não está disponível. |
+| 3 | `referencias/mercados.md` | Documenta idioma, fuso, conversão e catálogo de página para novos mercados. |
+| 3, 4 | `referencias/metricas.md` | Alinha fontes, localização dos dados e prioridade do conector da Meta. |
+| 3 | `referencias/padroes-da-agencia.md` | Harmoniza aprovação, rascunhos e padrões de oferta. |
+| 3 | `referencias/portabilidade.md` | Distingue arquivos privados e código versionado na troca de máquina. |
+| 2, 4 | `referencias/variacoes.md` | Parte apenas das peças validadas e usa o histórico para decidir o teste. |
+| 2 | `referencias/voz.md` | Exige ElevenCreative MCP, seleção por qualidade e aprovação de custo. |
+| 2 | `referencias/whatsapp.md` | Define pesquisa, validação de destino e fluxo de conversa até pagamento. |
+| 1 | `requirements.txt` | Inclui a base de fusos IANA para o Windows. |
+| 4 | `testes/test_coordenacao.py` | Testa o registro do CEO, o sufixo api, hipóteses e leitura do funil X1. |
+| 1 | `testes/test_operacao.py` | Exercita armazenamento, moedas, preços, rascunhos, páginas e X1 sem contas reais. |
+| 4 | CHANGELOG.md | Registra os lotes e os motivos por arquivo. |

@@ -22,7 +22,7 @@ O que já está configurado e o que ainda falta?
 ```
 Acha ofertas de devocional e oração que estão vendendo no Brasil, de qualquer preço
 ```
-A agência mostra as melhores ofertas, com links e se o destino é TSL ou VSL, e pergunta qual analisar.
+A agência mostra as melhores ofertas, com links e se o destino é TSL, VSL ou WhatsApp X1, e pergunta qual analisar.
 
 ## 3. Oferta completa
 
@@ -100,7 +100,7 @@ A agência lista, anúncio por anúncio, qual vídeo, qual texto, qual botão e 
 
 **Analisar**
 ```
-Já subi a campanha do Atlas, o ID é 120212345678. Analisa os últimos 3 dias
+Já subi a campanha do Atlas, o ID é <ID_DA_CAMPANHA>. Analisa os últimos 3 dias
 ```
 ```
 Qual anúncio do Atlas vendeu e a que custo?
@@ -167,3 +167,11 @@ A partir de agora, toda oferta tem garantia de 30 dias
 ```
 Como tá a oferta do Atlas? O que já foi feito e o que falta?
 ```
+
+## Exemplos para o CEO
+
+- Quero pesquisar moldes na Argentina em espanhol. Compare WhatsApp X1 com página. Mostre os termos de cada busca antes de começar.
+- Quero vender no Japão em ienes. A conta de mídia está em dólar. Compare os preços locais e separe as duas moedas.
+- Faça uma rodada White e uma Black para o mesmo público. Mostre os formulários e preserve os campos que já respondi.
+- Estes são os criativos validados. Faça as variações usando o desempenho de cada peça.
+- Analise as campanhas completas desta oferta. Mostre divergências entre Meta, UTMify, conversas e pagamentos e proponha um teste.
