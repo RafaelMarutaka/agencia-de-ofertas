@@ -4,7 +4,7 @@ description: Atalho de /minerador-de-oferta - roda a mesma mineração da agênc
 ---
 # Minerar
 
-Este comando é um nome curto pra mesma implementação. Carregue e siga **`.claude/skills/minerador-de-oferta/SKILL.md`** do começo ao fim, com o que o operador escreveu depois de `/minerar` como entrada (sem texto: abre o formulário da etapa 1).
+Use a implementação minerador-de-oferta da agência e o formulário na conversa principal. Preserve países, idioma, preço e canal. Com briefing parcial, ofereça revisar. Para X1 consulte referencias/whatsapp.md.
 
 Não existe outra mineração: não chame o agente `minerador` em paralelo nem rode buscas de novo por conta deste atalho.
 

@@ -15,7 +15,7 @@ Isso vale com teste A/B ou sem ele, com mudança manual do operador e com erro o
 - **Só acrescenta.** Nada é apagado nem reescrito. Correção, verificação e nova leitura entram como registros novos que apontam pro antigo (`ref`).
 - O legível é gerado em `14-aprendizado/APRENDIZADO.md`, com âncora por registro (`#a-0007`). O resumo entra no `OFERTA.md` (seção "Aprendizado").
 - Cada registro leva o destino (`tsl` | `vsl`). TSL e VSL da mesma oferta ficam no mesmo histórico.
-- Fica fora do git público, como toda oferta real. Vai junto no `oferta.py exportar` e no repositório privado de ofertas (`referencias/portabilidade.md`).
+O registro de cada oferta fica na pasta privada. Nada de commit ou sincronização automática de dados do operador.
 
 | Tipo | Quando | Campos que importam |
 |---|---|---|

@@ -8,7 +8,7 @@ Este arquivo existe pra que qualquer conta, com memória vazia, tome as mesmas d
 | **Preferência padrão** (abaixo, seção A) | este arquivo | a ficha de uma oferta pode trocar só pra ela | `python ferramentas/oferta.py decisao <id> ...` (fica só na pasta da oferta) |
 | **Decisão de uma oferta** | `ofertas/<id>/oferta.json` > decisões da oferta, e a ficha | vale só naquela oferta | `oferta.py decisao` |
 
-Ordem de prioridade quando duas coisas conflitam: pedido do operador na conversa → decisão registrada na oferta (`OFERTA.md` > "Decisões desta oferta") → ficha aprovada → preferências padrão (este arquivo) → regras e instruções das skills de produção → padrões gerais do método. As regras gerais do `CLAUDE.md` (nunca inventar, nada criado na Meta pela agência, confirmação antes de cobrança real, créditos, humanização) não são sobrescritas por oferta nenhuma.
+Ordem de prioridade quando duas coisas conflitam: pedido do operador na conversa → decisão registrada na oferta (`OFERTA.md` > "Decisões desta oferta") → ficha aprovada → preferências padrão (este arquivo) → regras e instruções das skills de produção → padrões gerais do método. As regras gerais do `CLAUDE.md` (nunca inventar, somente rascunhos solicitados na Meta e publicação apenas por ordem explícita, confirmação antes de cobrança real, créditos, humanização) não são sobrescritas por oferta nenhuma.
 
 ## A. Preferências padrão (uma oferta pode trocar)
 

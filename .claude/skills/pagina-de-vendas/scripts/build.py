@@ -30,7 +30,8 @@ TEXTOS = {
            "selo1": "GARANTIA", "selo2": "INCONDICIONAL", "garantia_tit": "CONFIAMOS *TANTO* NO MATERIAL QUE DAMOS *{d} DIAS* DE GARANTIA",
            "selos_final": ["{d} dias de garantia", "Acesso imediato", "Sem mensalidade"], "direitos": "Todos os direitos reservados.",
            "fechar": "Fechar", "oferta_unica": "Oferta única", "upsell_tit": "Espera! Leve o {c} por muito menos", "upsell_cta": "Quero o {c} por {p}",
-           "upsell_nao": "Não, quero continuar só com o Básico"},
+           "upsell_nao": "Não, quero continuar só com o Básico", "bonus_n": "BÔNUS", "sem_bonus": "Sem os {n} bônus exclusivos", "inclui_bonus": "Inclui todos os {n} bônus", "leva": "e você leva o *{c}*", "leva_bonus": "e você leva o *{c}* com {n} bônus", "somente_no": "SOMENTE NO ", "pill_dores": "VOCÊ SE IDENTIFICA?", "pill_publico": "PARA QUEM É", "pill_planos": "INVESTIMENTO", "tit_planos": "ESCOLHA SEU *PLANO*", "tit_faq": "AINDA COM *DÚVIDA?*",
+           "rodape": ["Este site não faz parte do Facebook, Instagram ou Google, nem é endossado por essas empresas.", "Material educativo e de consulta. Não substitui orientação profissional nem as instruções do fabricante."]},
     "es": {"lang": "es", "topo": "⏰ OFERTA SOLO HOY:", "de": "DE", "cta": "QUIERO MI ACCESO AHORA", "gratis": "HOY GRATIS", "gratis_curto": "GRATIS",
            "bonus_tit": "BONOS *EXCLUSIVOS*", "acesso_com": "ACCESO INMEDIATO CON EL ", "valor_bonus": "VALOR TOTAL DE LOS BONOS",
            "tudo_incluido": "Todo incluido en el", "acesso_imediato": "ACCESO INMEDIATO", "garantia_rodape": "{d} días de garantía incondicional",
@@ -39,7 +40,8 @@ TEXTOS = {
            "selo1": "GARANTÍA", "selo2": "INCONDICIONAL", "garantia_tit": "CONFIAMOS *TANTO* EN EL MATERIAL QUE DAMOS *{d} DÍAS* DE GARANTÍA",
            "selos_final": ["{d} días de garantía", "Acceso inmediato", "Sin mensualidades"], "direitos": "Todos los derechos reservados.",
            "fechar": "Cerrar", "oferta_unica": "Oferta única", "upsell_tit": "¡Espera! Llévate el {c} por mucho menos", "upsell_cta": "Quiero el {c} por {p}",
-           "upsell_nao": "No, quiero seguir solo con el Básico"},
+           "upsell_nao": "No, quiero seguir solo con el Básico", "bonus_n": "BONO", "sem_bonus": "Sin los {n} bonos exclusivos", "inclui_bonus": "Incluye los {n} bonos", "leva": "y te llevas el *{c}*", "leva_bonus": "y te llevas el *{c}* con {n} bonos", "somente_no": "SOLO EN EL ", "pill_dores": "¿TE IDENTIFICAS?", "pill_publico": "PARA QUIÉN ES", "pill_planos": "INVERSIÓN", "tit_planos": "ELIGE TU *PLAN*", "tit_faq": "¿TODAVÍA TIENES *DUDAS?*",
+           "rodape": ["Este sitio no forma parte de Facebook, Instagram ni Google, ni está respaldado por esas empresas.", "Material educativo y de consulta. No reemplaza la orientación profesional ni las instrucciones del fabricante."]},
 }
 MESES_ES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
 
@@ -88,6 +90,9 @@ TEXTOS["en"]=dict(zip(TEXTOS["pt"],[
     "MONEY BACK","GUARANTEE","*{d} DAYS* TO TRY IT",
     ["{d}-day guarantee","Instant access","No subscription"],"All rights reserved.",
     "Close","One-time offer","Save on {c}","Get {c} for {p}","Continue with Basic"
+    ,"BONUS","Without the {n} exclusive bonuses","Includes all {n} bonuses","Get *{c}* with {n} bonuses",
+    "Get *{c}*","ONLY IN ","SOUND FAMILIAR?","WHO IT IS FOR","PRICE","CHOOSE YOUR *PLAN*","QUESTIONS?",
+    ["This site is independent of Facebook, Instagram and Google.","Educational material for reference."]
 ],strict=True))
 MESES_EN="January February March April May June July August September October November December".split()
 EXTRAS={
@@ -467,7 +472,7 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 JS = r"""
 (function(){"use strict";
 var M=__MESES__,d=new Date(),el=document.getElementById("today");
-if(el)el.textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"long", timeZone:__FUSO__ || undefined}).format(d).toUpperCase();
+if(el)el.textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"long",timeZone:__FUSO__ || undefined}).format(d).toUpperCase();
 var faq=document.getElementById("faq");
 if(faq)faq.addEventListener("click",function(e){var b=e.target.closest(".faq-q");if(!b)return;var open=b.getAttribute("aria-expanded")==="true";
 this.querySelectorAll(".faq-q").forEach(function(q){q.setAttribute("aria-expanded","false");q.lastElementChild.textContent="+";document.getElementById(q.getAttribute("aria-controls")).hidden=true;});
@@ -480,14 +485,18 @@ document.addEventListener("click",function(e){var a=e.target.closest?e.target.cl
 (function(){var ks=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck","fbclid"],v=new URLSearchParams(location.search),l=new URLSearchParams(),tem=false;
 ks.forEach(function(k){var x=v.get(k);if(x){l.set(k,x);tem=true;}});
 if(!tem){l.set("utm_source","organic");l.set("utm_medium","organic");l.set("utm_campaign","organic");}
-var extra=l.toString();document.querySelectorAll("a[data-checkout]").forEach(function(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#")return;a.href=h+(h.indexOf("?")<0?"?":"&")+extra;});})();
+var extra=l.toString();document.querySelectorAll("a[data-checkout]").forEach(function(a){var h=a.getAttribute("href");if(!h||h.charAt(0)==="#")return;var url=new URL(h,location.href);l.forEach(function(v,k){url.searchParams.set(k,v)});a.href=url.href;});})();
 (function(){var lb=document.querySelector(".basic .cta"),ov=document.getElementById("upsell-ov");if(!lb||!ov)return;var dest=lb.getAttribute("href");lb.href="javascript:void(0)";lb.removeAttribute("target");
 function fechar(){ov.classList.remove("show");}
 lb.addEventListener("click",function(e){e.preventDefault();ov.classList.add("show");});
 document.getElementById("upsell-x").addEventListener("click",fechar);
-document.getElementById("upsell-no").addEventListener("click",function(){fechar();if(dest&&dest.charAt(0)!=="#")location.href=dest;});
+var no=document.getElementById("upsell-no");if(dest&&dest.charAt(0)!=="#"){no.href=dest;no.setAttribute("data-checkout","");}no.addEventListener("click",fechar);
 ov.addEventListener("click",function(e){if(e.target===ov)fechar();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar();});})();
+// iPhone/Safari corta o envio do InitiateCheckout (fbq e Utmify) quando a página troca na hora: segura a ida pro checkout 600 ms
+(function(){var indo=false;document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[data-checkout]"):null;if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;
+var h=a.href;if(!/^https?:/.test(h))return;e.preventDefault();if(indo)return;indo=true;if(typeof fbq==="function")fbq("track","InitiateCheckout");
+setTimeout(function(){location.href=h;},600);setTimeout(function(){indo=false;},3000);});})();
 var sales=__SALES__,pop=document.getElementById("popup");
 if(pop&&sales.length){var pt=document.getElementById("popup-t"),pm=document.getElementById("popup-m"),i=0,hT=0,killed=false;
 function show(){if(killed)return;var s=sales[i];pt.textContent=s[0];pm.textContent=s[1];pop.classList.add("show");clearTimeout(hT);hT=setTimeout(function(){pop.classList.remove("show");},5000);}
@@ -660,7 +669,7 @@ class Pagina:
             return ""
         li = "".join(f'<li><div class="ico">{self.i(x.get("icone", "alert"))}</div><span>{t(x["texto"])}</span></li>' for x in d["itens"])
         return f"""<section class="{self.sec("dores", "pain")}"><div class="wrap">
-<span class="pill">{t(d.get("pill", "VOCÊ SE IDENTIFICA?"))}</span>
+<span class="pill">{t(d.get("pill", self.L["pill_dores"]))}</span>
 <h2 class="h2">{t(d["titulo"])}</h2><div class="rule"></div>
 <ul class="pain-list">{li}</ul>
 <p class="pain-note">{t(d.get("fecho", "SE MARCOU PELO MENOS 1, ESSE MATERIAL FOI FEITO PRA VOCÊ."))}</p>
@@ -713,7 +722,7 @@ class Pagina:
                      + (("<p>" + t(x["texto"]) + "</p>") if x.get("texto") else "") + "</div></li>"
                      for x in p["itens"])
         return f"""<section class="{self.sec("publico", "aud")}"><div class="wrap">
-<span class="pill">{t(p.get("pill", "PARA QUEM É"))}</span>
+<span class="pill">{t(p.get("pill", self.L["pill_publico"]))}</span>
 <h2 class="h2">{t(p["titulo"])}</h2><div class="rule"></div>
 <ul class="aud-grid">{li}</ul></div></section>"""
 
@@ -770,9 +779,9 @@ class Pagina:
                 src, w, hh = self.img(x["imagem"], "bonus", f"bonus-{n:02d}")
                 img = f'<img src="{a(src)}" alt="{self.ex[0]} {n:02d}: {a(x["titulo"])}" loading="lazy" decoding="async">'
             else:
-                img = (f'<div class="bonus-gen"><span class="bk">{self.ex[0]} {n:02d}</span><div class="bi">{self.i(x.get("icone", "gift"))}</div>'
+                img = (f'<div class="bonus-gen"><span class="bk">{self.L["bonus_n"]} {n:02d}</span><div class="bi">{self.i(x.get("icone", "gift"))}</div>'
                        f'<div class="bt">{t(x.get("titulo_capa", x["titulo"]))}</div></div>')
-            itens.append(f'<li><div class="bonus-img">{img}</div><h3><i>{self.ex[0]} {n:02d}</i>{t(x["titulo"])}</h3>'
+            itens.append(f'<li><div class="bonus-img">{img}</div><h3><i>{self.L["bonus_n"]} {n:02d}</i>{t(x["titulo"])}</h3>'
                          f'<p class="bonus-desc">{t(x["descricao"])}</p>'
                          + (f'<div class="strike">{t(x["valor"])}</div>' if x.get("valor") else "")
                          + f'<div class="bonus-free">{t(b.get("selo", self.L["gratis"]))}</div></li>')
@@ -782,7 +791,7 @@ class Pagina:
             if all(vals):
                 total = formatar(sum(vals),self.moeda,self.idioma)
         return f"""<section class="{self.sec("bonus", "bonus")}"><div class="wrap">
-<span class="pill">{t(b.get("pill", self.ex[1] + nome_c))}</span>
+<span class="pill">{t(b.get("pill", self.L["somente_no"] + nome_c))}</span>
 <h2 class="h2">{t(b.get("titulo", self.L["bonus_tit"]))}</h2>
 <p class="bonus-sub">{t(b.get("sub", self.L["acesso_com"] + nome_c))}</p>
 <ul class="bonus-grid">{"".join(itens)}</ul>
@@ -815,13 +824,13 @@ class Pagina:
         curto = c.get("nome_curto", self.ex[4])
         bonus = (self.c.get("bonus") or {}).get("itens", [])
         bli = "".join(f'<li><span class="mk-i ok">{self.i("check")}</span><span>{t(s)}</span></li>' for s in b["itens"])
-        nao = b.get("nao") or ([f"Sem os {len(bonus)} bônus exclusivos"] if bonus else [])
+        nao = b.get("nao") or ([self.L["sem_bonus"].format(n=len(bonus))] if bonus else [])
         bli += "".join(f'<li><span class="mk-i no">{self.i("x")}</span><span class="off">{t(s)}</span></li>' for s in nao)
         cli = "".join(f'<li><span class="ck">{self.i("check")}</span><span>{t(s)}</span></li>' for s in c["itens"])
         for n, x in enumerate(bonus, 1):
-            cli += f'<li><span class="gf">{self.i("gift")}</span><span>{self.ex[0]} {n:02d}: {t(x["titulo"])}<i>{t(x["descricao"])}</i></span></li>'
+            cli += f'<li><span class="gf">{self.i("gift")}</span><span>{self.L["bonus_n"]} {n:02d}: {t(x["titulo"])}<i>{t(x["descricao"])}</i></span></li>'
         if bonus:
-            cli += f'<li class="hl"><span>{self.i("star")}</span><span>{t(c.get("destaque", self.ex[5].format(n=len(bonus))))}</span></li>'
+            cli += f'<li class="hl"><span>{self.i("star")}</span><span>{t(c.get("destaque", self.L["inclui_bonus"].format(n=len(bonus))))}</span></li>'
         pb, pc = preco_num(b["preco"]), preco_num(c["preco"])
         nd = p.get("nudge") or {}
         stat_b, bar = "", ""
@@ -830,7 +839,7 @@ class Pagina:
             bar = f'<span class="pn-bar" aria-hidden="true"><i style="width:{a(nd.get("barra", nd["numero"]).strip("%"))}%"></i></span>'
         elif pb and pc and pc > pb:
             stat_b = "+ " + formatar(pc - pb,self.moeda,self.idioma)
-            stat_t = nd.get("texto", self.ex[7].format(c=curto))
+            stat_t = nd.get("texto", self.L["leva_bonus"].format(c=curto, n=len(bonus)) if bonus else self.L["leva"].format(c=curto))
         nudge = ""
         if stat_b:
             nudge = (f'<a class="plan-nudge" href="#premium"><span class="pn-stat"><b>{t(stat_b)}</b><span>'
@@ -850,8 +859,8 @@ class Pagina:
                     + f'<div class="price">{t(x["preco"])}</div><div class="cap">{self.L["pag_unico"]}</div>'
                     + (f'<div class="inst">{t(x["parcelas"])}</div>' if x.get("parcelas") else "") + "</div>")
         return f"""<section class="{self.sec("planos", "plans")}" id="planos"><div class="wrap">
-<span class="pill">{t(p.get("pill", "INVESTIMENTO"))}</span>
-<h2 class="h2">{t(p.get("titulo", "ESCOLHA SEU *PLANO*"))}</h2><div class="rule"></div>
+<span class="pill">{t(p.get("pill", self.L["pill_planos"]))}</span>
+<h2 class="h2">{t(p.get("titulo", self.L["tit_planos"]))}</h2><div class="rule"></div>
 <div class="plan-grid">
 <div class="plan basic"><h3>{t(b.get("nome", self.ex[2]))}</h3><div class="cap">{t(b.get("cap", self.L["so_material"]))}</div>{pimg(b, "plano-basico")}
 <ul>{bli}</ul><div class="spacer"></div>{pbox(b)}
@@ -909,7 +918,7 @@ class Pagina:
             its.append(f'<div class="faq-item"><button class="faq-q" type="button" aria-expanded="{"true" if ab else "false"}" aria-controls="fa{n}">'
                        f'<span>{t(x["p"])}</span><span class="s" aria-hidden="true">{"−" if ab else "+"}</span></button>'
                        f'<p class="faq-a" id="fa{n}"{"" if ab else " hidden"}>{t(x["r"])}</p></div>')
-        return f"""<section class="{self.sec("faq", "faq")}"><div class="wrap"><h2 class="h2">{t(self.c.get("faq_titulo", "AINDA COM *DÚVIDA?*"))}</h2>
+        return f"""<section class="{self.sec("faq", "faq")}"><div class="wrap"><h2 class="h2">{t(self.c.get("faq_titulo", self.L["tit_faq"]))}</h2>
 <div class="faq-list" id="faq">{"".join(its)}</div></div></section>"""
 
     def final(self):
@@ -923,10 +932,7 @@ class Pagina:
 
     def rodape(self):
         r = self.c.get("rodape", {})
-        linhas = r.get("linhas") or [
-            "Este site não faz parte do Facebook, Instagram ou Google, nem é endossado por essas empresas.",
-            "Material educativo e de consulta. Não substitui orientação profissional nem as instruções do fabricante.",
-        ]
+        linhas = r.get("linhas") or self.L["rodape"]
         extra = f'<p>{t(r["empresa"])}</p>' if r.get("empresa") else ""
         return (f'<footer class="foot"><p><b>{t(r.get("marca", self.c["produto"]))}</b> · © {date.today().year} {self.L["direitos"]}</p>'
                 + "".join(f"<p>{t(l)}</p>" for l in linhas) + extra + "</footer>")
@@ -941,7 +947,7 @@ class Pagina:
 <h3 id="upsell-h">{t(u.get("titulo", self.L["upsell_tit"].format(c=curto)))}</h3>
 <p>{t(u["texto"])}</p><div class="upsell-price"><span class="old">De {t(u["de"])}</span><span class="new">{t(u["por"])}</span></div>
 <a class="upsell-yes" id="upsell-yes" data-checkout href="{a(u.get("link") or "#premium")}">{t(u.get("cta", self.L["upsell_cta"].format(c=curto, p=u["por"])))} →</a>
-<button class="upsell-no" id="upsell-no" type="button">{t(u.get("recusa", self.L["upsell_nao"]))}</button></div></div>"""
+<a class="upsell-no" id="upsell-no" href="#planos">{t(u.get("recusa", self.L["upsell_nao"]))}</a></div></div>"""
 
     def popup(self):
         if not self.c.get("vendas_reais"):
@@ -958,10 +964,8 @@ class Pagina:
             out.append("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
                        "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
                        "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
-                       f"fbq('init','{pid}');fbq('track','PageView');fbq('track','ViewContent');"
-                       # InitiateCheckout só quando a pessoa vai mesmo pro checkout (o botão do Básico abre o pop-up antes)
-                       "document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('a[data-checkout],#upsell-no');if(!x)return;"
-                       "if(x.matches('.basic .cta')&&document.getElementById('upsell-ov'))return;fbq('track','InitiateCheckout');},true);</script>")
+                       # InitiateCheckout sai do script da página, no clique que leva mesmo ao checkout (com espera pro iPhone)
+                       f"fbq('init','{pid}');fbq('track','PageView');fbq('track','ViewContent');</script>")
             out.append(f'<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={pid}&ev=PageView&noscript=1"></noscript>')
         if r.get("utmify_pixel_id"):
             out.append(f'<script>window.pixelId="{a(r["utmify_pixel_id"])}";var a=document.createElement("script");'

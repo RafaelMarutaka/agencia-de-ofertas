@@ -1,6 +1,6 @@
 ---
 name: subir-campanha
-description: Monta a campanha da oferta na Meta Ads pelo conector da Meta (Meta MCP), a partir do pacote 11-campanha/anuncios.json, com um formulário interativo a cada campanha. Por padrão fica em RASCUNHO; só ativa se o operador pedir com todas as letras. Agente dono: gestor-de-trafego. Use para "sobe a campanha pra mim", "deixa a campanha em rascunho na Meta", "monta o rascunho da 1-1-1", "cria o rascunho da escala".
+description: "Preparar rascunho de campanha Meta Ads sob pedido explícito, escolher contas, destino, orçamento, criativos e verificar DRAFT. Não publica ao montar."
 ---
 # Subir campanha
 
@@ -23,7 +23,7 @@ Antes de cada campanha, abra o formulário com `AskUserQuestion` (até 4 pergunt
 - para cada conta: `ads_get_ad_account_pages` (páginas que ela pode usar) e `ads_get_datasets` (pixels ligados a ela)
 Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta escolhida: pixel ligado só à CA1 não aparece quando a escolhida é a CA2.
 
-**Fixo, sem pergunta (sempre):** objetivo **Vendas** (`OUTCOME_SALES`), tipo de compra Leilão, conversão no **Site**, meta "Maximizar o número de conversões", evento **Compra** (`PURCHASE`), atribuição padrão, **público aberto Advantage+** (sem interesses, sem idade, gênero ou exclusões), posicionamentos Advantage+, mídia **sem IA** (`self_ai_disclosure: OPT_OUT`, aprimoramentos do criativo desligados), sem anúncio em parceria, orçamento **diário**, **sem data de término** (a campanha roda até o operador pausar) e localização = **país da oferta** (`oferta.json`; a pergunta de localização volta numa versão futura).
+**Canal.** Em TSL/VSL confirme Site e o evento disponível para a oferta. Em WhatsApp X1 valide no conector objetivo, destino de conversa, evento, número autorizado e mensagem inicial. Se faltar suporte, entregue o pacote manual.
 
 **Formulário completo** em 5 etapas, na ordem do Gerenciador de Anúncios (Campanha → Conjunto → Anúncio). Cada etapa depende da anterior; quando uma resposta abre um campo novo, pergunte esse campo logo em seguida.
 
@@ -31,7 +31,7 @@ Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta 
 
 *Etapa 2. Página, Instagram e pixel* (uma pergunta por conta marcada, só com o que é daquela conta):
 - **Página do Facebook** (obrigatória) e **Instagram**: o perfil ligado à página ou "usar a página do Facebook"
-- **Pixel (conjunto de dados)**: os ligados à conta
+- Pixel aplicável ao site. Para X1 direto, validar vínculo WhatsApp, página e identidade em vez de exigir pixel.
 - Extras em toda lista: "Criar pixel novo pra oferta" e "Criar página nova"
 
 *Etapa 3. Estrutura (4 campos):*
@@ -52,12 +52,12 @@ Monte o mapa conta → páginas → pixels e mostre só o que vale para a conta 
 
 *Etapa 5. Anúncio* (um bloco por anúncio do pacote; o que for igual para todos pergunte uma vez):
 - **Configuração do anúncio**: **criar anúncio** com a mídia do pacote (upload; imagem ou vídeo, até 10 mídias por anúncio) ou **usar post existente** (lista puxada da página/Instagram escolhidos; com post existente, mídia e texto vêm do post e não se pergunta mais nada de criativo)
-- **Destino: URL do site** (obrigatório): link da página da oferta (`oferta.json`), outro link digitado, ou link diferente por anúncio
+- Destino conforme canal. Site precisa de URL ativa. No WhatsApp, confirmar recurso vinculado e mensagem de entrada.
 - **Link de exibição** (opcional): ex. `seusite.com.br`
 - **Textos**: os do pacote (até 5 de texto principal, título e descrição) ou só a copy geral
-- **Botão (CTA)**: Comprar agora, Saiba mais, Ver mais, Inscrever-se, Pedir agora
-- **Parâmetros de URL**: UTMs padrão Utmify (Recomendado) ou personalizados
-- **Rastreamento**: eventos do site pelo pixel da etapa 2 (já marcado; só confirme)
+- Botão compatível com objetivo e destino. Para X1, enviar mensagem pelo WhatsApp.
+- Parâmetros da URL quando houver site. Para conversa, referência de origem e vínculo do anúncio.
+- Rastreamento aplicável à etapa 2. Conferir a passagem do ID ao canal e ao pagamento.
 - **Nomes**: nomenclatura padrão ou digitar
 
 Sugira como "(Recomendado)" o que o `plano-de-midia.md`, a ficha ou `referencias/trafego.md` indicam. Numa cópia (mesmo chat ou mesma oferta), as etapas vêm preenchidas e o operador só muda o que quiser.
@@ -83,22 +83,16 @@ Cópias (nº de campanhas > 1) levam o mesmo nome; o primeiro número do tipo j�
 1. Ache a oferta (`python ferramentas/oferta.py encontrar "<termo>"`) e confira o pacote: `python ferramentas/montagem.py <id>`. Sem `11-campanha/anuncios.json` ou com algo bloqueado, faça o pacote primeiro (passo 2 do agente).
 2. Resumo em poucas linhas e espere o "pode": nomes, nº de campanhas/conjuntos/anúncios, orçamento de cada, **custo do teste** (orçamento diário total × 3 dias) e "vai ficar em rascunho".
 
-## 4. Criar (conector Meta)
-Mesmo `client_conversation_id` em todas as chamadas, `advertiser_job: create_and_launch_new_ads`, `hide_ui: true`. Valores de orçamento × `currency_offset` da conta.
-1. **Mídia:** `ads_create_upload_url` → enviar o arquivo → `ads_finalize_upload` (ou `ads_creative_upload_media` com URL pública). Vídeo: espere `ads_get_ad_videos` = `ready`. Mídia já enviada nesta oferta (`rascunho-meta.json`) é reaproveitada.
-2. **Campanha:** `ads_create_campaign` (`objective: OUTCOME_SALES`, `buying_type: AUCTION`, `special_ad_categories: "[]"`); CBO → `campaign_daily_budget` + `bid_strategy`; ABO → sem orçamento. Lance: Volume mais alto = `LOWEST_COST_WITHOUT_CAP`; Meta de custo = `COST_CAP`; Meta de ROAS = `LOWEST_COST_WITH_MIN_ROAS`; Limite de lance = `LOWEST_COST_WITH_BID_CAP`. Repita a campanha inteira (2 a 5) para cada cópia.
-3. **Conjunto:** `ads_create_ad_set` com `promoted_object` `{"pixel_id": "...", "custom_event_type": "PURCHASE"}` (sempre Compra), valor do lance da etapa 4 (`bid_amount` × `currency_offset` para Meta de custo e Limite de lance; `bid_constraints: {"roas_average_floor": ROAS × 10000}` para ROAS), `start_time`, sem `end_time`, `optimization_goal: OFFSITE_CONVERSIONS`, `billing_event: IMPRESSIONS`, `destination_type: WEBSITE`, `targeting` só com `geo_locations: {"countries": ["<país da oferta>"]}`, sem `targeting_automation` (Advantage+ ligado), sem idade/gênero/interesses; ABO → `daily_budget` + `bid_strategy`.
-4. **Criativo:** post existente → `object_story_id` (ou `source_instagram_media_id`) e pule o resto; senão `ads_create_creative` com `page_id`, `instagram_user_id`, mídia, `primary_texts`/`headlines`/`descriptions` exatos do pacote, `link_url` (URL de destino), `display_link` se houver, `call_to_action_type`, `url_tags` (UTMs Utmify de `referencias/trafego.md`), `self_ai_disclosure: OPT_OUT` (sempre sem IA).
-5. **Anúncio:** `ads_create_ad` com `{"creative_id": "..."}`.
-6. Depois de cada criação confira `status: DRAFT` e `active_errors`; corrija erro bloqueante com `ads_update_entity`.
-7. **Teste de conta:** repita 1 a 6 em cada conta escolhida, com a página, o pixel e a mídia daquela conta (mídia sobe em cada conta; `image_hash`/`video_id` não valem entre contas). Os nomes mudam só no `[conta]`, para a leitura comparar `[CA1]` com `[CA2]`.
-8. Estruturas: 1-1-N = 1 campanha, 1 conjunto, N ads; ABO 1-N-1 = 1 campanha, N conjuntos; 1-1-1 por ad = N campanhas.
+## 4. Somente rascunho
 
-## 5. Registro e resposta
-- `ofertas/<id>/11-campanha/rascunho-meta.json`: data, conta (uma entrada por conta no teste de conta), por campanha/conjunto/anúncio o nome, id e status, e os `image_hash`/`video_id`.
-- Vincule para leitura: `python ferramentas/oferta.py campanha <id> --id <id da campanha> --nome "<nome>" --conta "<conta>"`.
-- `python ferramentas/oferta.py fase <id> montagem concluida --nota "rascunho na Meta: <n> campanhas"`.
-- Resposta em até 6 linhas: o que ficou em rascunho, custo do teste, erros restantes e "Está em Rascunhos no Gerenciador. Revise e publique, ou me diga 'pode ativar'".
+Antes de qualquer upload ou criação, confirme no esquema e nas ferramentas disponíveis que a operação garante somente rascunho, sem entrega ou cobrança, em todos os níveis. Se houver dúvida, ferramenta de lançamento, status apenas pausado ou indisponibilidade, encerre no pacote local. Mostre a conta, destino, arquivos, quantidade, orçamento por moeda e total. Aguarde aceite do lote. Não crie página ou pixel por consequência.
 
-## 6. Ativar (só a pedido do operador)
-Pedido explícito no chat → mostre de novo campanha(s), orçamento diário total e que vai começar a gastar; com o "sim", `ads_activate_entity` na campanha, confira `effective_status` com `ads_get_ad_entities` e registre em `rascunho-meta.json` e com `python ferramentas/aprendizado.py registrar <id> --tipo mudanca --titulo "campanha ativada pelo operador"`. Pausar, mudar orçamento ou duplicar continua sendo com o operador.
+Verifique se já existe rascunho do mesmo lote. Se autorizado, use exclusivamente o recurso próprio de rascunho, um nível por vez. Valide DRAFT, conta, IDs, avisos e erros em cada retorno. Pare diante de resultado incerto, consulte o estado antes de repetir e informe o que ficou parcial.
+
+## 5. Registro
+
+Em 11-campanha, salve config-campanha.json e rascunho-meta.json por conta com nomes, IDs, estados, orçamento e cobertura. Registre `python ferramentas/oferta.py campanha <id> --id <campanha> --rascunho`. Não marque como publicada. Informe pendências e localização.
+
+## 6. Publicação é uma ação separada
+
+Só após pedido explícito de publicação e confirmação específica dos IDs e gasto, confira entrega verificada, destino, pagamento, criativos, conta, período, revisão e orçamento. Se faltar qualquer requisito, não publique. Só vincule como veiculada após confirmação pela Meta. Mudanças de verba e pausa exigem pedido próprio.

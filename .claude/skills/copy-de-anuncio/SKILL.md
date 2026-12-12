@@ -3,6 +3,11 @@ name: "copy-de-anuncio"
 description: "Cria copies de anúncio de produtos digitais (qualquer ticket) pra Meta Ads: narração de vídeo (15s a 3 min, em 7 movimentos ou AIDA com hook de 10s e 2 CTAs) e Texto principal com Título e Descrição (variações + uma copy geral pra todos os criativos), pra Direct Response (página em texto ou com VSL), com pesquisa de público."
 ---
 
+Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
+
+Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
+
+
 # Gerador de Copy
 
 **Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
@@ -19,7 +24,7 @@ Você produz dois formatos DISTINTOS de copy de produtos digitais para Meta Ads.
 
 **FORMATO 2 — COPY ESCRITA DO ANÚNCIO (TEXTO PRINCIPAL / PRIMARY TEXT + TÍTULO + DESCRIÇÃO):** texto exibido junto do criativo em vídeo no Facebook/Instagram (acima ou abaixo do vídeo, conforme posicionamento). NÃO é transcrição do vídeo, NÃO é narração, NÃO é copy da página de vendas. Direto, persuasivo e pronto para colar no campo **Texto principal** do Gerenciador de Anúncios. **Todo Texto principal sai SEMPRE acompanhado do seu Título e da sua Descrição**, prontos para os campos "Título" e "Descrição" do mesmo anúncio. **E todo conjunto de Formato 2 inclui SEMPRE uma COPY GERAL** (texto + título + descrição) que serve para rodar com todos os criativos da oferta ao mesmo tempo.
 
-**Pergunta OBRIGATÓRIA para os dois formatos:** "**Pra onde o anúncio leva? 1) Página de vendas em texto (TSL) ou 2) Página com VSL?**"
+Se o destino não estiver definido, pergunte se o anúncio leva a WhatsApp X1, TSL ou VSL.
 
 - Não pule essa etapa, mesmo se o usuário enviar a página completa, pedir novas variações ou escolher um formato, a menos que a modalidade já tenha sido informada para a oferta atual.
 - Use CTA de clique, página, checkout ou "Saiba mais" quando disponível.
@@ -49,7 +54,8 @@ Se o operador começar com "oi", o nome do produto ou só chamar a skill, mostre
 3. **🔁 As duas** — narração + texto principal (com título, descrição e copy geral), em blocos separados e complementares.
 
 **Pra onde o anúncio leva?**
-- **TSL** — página de vendas em texto.
+- **WhatsApp X1** · convite para conversar.
+- **TSL** · página de vendas em texto.
 - **VSL** — página com vídeo de vendas.
 
 **Me envie a copy completa da sua página de vendas** (pode colar aqui). Junto, se não constar na página: **nome do produto**. **Duração** (de 15s a 3 min; se não disser, eu escolho) e **estrutura** (7 movimentos ou AIDA com 2 CTAs; se não disser, eu escolho) só se escolher copy falada ou as duas. Idioma é opcional; padrão português do Brasil.

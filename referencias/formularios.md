@@ -3,7 +3,7 @@
 Usado por: todos os agentes e skills que carregam outra skill. Vale pra `criativos-white`, `criativos-black`, `roteiro-de-vsl`, `minerador-de-oferta` e qualquer skill que tenha formulário.
 
 ## 1. Skill puxada = skill cumprida à risca
-- Carregue a skill com a ferramenta Skill e leia **inteira** antes de começar, junto com as skills que ela puxa (ex.: `criativos-white` puxa `producao-de-criativos` ou `producao-de-criativos-latam`, e o `copy-de-anuncio` ou o `roteiro-de-vsl`).
+- O CEO recolhe as escolhas no chat principal e distribui o briefing aos especialistas. Leia os documentos correspondentes à etapa, sem exigir uma leitura global. A única entrada para variações é a peça validada, conforme variacoes.md.
 - Faça **exatamente** o que ela manda, na ordem dela: formulário, perguntas, paradas pra aprovação, pesquisa, conferências e formato de entrega. Não resuma, não junte etapas, não pule a pergunta "porque já dá pra deduzir".
 - Quem delega pra um agente não corta etapas da skill no pedido. O agente que recebe cumpre a skill inteira mesmo assim.
 - O que não der pra cumprir: pare, diga qual item e por quê. Nunca pule calado.
@@ -38,17 +38,16 @@ Como ficaria a mensagem pro operador, gerada a partir do HTML atual da skill:
 > a) México · b) Colômbia · c) Argentina · d) Neutro LATAM · e) Outro
 >
 > **3. Monto do zero ou edito um vídeo seu?**
-> a) Montar do zero · b) Só editar · c) Criativo de IA · d) Variar criativo validado
+> a) Montar do zero · b) Só editar · c) Criativo de IA
 >
 > **4. (Só se for Criativo de IA) Onde gero os vídeos de IA?**
 > a) Google Flow · b) Higgsfield
 >
-> **5. (Só se for Variar criativo validado) Que tipo de variação?** Pode marcar mais de um.
-> a) Hook visual (3 a 5) · b) Avatar (2 a 3) · c) Copy do hook (3 a 5) · d) Formato (3 hooks + 1 body) · e) Empilhamento (2 a 5 hooks) · f) Você decide
-> E qual criativo validou? (ex.: C1H1; mande o vídeo e, se tiver, CPA, CTR e vendas)
+> **5. Para variar uma peça validada, sair deste formulário.**
+> Envie os criativos validados.
 >
 > **6. Pra onde o anúncio leva?**
-> a) Página de vendas (Saiba mais) · b) Página da VSL (Saiba mais)
+> a) Página TSL · b) Página VSL · c) WhatsApp X1
 >
 > **7. Quantos criativos?** Cada um com dor ou gancho diferente.
 > a) 1 · b) 3 · c) 5 · d) 9 · e) Outro
@@ -71,8 +70,8 @@ Como ficaria a mensagem pro operador, gerada a partir do HTML atual da skill:
 
 Na forma 2 (botões), a mesma coisa vira rodadas: primeiro Mercado, Modo, Destino e Estrutura; depois País, Ferramenta de IA ou Variação, só se a primeira rodada abrir; depois Quantidade e Duração; por fim, os campos de texto numa mensagem.
 
-## 4. White ou black (antes de qualquer criativo)
-**Sempre, antes de abrir qualquer skill de criativo, mostre a pergunta com botões acima do chat** (`AskUserQuestion`), com estas duas opções e mais nada:
+## 4. White ou Black na criação nova
+Na criação nova o CEO apresenta os botões no chat principal. Se o pedido for variação, preserve a voz e pule a escolha e o formulário inteiro.
 - **Criativos white:** voz que acolhe e tira a culpa. Bom pra público afetivo, religioso ou familiar, tema sensível (saúde, corpo, dinheiro, autoestima) e primeira leva de teste. Abre a skill `criativos-white` (copy pelo `copy-de-anuncio`).
 - **Criativos black:** voz que confronta o hábito de quem assiste, sem inventar nada. Bom quando a copy ataca um jeito errado de fazer, quando a leva white saturou ou quando ele quer mais agressivo. Abre a skill `criativos-black` (copy pelo `copy-de-anuncio-black`).
 

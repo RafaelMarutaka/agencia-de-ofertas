@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 14 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 21 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -10,7 +10,7 @@
 <br>
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Agentes](https://img.shields.io/badge/agentes-14-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-21-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -35,7 +35,7 @@ Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra um
 
 | | |
 |---|---|
-| 🔎 **Acha o que já vende** | Procura na Biblioteca de Anúncios da Meta e nas redes as ofertas que estão rodando há tempo (sinal de que dão lucro). |
+| 🔎 **Pesquisa referências** | Compara anúncios, páginas e conversas X1. Tempo em veiculação é um sinal, sem comprovar lucro. |
 | 💡 **Cria a sua versão** | Mostra 10 jeitos de fazer um produto parecido, mas seu. Você escolhe um. |
 | 🧭 **Entende o público** | Pesquisa as dores, os desejos e o jeito de falar de quem compra. |
 | ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
@@ -59,6 +59,24 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 ---
 
 ## 🚀 Como começar
+
+### Início com o CEO
+
+Use Python 3.12 ou superior e Git. Na raiz do clone, execute os comandos abaixo em um ambiente Python isolado.
+
+```sh
+python -m pip install -r requirements.txt
+python ferramentas/dados.py pasta
+python ferramentas/config.py iniciar
+python -m unittest discover -s testes
+claude --agent ceo
+```
+
+Digite `/nova-oferta` ou escreva “Quero pesquisar moldes na Argentina, WhatsApp X1, em espanhol”. Confira o agente ativo em `/agents`. Para retomar use `/oferta`. Para variar, envie os criativos validados. Veja [como o CEO coordena a equipe](referencias/coordenacao.md).
+
+A área padrão é `Agencia de Ofertas - Dados` na pasta do usuário. Para mudar, configure `AGENCIA_DADOS` com o caminho absoluto de uma pasta privada fora de qualquer clone antes da inicialização. Autorize essa pasta no Claude Code quando necessário. Em uma instalação anterior, revise `python ferramentas/dados.py migrar` e copie com `python ferramentas/dados.py migrar --confirmar` na cópia que tem as ofertas. Migre separadamente configurações e históricos privados, com autorização. Preserve a origem até conferir tudo. Não use pull sobre alterações locais sem revisá-las.
+
+### Instalação assistida
 
 Abra o [Claude Code](https://claude.com/claude-code) na pasta onde você quer a agência e mande esta mensagem:
 
@@ -109,12 +127,19 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | 🎬 | **Criativos** | Produz os vídeos e as imagens dos anúncios, no tom que você escolher: white (acolhe) ou black (confronta) |
 | ✅ | **Revisor** | Confere tudo antes de ir pro ar: links, preços, regras da Meta |
 | 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta e analisa os resultados |
+| 💬 | **CEO** | Coordena o chat, os formulários e a retomada |
+| 🔍 | **Validador de oferta** | Distingue evidência de suposição |
+| 🌍 | **Expansão internacional** | Adapta idioma, preço, moeda e canal |
+| 🧮 | **Financeiro** | Verifica margem, CPA limite e risco |
+| 🧪 | **Experimentos** | Isola a variável e escolhe o próximo teste |
+| 📲 | **Especialista X1** | Revisa a conversa e a passagem ao pagamento |
+| 📚 | **Curador de aprendizados** | Separa conclusões locais de padrões replicáveis |
 
 ---
 
 ## 🔒 Seus dados
 
-Suas ofertas, suas contas e suas chaves ficam só no seu computador e nunca vão pro GitHub. Se quiser guardar uma cópia na nuvem, peça pro Claude salvar num repositório **privado** seu no GitHub.
+O código fica no GitHub. Ofertas, configurações privadas e exportações ficam em uma pasta local separada. Mantenha um backup privado dessa pasta.
 
 ---
 
@@ -127,7 +152,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 
 | Conector | Pra quê |
 |---|---|
-| **Meta Ads** | Procurar na Biblioteca de Anúncios e ler os resultados (nunca cria nada na sua conta) |
+| **Meta Ads** | Dados e relatórios pelo MCP da Meta primeiro. Só preparar rascunho mediante pedido, sem ativar. |
 | **Checkout** (Hotmart, Wiapy...) | Cadastrar o produto |
 | **ElevenLabs** | Voz dos vídeos |
 | **Utmify** | Saber qual anúncio gerou cada venda |

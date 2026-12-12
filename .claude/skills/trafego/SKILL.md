@@ -1,6 +1,6 @@
 ---
 name: trafego
-description: Chama o gestor de tráfego pra uma oferta - plano de mídia e pacote de montagem manual antes do lançamento (o operador cria a campanha no Gerenciador), ou leitura de desempenho depois (Meta Ads, Utmify, checkout no mesmo período, moeda e fuso), com o que manter, pausar, retestar ou escalar. Use para "monta o plano de mídia", "me mostra tudo que preciso pra subir na Meta", "já subi a campanha, esse é o ID", "como tá a campanha", "analisa os últimos 3 dias", "o que eu pauso", "quanto gastei e quanto entrou", e métricas diárias por anúncio e por peça: "em qual conta rodei a oferta X e quais os 4 melhores criativos por CPA", "compara esses quatro", "qual teve o melhor gancho e qual trouxe mais compradores", "esse criativo sempre foi caro ou piorou? dia a dia", "o problema foi no anúncio, na página, na VSL ou no checkout?", "já usamos esse vídeo em outra oferta?", "por que abandonamos esse anúncio?", "os dados estão em dia?".
+description: "Planeja mídia e lê tráfego, Meta Ads, WhatsApp, UTMify, funil, margem e desempenho por criativo quando pedirem CPA, ROAS, comparação, diagnóstico ou próximos testes."
 ---
 # Tráfego
 
@@ -13,9 +13,9 @@ description: Chama o gestor de tráfego pra uma oferta - plano de mídia e pacot
    - **"já subi a campanha, esse é o ID"** → `python ferramentas/oferta.py campanha <id> --id <ID>` e já começa pela leitura;
    - com campanha vinculada → leitura do período pedido (padrão: últimos 3 dias completos, fuso da conta), JSON em `13-resultados/<inicio>_<fim>.json` com unidade de entrada, compradores únicos, financeiro e o percurso da página (`referencias/aprendizado.md`), relatório e registro no histórico com `python ferramentas/trafego.py <json> --salvar --registrar`, e a decisão com `python ferramentas/aprendizado.py decidir <id> <A-leitura> --decisao "..." --motivo "..."`;
    - antes de recomendar uma rodada nova → `python ferramentas/aprendizado.py checar <id> "<o que vai mudar>"`; mudança ou erro contado pelo operador → skill `/aprendizado`.
-   - **métricas diárias** (`referencias/metricas.md`, dados num repositório privado do operador):
+   - Para qualquer análise, conferir todas as fontes e cortes autorizados de referencias/analise-integral.md. Priorize o MCP da Meta e use registros financeiros para confirmar pagamentos.
      - campanha nova → `python ferramentas/metricas.py acompanhar <id> ...`;
-     - todo dia → `metricas.py sincronizar`, `metricas.py status` e `python ferramentas/dados.py salvar`;
+     - Atualizar pelo MCP da Meta, importar relatórios e conferir lacunas locais.
      - perguntas → `contas`, `ranking` (critério, período, gasto, volume, evidência), `comparar`, `gancho`, `diario`, `historia`, `funil`, `reuso`, `abandono`;
      - leitura da semana → `metricas.py para-leitura` e depois `trafego.py --registrar`.
 3. Resposta ao operador: até 10 linhas, com o que teve venda e a que custo, onde perde, o que é inconclusivo, gasto x entrada x margem calculável e a recomendação (manter / pausar / retestar / escalar) com o porquê. Divergência entre plataformas e dado ausente ditos com todas as letras.

@@ -9,13 +9,13 @@ O entregável é produzido pelo operador: use o arquivo de `06-produto/final/` o
 
 ## Antes de criar qualquer coisa
 - Retomada depois de falha: `python ferramentas/oferta.py recursos <id> --plataforma wiapy`. Se o produto, a oferta ou o bump já existem, **reaproveite o id** e só complete o que falta. Nunca crie duplicado.
-- Monte o rascunho completo (nome, descrição, preço de cada plano, entregável, suporte, garantia, bumps, upsell) em `08-checkout/checkout.md` e peça a confirmação do operador (Parada 3). **Nada é criado sem confirmação.**
+- Monte o rascunho completo (nome, descrição, preço de cada plano, entregável, suporte, garantia, bumps, upsell) em `08-checkout/checkout.md` e peça a confirmação do operador (autorização específica de cadastro e checkout). **Nada é criado sem confirmação.**
 
 ## Com o ok
 - Wiapy: `products_create`, `deliverables_create`, `orderbumps_create`, `upsells_create`, `checkout_editor_update` (cores e imagens coerentes com a página). Pixel da oferta na integração.
 - Hotmart: sem ferramenta de criação, passo a passo com os campos preenchidos.
 - **A cada id criado**, na hora: `python ferramentas/oferta.py recurso <id> --tipo produto|checkout|order_bump|upsell --plataforma wiapy --id <id> --nome "<nome>" --link <link> --parte checkout`
-- Links de checkout de cada plano: `python ferramentas/oferta.py link <id> --nome checkout-basico --url <url>` (e `checkout-completo`, `checkout-popup`). Escreva também em `08-checkout/checkout.md`.
+- Links de checkout de cada plano: `python ferramentas/oferta.py link <id> --nome checkout-basico --url <url>` (e `checkout-completo`, `checkout-popup`). Escreva também em `08-checkout/checkout.md`. Hotmart: todo link termina em `&checkoutMode=10`, senão o checkout abre sem o banner do Checkout Builder (link `?off=xxx&checkoutMode=10`).
 
 **Versão no ar (aprendizado):** quando o checkout estiver valendo, registre cada um:
 `python ferramentas/aprendizado.py componente <id> --tipo checkout --chave <basico|completo|premium> --versao v<n> --desde <data> --elemento plataforma=wiapy|hotmart --elemento "preco=..." --elemento "bumps=..." --elemento "upsell=..."`.

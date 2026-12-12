@@ -5,6 +5,8 @@ description: Cria ou refaz a página de vendas (TSL, com espaço pra VSL quando 
 
 # Página de vendas
 
+No projeto resolva a pasta privada com dados.py pasta. Para X1 direto não construa página sem pedido. Para site use --previa enquanto faltarem links ativos, preços ou cadastro. Revise cada plano, o preço riscado, a garantia e as UTMs. A versão final requer moeda da oferta e preços iguais aos da ficha, incluindo popup quando aplicável. Consulte referencias/mercados.md para idiomas além de PT/ES e parâmetros do catálogo. Só publique com autorização expressa após revisão.
+
 **Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 3 (Página) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
 
 A página não é um molde fixo. Ela segue **o que funciona e se repete** nas 10 páginas analisadas
@@ -158,6 +160,7 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 - Não prometer entregável fora do briefing. Nicho técnico/saúde: FAQ diz o que não substitui.
 - Imagens: caminho local (do ChatGPT) vira `img/*.webp` otimizado; URL externa passa direto.
   Sem imagem, o script desenha mockup, capas dos bônus e selo em CSS/SVG.
+- **UTMs e InitiateCheckout (toda página):** o script passa as UTMs da URL (`utm_*`, `src`, `sck`, `fbclid`) pra todo link de checkout, inclusive o "não, obrigado" do pop-up, que é um link de verdade pro checkout (assim a Utmify em "Contém URL pay.hotmart.com" também pega). O clique pro checkout espera 600 ms antes de abrir, pra o InitiateCheckout (fbq e Utmify) sair no iPhone/Safari. Não troque esses links por botão nem por `location.href` direto.
 - **Pixel da Meta:** `"rastreio": {"meta_pixel_id": "…"}` põe PageView e ViewContent na carga e InitiateCheckout
   quando a pessoa vai pro checkout (o clique no Básico só conta depois do pop-up). Utmify: `utmify_pixel_id`.
 - **Idioma:** `"idioma": "es-MX"` (ou `"es"`) troca todos os textos fixos da página (selos, garantia, pop-up, data do topo, `lang`) pra espanhol; padrão `pt-BR`. Na agência, a ponte preenche pelo idioma da oferta. Toda copy do JSON vai no idioma do mercado (`referencias/escrita-humanizada.md` > 7).

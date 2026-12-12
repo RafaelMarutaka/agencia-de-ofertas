@@ -47,7 +47,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 - Canal escolhido por oferta e mercado. Para comparação use IDs distintos. Fluxos X1 não exigem página de vendas.
 - Contas de anúncio: as que o operador listar em `privado/config.json`. A conta de cada oferta é escolha dele: se a ficha não disser, pergunte. Liste as contas pelo conector antes, porque podem entrar contas novas.
 - Método de base: Mineração → Modelagem → Escala.
-- Fluxo: Mineração → **escolha da oferta original** → raio-X → 10 modelagens → **escolha da modelagem** → GPS do público (com a linguagem do público) → **ficha aprovada** (com a jornada do comprador, feita pelo estrategista dentro da ficha) → página, checkout e criativos → revisão → **pacote pronto pro operador montar a campanha** → análise depois que ele rodar. As duas escolhas são do operador e são separadas; se ele delegar uma, o agente escolhe e registra o motivo.
+- Fluxo: Mineração → **escolha da oferta original** → raio-X → 10 modelagens → **escolha da modelagem** → GPS do público (com a linguagem do público) → **ficha aprovada** (com a jornada do comprador, feita pelo estrategista dentro da ficha) → página ou conversa X1, pagamento e criativos → revisão → **pacote pronto pro operador montar a campanha** → análise depois que ele rodar. As duas escolhas são do operador e são separadas; se ele delegar uma, o agente escolhe e registra o motivo.
 - A partir da ficha aprovada, **o operador produz o entregável em paralelo**. A falta do material nunca trava pesquisa, copy, esqueleto da página ou criativos: quem depende dele avança no possível e registra exatamente o que falta (a capa deixa o mockup pendente, por exemplo).
 
 ## Regras que valem pra todos os agentes

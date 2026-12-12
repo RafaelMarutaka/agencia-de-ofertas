@@ -35,7 +35,7 @@ def destino_ao_clicar(pg, seletor):
     pg.route("**/*", rota)
     try:
         pg.click(seletor, timeout=3000)
-        pg.wait_for_timeout(700)
+        pg.wait_for_timeout(1300)  # inclui o atraso para InitiateCheckout no iPhone
     finally:
         pg.unroute("**/*")
     return alvo.get("url") or pg.url

@@ -1,4 +1,5 @@
-# ofertas/
+# Estrutura de referência
 
-Cada oferta real fica em `ofertas/<id>/` e **não vai pro repositório público** (o `.gitignore` ignora tudo aqui, menos `_modelo/`, `_mineracao/` e este arquivo).
-Pra levar uma oferta pra outra conta: `python ferramentas/oferta.py exportar <id>` e, do outro lado, `importar <zip>`. Pra versionar sempre: um repositório git privado clonado nesta pasta. Ver `referencias/portabilidade.md`.
+Os arquivos versionados aqui servem como modelo. As ofertas reais ficam fora do clone. Consulte a pasta com `python ferramentas/dados.py pasta`. Para copiar conteúdo antigo revise a prévia de `python ferramentas/dados.py migrar` e só então use `migrar --confirmar`. A cópia preserva a origem e não sobrescreve destinos existentes.
+
+Para transportar uma oferta consulte `referencias/portabilidade.md`. Um ZIP de oferta contém dados privados.

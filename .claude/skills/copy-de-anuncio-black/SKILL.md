@@ -3,6 +3,11 @@ name: "copy-de-anuncio-black"
 description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
 ---
 
+Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
+
+Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
+
+
 # Arquiteto de Copy BLACK
 
 **Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 1 (Criativo e copy de anúncio) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).
@@ -41,7 +46,8 @@ Valem pra narração, Texto principal, Título, Descrição e copy geral, em qua
 - **As duas:** blocos separados e complementares.
 
 **Destino (obrigatório saber antes de escrever):**
-- **TSL** — página de vendas em texto. CTA: "Toque em Saiba mais".
+- **WhatsApp X1** · convite para conversar.
+- **TSL** · página de vendas em texto. CTA: "Toque em Saiba mais".
 - **VSL** — página com vídeo de vendas. CTA: "Toque em Saiba mais".
 
 TSL e VSL são o destino, não o formato.

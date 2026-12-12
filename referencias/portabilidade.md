@@ -35,10 +35,8 @@ Pra saber o que falta numa conta: `python ferramentas/config.py verificar` (ou `
 `ofertas/<id>/` também fica fora do git público (dados de cliente, preços, links). Cada pasta é autocontida: `oferta.json`, `OFERTA.md`, `historico.md`, `_versoes/` e todos os arquivos das partes.
 Pra levar uma oferta pra outra conta ou outro PC:
 - **Zip:** `python ferramentas/oferta.py exportar <id>` → `privado/exportacoes/<id>-<data>.zip`; na outra máquina, com o repo clonado: `python ferramentas/oferta.py importar <zip>` e `python ferramentas/oferta.py estado <id>`.
-- **Repositório privado:** crie um repositório git **privado** seu (ex.: `<seu-usuario>/agencia-de-ofertas-dados`) e clone AO LADO deste (`../agencia-de-ofertas-dados`). Ele guarda as métricas diárias, os IDs operacionais, o histórico financeiro e uma cópia das pastas das ofertas reais.
-  - `python ferramentas/dados.py salvar` copia as ofertas, faz commit e push;
-  - numa sessão ou conta nova: clone os dois repositórios lado a lado e rode `python ferramentas/dados.py restaurar`;
-  - `python ferramentas/dados.py onde` diz se está tudo guardado de vez.
+- Pasta privada local fora do Git. Rode `python ferramentas/dados.py pasta` para localizar as ofertas. Use AGENCIA_DADOS com um caminho absoluto se preferir outra pasta.
+- Para dados antigos no clone, confira `python ferramentas/dados.py migrar` e use `migrar --confirmar` após conferir. Não remove originais.
   Ver `referencias/metricas.md` > 1.
 - Junto vai o `privado/config.json` da conta, se a outra conta for operar as mesmas plataformas (copie por um canal privado; nunca pelo repo público).
 
@@ -55,6 +53,6 @@ Se você já rodava ofertas antes de usar a agência, anote-as em `privado/legad
 2. `pip install -r requirements.txt && python -m playwright install chromium`
 3. `python -m unittest discover -s testes` (tudo ok = ferramentas funcionando)
 4. `python ferramentas/config.py iniciar` e preencha `privado/config.json` com o que a conta tem (pode ficar vazio pra começar)
-5. Ofertas existentes (se tiver): `python ferramentas/oferta.py importar <zip>` ou `python ferramentas/dados.py restaurar`
+5. Para importar, confira origem e ID. Rode `python ferramentas/oferta.py importar <zip>`.
 6. Abra o Claude Code na pasta e rode `/nova-oferta <nicho>` (ou `/nova-oferta continua a oferta X`)
 7. Conecte os conectores conforme for precisar (`python ferramentas/config.py verificar` diz quais)

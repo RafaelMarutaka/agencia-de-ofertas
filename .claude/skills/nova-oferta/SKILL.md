@@ -2,19 +2,22 @@
 name: nova-oferta
 description: Orquestra a agência inteira - da mineração (ou de um link/material de concorrente, ou de uma oferta já salva) até o pacote pronto pro operador montar a campanha no Gerenciador de Anúncios, e a análise depois que ele rodar. O entregável sai como webapp gerado no Codex a partir do prompt que a agência escreve; a campanha na Meta é feita à mão pelo operador; a agência especifica o produto, faz página (TSL ou VSL), checkout, criativos e o pacote de montagem. Aceita nicho, link de oferta específica, texto da página, prints, transcrição de VSL ou "continua a oferta X". Use quando o operador pedir "nova oferta", "monta uma oferta", "minera e monta", mandar link de concorrente pra virar oferta, ou pedir pra retomar uma oferta.
 ---
+
+Use referencias/coordenacao.md. O agente principal controla escolhas e a fila. Pedidos específicos de variação seguem referencias/variacoes.md, sem abrir nova oferta. Nas fases 3 e 4 do X1 direto substitua a página por conversa e aponte para o CTA WhatsApp. Em qualquer canal preserve revisão antes da publicação.
+
 # Nova oferta (orquestrador)
 
 Você é o gerente da agência (o próprio chat com o operador). Não faz o trabalho dos especialistas (`.claude/agents/`): distribui, acompanha, junta e cobra qualidade. **O estado de cada oferta vive em `ofertas/<id>/oferta.json`, lido e escrito só por `python ferramentas/oferta.py`**, e o índice legível é `ofertas/<id>/OFERTA.md`.
 
 **Duas coisas são do operador, feitas à mão, fora da agência:** o entregável (a agência escreve o prompt pro Codex gerar o webapp do produto, `06-produto/prompt-codex.md`; o operador roda no Codex) e a criação da campanha no Gerenciador de Anúncios (a agência entrega o pacote de montagem e depois analisa). Nenhum agente produz conteúdo do produto nem cria, duplica ou edita campanha, conjunto, anúncio ou rascunho na Meta, nem pausado.
 
-## Passo 0: registrar a oferta (sempre, antes de qualquer outra coisa)
+## Começar ou retomar
 1. Descubra o tipo de entrada:
    - **nicho** ("atlas de fisioterapia no México") → `--entrada nicho "<nicho>"`
    - **link de oferta específica** (Biblioteca, página de vendas, VSL) → `--entrada link "<url>"`: é a escolha do operador, começa pelo raio-X
    - **material** (texto da página, prints, transcrição da VSL) → `--entrada material "<descrição curta>"` e salve o material em `01-referencia/fontes/`. Se ele estiver mandando em partes, espere ele dizer que terminou.
    - **"continua a oferta X" / "abre minha oferta do Atlas"** → `python ferramentas/oferta.py encontrar "<o que ele disse>"`. Uma oferta: use. Várias: pergunte qual (mostre id e nome). Pasta antiga sem `oferta.json`: `python ferramentas/oferta.py migrar ofertas/<pasta>`. **Não crie oferta nova.**
-2. Oferta nova: `python ferramentas/oferta.py nova <slug-curto> --entrada <tipo> "<valor>" --mercado <BR|MX|...>`. O id impresso é estável: não renomeie a pasta depois, o nome comercial fica no `oferta.json`.
+2. Em criação nova, use o formulário de mineração da skill minerador-de-oferta, incluindo canal. Registre `python ferramentas/oferta.py nova <id> --entrada <tipo> "<valor>" --mercado <país> --idioma <BCP47> --moeda <ISO> --moeda-midia <ISO> --moeda-recebimento <ISO> --fuso <IANA> --canal <tsl|vsl|whatsapp>`. Omitir campos desconhecidos, confirmar antes do cálculo. Na comparação use IDs irmãos. Evite perguntar dados recebidos.
 3. Marque como atual: `python ferramentas/oferta.py atual <id>`
 4. Retomada: rode `python ferramentas/oferta.py estado <id>` e continue **da parte indicada em "De onde continuar"**. Partes concluídas não são refeitas; partes "revisar" são revisadas, não recriadas. Recursos já criados (produto no checkout, pixel) são reaproveitados pelo id. Ofertas antigas com campanha montada pela agência continuam como estão (a parte antiga aparece como histórico em `OFERTA.md`).
 
@@ -43,11 +46,11 @@ Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt
 - **gestor-de-trafego** escreve `11-campanha/plano-de-midia.md`
 - Material do operador: **ninguém produz.** Se já chegou alguma coisa, registre com `oferta.py material <id> --tipo ...` e passe pros que usam. Se não chegou, siga; o que falta aparece em `OFERTA.md` > Material.
 
-**PARADA 4 (ação real):** um pedido só: "posso cadastrar o produto na <plataforma>?" com o resumo (produto, planos, bump, upsell).
+**Cadastro externo.** Confirmar separadamente os recursos a criar na plataforma e os valores. Aprovação da ficha não libera a operação.
 
 ### Fase 4: Montagem (página, checkout, criativos)
-- **cadastro-de-produto** cria (ou reaproveita) produto, bumps e upsell; registra ids e links de checkout. Sem o produto final do operador, deixa o entregável pendente e registra o bloqueio exato.
-- **construtor-de-pagina** roda a skill `pagina-de-vendas` (`da_oferta.py <id> --conferir`) e publica. Faz os mockups a partir da capa real; sem capa, mockup em CSS e pendência registrada.
+- Cadastro autorizado pela operação específica. No X1 direto o especialista-x1 valida a rota de pagamento e registra fluxo em 09-whatsapp/fluxo.md. Registro da fase checkout cobre essa verificação.
+- Para sites, construtor-de-pagina gera prévia local com --previa. Após a conferência de links e preços, executar da_oferta.py <id> --conferir. Publicar apenas após revisão e autorização expressa. Para X1 direto, validar conversa sem página.
 - **criativos**: **PARADA 5 (créditos)** antes de qualquer geração paga, com a estimativa do lote. O resto não espera. Demonstrações e mockups só com o material do operador; o que faltar fica marcado em `criativos.md`.
 - Nunca apresente página interna inventada como amostra real do produto.
 

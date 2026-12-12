@@ -24,5 +24,5 @@ description: Registra uma regra nova ou mudada de forma portátil (no repositór
 4. **Registre** uma linha em `referencias/registro-de-regras.md` (data, regra, antes, agora, arquivo, pedido).
 5. Dado privado (chave, id, telefone, nome de pessoa) nunca vai pro repositório: vai em `privado/config.json` (`python ferramentas/config.py iniciar` se não existir).
 6. Não salve nada disso na memória pessoal da conta: o objetivo é que outra conta, clonando o repositório, aplique a mesma regra.
-7. Commit e push seguem o fluxo de git do operador; pergunte antes se ele não tiver dito.
+Apresente o diff da fonte geral e confirme o escopo. Não faça commit ou push automático. Dados do operador ficam fora do repositório.
 8. Resposta: uma linha dizendo onde ficou e a partir de quando vale.

@@ -9,14 +9,12 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
 | O quê | Onde |
 |---|---|
 | Implementação e modelos | este repositório (`ferramentas/metricas.py`) |
-| Métricas reais, IDs de conta, campanha e anúncio, vendas e histórico financeiro | um repositório git **privado** seu (ex.: `<seu-usuario>/agencia-de-ofertas-dados`), clonado ao lado deste (`../agencia-de-ofertas-dados`) |
-| Pastas das ofertas reais (histórico de aprendizado, linha do tempo, leituras) | `ofertas/<id>/` local + cópia no repositório privado (`python ferramentas/dados.py salvar`) |
+| Métricas e receitas | Diretório privado da oferta em 13-resultados, com índices compartilhados na área privada |
+| Ofertas | Raiz local obtida por ferramentas/dados.py pasta |
 | Token da Meta | `privado/config.json` (`meta_ads.token`) ou variável `META_ACCESS_TOKEN`; nunca em repositório |
 
-- **Onde a ferramenta procura a pasta de dados:** a variável `AGENCIA_DADOS`, depois `dados.pasta` no config, depois `../agencia-de-ofertas-dados`, depois `privado/dados`. A última só vale nesta máquina.
-- **O que confere se está tudo salvo:** `python ferramentas/dados.py onde`. Ele diz se a pasta é git com remoto, ou seja, se sobrevive ao fechamento da sessão.
-- **Fim do dia:** `python ferramentas/dados.py salvar` faz commit e push no repositório privado.
-- **Sessão nova:** clone o repositório privado ao lado deste e rode `python ferramentas/dados.py restaurar`.
+Veja analise-integral.md. Prioridade de coleta pelo MCP da Meta em leitura.
+Para localizar os dados use `python ferramentas/dados.py pasta`.
 - **Comprador:** nunca é gravado como nome, e-mail ou telefone. A importação guarda só um hash curto, que serve para contar comprador único.
 - **O que não entra em nenhum dos dois repositórios:** conversa bruta e comprovante.
 
@@ -114,12 +112,11 @@ As perguntas sobre o que mudou e o que decidimos ficam no histórico de aprendiz
    - `metricas.py acompanhar <oferta> --conta act_... --campanha ... --mercado --moeda --fuso --destino [--destino-campanha ID=vsl] --objetivo --cpa-alvo --custo-variavel --janela 7d_click_1d_view --dias-reconsulta 7 --prazo-confirmacao-dias 3 --desde <1º dia>`;
    - a campanha é a que o operador criou; a agência não cria nem altera campanha.
 2. **Primeira vez:**
-   - `metricas.py sincronizar --oferta <id>` importa o histórico acessível desde `--desde` (padrão: 90 dias) e mostra o período coberto;
-   - sem token, use a exportação CSV do Gerenciador (nível Anúncio, detalhamento por Dia) em `entrada/meta/` do repositório privado.
+   - Consultar o MCP da Meta e importar os relatórios diários disponíveis com importar-meta, preservando recortes brutos na pasta privada.
+   - sem token, use a exportação CSV do Gerenciador (nível Anúncio, detalhamento por Dia) em `entrada/meta/` na pasta de dados externa.
 3. **Todo dia:**
-   - `metricas.py sincronizar` baixa os dias que faltam e **reconsulta** os últimos dias da janela de atribuição mais o prazo de confirmação;
+   - Reconsultar as janelas recentes pelo MCP da Meta e importar os dados completos.
    - também importa os arquivos novos de `entrada/utmify`, `entrada/checkout` e `entrada/player`;
-   - depois rode `python ferramentas/dados.py salvar`.
 4. **Conferir:**
    - `metricas.py status` mostra a última sincronização boa, o período coberto, os dias pendentes, os dias a reconsultar e a última falha;
    - o índice da oferta mostra o mesmo resumo.

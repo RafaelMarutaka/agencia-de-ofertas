@@ -1,6 +1,6 @@
 # Operação em um chat
 
-Abra o Claude Code na raiz confiável do projeto. A configuração de projeto seleciona ceo. Se a sessão não honrar essa configuração, use `claude --agent ceo`. Em /agents confira os nomes registrados. O CLI da agência é executado da raiz com Python 3.11+.
+Abra o Claude Code na raiz confiável do projeto. A configuração de projeto seleciona ceo. Se a sessão não honrar essa configuração, use `claude --agent ceo`. Em /agents confira os nomes registrados. O CLI da agência é executado da raiz com Python 3.12+.
 
 ## Caminhos privados
 

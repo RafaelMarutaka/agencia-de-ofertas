@@ -2,6 +2,10 @@
 
 Lista única de palavras-chave da agência: uma lista base ampliada com espanhol, domínios novos, datas e mid/high ticket. `referencias/palavras-chave-mineracao.md` aponta pra cá.
 
+## 5.0 Canal
+
+Aplicar referencias/whatsapp.md na raiz do projeto. Em X1, finalizar com api uma vez, sem mudar a pesquisa orgânica. Conferir o destino real.
+
 ## 5.1 Como combinar
 
 A busca rende mais com **um termo de formato + um nicho + (às vezes) um termo de oferta ou um domínio de página**. Exemplos que já funcionaram: `atlas visual fisioterapia`, `moldes costura pdf`, `kit pdf alfabetização apenas 10`, `devocional vercel.app`, `fichas ilustradas enfermagem acesso imediato`, `moldes pdf para imprimir` (MX), `guía visual pdf acceso inmediato` (MX), `crochet patrones pdf` (MX, CO, AR).
