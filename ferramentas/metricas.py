@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Métricas diárias por anúncio e por peça (direct response com página TSL ou VSL), com histórico de revisões.
 
-Os dados reais ficam no armazenamento PRIVADO (ferramentas/dados.py: ../agencia-de-ofertas-dados), nunca no repo público.
+Os dados reais ficam no armazenamento PRIVADO (ferramentas/dados.py: AGENCIA_DADOS), nunca no repo público.
 Método, definições e fórmulas: referencias/metricas.md. Quem opera: gestor-de-trafego (skill /trafego).
 
 Cada linha guarda contagens e valores (nunca médias): uma linha por dia × anúncio × fonte. Reimportar o mesmo dado não
@@ -168,22 +168,39 @@ def tabela(cab, linhas):
 def pasta_m():
     return dados.raiz() / "metricas"
 
+def pasta_local(oid):
+    if oid and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*",oid):
+        p = dados.raiz() / "ofertas" / oid
+        if (p / "oferta.json").is_file() and p.resolve().is_relative_to(dados.raiz()):
+            return p / "13-resultados" / "fontes" / "metricas"
+    return pasta_m()
+
 
 def chave(tipo, d):
     return "|".join(str(d.get(k) or "") for k in TIPOS[tipo])
 
 
 def _arquivos(tipo):
-    base = pasta_m()
-    if tipo in ("anuncio", "peca"):
-        return [base / f"{tipo}s.jsonl"]
-    return sorted((base / tipo).glob("*.jsonl"))
+    paths = []
+    for base in [pasta_m(), *sorted((dados.raiz() / "ofertas").glob("*/13-resultados/fontes/metricas"))]:
+        if tipo in ("anuncio","peca"):
+            paths.append(base / f"{tipo}s.jsonl")
+        else:
+            paths.extend(sorted((base / tipo).glob("*.jsonl")))
+    return paths
 
 
 def _arquivo_de(tipo, d):
+    oid = d.get("oferta") or d.get("oferta_origem")
+    if not oid and tipo in ("meta_dia","utmify_dia","player_dia"):
+        oid = oferta_de(d)
+    base = pasta_local(oid)
     if tipo in ("anuncio", "peca"):
-        return pasta_m() / f"{tipo}s.jsonl"
-    return pasta_m() / tipo / f"{(d.get('data') or d.get('de') or 'sem-data')[:7]}.jsonl"
+        return base / f"{tipo}s.jsonl"
+    mes = (d.get("data") or d.get("de") or "sem-data")[:7]
+    if mes != "sem-dat" and not re.fullmatch(r"\d{4}-\d{2}",mes):
+        raise ValueError("Data inválida")
+    return base / tipo / (mes + ".jsonl")
 
 
 def versoes(tipo):
@@ -289,7 +306,7 @@ def cfg(oid):
 def _campanhas_das_pastas():
     """campanhas vinculadas com 'oferta.py campanha' nas pastas das ofertas (só ids)."""
     out = {}
-    base = RAIZ / "ofertas"
+    base = dados.raiz() / "ofertas"
     for p in base.iterdir() if base.exists() else []:
         j = p / "oferta.json"
         if j.exists():
@@ -327,7 +344,7 @@ def destino_de(oid, linha):
 
 
 def canal_de(destino, oid=None):
-    return "direct"  # a agência só roda direct response (página TSL ou VSL)
+    return "whatsapp" if destino in ("x1","whatsapp") else "direct"
 
 
 def versoes_em(oid, data, destino):
@@ -491,7 +508,7 @@ ACOES = {  # prioridade: o primeiro tipo presente vale (não soma variações do
 
 def _acao(lista, tipos):
     if lista is None:
-        return 0  # campo pedido à API e ausente na resposta = a Meta não registrou nenhum
+        return None
     por = {x.get("action_type"): x.get("value") for x in lista}
     for t in tipos:
         if t in por:
@@ -516,9 +533,6 @@ def linha_da_api(row, conta=None, moeda=None, fuso=None, janela=None):
     for campo, tipos in ACOES.items():
         m[campo] = _acao(row.get("actions"), tipos)
     m["receita"] = _acao(row.get("action_values"), ACOES["compras"])
-    for c in ("gasto", "impressoes", "cliques_link", "cliques_todos"):
-        if m[c] is None:
-            m[c] = 0
     asset = None
     for b in ("video_asset", "image_asset", "body_asset", "title_asset"):
         if row.get(b):
@@ -713,19 +727,22 @@ def _ler_tabela(caminho):
 
 
 def data_local(valor, fuso):
-    """timestamp da venda -> dia no fuso da oferta (o mesmo da conta de anúncio)."""
     if not valor:
         return None
     if len(valor) == 10:
-        return valor
+        return date.fromisoformat(valor).isoformat()
     dt = datetime.fromisoformat(valor.replace("Z", "+00:00"))
-    if dt.tzinfo and fuso:
-        try:
-            from zoneinfo import ZoneInfo
-            dt = dt.astimezone(ZoneInfo(fuso))
-        except Exception:
-            pass
+    if dt.tzinfo is None:
+        raise ValueError("Informe o deslocamento UTC da hora de origem.")
+    if fuso:
+        from zoneinfo import ZoneInfo
+        dt = dt.astimezone(ZoneInfo(fuso))
     return dt.date().isoformat()
+
+
+def hoje_conta(c):
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(c["fuso"]) if c.get("fuso") else timezone.utc).date()
 
 
 def cmd_importar(a):
@@ -740,7 +757,9 @@ def cmd_importar(a):
         oid = a.oferta or r.get("oferta") or (oferta_de(_ultima_meta(aid) or ad) if aid else None)
         if a.fonte_tipo == "venda" or a.tipo == "checkout":
             fuso = cfg(oid).get("fuso")
-            st = norm(r.get("status") or "aprovada")
+            if not (r.get("pedido") or r.get("id")):
+                raise ValueError("Importação de pagamento requer ID do pedido.")
+            st = norm(r.get("status") or "desconhecido")
             st = {"approved": "aprovada", "paid": "aprovada", "pago": "aprovada", "aprovado": "aprovada", "pending": "pendente",
                   "pendente": "pendente", "refunded": "reembolsada", "reembolsado": "reembolsada", "chargeback": "chargeback",
                   "cancelado": "cancelada", "canceled": "cancelada", "exibido": "exibida", "shown": "exibida",
@@ -807,8 +826,7 @@ def _get(caminho, params, buscar=None):
         with urllib.request.urlopen(url, timeout=60) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        corpo = e.read().decode(errors="replace")[:400]
-        raise RuntimeError(f"Meta respondeu {e.code}: {corpo}")
+        raise RuntimeError(f"Meta respondeu HTTP {e.code}") from None
 
 
 CAMPOS_API = ("account_id,account_name,account_currency,campaign_id,campaign_name,adset_id,adset_name,ad_id,ad_name,spend,"
@@ -859,13 +877,13 @@ def _janelas(j):
 def janela_sync(oid, desde=None, ate=None):
     """[de, ate] da próxima sincronização: dias nunca baixados + reconsulta dos dias recentes."""
     c = cfg(oid)
-    ontem = (date.today() - timedelta(days=1)).isoformat()
+    ontem = (hoje_conta(c) - timedelta(days=1)).isoformat()
     ate = ate or ontem
     if desde:
         return desde, ate
     feitos = [s for s in syncs() if s["fonte"] == "meta" and s["escopo"] == oid and s["ok"] and s.get("ate")]
     if not feitos:
-        return c.get("desde") or (date.today() - timedelta(days=90)).isoformat(), ate
+        return c.get("desde") or (hoje_conta(c) - timedelta(days=90)).isoformat(), ate
     ultimo = max(s["ate"] for s in feitos)
     reconsulta = (date.fromisoformat(ate) - timedelta(days=int(c.get("dias_reconsulta") or 7) +
                                          int(c.get("prazo_confirmacao_dias") or 0))).isoformat()
@@ -889,8 +907,8 @@ def cmd_sincronizar(a, buscar=None):
         try:
             r = baixar_meta(c["conta_id"], de, ate, c.get("campanhas"), c.get("janela"), buscar)
         except Exception as e:  # sem token, sem rede, sem permissão: registra a falha (status mostra) e segue
-            log_sync("meta", oid, de, ate, False, erro=str(e)[:300], coletado_em=col)
-            print(f"{oid}: Meta {de} a {ate} FALHOU: {str(e)[:200]}")
+            log_sync("meta", oid, de, ate, False, erro=type(e).__name__, coletado_em=col)
+            print(f"{oid}: Meta {de} a {ate} FALHOU: {type(e).__name__}")
             erros += 1
             continue
         registrar_criativos(r["anuncios"], col)
@@ -916,7 +934,7 @@ def status_oferta(oid):
     c = cfg(oid)
     ss = [s for s in syncs() if s["escopo"] == oid]
     out = {"oferta": oid, "fontes": {}}
-    ontem = (date.today() - timedelta(days=1)).isoformat()
+    ontem = (hoje_conta(c) - timedelta(days=1)).isoformat()
     for fonte in sorted({s["fonte"] for s in ss} | {"meta"}):
         boas = [s for s in ss if s["fonte"] == fonte and s["ok"] and s.get("de")]
         falhas = [s for s in ss if s["fonte"] == fonte and not s["ok"]]
@@ -935,7 +953,7 @@ def status_oferta(oid):
                     ultima_col[d] = max(ultima_col.get(d, ""), s["coletado_em"][:10])
             reconsultar = sorted(d for d, col in ultima_col.items()
                                  if (date.fromisoformat(col) - date.fromisoformat(d)).days < janela
-                                 and (date.today() - date.fromisoformat(d)).days <= janela + 30)
+                                 and (hoje_conta(c) - date.fromisoformat(d)).days <= janela + 30)
         out["fontes"][fonte] = {"ultima_ok": ult["quando"] if ult else None, "coletado_em": ult["coletado_em"] if ult else None,
                                 "cobre": [min(cobertos), max(cobertos)] if cobertos else None, "pendentes": pendentes,
                                 "reconsultar": reconsultar,
@@ -1000,7 +1018,7 @@ def cmd_acompanhar(a):
     ofs[a.oferta] = c
     salvar_acomp(ofs)
     print(f"{a.oferta} acompanhada: " + ", ".join(f"{k}={v}" for k, v in c.items()))
-    print("dados reais ficam em " + str(dados.raiz()) + " (privado). Próximo: metricas.py sincronizar --oferta " + a.oferta)
+    print("Dados privados em",dados.raiz(),". Próximo passo: consultar o MCP da Meta e importar-meta.")
     return 0
 
 
@@ -1036,8 +1054,18 @@ def vendas(oid, de=None, ate=None, ate_coleta=None):
             and (not ate or (v.get("data") or "") <= ate)]
 
 
-def tem_vendas_confirmadas(oid):
-    return any(v.get("oferta") == oid for v in atuais("venda"))
+def tem_vendas_confirmadas(oid, vendas_periodo=None):
+    fonte = atuais("venda") if vendas_periodo is None else vendas_periodo
+    return any(v.get("oferta") == oid and v.get("status") in ("aprovada","reembolsada","chargeback")
+               for v in fonte)
+
+def conferir_unidades(ls, vendas_periodo):
+    moedas = {l.get("moeda") for l in [*ls,*vendas_periodo] if l.get("moeda")}
+    if len(moedas)>1:
+        raise ValueError("Moedas diferentes. Separe os grupos ou normalize com câmbio documentado.")
+    for k in ("fuso","janela"):
+        if len({str(l[k]) for l in ls if l.get(k)})>1:
+            raise ValueError("Separe os dados por " + k)
 
 
 def somar(linhas):
@@ -1064,6 +1092,7 @@ def resultado(oid, s, vs, extras=None, ofertas_vendas=True):
     """junta métricas da Meta (s) com vendas confirmadas (vs) e fontes de plataforma (extras)."""
     c = cfg(oid)
     extras = extras or {}
+    conferir_unidades([{"moeda":m} for m in s.get("moedas",[])],vs)
     aprov = [v for v in vs if v.get("status") == "aprovada"]
     princ = [v for v in aprov if (v.get("item") or "principal") == "principal"]
     pend = [v for v in vs if v.get("status") == "pendente"]
@@ -1075,7 +1104,7 @@ def resultado(oid, s, vs, extras=None, ofertas_vendas=True):
          "taxas": None if any(v.get("taxa") is None for v in recebidas) else sum(v.get("taxa") or 0 for v in recebidas),
          "reembolsos": sum(v.get("reembolso") or 0 for v in reemb), "reembolsados": len(reemb),
          "pendentes": len(pend), "pendentes_valor": sum(v.get("valor") or 0 for v in pend)}
-    r["receita_liquida"] = None if r["receita_bruta"] is None else r["receita_bruta"] - (r["taxas"] or 0) - r["reembolsos"]
+    r["receita_liquida"] = None if r["receita_bruta"] is None or r["taxas"] is None else r["receita_bruta"] - (r["taxas"] or 0) - r["reembolsos"]
     cv = c.get("custo_variavel_por_venda")
     r["custos_variaveis"] = None if cv is None or r["compradores"] is None else cv * r["compradores"]
     r["faltam_custos"] = [x for x, v in (("taxas", r["taxas"]), ("custo variável por venda", cv)) if v is None]
@@ -1159,7 +1188,6 @@ def _peca_do_asset(asset):
 def avaliar(oid, linhas, vs_todas, por_asset=False):
     s = somar(linhas)
     ads = {l["anuncio_id"] for l in linhas}
-    tem = tem_vendas_confirmadas(oid)
     if por_asset:
         vs = []  # venda não tem asset: não dá pra atribuir a uma peça de anúncio dinâmico
         tem = False
@@ -1167,6 +1195,8 @@ def avaliar(oid, linhas, vs_todas, por_asset=False):
         ds = set(s["dias"]) or {l["data"] for l in linhas}
         de, ate = (min(ds), max(ds)) if ds else (None, None)
         vs = [v for v in vs_todas if v.get("anuncio_id") in ads and de and de <= (v.get("data") or "") <= ate]
+    conferir_unidades(linhas,vs)
+    tem = tem_vendas_confirmadas(oid,vs)
     extras = {}
     ut = [u for u in atuais("utmify_dia") if u.get("anuncio_id") in ads and u.get("data") in set(l["data"] for l in linhas)]
     if ut:
@@ -1207,7 +1237,7 @@ def resolver_oferta(termo):
         return termo
 
     def nome(o):
-        j = RAIZ / "ofertas" / o / "oferta.json"
+        j = dados.raiz() / "ofertas" / o / "oferta.json"
         try:
             return json.loads(j.read_text(encoding="utf-8")).get("nome", "") if j.exists() else ""
         except Exception:
@@ -1493,12 +1523,11 @@ def serie(linhas, vs, oid):
     por_dia = {}
     for l in linhas:
         por_dia.setdefault(l["data"], []).append(l)
-    tem = tem_vendas_confirmadas(oid)
     out = []
     for d in sorted(por_dia):
         s = somar(por_dia[d])
         vd = [v for v in vs if v.get("data") == d]
-        r = resultado(oid, s, vd, None, ofertas_vendas=tem)
+        r = resultado(oid, s, vd, None, ofertas_vendas=tem_vendas_confirmadas(oid,vd))
         out.append({"data": d, "s": s, "d": derivadas(s), "r": r})
     return out
 
@@ -1805,9 +1834,9 @@ def cmd_abandono(a):
         print("\nNão havia métrica coletada até a decisão (a base começou depois): só dá pra mostrar o que sabemos hoje.")
     va = [v for v in vendas(oid, de_, ate_, ate_coleta=momento) if v.get("anuncio_id") == aid]
     vh = [v for v in vendas(oid, de_, ate_) if v.get("anuncio_id") == aid]
-    tem = tem_vendas_confirmadas(oid)
+    tem = tem_vendas_confirmadas(oid,vh)
     sa, sh = somar(ant), somar(hoj)
-    ra, rh = resultado(oid, sa, va, ofertas_vendas=tem), resultado(oid, sh, vh, ofertas_vendas=tem)
+    ra, rh = resultado(oid, sa, va, ofertas_vendas=tem_vendas_confirmadas(oid,va)), resultado(oid, sh, vh, ofertas_vendas=tem)
     print(f"\n## Mesmo período ({de_} a {ate_}): o que tínhamos na decisão × o que sabemos hoje\n")
     linhas = [["gasto", dinheiro(sa["gasto"], m), dinheiro(sh["gasto"], m)],
               ["cliques no link", inteiro(sa["cliques_link"]), inteiro(sh["cliques_link"])],
@@ -1864,7 +1893,13 @@ def cmd_para_leitura(a):
     c = cfg(oid)
     grupos, _ = unidades(ls, "anuncio")
     vs = vendas(oid, a.de, a.ate)
-    tem = tem_vendas_confirmadas(oid)
+    conferir_unidades(ls,vs)
+    if c.get("moeda") and any(l.get("moeda") and l["moeda"] != c["moeda"] for l in ls):
+        raise ValueError("A moeda da conta diverge da configuração.")
+    tem = tem_vendas_confirmadas(oid,vs)
+    canais = {canal_de(destino_de(oid,l)) for l in ls}
+    if len(canais)>1:
+        raise ValueError("Separe página e WhatsApp antes da leitura.")
     itens = []
     for (k, moeda), g in grupos.items():
         s, d, r = avaliar(oid, g, vs)
@@ -1876,8 +1911,12 @@ def cmd_para_leitura(a):
               "financeiro": {"receita_recebida": r["receita_bruta"], "ja_liquida": False, "taxas": r["taxas"],
                              "reembolsos": r["reembolsos"], "pendente": {"qtd": r["pendentes"], "valor": r["pendentes_valor"]}} if tem else None,
               "funil": {"cliques": s["cliques_link"], "visitas": s["lp_views"], "checkout_carregado": s["checkouts"],
-                        "compra_aprovada": r["compradores"] if tem else s["compras"]}}
+                        "compra_aprovada": r["compradores"]}}
         it["entradas"] = {"visitas": s["lp_views"], "tipo": "sessao", "fonte": "meta (visualização da página de destino)"}
+        if "whatsapp" in canais:
+            it.pop("funil", None)
+            it.pop("entradas", None)
+            it["x1"] = {"conversas": s["conversas"],"pagantes": r["compradores"]}
         itens.append(it)
     sem_anuncio = [v for v in vs if not v.get("anuncio_id") and v.get("status") == "aprovada"]
     saida = {"oferta": oid, "canal": c.get("canal"), "destino": a.destino or c.get("destino"), "mercado": c.get("mercado"),
@@ -1885,7 +1924,7 @@ def cmd_para_leitura(a):
              "moeda": SIMBOLO.get(c.get("moeda") or ls[0].get("moeda"), c.get("moeda") or ls[0].get("moeda")), "fuso": ls[0].get("fuso"),
              "economia": {"cpa_maximo": c.get("cpa_alvo"), "custo_variavel_por_venda": c.get("custo_variavel_por_venda")},
              "janela_confirmacao_h": (c.get("prazo_confirmacao_dias") or 0) * 24 or None,
-             "cobertura": {"meta": "ok (metricas.py)", "checkout": "ok" if tem else "sem vendas importadas"},
+             "cobertura": {"meta": "ok (metricas.py)", "checkout": "pagamentos observados, conferir cobertura" if tem else "sem confirmação"},
              "vendas_sem_anuncio": {"compradores": len(sem_anuncio), "receita": sum(v.get("valor") or 0 for v in sem_anuncio),
                                     "origem": "venda sem vínculo com anúncio"} if sem_anuncio else None,
              "itens": itens, "gerado_por": "metricas.py para-leitura"}
@@ -1893,7 +1932,7 @@ def cmd_para_leitura(a):
         import oferta
         pasta = oferta.pasta(oid) / "13-resultados"
     except Exception:
-        pasta = RAIZ / "ofertas" / oid / "13-resultados"
+        pasta = dados.raiz() / "ofertas" / oid / "13-resultados"
     pasta.mkdir(parents=True, exist_ok=True)
     arq = pasta / f"{a.de}_{a.ate}{'-' + a.destino if a.destino else ''}-metricas.json"
     if arq.exists() and not a.forcar:
@@ -1942,7 +1981,7 @@ def main(argv=None):
 
     def filtros(s):
         s.add_argument("--de"); s.add_argument("--ate"); s.add_argument("--conta"); s.add_argument("--pais")
-        s.add_argument("--destino", choices=["tsl", "vsl"])
+        s.add_argument("--destino", choices=["tsl", "vsl", "whatsapp"])
     s = sp.add_parser("contas"); s.add_argument("--oferta", required=True); s.set_defaults(f=cmd_contas)
     s = sp.add_parser("ranking"); s.add_argument("--oferta", required=True); filtros(s)
     s.add_argument("--criterio", default="auto", choices=["auto"] + list(ORDEM)); s.add_argument("--top", type=int, default=4)
@@ -1958,7 +1997,7 @@ def main(argv=None):
     s = sp.add_parser("reuso"); s.add_argument("item"); s.set_defaults(f=cmd_reuso)
     s = sp.add_parser("abandono"); s.add_argument("item"); s.add_argument("--oferta"); s.set_defaults(f=cmd_abandono)
     s = sp.add_parser("para-leitura"); s.add_argument("--oferta", required=True); s.add_argument("--de", required=True)
-    s.add_argument("--ate", required=True); s.add_argument("--destino", choices=["tsl", "vsl"])
+    s.add_argument("--ate", required=True); s.add_argument("--destino", choices=["tsl", "vsl", "whatsapp"])
     s.add_argument("--forcar", action="store_true"); s.set_defaults(f=cmd_para_leitura)
 
     a = p.parse_args(argv)

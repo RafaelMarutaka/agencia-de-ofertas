@@ -7,5 +7,15 @@ privado/
 ofertas/*
 !ofertas/_modelo/
 !ofertas/_mineracao/
+ofertas/_mineracao/*
+!ofertas/_mineracao/.gitkeep
+.env
+.env.*
+*.bak
+.claude/settings.local.json
+.mcp.json
+biblioteca-cenas/media/
+_backup/
+.pytest_cache/
 !ofertas/README.md
 ofertas/_indice.json

@@ -17,7 +17,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 MODELO = RAIZ / "config" / "privado.exemplo.json"
-ARQ = RAIZ / "privado" / "config.json"
+import dados
+ARQ = dados.raiz() / "privado" / "config.json"
 
 # o que cada etapa precisa: campos do config privado e conectores da sessão.
 # Não existe etapa de "criar campanha": quem cria é o operador, no Gerenciador (a agência só gera o pacote de montagem).
@@ -93,15 +94,25 @@ def main(argv=None):
     cmd = argv[0]
     if cmd == "iniciar":
         if ARQ.exists():
-            print(f"{ARQ.relative_to(RAIZ)} já existe: nada mudou")
+            print(f"{ARQ} já existe: nada mudou")
             return 0
         ARQ.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(MODELO, ARQ)
-        print(f"criado {ARQ.relative_to(RAIZ)} (fora do git). Preencha os campos da sua conta.")
+        print(f"criado {ARQ} (fora do git). Preencha os campos da sua conta.")
         return 0
     if cmd == "pegar":
         v = pegar(carregar(), argv[1])
-        print(json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else ("" if v is None else v))
+        import re
+        def seguro(k, valor):
+            if re.search(r"token|senha|secret|passwor|api.?key|chave|credencial|authorization|cookie",k,re.I):
+                return "[presente]" if valor else "[ausente]"
+            if isinstance(valor,dict):
+                return {x:seguro(x,y) for x,y in valor.items()}
+            if isinstance(valor,list):
+                return [seguro(k,y) for y in valor]
+            return valor
+        v = seguro(argv[1],v)
+        print(json.dumps(v, ensure_ascii=False) if isinstance(v,(dict,list)) else ("" if v is None else v))
         return 0 if preenchido(v) else 1
     if cmd == "verificar":
         etapas = [argv[argv.index("--etapa") + 1]] if "--etapa" in argv else None

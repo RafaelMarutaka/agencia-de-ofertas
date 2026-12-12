@@ -324,6 +324,9 @@ def bloco_vsl(v, visitas):
 
 
 def analisar(d):
+    moedas = {i.get("moeda",d.get("moeda")) for i in [d,*d.get("itens",[])]} - {None,""}
+    if len(moedas)>1:
+        raise ValueError("Analisar uma moeda por vez.")
     eco, reg = d.get("economia") or {}, {**REGRAS, **(d.get("regras") or {})}
     m = d.get("moeda", "")
     linhas = [f"# Resultados {d.get('oferta', '')}: {d['periodo']['inicio']} a {d['periodo']['fim']}", "",
@@ -374,7 +377,15 @@ def analisar(d):
         linhas.append("- Margem: não dá pra calcular inteira com os dados disponíveis")
     linhas += ["", "## Divergência entre plataformas", ""] + (divergencias or ["- nenhuma (ou só uma fonte com dado)"])
     linhas += secao_indicadores(d, saida, eco)
-    linhas += ["", "## Onde a venda se perde (clique → página → checkout → compra)", ""]
+    if any("x1" in i for i in d.get("itens",[])):
+        linhas += ["","## WhatsApp · conversas e compradores pagos",""]
+        for i in d["itens"]:
+            x = i.get("x1",{})
+            n,p = x.get("conversas"),x.get("pagantes")
+            custo = fmt(i["gasto"]/n,m) if n and i.get("gasto") is not None else "sem dado"
+            linhas.append(f"- {i.get('id')} · conversas {n if n is not None else '?'} · pagantes {p if p is not None else '?'} · custo por conversa {custo}")
+    else:
+        linhas += ["", "## Onde a venda se perde (clique → página → checkout → compra)", ""]
     for it in d.get("itens", []):
         pares, pior = perda_funil(it)
         if not it.get("funil"):

@@ -75,14 +75,26 @@ def rgb(hexc):
     return ",".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
 
 
-def preco_num(p):
-    m = re.search(r"(\d[\d.]*),(\d{2})", p or "")
-    return float(m.group(1).replace(".", "") + "." + m.group(2)) if m else None
+from valores import numero as preco_num, moeda, formatar
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-
-def brl(v):
-    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-
+TEXTOS["en"]=dict(zip(TEXTOS["pt"],[
+    "en","⏰ TODAY ONLY","FROM","GET ACCESS NOW","FREE TODAY","FREE",
+    "EXCLUSIVE *BONUSES*","GET INSTANT ACCESS WITH ","TOTAL BONUS VALUE",
+    "Everything included in","INSTANT ACCESS","{d}-day money-back guarantee",
+    "Secure payment","ONE-TIME PAYMENT","MATERIAL ONLY, NO BONUSES",
+    "GET THE BASIC PLAN","RECOMMENDED","FULL ACCESS","GET THE COMPLETE PLAN",
+    "MONEY BACK","GUARANTEE","*{d} DAYS* TO TRY IT",
+    ["{d}-day guarantee","Instant access","No subscription"],"All rights reserved.",
+    "Close","One-time offer","Save on {c}","Get {c} for {p}","Continue with Basic"
+],strict=True))
+MESES_EN="January February March April May June July August September October November December".split()
+EXTRAS={
+    "pt":["BÔNUS","SOMENTE NO ","PLANO BÁSICO","PLANO COMPLETO","Completo","Inclui os {n} bônus","escolhem o *{c}*","Leve o *{c}*","DIAS","CONDIÇÃO ESPECIAL"],
+    "es":["BONO","SOLO EN EL ","PLAN BÁSICO","PLAN COMPLETO","Completo","Incluye los {n} bonos","eligen el *{c}*","Obtén el *{c}*","DÍAS","OFERTA ESPECIAL"],
+    "en":["BONUS","ONLY IN ","BASIC PLAN","COMPLETE PLAN","Complete","Includes all {n} bonuses","choose *{c}*","Get *{c}*","DAYS","SPECIAL OFFER"]
+}
 
 CSS = r"""
 __FONTFACE__
@@ -455,7 +467,7 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 JS = r"""
 (function(){"use strict";
 var M=__MESES__,d=new Date(),el=document.getElementById("today");
-if(el)el.textContent=d.getDate()+" DE "+M[d.getMonth()]+" DE "+d.getFullYear();
+if(el)el.textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"long", timeZone:__FUSO__ || undefined}).format(d).toUpperCase();
 var faq=document.getElementById("faq");
 if(faq)faq.addEventListener("click",function(e){var b=e.target.closest(".faq-q");if(!b)return;var open=b.getAttribute("aria-expanded")==="true";
 this.querySelectorAll(".faq-q").forEach(function(q){q.setAttribute("aria-expanded","false");q.lastElementChild.textContent="+";document.getElementById(q.getAttribute("aria-controls")).hidden=true;});
@@ -545,9 +557,17 @@ class Pagina:
         self.V = base
         self.tons = dict(TONS[base["tema"]])
         self.tons.update(c.get("tons") or {})
-        self.lg = "es" if str(c.get("idioma", "pt-BR")).lower().startswith("es") else "pt"
-        self.L = TEXTOS[self.lg]
-        self.meses = MESES_ES if self.lg == "es" else MESES
+        self.idioma=c.get("idioma") or "pt-BR"
+        self.lg=self.idioma.lower().split("-")[0]
+        self.moeda=c.get("moeda") or moeda(c.get("planos",{}).get("basico",{}).get("preco")) or ("BRL" if self.lg=="pt" else "")
+        self.L=TEXTOS.get(self.lg,c.get("textos",{}))
+        self.meses={"es":MESES_ES,"pt":MESES,"en":MESES_EN}.get(self.lg,c.get("meses",[]))
+        self.ex=EXTRAS.get(self.lg,c.get("rotulos",[]))
+        if set(TEXTOS["pt"])-set(self.L) or len(self.meses)!=12 or len(self.ex)!=10:
+            raise ValueError("Idioma requer catálogo completo de textos, meses e rotulos.")
+        self.fuso=c.get("fuso")
+        if self.fuso:
+            ZoneInfo(self.fuso)
 
     def img(self, src, papel, nome):
         """URL externa passa direto; arquivo local vira img/<nome>.webp otimizado. Devolve (src, w, h)."""
@@ -571,10 +591,10 @@ class Pagina:
         if isinstance(tb, str):
             tb = {"texto": tb}
         if tb.get("data_de_hoje"):
-            hoje = date.today()
-            txt = f'{t(tb.get("texto", self.L["topo"]))} <span id="today">{hoje.day} DE {self.meses[hoje.month - 1]} DE {hoje.year}</span>'
+            hoje = datetime.now(ZoneInfo(self.fuso)).date() if self.fuso else date.today()
+            txt = f'{t(tb.get("texto", self.L["topo"]))} <span id="today">{hoje.isoformat() if self.lg not in ('pt','es') else str(hoje.day)+' DE '+self.meses[hoje.month - 1]+' DE '+str(hoje.year)}</span>'
         else:
-            txt = t(tb.get("texto", "⏰ CONDIÇÃO ESPECIAL DE LANÇAMENTO"))
+            txt = t(tb.get("texto", self.ex[9]))
         estilo = self.V.get("topo", "solido")
         if estilo == "listrado":
             txt = f'<span class="tb">{txt}</span>'
@@ -743,16 +763,16 @@ class Pagina:
         b = self.c.get("bonus")
         if not b:
             return ""
-        nome_c = self.c["planos"]["completo"].get("nome", "PLANO COMPLETO")
+        nome_c = self.c["planos"]["completo"].get("nome", self.ex[3])
         itens = []
         for n, x in enumerate(b["itens"], 1):
             if x.get("imagem"):
                 src, w, hh = self.img(x["imagem"], "bonus", f"bonus-{n:02d}")
-                img = f'<img src="{a(src)}" alt="Bônus {n:02d}: {a(x["titulo"])}" loading="lazy" decoding="async">'
+                img = f'<img src="{a(src)}" alt="{self.ex[0]} {n:02d}: {a(x["titulo"])}" loading="lazy" decoding="async">'
             else:
-                img = (f'<div class="bonus-gen"><span class="bk">BÔNUS {n:02d}</span><div class="bi">{self.i(x.get("icone", "gift"))}</div>'
+                img = (f'<div class="bonus-gen"><span class="bk">{self.ex[0]} {n:02d}</span><div class="bi">{self.i(x.get("icone", "gift"))}</div>'
                        f'<div class="bt">{t(x.get("titulo_capa", x["titulo"]))}</div></div>')
-            itens.append(f'<li><div class="bonus-img">{img}</div><h3><i>BÔNUS {n:02d}</i>{t(x["titulo"])}</h3>'
+            itens.append(f'<li><div class="bonus-img">{img}</div><h3><i>{self.ex[0]} {n:02d}</i>{t(x["titulo"])}</h3>'
                          f'<p class="bonus-desc">{t(x["descricao"])}</p>'
                          + (f'<div class="strike">{t(x["valor"])}</div>' if x.get("valor") else "")
                          + f'<div class="bonus-free">{t(b.get("selo", self.L["gratis"]))}</div></li>')
@@ -760,9 +780,9 @@ class Pagina:
         if not total:
             vals = [preco_num(x.get("valor")) for x in b["itens"]]
             if all(vals):
-                total = brl(sum(vals))
+                total = formatar(sum(vals),self.moeda,self.idioma)
         return f"""<section class="{self.sec("bonus", "bonus")}"><div class="wrap">
-<span class="pill">{t(b.get("pill", "SOMENTE NO " + nome_c))}</span>
+<span class="pill">{t(b.get("pill", self.ex[1] + nome_c))}</span>
 <h2 class="h2">{t(b.get("titulo", self.L["bonus_tit"]))}</h2>
 <p class="bonus-sub">{t(b.get("sub", self.L["acesso_com"] + nome_c))}</p>
 <ul class="bonus-grid">{"".join(itens)}</ul>
@@ -792,25 +812,25 @@ class Pagina:
     def planos(self):
         p = self.c["planos"]
         b, c = p["basico"], p["completo"]
-        curto = c.get("nome_curto", "Completo")
+        curto = c.get("nome_curto", self.ex[4])
         bonus = (self.c.get("bonus") or {}).get("itens", [])
         bli = "".join(f'<li><span class="mk-i ok">{self.i("check")}</span><span>{t(s)}</span></li>' for s in b["itens"])
         nao = b.get("nao") or ([f"Sem os {len(bonus)} bônus exclusivos"] if bonus else [])
         bli += "".join(f'<li><span class="mk-i no">{self.i("x")}</span><span class="off">{t(s)}</span></li>' for s in nao)
         cli = "".join(f'<li><span class="ck">{self.i("check")}</span><span>{t(s)}</span></li>' for s in c["itens"])
         for n, x in enumerate(bonus, 1):
-            cli += f'<li><span class="gf">{self.i("gift")}</span><span>BÔNUS {n:02d}: {t(x["titulo"])}<i>{t(x["descricao"])}</i></span></li>'
+            cli += f'<li><span class="gf">{self.i("gift")}</span><span>{self.ex[0]} {n:02d}: {t(x["titulo"])}<i>{t(x["descricao"])}</i></span></li>'
         if bonus:
-            cli += f'<li class="hl"><span>{self.i("star")}</span><span>{t(c.get("destaque", f"Inclui todos os {len(bonus)} bônus"))}</span></li>'
+            cli += f'<li class="hl"><span>{self.i("star")}</span><span>{t(c.get("destaque", self.ex[5].format(n=len(bonus))))}</span></li>'
         pb, pc = preco_num(b["preco"]), preco_num(c["preco"])
         nd = p.get("nudge") or {}
         stat_b, bar = "", ""
         if nd.get("numero"):
-            stat_b, stat_t = nd["numero"], nd.get("texto", f"escolhem o *{curto}*")
+            stat_b, stat_t = nd["numero"], nd.get("texto", self.ex[6].format(c=curto))
             bar = f'<span class="pn-bar" aria-hidden="true"><i style="width:{a(nd.get("barra", nd["numero"]).strip("%"))}%"></i></span>'
         elif pb and pc and pc > pb:
-            stat_b = "+ " + brl(pc - pb)
-            stat_t = nd.get("texto", f"e você leva o *{curto}* com {len(bonus)} bônus" if bonus else f"e você leva o *{curto}*")
+            stat_b = "+ " + formatar(pc - pb,self.moeda,self.idioma)
+            stat_t = nd.get("texto", self.ex[7].format(c=curto))
         nudge = ""
         if stat_b:
             nudge = (f'<a class="plan-nudge" href="#premium"><span class="pn-stat"><b>{t(stat_b)}</b><span>'
@@ -833,17 +853,17 @@ class Pagina:
 <span class="pill">{t(p.get("pill", "INVESTIMENTO"))}</span>
 <h2 class="h2">{t(p.get("titulo", "ESCOLHA SEU *PLANO*"))}</h2><div class="rule"></div>
 <div class="plan-grid">
-<div class="plan basic"><h3>{t(b.get("nome", "PLANO BÁSICO"))}</h3><div class="cap">{t(b.get("cap", self.L["so_material"]))}</div>{pimg(b, "plano-basico")}
+<div class="plan basic"><h3>{t(b.get("nome", self.ex[2]))}</h3><div class="cap">{t(b.get("cap", self.L["so_material"]))}</div>{pimg(b, "plano-basico")}
 <ul>{bli}</ul><div class="spacer"></div>{pbox(b)}
 <a class="cta" data-checkout href="{a(b.get("link") or "#planos")}">{t(b.get("cta", self.L["cta_basico"]))}</a>{nudge}</div>
 <div class="plan premium" id="premium"><div class="tag"><span class="dot" aria-hidden="true"></span>{t(c.get("tag", self.L["recomendado"]))}</div>
-<h3>{t(c.get("nome", "PLANO COMPLETO"))}</h3><div class="cap">{t(c.get("cap", self.L["tudo_liberado"]))}</div>{pimg(c, "plano-completo")}
+<h3>{t(c.get("nome", self.ex[3]))}</h3><div class="cap">{t(c.get("cap", self.L["tudo_liberado"]))}</div>{pimg(c, "plano-completo")}
 <ul>{cli}</ul><div class="spacer"></div>{pbox(c)}
 <a class="btn btn--full" data-checkout href="{a(c.get("link") or "#planos")}">{t(c.get("cta", self.L["cta_completo"]))} <span class="arw" aria-hidden="true">→</span></a></div>
 </div><p class="plans-foot">{foot_html}</p></div></section>"""
 
     def selo_garantia(self, dias):
-        return f"""<svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Garantia de {dias} dias">
+        return f"""<svg class="seal" viewBox="0 0 200 200" role="img" aria-label="{self.L["garantia_rodape"].format(d=dias)}">
 <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--ac-deep)"/></linearGradient>
 <path id="arc" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="arc2" d="M 38 108 A 62 62 0 0 0 162 108"/></defs>
 <circle cx="100" cy="100" r="96" fill="url(#sg)"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 5"/>
@@ -851,14 +871,14 @@ class Pagina:
 <text font-family="var(--f-b)" font-weight="700" font-size="15" letter-spacing="4" fill="#fff"><textPath href="#arc" startOffset="50%" text-anchor="middle">{self.L["selo1"]}</textPath></text>
 <text font-family="var(--f-b)" font-weight="700" font-size="12" letter-spacing="3" fill="#fff"><textPath href="#arc2" startOffset="50%" text-anchor="middle">{self.L["selo2"]}</textPath></text>
 <text x="100" y="110" text-anchor="middle" style="font-family:var(--f-t);font-weight:var(--t-w)" font-size="58" fill="#fff">{dias}</text>
-<text x="100" y="134" text-anchor="middle" font-weight="700" font-size="14" letter-spacing="4" fill="#fff">DIAS</text></svg>"""
+<text x="100" y="134" text-anchor="middle" font-weight="700" font-size="14" letter-spacing="4" fill="#fff">{self.ex[8]}</text></svg>"""
 
     def garantia(self):
         g = self.c.get("garantia", {})
         dias = g.get("dias", 30)
         if g.get("imagem"):
             src, w, hh = self.img(g["imagem"], "garantia", "garantia")
-            img = f'<img src="{a(src)}" width="{w or 300}" height="{hh or 300}" alt="Garantia de {dias} dias" loading="lazy">'
+            img = f'<img src="{a(src)}" width="{w or 300}" height="{hh or 300}" alt="{self.L["garantia_rodape"].format(d=dias)}" loading="lazy">'
         else:
             img = self.selo_garantia(dias)
         titulo = g.get("titulo", self.L["garantia_tit"].format(d=dias))
@@ -915,7 +935,7 @@ class Pagina:
         u = self.c.get("upsell")
         if not u or not u.get("ativo", True):
             return ""
-        curto = self.c["planos"]["completo"].get("nome_curto", "Completo")
+        curto = self.c["planos"]["completo"].get("nome_curto", self.ex[4])
         return f"""<div class="upsell-ov" id="upsell-ov" role="dialog" aria-modal="true" aria-labelledby="upsell-h"><div class="upsell-card">
 <button class="upsell-x" id="upsell-x" type="button" aria-label="{self.L["fechar"]}">×</button><span class="upsell-tag">{t(u.get("tag", self.L["oferta_unica"]))}</span>
 <h3 id="upsell-h">{t(u.get("titulo", self.L["upsell_tit"].format(c=curto)))}</h3>
@@ -1026,7 +1046,7 @@ __PRELOAD__{self.rastreio()}
 <style>{css}</style></head><body>
 __SPRITE__
 {corpo}
-<script>{JS.replace("__SALES__", vendas).replace("__MESES__", json.dumps(self.meses, ensure_ascii=False))}</script>
+<script>{JS.replace("__FUSO__",json.dumps(self.fuso)).replace("__SALES__", vendas).replace("__MESES__", json.dumps(self.meses, ensure_ascii=False))}</script>
 </body></html>"""
 
 

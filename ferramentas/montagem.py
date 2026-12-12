@@ -43,6 +43,17 @@ def _bloco(txt):
     return "```\n" + (txt or "").strip() + "\n```"
 
 
+from urllib.parse import urlsplit, urlunsplit
+
+def url_valida(url):
+    try:
+        u = urlsplit(url)
+        return u.scheme in ("http", "https") and bool(u.hostname) and not u.username and not re.search(r"\s",url)
+    except ValueError:
+        return False
+
+import re
+
 def montar(oid):
     o = oferta.carregar(oid)
     base = oferta.pasta(oid)
@@ -50,9 +61,16 @@ def montar(oid):
     if not arq.exists():
         raise SystemExit(f"Falta ofertas/{oid}/11-campanha/anuncios.json (o gestor-de-trafego escreve a partir do plano, da copy e dos criativos).")
     d = json.loads(arq.read_text(encoding="utf-8"))
-    anuncios = [a for a in d.get("anuncios", []) if a.get("id")]
+    anuncios, erros = [], []
+    x1 = o.get("canal") == "whatsapp"
+    for i, ad in enumerate(d.get("anuncios") or [],1):
+        if not isinstance(ad,dict) or not isinstance(ad.get("id"),str) or not ad["id"].strip():
+            erros.append(f"linha {i}: identificador ausente ou inválido")
+            continue
+        ad["id"] = ad["id"].strip()
+        anuncios.append(ad)
     utm = d.get("utm") or UTM_PADRAO
-    faltas, avisos, vistos = [], [], set()
+    faltas, avisos, vistos = erros, [], set()
 
     if not anuncios:
         faltas.append("nenhum anúncio em anuncios.json")
@@ -74,7 +92,7 @@ def montar(oid):
         if not arquivo:
             faltas.append(f"{aid}: sem arquivo de criativo")
             ok_arq = "FALTA"
-        elif not caminho.exists():
+        elif not caminho.is_file() or not caminho.resolve().is_relative_to(base.resolve()) or not caminho.stat().st_size:
             faltas.append(f"{aid}: arquivo não encontrado ({arquivo})")
             ok_arq = "FALTA"
         else:
@@ -86,21 +104,29 @@ def montar(oid):
             avisos.append(f"{aid}: sem descrição (opcional)")
         for campo in ("texto_principal", "titulo", "descricao"):
             if "—" in (a.get(campo) or ""):
-                avisos.append(f"{aid}: travessão no {campo} (regra de humanização: tirar)")
+                faltas.append(f"{aid}: travessão no {campo} (regra de humanização: tirar)")
 
         botao = a.get("botao") or ""
         if not botao:
             faltas.append(f"{aid}: sem botão (padrão: {BOTAO_PADRAO})")
-        elif botao not in BOTOES:
+        elif x1 and "whatsapp" not in botao.lower() and botao not in ("Enviar mensagem","Send message","Enviar mensaje"):
+            faltas.append(f"{aid}: use CTA de conversa para WhatsApp")
+        elif not x1 and botao not in BOTOES:
             avisos.append(f"{aid}: botão \"{botao}\" fora do padrão ({' / '.join(BOTOES)}); confira a decisão da oferta")
 
         destino = (a.get("destino") or "").strip()
-        if not destino.startswith("http"):
+        if x1:
+            destino_txt, url_final = "WhatsApp · " + destino, ""
+            if destino != "whatsapp" or not (a.get("mensagem_inicial") or "").strip() or not d.get("whatsapp_id"):
+                faltas.append(f"{aid}: conferir destino whatsapp, whatsapp_id e mensagem_inicial")
+            destino_txt += " · " + str(a.get("mensagem_inicial") or "")
+        elif not url_valida(destino):
             faltas.append(f"{aid}: sem link de destino (página publicada)")
             destino_txt, url_final = "FALTA o link da página", ""
         else:
             destino_txt = destino
-            url_final = destino + ("&" if "?" in destino else "?") + utm
+            u = urlsplit(destino)
+            url_final = urlunsplit(u._replace(query="&".join(filter(None,[u.query,utm.lstrip("?&")]))))
 
         linhas_resumo.append(f"| {n} | `{aid}` | {a.get('conjunto', '')} | `{arquivo or '-'}` ({ok_arq}) | {aid} | {botao or 'FALTA'} | "
                              f"{destino or 'FALTA'} |")
@@ -141,7 +167,7 @@ def montar(oid):
                f"| Objetivo | {camp.get('objetivo', '')} |",
                f"| Estrutura | {camp.get('estrutura', '')} |",
                f"| Orçamento | {camp.get('orcamento_diario', '')} |",
-               f"| Pixel | {d.get('pixel') or 'o da oferta (OFERTA.md > Recursos)'} |"]
+               f"| WhatsApp | {d.get('whatsapp_id') or 'pendente'} |" if x1 else f"| Pixel | {d.get('pixel') or 'o da oferta (OFERTA.md > Recursos)'} |"]
     if camp.get("observacoes"):
         linhas.append(f"| Observações | {camp['observacoes']} |")
     linhas += ["", f"Conjuntos ({len(conjuntos)}): " + " · ".join(f"`{c}`" for c in conjuntos), "",
@@ -166,7 +192,7 @@ def main(argv=None):
         sys.exit(1)
     oid = ids[0]
     saida, anuncios, faltas, avisos = montar(oid)
-    print(f"{saida.relative_to(RAIZ)}: {len(anuncios)} anúncio(s), {len(faltas)} falta(s), {len(avisos)} aviso(s)")
+    print(f"{saida}: {len(anuncios)} anúncio(s), {len(faltas)} falta(s), {len(avisos)} aviso(s)")
     for f in faltas:
         print("  falta: " + f)
     if "--registrar" in argv:

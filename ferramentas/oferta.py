@@ -49,8 +49,19 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
+import dados as armazenamento
+import uuid
+
+def area():
+    # Exemplos e testes podem injetar uma raiz isolada.
+    return armazenamento.raiz() if RAIZ == armazenamento.RAIZ else RAIZ
+
 def pasta_ofertas():
-    return RAIZ / "ofertas"
+    base = area() / "ofertas"
+    if not base.resolve().is_relative_to(area().resolve()):
+        raise SystemExit("Diretório de ofertas fora da área privada.")
+    base.mkdir(parents=True, exist_ok=True)
+    return base
 
 
 # ---------------------------------------------------------------- partes da oferta
@@ -129,13 +140,19 @@ def sem_acento(txt):
 
 # ---------------------------------------------------------------- leitura e gravação
 def pasta(oid):
-    return pasta_ofertas() / oid
+    if not re.fullmatch(r"(?:_exemplo-)?[A-Za-z0-9][A-Za-z0-9_.-]*", oid) or oid.endswith(".") or Path(oid).is_reserved():
+        raise SystemExit("Identificador de oferta inválido.")
+    base = pasta_ofertas()
+    p = base / oid
+    if p.resolve().parent != base.resolve() or p.is_symlink():
+        raise SystemExit("Pasta inválida.")
+    return p
 
 
 def carregar(oid):
     arq = pasta(oid) / "oferta.json"
     if not arq.exists():
-        raise SystemExit(f"Oferta '{oid}' não encontrada (sem {arq.relative_to(RAIZ)}). Use 'encontrar' ou 'migrar'.")
+        raise SystemExit(f"Oferta '{oid}' não encontrada (sem {arq}). Use 'encontrar' ou 'migrar'.")
     return normalizar(json.loads(arq.read_text(encoding="utf-8")))
 
 
@@ -187,7 +204,7 @@ def salvar(o, msg_hist=None):
         o.setdefault("historico", []).append({"quando": o["atualizada"], "o_que": msg_hist})
         with (pasta(o["id"]) / "historico.md").open("a", encoding="utf-8") as f:
             f.write(f"- {o['atualizada'][:16].replace('T', ' ')} · {msg_hist}\n")
-    (pasta(o["id"]) / "oferta.json").write_text(json.dumps(o, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    armazenamento.gravar((pasta(o["id"]) / "oferta.json"), json.dumps(o, ensure_ascii=False, indent=2) + "\n")
     escrever_indice_oferta(o)
     atualizar_indice_geral()
 
@@ -244,6 +261,8 @@ def escrever_indice_oferta(o):
               "| | |", "|---|---|",
               f"| Id | `{o['id']}` |",
               f"| Mercado / idioma | {o.get('mercado') or 'a definir'} / {o.get('idioma') or 'a definir'} |",
+              f"| Venda / mídia / recebimento | {o.get('moeda') or '?'} / {o.get('moeda_midia') or '?'} / {o.get('moeda_recebimento') or '?'} |",
+              f"| Fuso da conta | {o.get('fuso') or 'a confirmar'} |",
               f"| Canal | {o.get('canal') or 'a definir'} |",
               f"| Começou com | {o.get('entrada', {}).get('tipo', '')}: {o.get('entrada', {}).get('valor', '')} |",
               f"| Criada / atualizada | {o.get('criada', '')[:16].replace('T', ' ')} / {o.get('atualizada', '')[:16].replace('T', ' ')} |",
@@ -433,7 +452,7 @@ def atualizar_indice_geral(atual=None):
     dados = {"atual": atual if atual is not None else antigo.get("atual", ""), "atualizado": agora(), "ofertas": ofertas}
     if dados["atual"] and not (base / dados["atual"] / "oferta.json").exists():
         dados["atual"] = ""
-    arq.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    armazenamento.gravar(arq, json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
     return dados
 
 
@@ -446,7 +465,7 @@ def nova_estrutura(oid, nome, entrada_tipo, entrada_valor, mercado, idioma):
     p = pasta(oid)
     if (p / "oferta.json").exists():
         raise SystemExit(f"Já existe a oferta '{oid}'. Use 'estado {oid}' pra retomar.")
-    modelo = pasta_ofertas() / "_modelo"
+    modelo = RAIZ / "ofertas" / "_modelo"
     if modelo.exists():
         shutil.copytree(modelo, p, dirs_exist_ok=True)
     for info in PARTES.values():
@@ -470,7 +489,23 @@ def nova_estrutura(oid, nome, entrada_tipo, entrada_valor, mercado, idioma):
 
 def cmd_nova(a):
     oid = slugify(a.id)
+    moedas = {c: getattr(a,c).strip().upper() for c in ("moeda","moeda_midia","moeda_recebimento")}
+    if any(v and not re.fullmatch("[A-Z]{3}",v) for v in moedas.values()):
+        raise SystemExit("Use códigos de moeda de três letras.")
+    if a.fuso:
+        from zoneinfo import ZoneInfo
+        try:
+            ZoneInfo(a.fuso)
+        except (ValueError, KeyError):
+            raise SystemExit("Fuso IANA inválido ou tzdata ausente.")
     o = nova_estrutura(oid, a.nome, a.entrada[0], a.entrada[1], a.mercado, a.idioma)
+    o.update(moedas, fuso=a.fuso, canal=a.canal)
+    if a.canal == "whatsapp":
+        o["partes"]["pagina"].update(estado="nao_se_aplica", nota="WhatsApp direto")
+        o["partes"]["checkout"].update(caminhos=["09-whatsapp/fluxo.md"], agente="especialista-x1")
+    for sub in ("00-gestao", "09-whatsapp", "10-anuncios/validados", "10-anuncios/variacoes",
+                "13-resultados/fontes", "13-resultados/analises", "14-aprendizados"):
+        (pasta(oid) / sub).mkdir(exist_ok=True,parents=True)
     (pasta(oid) / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8")
     salvar(o, f"oferta criada a partir de {a.entrada[0]}: {a.entrada[1]}")
     anterior = json.loads((pasta_ofertas() / "_indice.json").read_text(encoding="utf-8")).get("atual", "") if (pasta_ofertas() / "_indice.json").exists() else ""
@@ -505,7 +540,7 @@ def encontrar(termo):
     # pastas no formato antigo ainda sem oferta.json
     antigas = [p.name for p in pasta_ofertas().iterdir() if p.is_dir() and not p.name.startswith("_")
                and not (p / "oferta.json").exists() and any(w in sem_acento(p.name) for w in palavras or [t])]
-    legado = RAIZ / "privado" / "legado" / "ofertas-antigas.md"
+    legado = area() / "privado" / "legado" / "ofertas-antigas.md"
     if legado.exists():
         for bloco in legado.read_text(encoding="utf-8").split("\n## ")[1:]:
             titulo = bloco.splitlines()[0]
@@ -532,7 +567,7 @@ def cmd_encontrar(a):
 def cmd_estado(a):
     o = carregar(a.id)
     # grava a oferta já no formato atual (partes novas, campanha antiga no histórico), sem mexer em "atualizada"
-    (pasta(o["id"]) / "oferta.json").write_text(json.dumps(o, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    armazenamento.gravar((pasta(o["id"]) / "oferta.json"), json.dumps(o, ensure_ascii=False, indent=2) + "\n")
     escrever_indice_oferta(o)
     print((pasta(o["id"]) / "OFERTA.md").read_text(encoding="utf-8"))
 
@@ -545,6 +580,13 @@ def cmd_fase(a):
     if a.parte not in PARTES:
         raise SystemExit(f"Parte desconhecida: {a.parte}. Partes: {', '.join(ORDEM)}")
     info = o["partes"][a.parte]
+    if o.get("canal") in ("tsl", "vsl", "whatsapp") and a.estado in ("concluida", "aprovada"):
+        faltam = [d for d in PARTES[a.parte]["deps"] if o["partes"][d]["estado"] not in FEITO
+                  or (d == "ficha" and o["partes"][d]["estado"] != "aprovada")]
+        if faltam:
+            raise SystemExit("Dependências pendentes: " + ", ".join(faltam))
+        if a.parte == "pagina" and o["canal"] == "whatsapp":
+            raise SystemExit("Para X1, registre o fluxo em checkout.")
     info["estado"] = a.estado
     if a.agente:
         info["agente"] = a.agente
@@ -687,14 +729,14 @@ def cmd_preco(a):
                 continue
             for i, linha in enumerate(arq.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                 if any(p.search(linha) for p in pats):
-                    achados.append(f"{rel}:{i}")
+                    achados.append(f"{rel.as_posix()}:{i}")
         for x in achados:
             o["pendencias"].append({"texto": f"preço antigo ({antigo}) ainda aparece em {x}", "origem": "troca de preço", "quando": agora()})
         for r in o.get("recursos", []):
             if r.get("tipo") in ("produto", "oferta", "checkout", "upsell", "order_bump", "link_pagamento"):
                 o["pendencias"].append({"texto": f"conferir preço em {r.get('plataforma', '')} {r['tipo']} {r.get('id', '')} ({r.get('nome', '')})",
                                         "origem": "troca de preço", "quando": agora()})
-        for parte in ("pagina", "checkout", "copy-anuncios", "criativos"):
+        for parte in ("pagina", "checkout", "copy-anuncios", "criativos", "revisao", "montagem", "plano-de-midia"):
             if o["partes"][parte]["estado"] in ("concluida", "aprovada"):
                 o["partes"][parte].update(estado="desatualizada", nota=f"revisar: {msg}")
     salvar(o, msg)
@@ -856,6 +898,11 @@ def cmd_material(a):
 def cmd_campanha(a):
     """Vincula à oferta uma campanha que o operador criou no Gerenciador (só leitura daqui pra frente)."""
     o = carregar(a.id)
+    if a.rascunho:
+        o.setdefault("rascunhos", {})[a.cid] = {"conta": a.conta, "nome": a.nome, "estado":"DRAFT"}
+        salvar(o, "Rascunho sem veiculação " + a.cid)
+        return
+    o.get("rascunhos", {}).pop(a.cid, None)
     for r in o["recursos"]:
         if r.get("plataforma") == "meta" and r.get("tipo") == "campanha" and str(r.get("id")) == str(a.cid):
             r.update({k: v for k, v in (("nome", a.nome), ("conta", a.conta), ("link", a.link)) if v})
@@ -887,7 +934,7 @@ def cmd_pendencia(a):
 def cmd_caminho(a):
     o = carregar(a.id)
     for c in caminhos_da_parte(o, a.parte):
-        print(str((pasta(o["id"]) / c).relative_to(RAIZ)))
+        print(str((pasta(o["id"]) / c)))
 
 
 def cmd_atual(a):
@@ -1002,13 +1049,17 @@ def cmd_decisoes(a):
 
 def cmd_exportar(a):
     o = carregar(a.id)
-    destino_dir = RAIZ / "privado" / "exportacoes"
+    destino_dir = area() / "privado" / "exportacoes"
     destino_dir.mkdir(parents=True, exist_ok=True)
     arq = Path(a.saida) if a.saida else destino_dir / f"{o['id']}-{agora()[:10]}.zip"
     base = pasta(o["id"])
-    with zipfile.ZipFile(arq, "w", zipfile.ZIP_DEFLATED) as z:
+    if arq.resolve().is_relative_to(RAIZ.resolve()) and RAIZ == armazenamento.RAIZ:
+        raise SystemExit("Exporte fora do repositório.")
+    if arq.resolve().is_relative_to(base.resolve()) or arq.exists():
+        raise SystemExit("Escolha um arquivo novo fora da oferta.")
+    with zipfile.ZipFile(arq, "x", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(base.rglob("*")):
-            if f.is_file() and "prints" not in f.parts:
+            if f.is_file() and f.resolve().is_relative_to(base.resolve()) and "prints" not in f.parts:
                 z.write(f, Path(o["id"]) / f.relative_to(base))
     print(arq)
 
@@ -1028,7 +1079,25 @@ def cmd_importar(a):
         for n in nomes:
             if n.startswith("/") or ".." in Path(n).parts:
                 raise SystemExit(f"caminho inseguro no zip: {n}")
-        z.extractall(pasta_ofertas())
+        if any("\\" in n or ":" in n or n.split("/")[0] != oid for n in nomes):
+            raise SystemExit("Caminhos inválidos no pacote.")
+        obj = json.loads(z.read(f"{oid}/oferta.json"))
+        if obj.get("id") != oid or not isinstance(obj.get("partes"),dict):
+            raise SystemExit("Identidade da oferta não confere.")
+        stage = area() / "_importacao" / uuid.uuid4().hex
+        z.extractall(stage)
+        alvo = pasta(oid)
+        if alvo.exists():
+            bk = area() / "_backup" / uuid.uuid4().hex / oid
+            bk.parent.mkdir(parents=True)
+            alvo.rename(bk)
+            print("Versão anterior:", bk)
+        try:
+            (stage / oid).rename(alvo)
+        except OSError:
+            if not alvo.exists() and "bk" in locals():
+                bk.rename(alvo)
+            raise
     o = carregar(oid)
     salvar(o, f"oferta importada de {arq.name}")
     print(f"{oid} importada. Continue com: python ferramentas/oferta.py estado {oid}")
@@ -1043,6 +1112,9 @@ def main(argv=None):
                    help="nicho | link | material | continuacao")
     s.add_argument("--mercado", default="")
     s.add_argument("--idioma", default="", help="padrão pelo mercado: BR pt-BR, MX es-MX, LATAM es")
+    s.add_argument("--canal", choices=["direct", "tsl", "vsl", "whatsapp"], default="direct")
+    for campo in ("moeda", "moeda-midia", "moeda-recebimento", "fuso"):
+        s.add_argument("--" + campo, default="")
     s.add_argument("--nao-marcar-atual", action="store_true"); s.set_defaults(f=cmd_nova)
 
     s = sp.add_parser("encontrar"); s.add_argument("termo"); s.set_defaults(f=cmd_encontrar)
@@ -1080,6 +1152,7 @@ def main(argv=None):
     s.add_argument("--link"); s.add_argument("--nota"); s.set_defaults(f=cmd_material)
 
     s = sp.add_parser("campanha", help="vincula uma campanha que o operador criou no Gerenciador (pra leitura de resultados)")
+    s.add_argument("--rascunho", action="store_true")
     s.add_argument("id"); s.add_argument("--id", dest="cid", required=True); s.add_argument("--nome"); s.add_argument("--conta")
     s.add_argument("--link"); s.set_defaults(f=cmd_campanha)
 
@@ -1100,7 +1173,8 @@ def main(argv=None):
     s = sp.add_parser("importar"); s.add_argument("zip"); s.add_argument("--substituir", action="store_true"); s.set_defaults(f=cmd_importar)
 
     a = ap.parse_args(argv)
-    a.f(a)
+    with armazenamento.edicao(pasta_ofertas()):
+        a.f(a)
 
 
 if __name__ == "__main__":

@@ -31,13 +31,64 @@ def achar_raiz():
     raise SystemExit("Rode na pasta do repositório agencia-de-ofertas (não achei ofertas/ e ferramentas/oferta.py).")
 
 
-def num(preco):
-    m = re.search(r"(\d[\d.]*),(\d{2})", preco or "") or re.search(r"(\d+)()", preco or "")
-    if not m:
-        return None
-    inteiro = m.group(1).replace(".", "")
-    return float(inteiro + ("." + m.group(2) if m.group(2) else ""))
+from valores import numero as num, moeda, formatar
+from urllib.parse import urlsplit
 
+def ativo(url):
+    try:
+        u=urlsplit(url or "")
+        return u.scheme=="https" and bool(u.hostname) and not u.username and not re.search(r"\s",url)
+    except ValueError:
+        return False
+
+def validar(o,cfg,previa=False):
+    erros=[]
+    planos=cfg.get("planos") or {}
+    links={x["nome"]:x.get("url") for x in o.get("links",[]) if x.get("status")=="ativo"}
+    cod=o.get("moeda") or cfg.get("moeda")
+    if o.get("moeda") and cfg.get("moeda") and o["moeda"]!=cfg["moeda"]:
+        erros.append("moeda difere da oferta")
+    if not previa and not cod:
+        erros.append("confirme a moeda da venda")
+    if cod:
+        cfg["moeda"]=cod
+    for k in ("idioma","fuso"):
+        if o.get(k):
+            if cfg.get(k) and cfg[k]!=o[k]:
+                erros.append(k+" diferente da ficha")
+            cfg[k]=o[k]
+    for key,aliases in [("basico",("basico","básico")),("completo",("completo","premium")),("popup",("popup","upsell"))]:
+        pl=cfg.get("upsell") if key=="popup" else planos.get(key)
+        if key=="popup" and not pl:
+            continue
+        if not pl:
+            erros.append("plano ausente: "+key)
+            continue
+        href=links.get("checkout-"+key)
+        if not previa and (not ativo(href) or pl.get("link")!=href):
+            erros.append("checkout inativo ou divergente: "+key)
+        preco=pl.get("preco")
+        tab=o.get("planos",{})
+        ficha=next((tab[a].get("preco") for a in aliases if a in tab),None)
+        if num(preco) is None or (not previa or ficha is not None) and num(preco)!=num(ficha):
+            erros.append("preço diferente da ficha: "+key)
+        if any(moeda(x) and cod and moeda(x)!=cod for x in (preco,ficha)):
+            erros.append("moeda incompatível: "+key)
+    bonus=cfg.get("bonus") or {}
+    itens=bonus.get("itens") or []
+    nums=[num(i.get("valor")) for i in itens]
+    if any(cod and moeda(i.get("valor")) not in (None,cod) for i in itens):
+        erros.append("moeda de bônus incompatível")
+    if itens and None in nums and not previa:
+        erros.append("verifique todos os valores de bônus")
+    basico=num((planos.get("basico") or {}).get("preco"))
+    if itens and None not in nums and basico is not None and cod:
+        for obj,k,total in [(bonus,"total",sum(nums)),(planos.get("completo",{}),"de",basico+sum(nums))]:
+            if obj.get(k) and (num(obj[k])!=total or moeda(obj[k]) not in (None,cod)):
+                erros.append("soma de bônus ou De divergente")
+            elif not obj.get(k):
+                obj[k]=formatar(total,cod,cfg.get("idioma","pt-BR"))
+    return erros
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -46,13 +97,16 @@ def main():
         sys.exit(1)
     raiz = achar_raiz()
     oid = args[0]
-    base = raiz / "ofertas" / oid
+    sys.path.insert(0,str(raiz/"ferramentas"))
+    import oferta
+    base = oferta.pasta(oid)
+    previa = "--previa" in sys.argv or "--permitir-sem-link" in sys.argv
     briefing_arq = base / "07-pagina" / "briefing.json"
     if not briefing_arq.exists():
-        raise SystemExit(f"Falta {briefing_arq.relative_to(raiz)} (o copywriter-pagina escreve ele).")
+        raise SystemExit(f"Falta {briefing_arq} (o copywriter-pagina escreve ele).")
     o = json.loads((base / "oferta.json").read_text(encoding="utf-8"))
     cfg = json.loads(briefing_arq.read_text(encoding="utf-8"))
-    links = {l["nome"]: l["url"] for l in o.get("links", []) if l.get("status") in ("ativo", "rascunho") and l.get("url")}
+    links = {l["nome"]: l["url"] for l in o.get("links", []) if l.get("status") == "ativo" and l.get("url")}
     mudou, divergencias = [], []
 
     planos = cfg.setdefault("planos", {})
@@ -79,24 +133,18 @@ def main():
             rast["utmify_pixel_id"] = str(r["id"])
             mudou.append("rastreio.utmify_pixel_id")
 
-    ficha = o.get("planos") or {}
-    apelidos = {"basico": ["basico", "básico"], "completo": ["completo", "premium"]}
-    for chave, nomes in apelidos.items():
-        oficial = next((ficha[n]["preco"] for n in nomes if n in ficha and ficha[n].get("preco")), None)
-        pagina = (planos.get(chave) or {}).get("preco")
-        if oficial and pagina and num(oficial) != num(pagina):
-            divergencias.append(f"plano {chave}: ficha {oficial} x página {pagina}")
-        if not oficial:
-            print(f"aviso: a oferta não tem preço registrado pro plano {chave} (python ferramentas/oferta.py preco {oid} --plano {chave} --valor ...)")
-
-    if mudou:
-        briefing_arq.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("briefing completado com:", ", ".join(mudou))
-    if divergencias:
-        print("PREÇO DIFERENTE DA FICHA:", *divergencias, sep="\n  ")
-        sys.exit(1)
-
-    site = base / "07-pagina" / "site"
+    erros=validar(o,cfg,previa)
+    if erros:
+        raise SystemExit("Revise antes de gerar: " + " | ".join(erros))
+    if previa:
+        print("PRÉVIA LOCAL. Uso exclusivo para conferência.")
+        briefing_arq=base/"07-pagina"/"briefing-previa.json"
+        for plano in [*planos.values(),cfg.get("upsell")]:
+            if plano:
+                plano["link"]=""
+        cfg["rastreio"]={}
+    briefing_arq.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+    site=base/"07-pagina"/("previa" if previa else "site")
     subprocess.run([sys.executable, str(AQUI / "build.py"), str(briefing_arq), str(site)], check=True)
     if "--conferir" in sys.argv:
         extra = ["--permitir-sem-link"] if "--permitir-sem-link" in sys.argv else []

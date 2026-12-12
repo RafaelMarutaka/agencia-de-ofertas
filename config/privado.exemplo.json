@@ -1,5 +1,5 @@
 {
-  "_leia": "Modelo da configuração privada. Copie pra privado/config.json (fica fora do git) e preencha. Nada daqui vai pro repositório público. Campo vazio = a agência pergunta ou pula só a etapa que depende dele (python ferramentas/config.py verificar).",
+  "_leia": "Gere com python ferramentas/config.py iniciar. Arquivo privado em AGENCIA_DADOS/privado/config.json. Nunca inclua credenciais no clone.",
   "operador": {
     "nome": "",
     "idioma_de_conversa": "pt-BR",
@@ -32,13 +32,9 @@
     "token": "",
     "_token": "Token de LEITURA (ads_read) de um usuário do sistema do Business Manager, só pra metricas.py sincronizar. Também vale a variável META_ACCESS_TOKEN. Nunca no repositório."
   },
-  "dados": {
-    "pasta": "",
-    "_pasta": "Onde ficam as métricas reais e a cópia das ofertas (um repositório git PRIVADO seu, ex.: <seu-usuario>/agencia-de-ofertas-dados). Vazio = ../agencia-de-ofertas-dados se existir. Ver ferramentas/dados.py."
-  },
   "checkout": {
     "plataforma_padrao": "wiapy",
-    "garantia_dias": 7
+    "garantia_dias": 30
   },
   "utmify": {
     "usa": true,
@@ -53,7 +49,7 @@
         "uso": "narração de criativos e VSL"
       }
     ],
-    "_regra": "Sem voz preferida, a skill de criativo escolhe pelo critério dela e diz qual escolheu."
+    "_regra": "Exclusivamente ElevenCreative MCP. Escolher o melhor modelo compatível, preferir Eleven v4 e conferir créditos antes do aceite."
   },
   "google_drive": {
     "pasta_entregaveis_id": "",

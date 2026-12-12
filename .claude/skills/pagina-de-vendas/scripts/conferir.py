@@ -9,6 +9,8 @@ Sai com código 1 se houver erro de console, rolagem lateral, botão sem link de
 (a não ser com --permitir-sem-link, útil antes do cadastro) ou se o pop-up do Básico não abrir.
 """
 import os
+from pathlib import Path
+from urllib.parse import urlsplit
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -46,11 +48,9 @@ with sync_playwright() as p:
         erros = []
         pg.on("console", lambda m: m.type == "error" and erros.append(m.text))
         pg.on("pageerror", lambda e: erros.append(str(e)))
-        # scripts de rastreio respondem vazio no teste (nada sai pra Meta/Utmify, e não vira erro de console)
-        pg.route("**/*", lambda r: r.fulfill(status=200, content_type="application/javascript", body="")
-                 if r.request.url.startswith(("https://connect.facebook.net", "https://www.facebook.com/tr", "https://cdn.utmify")) else r.continue_())
-        pg.goto("file://" + pagina + "?utm_source=teste&utm_campaign=conferir")
-        pg.unroute("**/*")
+        pg.context.route("**/*",lambda r: r.continue_() if r.request.url.startswith(("file:","data:","blob:"))
+                         else r.fulfill(status=200,content_type="text/plain",body=""))
+        pg.goto(Path(pagina).as_uri()+"?utm_source=teste&utm_campaign=conferir")
         pg.evaluate("""async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))}scrollTo(0,0)}""")
         pg.wait_for_timeout(900)
         larg = pg.evaluate("document.documentElement.scrollWidth")
@@ -70,7 +70,8 @@ with sync_playwright() as p:
         upsell_yes = pg.get_attribute("#upsell-yes", "href") if pg.query_selector("#upsell-yes") else None
         botoes = {"Completo": completo}
         if pg.query_selector(".basic .cta"):
-            pg.click(".basic .cta")
+            if pg.query_selector("#upsell-ov"):
+                pg.click(".basic .cta")
             pg.wait_for_timeout(400)
             aberto = pg.evaluate("!!document.querySelector('#upsell-ov.show')")
             if nome == "celular":
@@ -81,9 +82,9 @@ with sync_playwright() as p:
                 botoes["Pop-up do Básico (aceitar o Completo com desconto)"] = upsell_yes
                 botoes["Básico (recusar o pop-up)"] = destino_ao_clicar(pg, "#upsell-no")
             else:
-                botoes["Básico"] = pg.get_attribute(".basic .cta", "href")
+                botoes["Básico"] = destino_ao_clicar(pg, ".basic .cta")
         for rot, url in botoes.items():
-            externo = bool(url) and url.startswith("http")
+            externo = bool(url and urlsplit(url).scheme=="https" and urlsplit(url).hostname)
             print(f"  botão {rot}: {url if externo else 'SEM LINK DE CHECKOUT (' + str(url) + ')'}")
             if externo and "utm_source=teste" not in url:
                 avisos.append(f"{nome}: {rot} não repassa as UTMs da página")

@@ -645,7 +645,7 @@ def cmd_analisar(a):
                       else "Sugestões pra fechar a ficha (entram na ficha que você vai aprovar):"))
         for s in pend:
             print(f"- {s['id']} {s['texto']}")
-    print(f"\nRelatório: {oferta.pasta(o['id']).relative_to(oferta.RAIZ) / '05-ficha' / 'jornada.md'}")
+    print(f"\nRelatório: {oferta.pasta(o['id']) / '05-ficha' / 'jornada.md'}")
 
 
 def cmd_sugerir(a):
