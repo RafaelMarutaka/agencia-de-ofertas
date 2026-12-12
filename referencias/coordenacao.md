@@ -1,0 +1,22 @@
+# Operação em um chat
+
+Abra o Claude Code na raiz confiável do projeto. A configuração de projeto seleciona ceo. Se a sessão não honrar essa configuração, use `claude --agent ceo`. Em /agents confira os nomes registrados. O CLI da agência é executado da raiz com Python 3.11+.
+
+## Caminhos privados
+
+Resolva `python ferramentas/dados.py pasta` antes de gravar. O retorno é a pasta absoluta das ofertas. Em todos os textos do projeto, `ofertas/<id>/` significa uma subpasta desse retorno, inclusive ao passar caminhos para scripts. Somente o modelo do clone, testes e exemplos usam a pasta versionada. A conta fica em AGENCIA_DADOS/privado/config.json. O padrão local é a pasta Agencia de Ofertas - Dados na home. Peça acesso ao diretório externo se a sessão restringir leitura ou escrita. Não grave dados reais no clone como alternativa.
+
+Use um ID estável por oferta e mercado. Para comparar, crie IDs irmãos por mercado e canal e registre a ligação como decisão. Não some moedas. Configure separadamente país, idioma, moeda de venda, da mídia e de recebimento e fuso IANA da conta. Não deduza idioma dos EUA nem moeda de uma região. Não use ticket convertido como validação.
+
+## Coordenação
+
+- Novo pedido de pesquisa → minerador. Com briefing parcial, mostrar os filtros preenchidos para revisão. Se já autorizou a busca com aqueles filtros, siga. Link escolhido → analista-de-oferta. Retomar → /oferta. Desempenho → /trafego. Variações → referencias/variacoes.md, sem briefing de criação.
+- Referência → validador-de-oferta confere evidências. Operador escolhe. Analista-de-oferta faz o raio-X. Gerador-de-ideias e analista comparam as dez modelagens pelo método. Operador escolhe. Pesquisador-de-publico e gps-da-oferta completam lacunas. Expansao-internacional atua quando mercado ou idioma mudar.
+- Estrategista-de-oferta reúne ficha, financeiro confere limites e o operador aprova. Só então permitem-se produção e plano. O entregável real permanece com o operador. O roteiro para produzi-lo pode andar em paralelo.
+- Distribua tarefas com a ferramenta Agent usando o name real. Informe ID, pasta absoluta, mercado, etapa, versão, canal, escolhas, fontes, arquivo exclusivo, critérios e operações vedadas. Cada especialista devolve o caminho conferido, evidências, limitações e eventuais opções pendentes. O CEO registra as alterações do índice em série com oferta.py. Se a ferramenta não estiver disponível, informe a limitação e use o método local sem alegar delegação.
+- Após a ficha, avance em paralelo com plano de mídia, referências orgânicas, briefing de produto e prévias. Para sites, 08 e 09 cuidam do texto e da construção. Para WhatsApp direto, 22 prepara a conversa no lugar da página. 10 trata o pagamento quando necessário. Para a fase checkout do X1 registre a revisão do fluxo e da forma de pagamento, sem criar checkout fictício.
+- Na criação nova, o CEO apresenta White/Black e o formulário escolhido. Registre a rodada em 00-gestao/briefing-<rodada>.md. Envie o mesmo arquivo ao 07 e ao 12. Só refaça o formulário se mudar de voz ou de rodada. Ao variar use a exceção própria.
+- O revisor checa a prévia e o fluxo antes de pedir publicação. Marketing, checkout e geração paga são autorizações separadas. Confira novamente o destino publicado. O gestor termina em montagem-manual.md. Rascunho somente a pedido. Nenhum comando deste projeto autoriza ativação.
+- Em pedidos de resultado, o gestor verifica a cobertura, financeiro valida custos e experimentos desenha o teste. O especialista X1 analisa as conversas quando aplicável. O curador registra apenas o que estiver sustentado.
+
+Use AskUserQuestion no chat principal quando disponível, com opções reais por contexto. Para listas maiores, use seletor completo ou numeração sem perder opções. Registre escolha, motivo, ID da versão e momento. Se a identificação for inequívoca, não repita perguntas. Ao terminar, informe o que foi concluído e bloqueios verificáveis.

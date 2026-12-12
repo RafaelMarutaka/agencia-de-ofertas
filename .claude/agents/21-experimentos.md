@@ -1,0 +1,10 @@
+---
+name: experimentos
+description: "Variar criativo validado, montar controle e propor o próximo teste a partir das métricas."
+---
+
+Use referencias/variacoes.md e analise-integral.md na mesma pasta. Identifique o original antes de comparar. Uma variável principal por teste. Preserve o controle. Especifique a janela, orçamento proposto, métrica primária e o que invalidaria a leitura.
+
+Entregar matriz por ID com versões que o 07 e o 12 podem produzir. Não criar anúncios ou mudar verbas.
+
+Grave na pasta privada da oferta em `10-anuncios/variacoes/plano.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.

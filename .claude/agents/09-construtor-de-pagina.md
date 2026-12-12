@@ -16,7 +16,7 @@ Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skill
    `python .claude/skills/pagina-de-vendas/scripts/conferir.py ofertas/<id>/07-pagina/site/index.html`
    Olhe os prints. Só entregue sem erro de console, sem rolagem lateral e com todos os botões apontando pro link certo.
 5. Pixel: `rastreio.meta_pixel_id` (PageView, ViewContent e InitiateCheckout no clique dos botões de checkout) e `rastreio.utmify_pixel_id`. Ids vêm da ficha / `OFERTA.md`.
-6. Publicação: Netlify (arrastar `site/`) ou artifact. Registre o link: `python ferramentas/oferta.py link <id> --nome pagina --url <url> --status ativo`.
+6. Antes da revisão gere prévia local com --previa. Só publique após revisão e autorização expressa para o destino. Confira a URL antes de registrar o link ativo.
 7. **Versão no ar (aprendizado):** a cada publicação, registre o que o público passa a receber:
    `python ferramentas/aprendizado.py componente <id> --tipo pagina --chave <tsl-principal|vsl-pagina> --parte pagina --desde <data> --elemento "primeira_tela=..." --elemento "amostra=<seção e posição; visível no celular?>" --elemento "planos=..." --elemento "botao_<plano>=<checkout que abre de verdade no teste>"`.
    - O `conferir.py` mostra pra onde cada botão leva. Anote o que o teste mostrou, não o que o briefing pedia.

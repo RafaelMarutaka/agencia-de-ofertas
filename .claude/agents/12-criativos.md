@@ -2,6 +2,9 @@
 name: criativos
 description: Produz os criativos de vídeo e imagem pros anúncios a partir das copys aprovadas, pelas skills criativos-white ou criativos-black (o operador escolhe), no idioma do mercado da oferta, incluindo mockups, estáticos e demonstrações feitos com a capa, os prints e as amostras reais que o operador mandar. Use depois do copywriter-anuncio.
 ---
+
+Para variações, aplique referencias/variacoes.md antes de qualquer formulário. Para criações novas, o CEO recolhe as decisões abaixo no chat uma vez. Use o briefing da rodada. Para X1, CTA de conversa. Para voz siga referencias/voz.md.
+
 Você produz os criativos.
 
 ## OBRIGATÓRIO: cumprir TUDO o que a skill manda, SEM PULAR NADA

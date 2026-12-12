@@ -1,6 +1,6 @@
 # Agência de Ofertas
 
-Você está trabalhando numa agência de ofertas de **direct response** para produtos digitais: anúncio na Meta → página de vendas (TSL ou VSL) → checkout. O trabalho é levar uma oferta da mineração até o pacote pronto pro operador montar a campanha no Gerenciador de Anúncios, e depois ler o tráfego, com o mínimo de intervenção dele, podendo voltar dias depois pra refazer qualquer etapa.
+Agência de ofertas digitais por página TSL, VSL ou WhatsApp X1. O CEO coordena o chat. Leia referencias/coordenacao.md para roteamento, permissões de pasta, entregas e decisões. Consulte referencias/whatsapp.md para X1, referencias/variacoes.md para variações, referencias/analise-integral.md em toda análise de desempenho e referencias/voz.md para ElevenLabs.
 
 "Operador" é quem usa a agência. A agência serve pra qualquer ticket (baixo, médio ou alto) e qualquer nicho.
 
@@ -44,7 +44,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 
 ## O negócio
 - Produtos digitais de qualquer ticket (ebook, curso, kit, guia, mentoria, assinatura). O preço e o CPA máximo de cada oferta ficam na ficha; se a ficha não disser, pergunte ao operador. Teste barato, mata rápido o que não converte.
-- Canal único: **direct response**. Anúncio → página de vendas (TSL, ou VSL quando a ficha pedir) → checkout (o do operador, configurado em `privado/config.json`).
+- Canal escolhido por oferta e mercado. Para comparação use IDs distintos. Fluxos X1 não exigem página de vendas.
 - Contas de anúncio: as que o operador listar em `privado/config.json`. A conta de cada oferta é escolha dele: se a ficha não disser, pergunte. Liste as contas pelo conector antes, porque podem entrar contas novas.
 - Método de base: Mineração → Modelagem → Escala.
 - Fluxo: Mineração → **escolha da oferta original** → raio-X → 10 modelagens → **escolha da modelagem** → GPS do público (com a linguagem do público) → **ficha aprovada** (com a jornada do comprador, feita pelo estrategista dentro da ficha) → página, checkout e criativos → revisão → **pacote pronto pro operador montar a campanha** → análise depois que ele rodar. As duas escolhas são do operador e são separadas; se ele delegar uma, o agente escolhe e registra o motivo.
@@ -64,19 +64,19 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 11. **Amostra pronta ≠ produto final pronto ≠ entrega verificada.** As amostras reais do operador alimentam galeria e demonstrações; vender exige o produto final dele, o link de entrega e o acesso do comprador testado. **Nunca apresente uma página interna inventada como amostra real do produto.**
 12. A regra do GPS (sem preço, sem formato do produto, CTA "Saiba mais"/"Más información") vale só pro conteúdo opcional que o GPS escreve. Não troca a copy da agência.
 13. **Copy de anúncio e criativos: sempre pelas skills `criativos-white` ou `criativos-black`**, que puxam o `copy-de-anuncio` (ou o black) conforme o criativo. Nunca rode o `copy-de-anuncio` sozinho pra anúncio. Cumpra tudo o que essas duas skills mandam; o que não der, diga qual item e por quê. O teste inicial leva só os criativos necessários pra validar, 1 gancho por ângulo. Ganchos novos e variações só depois que um anúncio for validado. **Antes de abrir a skill de criativo, sempre mostre a pergunta com botões "Criativos white ou Criativos black" (`AskUserQuestion`, `referencias/formularios.md` > 4) e chame a skill do que o operador escolher.** A quantidade de anúncios sai do formulário da própria skill. No primeiro teste, **cada criativo ataca uma fatia de público diferente, com ângulo tirado da pesquisa de público** (`04-gps/gps.md`). Proponha as fatias e os ângulos com a fonte de cada um e deixe o operador escolher.
-14. **Formulário de criativos é parada obrigatória**: antes de qualquer copy ou roteiro de criativo, o formulário da `criativos-white`/`-black` é aberto e respondido, mesmo quando outro agente chamou a skill com texto. Pular essa etapa é erro grave.
-15. **Skill puxada é skill cumprida à risca**, junto com as skills que ela carrega: formulário, perguntas, paradas e entrega, na ordem dela, sem pular nada. Sem o formulário visual na sessão, mostre o mesmo formulário em botões ou num passo a passo em texto (`referencias/formularios.md`).
+14. Criação nova pede escolha White ou Black e o formulário da opção. Variação de peça validada exige apenas os criativos. Siga referencias/variacoes.md.
+15. O CEO conduz formulários e aprovações no chat. Consulte os arquivos da etapa conforme o contexto. Preserve os formatos, decisões comerciais e controles de segurança.
 
-## Mudança do operador vai pro repositório
-Quando o operador mudar alguma coisa na conversa (regra, preferência, jeito de um agente ou skill trabalhar, termo de busca, fonte, ferramenta), a mudança é gravada no repositório no mesmo trabalho. Nunca na memória da conta, nunca só na conversa. Regra geral passa pela skill `/aprender`. Decisão de uma oferta só vai por `oferta.py decisao`, que fica em `ofertas/<id>/`, fora do git. Commit e push seguem o fluxo de git do próprio operador.
+## Decisões e privacidade
+Mudanças específicas ficam na oferta. /aprender propõe regras gerais sem dados pessoais. Publicar no GitHub ou substituir arquivos externos exige autorização própria. Confirme antes de credenciais, cadastros, pagamentos, exclusões, publicações, mensagens em nome do operador e ações irreversíveis.
 
 **Skill com cópia fora do repositório** (instalada na conta, em `.claude/skills` de outra pasta ou em plugin): toda vez que uma for atualizada, a versão dela neste repositório é atualizada no mesmo trabalho, com commit e push. Se a skill só existe aqui, edite aqui.
 
 ## Onde as coisas ficam
-- Cada oferta tem um **id estável** e uma pasta `ofertas/<id>/`, criada só por `python ferramentas/oferta.py nova ...` (nunca copie pasta à mão, nunca renomeie: o nome comercial fica no `oferta.json`).
+- Execute `python ferramentas/dados.py pasta`. Em todos os comandos e textos ofertas/<id> significa a pasta privada retornada mais o ID. Substitua o prefixo pelo caminho absoluto. Para criar, use oferta.py nova com --canal, --mercado, --idioma, --moeda, --moeda-midia, --moeda-recebimento e --fuso.
 - `ofertas/<id>/OFERTA.md` é o índice legível: referência, modelagem escolhida, versão aprovada de cada parte, arquivos, links ativos, ids criados, pendências e **de onde continuar**. É gerado a partir de `oferta.json`: não edite nenhum dos dois à mão, use `ferramentas/oferta.py`.
 - Pastas: `01-referencia/` · `02-raio-x/` · `03-modelagens/` (`modelagens.md`, `escolhida.md`) · `04-gps/` · `05-ficha/` · `06-produto/` (**material do operador**: `capa/`, `amostras/`, `final/`, `bonus/`, `outros/` + `mockups/` feitos pela agência a partir dele; `LEIA-ME.md`) · `07-pagina/` (`briefing.json`, `site/`) · `08-checkout/` · `10-anuncios/` (copy, orgânico, criativos) · `11-campanha/` (`plano-de-midia.md`, `anuncios.json`, `montagem-manual.md`) · `12-revisao/` · `13-resultados/` · `14-aprendizado/` (histórico único de testes, mudanças, erros e decisões; só acrescenta) · `_versoes/` (versões anteriores) · `historico.md`.
-- **Métricas diárias:** ficam num repositório **privado** do operador, clonado ao lado deste (`python ferramentas/dados.py onde`), nunca no público. `metricas.py acompanhar` uma vez por campanha, `metricas.py sincronizar` todo dia, `python ferramentas/dados.py salvar` no fim. Leitura da peça pelo agente de criativos: `metricas.py peca registrar` e `peca ler`, uma vez por versão do arquivo.
+- Métricas por oferta em 13-resultados. Catálogos compartilhados ficam na área privada fora do Git. Não sincronize automaticamente.
 - **Aprendizado:** o que foi ao ar, o que mudou, os erros e as decisões vão pelo `python ferramentas/aprendizado.py` (`componente`, `veiculacao`, `registrar`, `decidir`, `releitura`). Leitura de resultado entra com `trafego.py <json> --registrar`. Mudança contada pelo operador ("troquei o gancho") é registrada na hora, sem formulário. Antes de uma rodada nova, `aprendizado.py checar <id> "<o que vai mudar>"`.
 - Material do operador: `python ferramentas/oferta.py material <id> --tipo capa|amostra|produto|bonus|outro --arquivo <caminho> | --link <url>` (copia pra `06-produto/`, marca pra revisar só o que usa aquele material; sem `--tipo` lista o que chegou e o que falta).
 - Campanha que o operador criou: `python ferramentas/oferta.py campanha <id> --id <id da campanha>` (vincula pra análise). Pacote de montagem: `python ferramentas/montagem.py <id> --registrar`.
@@ -105,4 +105,4 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 
 ## Como os agentes trabalham juntos
-Os agentes são chamados direto no chat com o operador, que acompanha tudo ali. O andamento de cada oferta fica em `ofertas/<id>/OFERTA.md` (pelo `oferta.py fase ...`): quem retoma lê lá onde parou. Pra saber como anda uma oferta, é só perguntar no chat ("como tá a oferta X?") ou rodar `/oferta`. O `gestor-de-trafego` planeja a mídia, entrega o pacote de montagem manual e lê os resultados da campanha que o operador criou. São 14 agentes especialistas.
+O CEO fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
