@@ -37,6 +37,14 @@ class TestX1(unittest.TestCase):
         self.assertEqual(r["sem_visita"], [])
         self.assertFalse(r["enviar"])
 
+    def test_ramo_paralelo_para_bloco_ja_visitado(self):
+        d = cenario()
+        d["connections"].append(dict(from_node_id=1, to_node_id=2,
+                                     condition_type="timeout_or_unknown", condition_config={}))
+        r = x1.simular(d)
+        self.assertEqual(r["sem_visita"], [])
+        self.assertEqual(r["saidas_nao_testadas"], [("1", 15)])
+
     def test_desvio_e_ambiguidade(self):
         d = cenario()
         d["connections"][0]["to_node_id"] = 3

@@ -55,9 +55,9 @@ def preparar(fluxo):
 
 def executar(grafo, mapa, caso):
     nos, saidas, atual = grafo
-    caminho = []
+    caminho, ligacoes = [], []
     def fim(estado, motivo):
-        return dict(estado=estado, motivo=motivo, caminho=caminho)
+        return dict(estado=estado, motivo=motivo, caminho=caminho, ligacoes=ligacoes)
     while True:
         if atual in caminho:
             return fim("pendente", "ciclo ou nova entrada necessária")
@@ -99,6 +99,7 @@ def executar(grafo, mapa, caso):
                  and e.get("condition_config", {}) == filtro.get("condition_config", {})]
         if len(alvos) != 1:
             return fim("falha", "saída ausente ou ambígua")
+        ligacoes.append((atual, opcoes.index(alvos[0])))
         atual = chave(alvos[0]["to_node_id"])
 
 
@@ -109,7 +110,10 @@ def simular(d):
         raise ValueError("Mapa incompatível com o fluxo.")
     casos = {c: executar(grafo, mapa, c) for c in CASOS}
     vistos = {n for r in casos.values() for n in r["caminho"]}
-    return dict(escopo="rotas anotadas, sem execução de IA ou ações externas",
+    usadas = {a for r in casos.values() for a in r["ligacoes"]}
+    faltam = [(no, i) for no, rotas in grafo[1].items() for i in range(len(rotas))
+              if (no, i) not in usadas]
+    return dict(saidas_nao_testadas=faltam, escopo="rotas anotadas, sem execução de IA ou ações externas",
                 enviar=False, casos=casos, cobertura=dict(Counter(r["estado"] for r in casos.values())),
                 sem_visita=sorted(set(grafo[0])-vistos))
 
@@ -150,7 +154,8 @@ def main():
     dados = json.loads(a.arquivo.read_text(encoding="utf-8-sig"))
     r = simular(dados) if a.modo == "simular" else laboratorio(dados)
     print(json.dumps(r, ensure_ascii=False, indent=2))
-    if a.modo == "simular" and (r["cobertura"].get("ok") != len(CASOS) or r["sem_visita"]):
+    if a.modo == "simular" and (r["cobertura"].get("ok") != len(CASOS) or r["sem_visita"]
+                                   or r["saidas_nao_testadas"]):
         return 1
     return 0
 
