@@ -39,3 +39,7 @@
 63 · #45 · Para medir incremento, compare elegíveis com e sem lembrete promocional autorizado pelo mesmo prazo. Mantenha suporte e avisos transacionais nos dois.
 64 · #45 · Compare um canal por grupo somente com consentimento para ambos. Deduplique pedidos e desconte envio e trabalho humano.
 65 · #88 · Teste a reimportação de uma recusa em ambiente sintético. A pessoa deve continuar excluída de abordagens comerciais.
+
+## Retorno das objeções à oferta
+
+Por anúncio e etapa, agrupe dúvidas recorrentes sem guardar conversas ou contatos. Informe ao copywriter a dúvida, a incidência por conversa, o material que deveria respondê-la e um teste de clareza. Compare dúvidas repetidas e compras no novo grupo. Não confunda insistência na recuperação com melhoria da página. Adaptação do [episódio 016, 1h25, em síntese secundária](https://playbook.lendario.ai/catalogo/recuperacao-whatsapp/?vista=pops).

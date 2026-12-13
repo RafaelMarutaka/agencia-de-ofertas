@@ -76,8 +76,19 @@ class TestDecisoes(unittest.TestCase):
                 self.assertEqual(dados["canal"], canal)
                 if canal == "whatsapp":
                     self.assertEqual(dados["partes"]["pagina"]["estado"], "nao_se_aplica")
+                with self.assertRaises(subprocess.CalledProcessError) as bloqueio:
+                    rodar("aprovar", oid, "ficha")
+                self.assertIn(b"gps", bloqueio.exception.stderr)
+                rodar("escolha", oid, "referencia", "amostra")
+                rodar("fase", oid, "raio-x", "concluida")
+                rodar("fase", oid, "modelagens", "concluida")
+                rodar("escolha", oid, "modelagem", "2")
+                rodar("fase", oid, "gps", "concluida")
                 rodar("aprovar", oid, "ficha")
                 prompt = pasta / "06-produto/prompt-codex.md"
                 prompt.write_text("rascunho privado", encoding="utf-8")
                 rodar("estado", oid)
+                retomada = json.loads((pasta / "oferta.json").read_text(encoding="utf-8"))
+                self.assertEqual(retomada["partes"]["ficha"]["estado"], "aprovada")
+                self.assertEqual(retomada["canal"], canal)
                 self.assertEqual(prompt.read_text(encoding="utf-8"), "rascunho privado")

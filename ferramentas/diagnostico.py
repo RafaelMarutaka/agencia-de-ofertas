@@ -17,6 +17,8 @@ def avaliar(d):
     tipo = d.get("tipo")
     if tipo == "recuperacao":
         estado = d.get("estado")
+        if not isinstance(estado, str):
+            return {"rota": "conferir", "enviar": False}
         if estado in ("disputa", "reembolso", "estornado"):
             rota = "suporte"
         elif estado == "pago":
