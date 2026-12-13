@@ -2,6 +2,9 @@
 name: gps-da-oferta
 description: Monta o GPS do público de uma oferta, app ou infoproduto com dados reais (YouTube, Biblioteca de Anúncios da Meta, TikTok, Play Store e App Store) - dores contadas, palavras exatas, inimigo, desejo e one belief. Use para "monta o GPS dessa oferta", "acha as dores desse nicho", "define o one belief", dentro ou fora da agência.
 ---
+
+Use `referencias/copy.md` §2 para passar ao `diretor-de-copy` o contexto da tentativa anterior, a objeção e o estágio provável de consciência com fonte. Reaproveite a pesquisa local.
+
 # GPS da oferta
 
 Siga o agente `gps-da-oferta` (`.claude/agents/16-gps-da-oferta.md`).

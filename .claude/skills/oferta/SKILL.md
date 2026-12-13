@@ -2,6 +2,9 @@
 name: oferta
 description: Abre, retoma ou refaz parte de uma oferta já salva, em linguagem comum - "abre minha oferta do Atlas", "onde parei", "refaz só a página", "troca o preço do Premium", "cria outra versão dos anúncios", "volta pra modelagem 4", "troca a imagem do topo", "já fiz o PDF, usa essa capa e essas três páginas", "o produto está pronto, usa esse link", "me mostra tudo que preciso pra subir na Meta". Lê o estado real em ofertas/<id>/oferta.json e só refaz a parte afetada.
 ---
+
+Em retomadas de copy, preserve a ficha e a voz. Reutilize a tese ou derive-a do aprovado no briefing. Aplique `referencias/copy.md` §6 só ao trecho alterado e suas ligações. Variação de vencedor segue `referencias/variacoes.md`.
+
 # Oferta (abrir, retomar, refazer)
 
 Tudo passa por `python ferramentas/oferta.py`. Nunca recrie uma oferta que já existe.

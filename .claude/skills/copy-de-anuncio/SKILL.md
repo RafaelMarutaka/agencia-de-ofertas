@@ -3,6 +3,9 @@ name: "copy-de-anuncio"
 description: "Cria copies de anúncio de produtos digitais (qualquer ticket) pra Meta Ads: narração de vídeo (15s a 3 min, em 7 movimentos ou AIDA com hook de 10s e 2 CTAs) e Texto principal com Título e Descrição (variações + uma copy geral pra todos os criativos), pra Direct Response (página em texto ou com VSL), com pesquisa de público."
 ---
 
+Dentro de `criativos-white`, use `referencias/copy.md` §§4 e 5. No falado, conecte ação, dúvida e demonstração na passagem do gancho ao corpo. No texto Meta, faça título, primeira linha e CTA anteciparem o mesmo destino. Registre a prova no briefing, fora da fala.
+
+
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.

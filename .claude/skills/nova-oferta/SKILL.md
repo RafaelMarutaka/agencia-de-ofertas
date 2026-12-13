@@ -31,7 +31,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 ### Fase 1: Inteligência
 1. **Referência.** Com nicho: o agente `minerador` executa a skill `minerador-de-oferta` (a mesma de `/minerar`: uma rodada de buscas, uma oferta por linha). Ela mostra o top 5 com links e destino e **para: "Qual eu destrincho?"**. Com link ou material: pule a mineração; o minerador só monta o cartão `01-referencia/referencia.md`.
    **PARADA 1 (escolha da oferta original):** espere o operador. Registro: `oferta.py escolha <id> referencia ...`.
-2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`.
+2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`. Em paralelo, `analista-de-copy-vencedora` entrega ao analista a estrutura do argumento, os sinais e as lacunas conforme `referencias/copy.md` §1.
 3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela de dez produtos concretos conforme a parte 3 de `referencias/arquiteto-de-modelagem.md` + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
    Antes da escolha, inclua a recomendação simulada da passagem 1 de `referencias/laboratorio.md` sem reduzir as dez opções.
    **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor e produto descritivo igual ao da tabela); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
@@ -39,7 +39,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 
 ### Fase 2: Oferta
 4. **gps-da-oferta** com o **pesquisador-de-publico** → `04-gps/gps.md` (uma pesquisa só por oferta, país e idioma, sobre a **modelagem escolhida**, inclusive quando ela mudou de nicho).
-5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados, números de mídia e a seção **"O que o operador vai produzir"**: produto, nicho, público, mecanismo, formato, quantidade, planos e bônus).
+5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados, números de mídia e a seção **"O que o operador vai produzir"**: produto, nicho, público, mecanismo, formato, quantidade, planos e bônus). Após o GPS e antes desta aprovação, `diretor-de-copy` compara os argumentos e entrega a tese com mecanismo e prova para incorporar à mesma ficha.
    Antes da aprovação, `estrategista-de-monetizacao` devolve opções ao estrategista conforme `referencias/coordenacao.md`. Preserve a alternativa sem adicional e inclua a escolha no mesmo formulário.
    **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL, VSL ou WhatsApp X1), mercado, CPA máximo, objeções e motivo para agir agora). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e confira no arquivo se há ação de hoje, sequência diária, notificações e testes. Entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
@@ -52,6 +52,8 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 - Material do operador: **ninguém produz.** Se já chegou alguma coisa, registre com `oferta.py material <id> --tipo ...` e passe pros que usam. Se não chegou, siga; o que falta aparece em `OFERTA.md` > Material.
 
 **Cadastro externo.** Confirmar separadamente os recursos a criar na plataforma e os valores. Aprovação da ficha não libera a operação.
+
+- **revisor-de-persuasao** confere cada roteiro e o destino disponível segundo `referencias/copy.md` §6 antes de gastar ou entregar. Corrija no próprio rascunho, sem parada adicional. A revisão final e as autorizações são mantidas.
 
 ### Fase 4: Montagem (página, checkout, criativos)
 - Cadastro autorizado pela operação específica. No X1 direto o especialista-x1 valida a rota de pagamento e registra fluxo em 09-whatsapp/fluxo.md. Registro da fase checkout cobre essa verificação.

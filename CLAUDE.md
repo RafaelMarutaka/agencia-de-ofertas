@@ -35,6 +35,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Página e modelos | `.claude/skills/pagina-de-vendas/`, `referencias/modelos-de-pagina.md` | copywriter-pagina e construtor, produção |
 | Algoritmo da Meta 2026 (criativo como segmentação, sinais da Biblioteca, página, medição e escala) | `referencias/meta-ads-2026.md` (uma seção por área) | criativos, copywriters, minerador, construtor/copywriter-pagina, gestor de tráfego |
 | Tráfego (teste, pacote de montagem, leitura, escala) | `referencias/trafego.md`, `ferramentas/montagem.py` | gestor de tráfego |
+| Argumento, demonstração e continuidade até a compra | `referencias/copy.md` | `analista-de-copy-vencedora` na referência e variações, `diretor-de-copy` após GPS, `revisor-de-persuasao` antes da produção paga e redatores por formato |
 | Ganchos do nicho, bancos de vídeo e montagem | `referencias/ganchos-e-broll.md` | pesquisador-organico, copywriter-anuncio, diretor-de-brolls, criativos, revisor |
 | Imagens e vídeo de IA (mockups a partir do material do operador) | `referencias/imagens-chatgpt.md`, `referencias/video-ia-economia.md` | construtor-de-pagina, criativos |
 | Material do produto (o que o operador manda e onde) | `ferramentas/modelos/oferta/06-produto/LEIA-ME.md` | estrategista (ficha), página, checkout, criativos, revisor |

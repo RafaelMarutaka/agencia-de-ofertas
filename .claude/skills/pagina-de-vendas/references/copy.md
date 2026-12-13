@@ -8,6 +8,9 @@ Resumo da análise em `analise-10-paginas.md`.
 Marcação: `|` quebra linha, `*x*` pinta na cor da paleta, `**x**` negrito.
 
 ## Topo
+
+Use `referencias/copy.md` §5. Leia a última fala do anúncio e a primeira dobra em sequência. Se foi prometida uma amostra, deixe claro onde abri-la. Se não existir, corrija a chamada antes de publicar.
+
 Mostre o benefício de começar agora. Para prazo aprovado, siga o contrato de topbar no SKILL.md. Sem renovação diária automática.
 
 ## Hero

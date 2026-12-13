@@ -3,6 +3,9 @@ name: "copy-de-anuncio-black"
 description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
 ---
 
+Dentro de `criativos-black`, use `referencias/copy.md` §§4 e 5. Localize o custo demonstrável do hábito e a ação possível. Sem dado real, mostre o retrabalho observável. Não atribua perda ou diagnóstico ao espectador. Entregue a ponte para o corpo e confira o destino nos dois formatos.
+
+
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.

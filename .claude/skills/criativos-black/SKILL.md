@@ -1,7 +1,10 @@
 ---
 name: "criativos-black"
-description: "Criativos na versão BLACK: método com copy agressiva do copy-de-anuncio-black, pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Use quando pedir criativo black ou mais agressivo. Sempre abre o formulário antes de qualquer copy (parada obrigatória)."
+description: "Criar criativo Black com confronto do hábito e consequência concreta pelo método Bia Feldman no idioma do mercado. Use o briefing da criação nova. Em variações de peça validada, herde a voz e dispense formulário."
 ---
+
+Use `referencias/copy.md` §4 dentro do método Bia Feldman. Confronte o hábito mostrando uma consequência verificável e sua saída. Passe a voz Black e o roteiro de `copy-de-anuncio-black` à produção. Revise a prova antes de gastar.
+
 
 Antes de fechar ganchos novos, aproveite a pesquisa de `10-anuncios/organico.md`. Na produção, entregue as falas ao diretor de B-rolls. Siga `referencias/ganchos-e-broll.md`. Em variações, mantenha a prioridade de `referencias/variacoes.md`.
 

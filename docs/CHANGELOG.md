@@ -1,3 +1,13 @@
+# Estratégia e revisão de copy
+
+A agência passa de 26 para 29 agentes. As 17 habilidades preservam os nomes. No Codex, atualize o clone, execute `python ferramentas/codex_agencia.py sincronizar` e abra outra conversa. No Claude Code, reabra a pasta atualizada.
+
+- **Coordenação.** AGENTS.md, CLAUDE.md, README.md, CEO e coordenacao.md distribuem a análise da referência (29), a escolha da tese (28) e a revisão de persuasão (30) dentro das etapas existentes. A referência compartilhada é [copy.md](../referencias/copy.md).
+- **Descoberta e ficha.** Agentes 01 a 05 e 16, arquiteto-de-modelagem, minerar, minerador-de-oferta, gps-da-oferta, nova-oferta e oferta separam produto, mecanismo e cena proposta para evitar confundir a dor com o entregável.
+- **Produção.** Agentes 07, 08, 12, 22 e 24, criativos White e Black, as duas habilidades de copy, roteiro-de-vsl e seus quatro guias de trabalho, pagina-de-vendas e seu guia de copy, whatsapp.md e as bases de produção BR e LATAM com seus briefings e o guia de edição de VSL latino mantêm o argumento e a voz escolhida até o destino. A revisão da prova vem antes do gasto. A voz paga exige autorização expressa e a VSL respeita a moeda de venda.
+- **Medição.** Agentes 14, 17 e 21, variacoes.md, as duas etapas de variações, trafego e aprendizado distinguem hipótese de resultado reconciliado e evitam mexer no gancho quando a perda está no pagamento.
+- **Verificação.** ferramentas/testes/test_copy.py cobre as rotas do CEO, a conversão para Codex, a herança de voz e a prioridade dos diagnósticos. Sem alteração em dados privados, preços, esquemas de saída ou autorizações.
+
 # Conversão, monetização e recuperação
 
 - Três especialistas entram no fluxo do CEO, da ficha ao diagnóstico. Permanecem os 17 comandos e habilidades existentes. Atualize a pasta, execute `python ferramentas/codex_agencia.py sincronizar` no Codex e abra outra conversa.

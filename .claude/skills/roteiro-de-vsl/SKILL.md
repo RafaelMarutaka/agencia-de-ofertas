@@ -3,6 +3,9 @@ name: "roteiro-de-vsl"
 description: "Copy de direct response pra ofertas com VSL (substitui o plugin copy-vsl). Use pra anúncio longo 3 hooks + 1 body, anúncios que levam pra VSL, roteiro de VSL, pesquisa e ficha estratégica, auditoria de copy ou campanha completa."
 ---
 
+Por modo, consulte `referencias/copy.md` §§2 e 3 na estratégia, §§4 e 5 no anúncio ou roteiro e §§6 e 7 na auditoria. Use a tese da ficha existente. Anote a resposta de cada curiosidade no briefing. Preserve o formato de cada modo.
+
+
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.

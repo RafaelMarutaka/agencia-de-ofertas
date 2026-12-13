@@ -3,6 +3,9 @@ name: pagina-de-vendas
 description: Cria ou refaz a página de vendas (TSL, com espaço pra VSL quando a ficha pedir) a partir do briefing de oferta (Título, Nicho, Comunicação, Entrega, Público, Mecanismo, Diferencial, Planos, Bônus), com cores e visual pensados pro produto e pro público, e confere no navegador (celular, desktop e botão de cada plano). Sai um index.html pronto pra Netlify. Na agência, lê a ficha aprovada, o GPS, as páginas reais do produto, os mockups e os links de checkout da oferta.
 ---
 
+Confira a continuidade com o anúncio em `referencias/copy.md` §§5 e 6. Use a tese da ficha na primeira dobra e identifique onde se vê a prova. Guarde o parecer de revisão fora do JSON e da página pública. Em X1 direto não crie uma página por padrão.
+
+
 # Página de vendas
 
 No projeto resolva a pasta privada com dados.py pasta. Para X1 direto não construa página sem pedido. Para site use --previa enquanto faltarem links ativos, preços ou cadastro. Revise cada plano, o preço riscado, a garantia e as UTMs. A versão final requer moeda da oferta e preços iguais aos da ficha, incluindo popup quando aplicável. Consulte referencias/mercados.md para idiomas além de PT/ES e parâmetros do catálogo. Só publique com autorização expressa após revisão.

@@ -20,7 +20,7 @@ Regras do briefing:
 
 ## Copy: sempre pelo Arquiteto de Copy (obrigatório)
 
-Sempre que o criativo ou a VSL precisar de copy, carregue a skill `copy-de-anuncio` com a ferramenta Skill e escreva por ela. Isso vale em todos estes casos, sem exceção:
+Respeite a rota recebida. Use `criativos-white` com `copy-de-anuncio` ou `criativos-black` com `copy-de-anuncio-black`. Para VSL ou anúncio longo específico de VSL use `roteiro-de-vsl`. Não refaça um roteiro aprovado para trocar de ferramenta. Quando faltar texto, aplique a rota correspondente nos casos abaixo.
 - Modo montar do zero sem roteiro dele (o roteiro de cada criativo).
 - Vídeo mudo, opção (b) do passo 1 (você escreve o roteiro).
 - Pedido pra criar roteiro de criativo ou de VSL (passo 10), adaptar roteiro BR pro espanhol, variação de gancho, roteiro novo pra teste A/B, regravar a voz com outro texto.
@@ -28,19 +28,19 @@ Sempre que o criativo ou a VSL precisar de copy, carregue a skill `copy-de-anunc
 
 Como passar o briefing pro Arquiteto, sem repetir perguntas:
 - O briefing desta skill já responde o que o Arquiteto pergunta. Não faça o menu de formato dele: roteiro de criativo = **Formato 1 (copy falada)**; texto do anúncio = **Formato 2 (Texto principal + Título + Descrição + copy geral)**. Os dois juntos só se ele pedir os dois.
-- Destino: página de vendas em texto = **TSL**; página com vídeo = **VSL**. Botão do anúncio: "Saiba mais". Só pergunte se o destino não veio no briefing.
+- Destino conforme a ficha. TSL e VSL usam o botão local de acesso à página. Em X1 use a chamada de conversa e confira a primeira resposta conforme `referencias/copy.md` §5.
 - Idioma e mercado: espanhol do país do passo 0.5 (variante, tratamento e moeda dali, sem converter valor). O Arquiteto pesquisa no idioma e no mercado de destino e entrega a tradução PT-BR embaixo de cada peça.
 - Duração: se ele pediu uma, use a dele. Se não pediu, **você decide**: escolha a duração que deixa a copy e o criativo melhores, de 15s até **3 minutos**. Não existe mais padrão fixo de 45s. Dor simples e público que já conhece o problema pedem vídeo curto; dor que precisa de cena, mais de uma objeção ou explicação do produto pede mais tempo. Sem encher linguiça: cada segundo a mais tem que segurar a atenção, e o gancho continua nos primeiros segundos. Criativos da mesma leva podem ter durações diferentes. Passe pro Arquiteto a duração escolhida como a duração pedida, com a contagem de palavras proporcional às faixas dele (espanhol: cerca de 3,2 a 3,9 palavras por segundo), e diga na aprovação do roteiro qual duração escolheu e por quê em meia linha. Acima de ~90s, edite como vídeo longo: selos mais espaçados (um a cada ~10 a 20s), legendas em uma composição por ~60s e render em partes como no passo 9.4, avisando o tempo de render. Quantidade: um roteiro por criativo, cada um com hook e objeção diferentes.
-- VSL: o Arquiteto não tem duração de VSL. Use o processo dele inteiro (pesquisa real, leitura rápida, fatos só do briefing, regras de verdade e de CTA) e monte o roteiro longo no mapa 9.1 e nas regras do passo 10.
+- VSL longa usa `roteiro-de-vsl` e o mapa 9.1 como guia de montagem. Preserve a versão aprovada e as condições do formato do passo 10.
 - Leve junto as regras fixas da oferta (sem PDF, sem preço, sem bônus, só o produto principal) e o que mais ele mandou não citar (quantidade, condição), e respeite tudo na copy e na tela.
 - Siga o Arquiteto por inteiro: pesquisa real do público a cada rodada de copy (inclusive variação de gancho; nunca pule), leitura rápida, contagem de palavras do espanhol, CTA de Direct Response, nada inventado. Ele soma ao passo 0.6 e à seção 5 de `referencias/escrita-humanizada.md`, não substitui.
 
 Depois:
-- Mostre os roteiros no formato do Arquiteto (espanhol + tradução PT-BR) pra ele aprovar. Com o ok (ou se ele disse pra seguir direto, ou não está acompanhando), gere a voz com o texto aprovado, palavra por palavra.
+- Mostre os roteiros no formato do Arquiteto (espanhol + tradução PT-BR) pra ele aprovar. Antes da voz, confira `referencias/copy.md` §6. Use o texto aprovado palavra por palavra. Para geração paga, mostre o custo e aguarde autorização explícita para o lote. Ausência do operador não autoriza gasto.
 - Gancho, selos, cards e CTA da tela saem das frases do roteiro aprovado e do briefing. Não crie promessa nova na tela.
 - Roteiro que o operador mandou pronto: use o dele (revise só pelo 0.6). Se ele pedir pra ajustar, o ajuste também é pelo Arquiteto.
 - Modo só editar: a narração do vídeo dele não muda. O Arquiteto entra só se ele pedir o texto do anúncio ou um roteiro novo.
-- Se a skill `copy-de-anuncio` não carregar, avise o operador numa frase antes de escrever e pergunte se segue mesmo assim.
+- Se a habilidade da rota escolhida não carregar, avise o operador numa frase antes de escrever e pergunte se segue mesmo assim.
 
 ## Ângulos por público (toda oferta)
 
@@ -70,8 +70,8 @@ Descubra qual é o pedido antes de qualquer coisa, porque muda o trabalho inteir
 
 **Modo MONTAR DO ZERO (clipes + entregável).** Ele manda vários vídeos curtos (clipes de IA de ~5–10s, geralmente sem fala, os "coringas") e o entregável (gravação de tela, PDF, vídeo do produto), às vezes com roteiro, às vezes só com o nome do produto. Aí você faz tudo, como sempre: roteiro em espanhol, voz no ElevenLabs, escolha dos clipes, montagem e edição.
 - **Não precisa usar todos os clipes.** Use só os melhores pra fala daquele criativo. Sobrar clipe é normal: o que não entrou serve pra outro criativo ou variação.
-- Ordem: briefing → mercado (0.5) → mapa de ângulos (seção "Ângulos por público") → roteiro pelo Arquiteto de Copy → voz → tempo das palavras (passo 3, rodando no áudio gerado) → B-rolls próprios ou licenciados e, se faltar vídeo, busca online primeiro no TikTok antes de avaliar geração paga (seção "Fundos dos criativos") → escolha e corte dos fundos e clipes em cima dos blocos da fala → imagens complementares, se faltar cena (seção "Imagens complementares") → edição (passo 4 em diante).
-- Roteiro: se ele mandou, use (revise pelo 0.6). Se não, gere SEMPRE pela skill `copy-de-anuncio` (seção "Copy: sempre pelo Arquiteto de Copy") junto com o passo 10, um roteiro por criativo, sem inventar preço, garantia, escassez nem condição (espanhol com a tradução em português do lado) e mostre pra ele aprovar; com o ok (ou se ele disse pra seguir direto, ou não está acompanhando), gere a voz e siga.
+- Ordem: briefing → mercado (0.5) → mapa de ângulos (seção "Ângulos por público") → roteiro pela rota escolhida → revisão e autorização aplicável → voz → tempo das palavras (passo 3, rodando no áudio gerado) → B-rolls próprios ou licenciados e, se faltar vídeo, busca online primeiro no TikTok antes de avaliar geração paga (seção "Fundos dos criativos") → escolha e corte dos fundos e clipes em cima dos blocos da fala → imagens complementares, se faltar cena (seção "Imagens complementares") → edição (passo 4 em diante).
+- Roteiro: se ele mandou, use (revise pelo 0.6). Se não, gere pela rota escolhida (seção "Copy: sempre pelo Arquiteto de Copy") junto com o passo 10, um roteiro por criativo, sem inventar preço, garantia, escassez nem condição (espanhol com a tradução em português do lado) e mostre pra ele aprovar. Siga as confirmações de roteiro e custo acima antes da voz.
 - Voz: `creative_list_voices` e escolha uma voz **latina** (nunca sotaque da Espanha), mexicana quando o mercado for México, que combine com o nicho (ex.: mulher madura e calma pra religioso). Diga qual escolheu.
 
 Como escolher os clipes:
