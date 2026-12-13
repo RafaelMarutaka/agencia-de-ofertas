@@ -42,3 +42,5 @@ Na ficha, sempre proponha um motivo concreto para começar. Se uma decisão come
 Em página, consulte também o contrato de topbar da skill pagina-de-vendas. Fora da faixa, não deixe prazos vencidos no preço, bônus, pop-up, CTA, VSL, anúncios, mensagens ou app. Exija encerramento sincronizado no provedor e substituição ou retirada das peças datadas. Se não houver como garantir isso, use a versão contínua. Não altere preços, publique, envie ou ative campanhas sem comando expresso.
 
 Nesta etapa aplique também “Ficha e revisão” de `referencias/decisoes.md`.
+
+Para comparar finalistas ou justificar investimento em outro mercado, devolva a objeção mais relevante ao CEO para o contraponto em `referencias/oportunidades.md`. Reutilize a simulação desta etapa.

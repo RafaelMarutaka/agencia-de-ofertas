@@ -9,7 +9,7 @@ Vale para criação, edição, variações, cada hook de VSL, White, Black e tod
 - **Abertura em movimento desde 0 s.** Escolha um trecho que já comece com ação visível do nicho. Exemplo para costura pet, uma tesoura já cortando o tecido na curva do molde. Corte qualquer pausa inicial. Não abra com capa, foto, cartela, tela parada, mockup, fade do preto, montagem de imagens ou animação de foto. Legendas sobre a ação são permitidas.
 - **Vídeo é a base da peça inteira.** Use ação também no corpo e mantenha a demonstração ou o contexto visual até o CTA. Um clipe curto seguido de slides não atende. Imagens servem só de apoio após o gancho, como uma prévia do produto sobre vídeo. Zoom, transição, música, legenda ou exportar fotos em MP4 não criam ação. Não gere anúncio só de imagens nem entregue um anúncio estático para completar o lote.
 - **Se faltarem vídeos, faça a busca online da seção 2 antes de propor IA.** Se não houver material autorizado, avance no roteiro e na seleção, registre as falas descobertas e deixe a peça pendente. Não feche o vídeo com imagens substitutas. Sem mudar o original, ajuste aberturas paradas nas variações e anote a mudança para preservar a interpretação do teste.
-- **Revisão por ID.** Antes da entrega, assista à abertura no mudo desde 0 s e ao corte completo. Em `criativos.md`, registre a ação de abertura e os clipes usados no corpo com seus tempos. O revisor devolve qualquer peça fora da regra ao diretor e ao editor. Sem reprodução ou evidência de movimento, marque a conferência como pendente.
+- **Revisão por ID.** Antes da entrega, aplique a Revisão audiovisual abaixo, inclusive a abertura no mudo desde 0 s. Em `criativos.md`, registre a ação de abertura e os clipes usados no corpo com seus tempos. O revisor devolve qualquer peça fora da regra ao diretor e ao editor. Sem reprodução ou evidência de movimento, marque a conferência como pendente.
 
 ## 1. O que prende a atenção
 
@@ -28,6 +28,22 @@ O pesquisador salva a amostra em `10-anuncios/organico.json` na pasta privada da
 Use contagens inteiras sem separadores, null para números ocultos e um campo de observações para estimativas. Execute `python ferramentas/criativos.py ranking <id>`. O comando lê o arquivo local e separa as plataformas, com até dez líderes por visualizações e dez por curtidas. Remove links repetidos, calcula curtidas por visualização, visualizações por seguidor e interação observável quando há dados completos. Um vídeo sem métricas suficientes fica fora do respectivo ranking. Não misture percentuais calculados com conjuntos diferentes de métricas.
 
 Para o relatório final `10-anuncios/organico.md`, compare as duas listas. Priorize coincidências, exemplos pertinentes à oferta e padrões recorrentes em perfis distintos. Mostre também um destaque relativo ao tamanho do perfil sempre que relevante. Informe o tamanho da amostra e as fontes inacessíveis. Um top da amostra não representa toda a plataforma.
+
+### Engenharia reversa dos vídeos de destaque
+
+Para os destaques reproduzíveis, compare com pelo menos uma peça comum do mesmo perfil, tema e época quando disponível. Separe alcance absoluto, interação e desempenho frente aos pares. Não compare contagens brutas de plataformas distintas como se fossem a mesma métrica. Sem comparação suficiente classifique como referência isolada.
+
+No relatório `10-anuncios/organico.md`, marque tempos reais do que assistiu, até o fim quando disponível. Use estas janelas como guia, encurtando ou adaptando ao corte. Não preencha intervalos ausentes.
+
+| Tempo | Observar | O que levar ao roteiro original |
+|---|---|---|
+| 0 a 1 s | Primeiro movimento e contraste com o feed | Ação filmável do próprio nicho |
+| 1 a 3 s | Reconhecimento, fala e pergunta | Quem se identifica e por que continuaria |
+| 3 a 7 s | Ponte, progressão e mudança de plano | Frase que liga a curiosidade à tarefa |
+| 7 a 15 s | Demonstração, recompensa ou adiamento | O que mostrar e quando entregar a resposta |
+| Restante | Ritmo, cortes, som, desfecho e CTA | O que retirar, adaptar e testar no destino |
+
+Compare o que aparece também nas peças comuns. Não atribua sucesso a um elemento compartilhado sem contraste. Entregue ao 07 uma hipótese de atenção, explicação rival e versão própria com ação, fala, demonstração e CTA. O 24 trata os direitos separadamente. Não copie roteiro, identidade, áudio ou vídeo.
 
 Para cada referência selecionada, descreva o primeiro quadro, o movimento, o sentido da primeira frase, o texto em tela, a virada até 3 s, a curiosidade aberta e como ela é resolvida. Separe observação de interpretação. O copywriter transforma a hipótese em abertura própria para o idioma, o canal e o ângulo escolhidos. Registre no ID do anúncio o link de inspiração e o que foi adaptado. Preserve um hook por ângulo no primeiro teste, salvo formato solicitado. Para decidir escala, confronte retenção, custo e compras conciliadas conforme `referencias/analise-integral.md`.
 
@@ -63,3 +79,13 @@ Em `10-anuncios/broll/manifesto.json` salve uma lista dos clipes próprios, de b
 Rode `python ferramentas/criativos.py conferir <id>` antes de editar. O comando usa ffprobe para conferir vídeo, dimensões e intervalos. O SHA-256 identifica arquivos idênticos. Reuso entre peças é permitido e deve aparecer no plano. A autorização e a correspondência visual são verificadas pelo diretor e pelo revisor. Sem ffprobe, confira os tempos manualmente e declare a limitação. Não inclua mídia duvidosa.
 
 O CEO registra com `python ferramentas/oferta.py fase <id> organico concluida` após conferir o relatório, inclusive se parcial com lacunas descritas. Para B-roll, use `fase <id> broll em_andamento` e depois `concluida` quando o plano cobrir as cenas. Em edição com vídeo suficiente e sem novos fundos ou quando a etapa for dispensada, use `nao_se_aplica --nota "motivo"` na etapa correspondente. Para entregas incompletas registre o que falta. Nenhum bloqueio de rede autoriza inventar dados ou gastar créditos.
+
+## Revisão audiovisual
+
+O editor entrega o corte real e sua versão ao `diretor-de-qualidade-audiovisual` antes do aceite. Reaproveite a inspeção no revisor final. Use reprodução nativa por faixa ou, com FFmpeg e ffprobe locais, rode `python ferramentas/revisao_av.py CORTE PASTA_NOVA`. A pasta privada recebe mudo.mp4 e som.wav. O original é a terceira versão. O utilitário extrai a primeira faixa de cada tipo e não avalia qualidade. Se houver mais de uma faixa de áudio, confira a faixa usada na publicação. Sem reprodução, com formato incompatível ou sem capacidade de ouvir, indique exatamente o que ficou pendente.
+
+1. **Vídeo inteiro no mudo.** Comece em 0 s. Registre a ação inicial, a tarefa que se entende, o resultado visível e o destino. Em celular, simule a sobreposição dos controles de cada posicionamento. Examine cortes, leitura da legenda, tamanho da amostra, B-roll genérico, identidade, mãos, continuidade e efeitos que encobrem a prova.
+2. **Som isolado.** Sem olhar o vídeo, transcreva a promessa percebida, a ação e o CTA. Confira pronúncia e moeda locais, pausas, respiração, monotonia, cortes de palavras, ruído e música competindo com a voz. Em peça muda intencional e aprovada, justifique a dispensa. Se a voz esperada faltou, sinalize falha.
+3. **Corte completo.** Confirme sincronia de fala e legenda, troca de cenas, coerência entre voz, imagem, oferta e destino, autorização e uso da versão correta. Compare o que cada canal comunicou. Faça a conferência para cada variante entregue, inclusive no reaproveitamento de corpo.
+
+Por ID e versão entregue **intervalo mm:ss.s | modo | observação verificável | impacto | menor ajuste | reteste**. Falta de vídeo real, licença, demonstração falsa, preço divergente ou mensagem essencial ilegível impedem liberar o trecho. Diferencie defeitos de preferências. Se trocar a narração ou a fonte do corte, refaça os modos afetados. Não gere novas mídias pagas sem estimativa e autorização.

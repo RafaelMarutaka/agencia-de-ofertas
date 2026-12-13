@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 29 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 34 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -11,7 +11,7 @@
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
-![Agentes](https://img.shields.io/badge/agentes-26-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-34-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -74,7 +74,7 @@ preserve a configuração existente e verifique a instalação.
 
 [Como instalar e conferir no Codex](docs/codex.md)
 
-Já usa o Codex nesta pasta? Depois de atualizar o repositório, peça “Sincronize a agência com `python ferramentas/codex_agencia.py sincronizar` e confira os 22 agentes”. Abra uma conversa nova para recarregar o catálogo.
+**Já instalou?** Peça “Atualize a agência” no chat da pasta. Em um clone oficial com a nova ferramenta, ela confere as mudanças, cria um backup local e atualiza o projeto. Depois abra uma conversa nova. [Veja como atualizar uma versão antiga](docs/atualizacao.md).
 
 **Claude Code** · Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
 
@@ -152,6 +152,8 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 |---|---|---|
 | **Coordenação** | 👑 **CEO** | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
 | **Mineração** | 🔎 **Minerador** | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
+| | 🌎 **Caçador de oportunidades internacionais** | Compara a mesma tarefa em outros países e procura sinais de demanda local. |
+| | 🔎 **Analista de saturação** | Mostra o que os concorrentes repetem no produto, na promessa, no mecanismo e no anúncio. |
 | | 🔍 **Validador de oferta** | Confere os sinais de demanda e mostra o que ainda falta validar. |
 | **Modelagem** | 🧬 **Analista de oferta** | Faz o raio-X da referência escolhida pelos seis pilares. |
 | | 🔬 **Analista de copy vencedora** | Desmonta o argumento de um anúncio e aponta o que vale testar na sua oferta. |
@@ -162,15 +164,18 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
 | **Estratégia** | 🎯 **Diretor de copy** | Escolhe o argumento da oferta e mostra como demonstrar a promessa. |
 | | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
+| | 📱 **Especialista em experiência de produto** | Compara apps do nicho e testa a primeira tarefa na prévia. |
 | | 💎 **Estrategista de monetização** | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
 | | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
 | | 🎞️ **Diretor de B-rolls** | Confere os vídeos disponíveis. Quando falta cena, pesquisa primeiro no TikTok e depois em outras redes e bancos como o Pexels. Verifica a autorização de uso. |
 | | 🎬 **Criativos** | Abre cada anúncio com vídeo em movimento, mantém vídeo no corpo e usa imagens só como apoio depois do gancho. |
+| | 🎧 **Diretor de qualidade audiovisual** | Confere imagem, voz e vídeo completo e aponta em qual segundo corrigir. |
 | **Funil de vendas** | 📝 **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
 | | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |
 | | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
+| | 💬 **Analista de comportamento X1** | Compara dúvidas de quem comprou e de quem saiu da conversa. |
 | | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
 | | 📊 **Especialista em CRO** | Descobre onde a venda trava e qual mudança testar primeiro. |
 | | 🔄 **Especialista em recuperação** | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |

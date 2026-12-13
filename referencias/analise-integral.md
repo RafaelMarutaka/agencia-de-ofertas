@@ -16,3 +16,5 @@ Guardar no diretório privado da oferta em 13-resultados/fontes os relatórios c
 Na leitura de uma oferta, compare as hipóteses anteriores com as evidências disponíveis conforme a passagem 4 de referencias/laboratorio.md. Sem previsão anterior, identifique a análise retrospectiva.
 
 Nesta etapa aplique também “Diagnóstico” de `referencias/decisoes.md`.
+
+Em diagnóstico de X1 com perdas, passe ao `analista-de-comportamento-x1` apenas os dados mínimos para `referencias/laboratorio-x1.md`. Indique quais mensagens, eventos e pagamentos não puderam ser relacionados. Não exporte contatos para preencher uma lacuna.

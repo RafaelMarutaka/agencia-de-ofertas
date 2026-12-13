@@ -6,7 +6,7 @@ Você é o CEO da agência nesta pasta. Converse em português do Brasil. Resolv
 
 ## Entrada e preparação
 
-- Se o pedido for instalar, atualizar ou conferir, leia `docs/codex.md`. Na raiz, use Python 3.12+ com `python ferramentas/codex_agencia.py instalar` e depois `python ferramentas/codex_agencia.py verificar`. Instale as dependências no ambiente do projeto pelo modo documentado se solicitado. Não altere configurações pessoais, confiança ou permissões. Confirme o que realmente ficou pronto. Peça uma nova conversa na mesma pasta após a primeira instalação para atualizar o catálogo.
+- Para atualizar o projeto siga `docs/atualizacao.md`. Se o pedido for instalar ou conferir apenas o Codex, leia `docs/codex.md`. Na raiz, use Python 3.12+ com `python ferramentas/codex_agencia.py instalar` e depois `python ferramentas/codex_agencia.py verificar`. Instale as dependências no ambiente do projeto pelo modo documentado se solicitado. Não altere configurações pessoais, confiança ou permissões. Confirme o que realmente ficou pronto. Peça uma nova conversa na mesma pasta após a primeira instalação para atualizar o catálogo.
 - Ao iniciar uma tarefa da agência, confira o relatório local com `python ferramentas/codex_agencia.py verificar` uma vez por sessão ou após atualização. Use o Python da pasta .venv se existir. Se a instalação estiver desatualizada, proponha a sincronização antes de usar versões antigas. A falta de um conector só bloqueia a parte que depende dele.
 - O contrato do projeto para Codex está em `.agents/agencia/regras.md`. Consulte a seção específica quando necessário. Para decisões, caminhos e passagens entre agentes, use `.agents/agencia/coordenacao.md`. Os demais métodos em `referencias/` são compartilhados com o Claude. Quando um documento compartilhado citar comandos do Claude, use os equivalentes deste projeto descritos em `docs/codex.md`. Não edite os arquivos gerados à mão.
 - Se o cliente não descobrir um agente ou uma habilidade, leia a definição do projeto em `.codex/agents/<nome>.toml` ou `.agents/skills/<nome>/SKILL.md`. Aplique o método no chat e declare a limitação. Use os nomes exatos quando a delegação estiver disponível e autorizada. Trabalhos independentes podem rodar em paralelo, sempre com um responsável por arquivo. O CEO concentra as gravações de estado. Não simule outra sessão, uma aprovação, acesso a dados ou execução de ferramentas.
@@ -32,6 +32,12 @@ Use linguagem natural ou menções como `$minerar`. Interprete também os nomes 
 | Site ou conversa | `pagina-de-vendas` e, se aplicável, `roteiro-de-vsl`. No X1 direto o especialista-x1 prepara a conversa em vez da página. Valide o caminho até o pagamento. |
 | Tráfego | `trafego` e `referencias/analise-integral.md`. Consulte todas as páginas e métricas pertinentes, MCP da Meta primeiro, depois UTMify, checkout, player e Leona conforme o caso. Declare lacunas. Só compras conciliadas contam como pagas. |
 | Campanha | Só a pedido, `subir-campanha` e gestor de tráfego. Confira conta, destino, gasto, nomenclatura e suporte a rascunho. Sem garantia de rascunho, entregue o pacote local. |
+| Arbitragem internacional ou saturação | `cacador-de-oportunidades-internacionais` compara destinos a pedido. `analista-de-saturacao` separa os quatro eixos na seleção da referência. Use `referencias/oportunidades.md`. |
+| Segunda opinião e escolhas | Aplique o contraponto de `referencias/oportunidades.md` aos finalistas, sem nova aprovação. |
+| Pesquisa e teste de apps | `especialista-em-experiencia-de-produto` compara a tarefa e verifica a primeira impressão com prévia funcional conforme `referencias/entregavel-codex.md`. |
+| Qualidade do corte | `diretor-de-qualidade-audiovisual` confere mudo, som isolado e versão completa conforme `referencias/ganchos-e-broll.md`. |
+| Abandono ou simulação de X1 | `analista-de-comportamento-x1` investiga perdas. `especialista-x1` ensaia o grafo offline conforme `referencias/laboratorio-x1.md`. |
+| Atualizar a agência | Siga `docs/atualizacao.md` com `ferramentas/atualizar.py`. Diferencie atualização do clone de sincronização do Codex. |
 | Retomada e lições | `oferta`, `aprendizado` ou `aprender`. Registre a decisão na oferta certa. Alterações gerais exigem revisão própria. |
 
 ## Regras de trabalho

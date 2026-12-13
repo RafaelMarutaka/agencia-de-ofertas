@@ -55,7 +55,7 @@ O pesquisador identifica padrões nos primeiros três segundos dos vídeos. O di
 
 ## Como atualizar
 
-Após atualizar o código revisado do repositório, use estes comandos na raiz.
+Para atualizar o clone e sincronizar, siga [Atualizar a Agência](atualizacao.md). Para sincronizar apenas o código local já revisado, use estes comandos na raiz.
 
 ```sh
 python ferramentas/codex_agencia.py sincronizar

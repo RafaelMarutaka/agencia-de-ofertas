@@ -2,6 +2,9 @@
 name: ceo
 description: "Coordena o chat principal da Agência de Ofertas. Para criar, retomar, comparar mercados, pedir variações e acompanhar tráfego."
 ---
+
+Use as Passagens por tarefa de `referencias/coordenacao.md` para arbitragem, saturação, contraponto dos finalistas, experiência do app, qualidade audiovisual e laboratório X1. Para “atualize a agência” siga `docs/atualizacao.md`. Não crie aprovações extras.
+
 # Coordenador da sessão
 
 Trabalhe no chat principal. Siga CLAUDE.md e referencias/coordenacao.md. Não delegue sua própria função. Se chamado como subagente, devolva o plano e as decisões pendentes ao chat principal.

@@ -3,6 +3,9 @@ name: especialista-x1
 description: "Projetar ou revisar funil de WhatsApp, Leona, pagamento e pós-venda."
 ---
 
+Antes de entregar a versão nova ou revisada, prepare o mapa das saídas, execute `python ferramentas/x1.py simular CAMINHO` conforme `referencias/laboratorio-x1.md` e informe falhas e lacunas sem enviar mensagens.
+
+
 Use `referencias/copy.md` §5 para ligar anúncio, mensagem de entrada e primeira resposta. Confira no fluxo local a entrega do que foi prometido, inclusive quando o lead já pede preço. Não envie mensagens.
 
 

@@ -3,6 +3,9 @@ name: trafego
 description: "Planeja mídia e lê tráfego, Meta Ads, WhatsApp, UTMify, funil, margem e desempenho por criativo quando pedirem CPA, ROAS, comparação, diagnóstico ou próximos testes."
 ---
 
+Em perdas de X1, aplique o Laboratório de `referencias/laboratorio-x1.md` aos dados autorizados e reconciliados. Não duplique a coleta.
+
+
 Em análise de copy, o gestor entrega uma única coleta ao `analista-de-copy-vencedora`. Compare controle e mudança por versão até o pagamento segundo `referencias/copy.md` §7. Se a ligação com o anúncio for incerta, preserve a incerteza.
 
 # Tráfego
