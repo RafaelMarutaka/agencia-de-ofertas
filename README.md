@@ -60,9 +60,34 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 ## 🚀 Como começar
 
-### Início com o CEO
+### 1. Instale a agência uma vez
 
-Use Python 3.12 ou superior e Git. Na raiz do clone, execute os comandos abaixo em um ambiente Python isolado.
+Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
+
+```text
+Instale a Agência de Ofertas nesta pasta.
+https://github.com/RafaelMarutaka/agencia-de-ofertas
+
+Confira se tenho Git e Python 3.12 ou superior, instale as dependências
+e prepare a pasta privada das ofertas. No final, me diga qual pasta abrir.
+```
+
+### 2. Faça seu primeiro pedido
+
+Abra a pasta da agência no Claude Code e inicie uma nova conversa. O **CEO** já vem configurado para coordenar a equipe. Experimente este pedido.
+
+> Quero vender moldes de roupas para pets na Argentina. Pesquise anúncios em espanhol e compare página de vendas com WhatsApp X1. Me mostre as melhores referências para eu escolher.
+
+O CEO aproveita o que você já informou, pergunta o que falta e chama os agentes de cada etapa. Se você já tem um anúncio de referência, pode mandar o link direto.
+
+### 3. Continue de onde parou
+
+Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. Se preferir usar comandos, `/nova-oferta` inicia uma oferta e `/oferta` retoma uma que você salvou.
+
+<details>
+<summary><strong>Instalação manual e configuração da pasta de dados</strong></summary>
+
+Com Git e Python 3.12 ou superior instalados, abra o terminal na pasta do projeto. Use um ambiente Python isolado e execute os comandos abaixo.
 
 ```sh
 python -m pip install -r ferramentas/requirements.txt
@@ -72,19 +97,11 @@ python ferramentas/config.py iniciar
 claude --agent ceo
 ```
 
-Digite `/nova-oferta` ou escreva “Quero pesquisar moldes na Argentina, WhatsApp X1, em espanhol”. Confira o agente ativo em `/agents`. Para retomar use `/oferta`. Para variar, envie os criativos validados. Veja [como o CEO coordena a equipe](referencias/coordenacao.md).
+O último comando abre o chat com o CEO. Os dados ficam em `Agencia de Ofertas - Dados`, na pasta do seu usuário. Para mudar o local, defina `AGENCIA_DADOS` antes da instalação com o caminho completo de uma pasta privada fora do Git.
 
-A área padrão é `Agencia de Ofertas - Dados` na pasta do usuário. Para mudar, configure `AGENCIA_DADOS` com o caminho absoluto de uma pasta privada fora de qualquer clone antes da inicialização. Autorize essa pasta no Claude Code quando necessário. Em uma instalação anterior, revise `python ferramentas/dados.py migrar` e copie com `python ferramentas/dados.py migrar --confirmar` na cópia que tem as ofertas. Migre separadamente configurações e históricos privados, com autorização. Preserve a origem até conferir tudo. Não use pull sobre alterações locais sem revisá-las.
+Se já usava uma versão anterior, faça um backup antes de atualizar e consulte o [guia de migração das ofertas](docs/ofertas.md). Confira as cópias antes de mexer nos originais. Configurações e históricos privados precisam ser transferidos separadamente.
 
-### Instalação assistida
-
-Abra o [Claude Code](https://claude.com/claude-code) na pasta onde você quer a agência e mande esta mensagem:
-
-```
-Instala este repositório do GitHub nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
-```
-
-O Claude baixa a agência, instala tudo que ela precisa e te pergunta o que faltar (conta de anúncio, plataforma de checkout, vozes). Essas informações ficam só no seu computador e nunca vão pro GitHub.
+</details>
 
 ---
 
@@ -105,35 +122,35 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
 | Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
 
-> 💡 Quer mais exemplos? O arquivo [PROMPTS.md](docs/PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
-
 ---
 
 ## 👥 A equipe
 
-| | Agente | O que faz |
+Você fala com o **CEO** durante toda a operação. Ele chama os especialistas conforme o pedido. Depois que você aprova a ficha, a equipe pode trabalhar nos anúncios e no funil ao mesmo tempo.
+
+| Etapa | Agente | O que faz |
 |---|---|---|
-| 🔎 | **Minerador** | Acha ofertas que já vendem na Biblioteca de Anúncios e nas redes |
-| 🧬 | **Analista de oferta** | Faz o raio-X da oferta escolhida: por que ela vende |
-| 💡 | **Gerador de ideias** | Cria as 10 versões do seu produto |
-| 🧭 | **GPS da oferta** | Descobre as dores, os desejos e as palavras do público |
-| 🗂️ | **Pesquisador de público** | Junta toda a pesquisa num lugar só |
-| 📱 | **Pesquisador orgânico** | Acha os vídeos que estão bombando no TikTok e no Reels |
-| 📋 | **Estrategista** | Fecha a ficha: o produto, os planos, os preços e os bônus |
-| ✍️ | **Copywriter de anúncio** | Escreve os ganchos e os textos dos anúncios |
-| 📝 | **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL) |
-| 🖥️ | **Construtor de página** | Monta a página e confere no celular e no computador |
-| 🛒 | **Cadastro de produto** | Prepara o produto no checkout (Hotmart, Kiwify, Wiapy...) |
-| 🎬 | **Criativos** | Produz os vídeos e as imagens dos anúncios, no tom que você escolher: white (acolhe) ou black (confronta) |
-| ✅ | **Revisor** | Confere tudo antes de ir pro ar: links, preços, regras da Meta |
-| 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta e analisa os resultados |
-| 💬 | **CEO** | Coordena o chat, os formulários e a retomada |
-| 🔍 | **Validador de oferta** | Distingue evidência de suposição |
-| 🌍 | **Expansão internacional** | Adapta idioma, preço, moeda e canal |
-| 🧮 | **Financeiro** | Verifica margem, CPA limite e risco |
-| 🧪 | **Experimentos** | Isola a variável e escolhe o próximo teste |
-| 📲 | **Especialista X1** | Revisa a conversa e a passagem ao pagamento |
-| 📚 | **Curador de aprendizados** | Separa conclusões locais de padrões replicáveis |
+| **Coordenação** | 👑 **CEO** | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
+| **Mineração** | 🔎 **Minerador** | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
+| | 🔍 **Validador de oferta** | Confere os sinais de demanda e mostra o que ainda falta validar. |
+| **Modelagem** | 🧬 **Analista de oferta** | Faz o raio-X da referência escolhida pelos seis pilares. |
+| | 💡 **Gerador de ideias** | Propõe 10 modelagens e explica o que muda em cada uma. |
+| **Público e mercado** | 🗂️ **Pesquisador de público** | Reúne dúvidas, objeções e relatos de quem pode comprar. |
+| | 🧭 **GPS da oferta** | Identifica as dores, os desejos e as palavras que orientam a copy. |
+| | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
+| **Estratégia** | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
+| | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
+| **Anúncios** | 📱 **Pesquisador orgânico** | Busca referências de hooks, cenas e formatos no TikTok e no Reels. |
+| | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
+| | 🎬 **Criativos** | Produz as imagens e os vídeos e prepara variações das peças validadas. |
+| **Funil de vendas** | 📝 **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
+| | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |
+| | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
+| | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
+| **Campanha** | ✅ **Revisor** | Confere a oferta, os criativos, os preços e os links antes da publicação. |
+| | 📈 **Gestor de tráfego** | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
+| **Próximo teste** | 🧪 **Experimentos** | Escolhe o que variar e qual métrica usar para comparar as versões. |
+| | 📚 **Curador de aprendizados** | Registra o que funcionou, em quais condições e o que vale repetir. |
 
 ---
 
