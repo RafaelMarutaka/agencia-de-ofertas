@@ -1,3 +1,9 @@
+# Organização da agência
+
+Os guias estão em `docs/`. As dependências estão em `ferramentas/requirements.txt` e os modelos em `ferramentas/modelos/`. A biblioteca de cenas usa a área privada. A pasta de ofertas do clone antigo continua disponível como origem de migração. Os testes e exemplos da versão anterior estão preservados no histórico de `f22f1ca`.
+
+Os caminhos abaixo são os da versão anterior.
+
 # Mudanças da Agência de Ofertas • 12/12/2026
 
 Base eab8522. Os nomes dos comandos, agentes e skills existentes foram preservados. A distribuição tem quatro lotes cumulativos. Valide cada lote em uma cópia limpa com dados fictícios. Não misture diretórios privados com o clone.

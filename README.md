@@ -65,11 +65,10 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 Use Python 3.12 ou superior e Git. Na raiz do clone, execute os comandos abaixo em um ambiente Python isolado.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -r ferramentas/requirements.txt
 python -m playwright install chromium
 python ferramentas/dados.py pasta
 python ferramentas/config.py iniciar
-python -m unittest discover -s testes
 claude --agent ceo
 ```
 
@@ -106,7 +105,7 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
 | Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
 
-> 💡 Quer mais exemplos? O arquivo [PROMPTS.md](PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
+> 💡 Quer mais exemplos? O arquivo [PROMPTS.md](docs/PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
 
 ---
 
@@ -140,7 +139,7 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 
 ## 🔒 Seus dados
 
-O código fica no GitHub. Ofertas, configurações privadas e exportações ficam em uma pasta local separada. Mantenha um backup privado dessa pasta.
+O código fica no GitHub. Ofertas, configurações privadas e exportações ficam em uma pasta local separada. Mantenha um backup privado dessa pasta. Veja os guias de [ofertas](docs/ofertas.md) e [biblioteca de cenas](docs/cenas.md).
 
 ---
 

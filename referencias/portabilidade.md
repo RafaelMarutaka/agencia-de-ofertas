@@ -50,8 +50,8 @@ Se você já rodava ofertas antes de usar a agência, anote-as em `privado/legad
 
 ## Começar numa conta zerada (passo a passo mínimo)
 1. `git clone <url-deste-repositório> agencia-de-ofertas && cd agencia-de-ofertas`
-2. `pip install -r requirements.txt && python -m playwright install chromium`
-3. `python -m unittest discover -s testes` (tudo ok = ferramentas funcionando)
+2. `pip install -r ferramentas/requirements.txt && python -m playwright install chromium`
+3. Confira onde ficarão suas ofertas com `python ferramentas/dados.py pasta` e as cenas compartilhadas com `python ferramentas/dados.py cenas`.
 4. `python ferramentas/config.py iniciar` e preencha `privado/config.json` com o que a conta tem (pode ficar vazio pra começar)
 5. Para importar, confira origem e ID. Rode `python ferramentas/oferta.py importar <zip>`.
 6. Abra o Claude Code na pasta e rode `/nova-oferta <nicho>` (ou `/nova-oferta continua a oferta X`)
