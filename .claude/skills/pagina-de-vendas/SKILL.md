@@ -150,9 +150,7 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 
 ## Regras fixas
 
-- **Prova social só real.** Depoimentos, "+X clientes", "% escolhem o Completo"
-  (`planos.nudge.numero`) e pop-up de vendas (`vendas_reais`) só com dados do operador. Sem dado o
-  script omite e o card do celular mostra a diferença de preço.
+- **Destaque do Básico no celular.** Consulte a seção Planos de `references/copy.md`. Prefira a proporção real de compradores que escolheram o plano superior. Sem evidência, mostre um bônus real ou o convite para comparar, sem cobrar a diferença na chamada. Depoimentos, contagens e pop-up de vendas exigem dados reais. Simulação de público não é prova de compra.
 - **"De R$" honesto:** Básico + soma dos valores dos bônus (padrão R$ 27,00 cada).
 - **Pop-up do Básico:** Completo ~R$ 10 mais barato (29,90 → 19,90; 24,90 → 17,90), com link próprio.
 - **Garantia** padrão 30 dias; troque `garantia.dias` se o checkout usar 7.

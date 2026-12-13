@@ -1,3 +1,7 @@
+# Destaque do plano superior no celular
+
+O card do Básico leva ao plano superior com prova de compra calculada a partir de contagens conferidas ou uma vantagem concreta. O texto de diferença de preço e os percentuais livres saem do destaque. Os preços, botões e a escolha do comprador continuam iguais.
+
 # Simulação de compradores e escassez
 
 - CEO, nova-oferta, oferta, modelagem, estrategista, revisor e tráfego usam o simulador nas quatro passagens de referencias/laboratorio.md. As reações previstas ficam separadas das evidências na pasta privada.
