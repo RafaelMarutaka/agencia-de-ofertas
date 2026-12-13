@@ -1,55 +1,68 @@
 <div align="center">
 
-# Agência de Ofertas
+# 🏭 Agência de Ofertas
 
-**Pesquise ofertas, crie anúncios e descubra o que testar na próxima campanha.**
+### Uma equipe de 21 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
-![Claude Code](https://img.shields.io/badge/Claude_Code-21_agentes-D97757?style=flat-square)
-![Direct response](https://img.shields.io/badge/Direct_Response-TSL_%C2%B7_VSL_%C2%B7_X1-167D71?style=flat-square)
-![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-54657E?style=flat-square)
+**Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
+**Você aprova, produz o seu produto e sobe a campanha.**
 
-[Começar](#como-comecar) · [Ver um exemplo](#na-pratica) · [Copiar pedidos](#pedidos-prontos) · [Conhecer a equipe](#equipe)
+<br>
+
+![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Agentes](https://img.shields.io/badge/agentes-21-1f6feb?style=for-the-badge)
+![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
+![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
+![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
+
+<br>
+
+```
+Quero montar uma oferta de curso de confeitaria pra iniciantes, no Brasil
+```
+
+*Uma frase. O resto é com a agência.*
 
 </div>
 
-No **Claude Code**, você conversa em português com o **CEO**, o agente que coordena a equipe. Ele chama os especialistas de cada etapa e traz as escolhas para o mesmo chat.
+---
 
-Em **direct response**, cada anúncio convida a pessoa a dar um passo que você consegue medir, como abrir a página, chamar no WhatsApp ou comprar. A agência ajuda a montar esse caminho e a descobrir onde as vendas estão travando.
+## 🤔 O que é isso, em português claro
 
-> **Um primeiro pedido**
->
-> Quero vender um kit de moldes para roupas de pet na Argentina. Pesquise anúncios em espanhol e compare quem vende por página com quem fecha pelo WhatsApp. Me mostre as melhores referências antes de criar a minha oferta.
+Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. Este projeto é essa agência, feita de agentes de IA que rodam dentro do **Claude Code**.
 
-<a id="como-comecar"></a>
+Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra uma página de vendas, e a página leva ao checkout. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
+
+| | |
+|---|---|
+| 🔎 **Pesquisa referências** | Compara anúncios, páginas e conversas X1. Tempo em veiculação é um sinal, sem comprovar lucro. |
+| 💡 **Cria a sua versão** | Mostra 10 jeitos de fazer um produto parecido, mas seu. Você escolhe um. |
+| 🧭 **Entende o público** | Pesquisa as dores, os desejos e o jeito de falar de quem compra. |
+| ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
+| 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, no idioma do seu mercado. |
+| 📦 **Entrega o pacote** | Uma lista anúncio por anúncio: qual vídeo, qual texto, qual botão, qual link. Você só copia e cola no Gerenciador. |
+| 🚀 **Monta a campanha pra você** | Se você quiser, sobe tudo na Meta em **rascunho**: você escolhe conta, página, pixel e estrutura num formulário e só revisa e publica. |
+| 📈 **Analisa os resultados** | Depois que a campanha roda, diz o que manter, pausar ou escalar, e guarda o que aprendeu. |
+
+---
+
+## ✋ O que fica com você
+
+A agência faz quase tudo, mas três coisas são suas, de propósito:
+
+1. **Escolher.** Ela para e pergunta nos momentos certos: em qual oferta se inspirar, qual das 10 versões seguir, se a ficha do produto está boa.
+2. **Produzir o produto.** A agência diz exatamente o que fazer (formato, quantidade, bônus). Você cria e coloca os arquivos numa pasta.
+3. **Publicar a campanha.** A agência te entrega o pacote e, se você quiser, já deixa a campanha montada **em rascunho** na Meta. Ela só ativa se você pedir com todas as letras.
+
+> 🛡️ Nada que custa dinheiro (créditos de IA, cadastro de produto, campanha) acontece sem o seu "pode".
+
+---
 
 ## 🚀 Como começar
 
-**Primeira vez por aqui?** Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole este pedido no chat.
+### Início com o CEO
 
-```text
-Instale a Agência de Ofertas nesta pasta usando o repositório abaixo.
-https://github.com/RafaelMarutaka/agencia-de-ofertas
-
-Confira os requisitos, prepare a pasta privada das ofertas e rode os testes.
-Quando terminar, me mostre como abrir uma conversa com o CEO.
-```
-
-**Já instalou?** Abra a pasta da agência no Claude Code. Escreva o que quer vender ou digite `/nova-oferta`. Pode começar com um nicho, um link de anúncio ou um produto que você já tem. Para continuar um trabalho salvo, digite `/oferta`.
-
-<details>
-<summary><strong>Prefiro instalar pelo terminal</strong></summary>
-
-Use Git, Python 3.12 ou superior e o Claude Code instalado. Abra o terminal na pasta em que deseja guardar o projeto.
-
-```sh
-git clone https://github.com/RafaelMarutaka/agencia-de-ofertas.git
-cd agencia-de-ofertas
-python -m venv ../.venv-agencia
-```
-
-Para guardar as ofertas em um local personalizado, veja [onde ficam os dados](#dados) antes de continuar.
-
-Ative o ambiente com `..\.venv-agencia\Scripts\Activate.ps1` no PowerShell ou `source ../.venv-agencia/bin/activate` no macOS e Linux. Se o seu sistema usa `python3`, use esse nome para criar o ambiente.
+Use Python 3.12 ou superior e Git. Na raiz do clone, execute os comandos abaixo em um ambiente Python isolado.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -60,164 +73,123 @@ python -m unittest discover -s testes
 claude --agent ceo
 ```
 
-O último comando abre o chat com o CEO.
+Digite `/nova-oferta` ou escreva “Quero pesquisar moldes na Argentina, WhatsApp X1, em espanhol”. Confira o agente ativo em `/agents`. Para retomar use `/oferta`. Para variar, envie os criativos validados. Veja [como o CEO coordena a equipe](referencias/coordenacao.md).
 
-</details>
+A área padrão é `Agencia de Ofertas - Dados` na pasta do usuário. Para mudar, configure `AGENCIA_DADOS` com o caminho absoluto de uma pasta privada fora de qualquer clone antes da inicialização. Autorize essa pasta no Claude Code quando necessário. Em uma instalação anterior, revise `python ferramentas/dados.py migrar` e copie com `python ferramentas/dados.py migrar --confirmar` na cópia que tem as ofertas. Migre separadamente configurações e históricos privados, com autorização. Preserve a origem até conferir tudo. Não use pull sobre alterações locais sem revisá-las.
 
-<a id="na-pratica"></a>
+### Instalação assistida
 
-## 🧵 Uma oferta na prática
+Abra o [Claude Code](https://claude.com/claude-code) na pasta onde você quer a agência e mande esta mensagem:
 
-Vamos continuar com o kit de moldes para roupas de pet. O exemplo abaixo mostra as decisões que você toma em cada etapa.
-
-### 1. Encontrar uma referência
-
-Na **mineração**, a equipe pesquisa anúncios na Biblioteca da Meta e verifica para onde cada um leva. Você escolhe o país, o idioma e o canal. Se quiser comparar canais, recebe os resultados separados.
-
-| Canal | Caminho de quem compra |
-| --- | --- |
-| **TSL** | Lê a oferta em uma página de vendas e segue para o checkout, a tela de pagamento. |
-| **VSL** | Assiste ao vídeo de vendas na página e segue para o checkout. |
-| **WhatsApp X1** | Abre uma conversa, tira dúvidas e recebe as orientações de pagamento. |
-
-Para encontrar anúncios de X1, a equipe também pesquisa termos como `moldes para perros por solo api` e confere se o botão abre o WhatsApp. Um anúncio ativo há semanas é uma pista para investigar. Só os dados de vendas e custos mostram se ele dá lucro.
-
-### 2. Criar uma oferta própria
-
-Você escolhe uma referência. A equipe faz o **raio-X** usando [seis pilares](referencias/metodo-6-pilares.md) e apresenta **10 modelagens**. Cada uma muda uma decisão importante da oferta original, sem copiar o material do concorrente.
-
-Por exemplo, se os moldes são para costureiras experientes, uma modelagem pode focar em quem vai fazer a primeira peça. Outra pode manter o público e mudar o formato, com moldes organizados por tamanho para imprimir.
-
-Depois da sua escolha, o **GPS do público** pesquisa as dúvidas, os desejos e as palavras que os compradores usam. A **ficha da oferta** reúne promessa, produto, preço, planos, bônus e garantia. Você revisa e aprova a ficha antes da produção.
-
-### 3. Preparar o funil e os criativos
-
-Com a ficha aprovada, a equipe prepara a **copy** (o texto de venda), a página ou o roteiro da conversa e os **criativos** (as imagens e os vídeos dos anúncios).
-
-Na criação de um anúncio novo, o CEO apresenta as escolhas no chat. Você pode comparar dois tons usando o mesmo produto.
-
-| Tom | Exemplo de hook, a primeira frase do anúncio |
-| --- | --- |
-| **White** · parte de uma dificuldade | “Vai costurar a primeira roupinha do seu cachorro? Comece por estas duas medidas.” |
-| **Black** · questiona um hábito | “Você ainda escolhe o molde só pelo peso do cachorro?” |
-
-Esses exemplos estão em português. Para a Argentina, a equipe adapta a copy ao espanhol local e os preços ao peso argentino (ARS). Você pode definir separadamente a moeda da venda e a da conta de anúncios.
-
-**O produto fica com você.** A equipe escreve o pedido para criar o produto digital no Codex. Você produz, confere e envia o link ou as amostras reais para usar na demonstração.
-
-### 4. Revisar a campanha e decidir o próximo teste
-
-O revisor confere preço, links e destino. Você recebe um pacote por anúncio com a mídia, a copy, o título, o botão e o link ou a mensagem inicial do X1. Se pedir e a integração permitir, a equipe prepara um **rascunho na Meta**.
-
-Depois que a campanha rodar, peça uma análise. A equipe consulta a Meta primeiro e cruza os dados disponíveis com UTMify, checkout e atendimento. Ela separa as vendas confirmadas das conversões que cada plataforma atribui aos anúncios.
-
-> **Exemplo de decisão**
->
-> Um anúncio gerou 40 conversas e 2 pagamentos. Outro gerou 20 conversas e 4 pagamentos. Com o mesmo gasto e o mesmo ticket, o segundo trouxe o dobro de vendas. Antes de trocar o hook do primeiro, vale conferir em qual parte da conversa as pessoas desistiram.
-
-<a id="pedidos-prontos"></a>
-
-## 💬 Pedidos para copiar no chat
-
-| Quero… | O que dizer ao CEO |
-| --- | --- |
-| Minerar | “Procure ofertas low ticket de costura no México que vendem pelo WhatsApp.” |
-| Modelar | “Faça o raio-X deste anúncio e me mostre 10 modelagens.” |
-| Comparar criativos | “Faça 3 hooks para o mesmo body. Mantenha a demonstração e o CTA.” |
-| Variar um vencedor | “Estes são os criativos validados. Use as métricas para decidir o que variar.” |
-| Retomar | “Abra a oferta de moldes da Argentina e me mostre onde paramos.” |
-| Montar a campanha | “Prepare o rascunho na Meta e me mostre como ficou antes de publicar.” |
-| Analisar o tráfego | “Compare os últimos 7 dias por criativo. Qual teve o menor CPA em vendas pagas?” |
-
-Para variar um vencedor, basta enviar a peça validada. A equipe procura o histórico e escolhe o que testar. Se faltar uma ligação segura entre o arquivo e o anúncio, ela sinaliza a dúvida.
-
-[Ver mais pedidos prontos](PROMPTS.md) · [Entender as variações](referencias/variacoes.md) · [Ver como a equipe analisa os dados](referencias/analise-integral.md)
-
-<details>
-<summary><strong>Guia rápido dos termos de direct response</strong></summary>
-
-| Termo | Em português claro |
-| --- | --- |
-| **Ticket** | Valor da compra. Low ticket é uma oferta de preço baixo para aquele mercado. |
-| **Funil** | Caminho que a pessoa percorre desde o anúncio até a compra. |
-| **Hook** | Frase ou cena de abertura que chama a atenção. |
-| **Body** | Parte do anúncio que apresenta o produto e mostra como ele resolve o problema. |
-| **CTA** | Convite para a próxima ação, como “Ver os moldes” ou “Chamar no WhatsApp”. |
-| **CTR de link** | Percentual das impressões do anúncio que geraram cliques no link. |
-| **CPA** | Custo por aquisição. Para venda paga, divida o gasto pelos compradores confirmados atribuídos ao anúncio. |
-| **ROAS** | Receita atribuída dividida pelo gasto em anúncios. Um ROAS bruto de 2 indica R$ 2 em vendas para cada R$ 1 de mídia, antes de descontar taxas e outros custos. |
-
-</details>
-
-## 🔐 O que depende da sua aprovação
-
-- **Produção paga.** Antes de usar créditos de IA, a equipe apresenta a estimativa e espera seu aval.
-- **Produto e checkout.** Cadastro, cobrança real e alterações na conta precisam de autorização específica.
-- **Publicação.** Aprovar uma copy ou um rascunho não autoriza ativar uma campanha, publicar um site ou enviar mensagens em seu nome.
-
-<a id="equipe"></a>
-
-## Por dentro da agência
-
-<details>
-<summary><strong>Quem faz o quê entre os 21 agentes?</strong></summary>
-
-O **CEO** recebe seu pedido, reúne as escolhas no chat e chama os especialistas necessários para aquela etapa.
-
-| Frente | Quem participa |
-| --- | --- |
-| Mineração e modelagem | Minerador, validador de oferta, analista de oferta e gerador de ideias |
-| Pesquisa | Pesquisador de público, GPS da oferta e pesquisador orgânico |
-| Estratégia | Estrategista de oferta, expansão internacional e financeiro |
-| Produção | Copywriter de anúncio, copywriter de página, construtor de página e criativos |
-| Venda | Cadastro de produto e especialista X1 |
-| Revisão e resultados | Revisor, gestor de tráfego, experimentos e curador de aprendizados |
-
-[Ver os agentes](.claude/agents/) · [Ver as 17 skills](.claude/skills/) · [Como o CEO distribui o trabalho](referencias/coordenacao.md)
-
-</details>
-
-<details>
-<summary><strong>Quais ferramentas posso conectar?</strong></summary>
-
-Você pode começar com uma ideia e materiais próprios. As conexões entram conforme o trabalho. Se faltar acesso, a equipe indica o que conseguiu verificar e o que ficou pendente.
-
-| Para quê | Ferramentas |
-| --- | --- |
-| Pesquisar anúncios e ler campanhas | Biblioteca de Anúncios e MCP da Meta Ads conectado à conta |
-| Conferir a origem das vendas | UTMify e relatórios do checkout |
-| Desenhar o atendimento X1 | WhatsApp e Leona |
-| Preparar o pagamento | Plataforma de checkout, como Hotmart ou Wiapy |
-| Produzir voz e vídeo | ElevenCreative MCP para voz, HyperFrames para edição e Higgsfield ou Google Flow para geração |
-| Consultar materiais próprios | Google Drive ou arquivos locais autorizados |
-
-</details>
-
-<a id="dados"></a>
-
-<details>
-<summary><strong>Onde ficam minhas ofertas? Como trago as antigas?</strong></summary>
-
-A equipe guarda cada oferta em uma pasta separada, fora do repositório. O local padrão é `Agencia de Ofertas - Dados` na pasta do seu usuário. Para ver o caminho exato, use este comando no terminal do projeto.
-
-```sh
-python ferramentas/dados.py pasta
+```
+Instala este repositório do GitHub nesta pasta: https://github.com/RafaelMarutaka/agencia-de-ofertas
 ```
 
-Para escolher outro local, configure `AGENCIA_DADOS` com o caminho completo de uma pasta privada fora do Git, antes de iniciar a agência. Autorize o acesso a essa pasta no Claude Code quando necessário.
+O Claude baixa a agência, instala tudo que ela precisa e te pergunta o que faltar (conta de anúncio, plataforma de checkout, vozes). Essas informações ficam só no seu computador e nunca vão pro GitHub.
 
-**Se você já usava a versão anterior**, faça um backup e revise suas alterações locais antes de atualizar. Na cópia que ainda contém suas ofertas, confira a prévia da migração.
+---
 
-```sh
-python ferramentas/dados.py migrar
-```
+## 💬 Como pedir
 
-Depois de revisar, use `python ferramentas/dados.py migrar --confirmar` para copiar as ofertas. A origem permanece intacta e as pastas que já existem no destino são preservadas. Confira as cópias e transfira separadamente configurações e históricos privados. Mantenha chaves, dados dos clientes e backups fora do GitHub.
+Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e a agência entende o que fazer:
 
-[Guia de portabilidade](referencias/portabilidade.md)
+| Você quer | Mande algo como |
+|---|---|
+| Começar uma oferta do zero | "Quero montar uma oferta de planner de casamento pro México" |
+| Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
+| Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
+| Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
+| Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
+| Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
+| Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
+| Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
+| Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
+| Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
+
+> 💡 Quer mais exemplos? O arquivo [PROMPTS.md](PROMPTS.md) tem frases prontas pra copiar e colar, na ordem.
+
+---
+
+## 👥 A equipe
+
+| | Agente | O que faz |
+|---|---|---|
+| 🔎 | **Minerador** | Acha ofertas que já vendem na Biblioteca de Anúncios e nas redes |
+| 🧬 | **Analista de oferta** | Faz o raio-X da oferta escolhida: por que ela vende |
+| 💡 | **Gerador de ideias** | Cria as 10 versões do seu produto |
+| 🧭 | **GPS da oferta** | Descobre as dores, os desejos e as palavras do público |
+| 🗂️ | **Pesquisador de público** | Junta toda a pesquisa num lugar só |
+| 📱 | **Pesquisador orgânico** | Acha os vídeos que estão bombando no TikTok e no Reels |
+| 📋 | **Estrategista** | Fecha a ficha: o produto, os planos, os preços e os bônus |
+| ✍️ | **Copywriter de anúncio** | Escreve os ganchos e os textos dos anúncios |
+| 📝 | **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL) |
+| 🖥️ | **Construtor de página** | Monta a página e confere no celular e no computador |
+| 🛒 | **Cadastro de produto** | Prepara o produto no checkout (Hotmart, Kiwify, Wiapy...) |
+| 🎬 | **Criativos** | Produz os vídeos e as imagens dos anúncios, no tom que você escolher: white (acolhe) ou black (confronta) |
+| ✅ | **Revisor** | Confere tudo antes de ir pro ar: links, preços, regras da Meta |
+| 📈 | **Gestor de tráfego** | Monta o pacote, deixa a campanha em rascunho na Meta e analisa os resultados |
+| 💬 | **CEO** | Coordena o chat, os formulários e a retomada |
+| 🔍 | **Validador de oferta** | Distingue evidência de suposição |
+| 🌍 | **Expansão internacional** | Adapta idioma, preço, moeda e canal |
+| 🧮 | **Financeiro** | Verifica margem, CPA limite e risco |
+| 🧪 | **Experimentos** | Isola a variável e escolhe o próximo teste |
+| 📲 | **Especialista X1** | Revisa a conversa e a passagem ao pagamento |
+| 📚 | **Curador de aprendizados** | Separa conclusões locais de padrões replicáveis |
+
+---
+
+## 🔒 Seus dados
+
+O código fica no GitHub. Ofertas, configurações privadas e exportações ficam em uma pasta local separada. Mantenha um backup privado dessa pasta.
+
+---
+
+<details>
+<summary><b>🔌 Conectores e ferramentas extras (opcional)</b></summary>
+
+<br>
+
+Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega o material pronto e avisa o que faltou.
+
+| Conector | Pra quê |
+|---|---|
+| **Meta Ads** | Dados e relatórios pelo MCP da Meta primeiro. Só preparar rascunho mediante pedido, sem ativar. |
+| **Checkout** (Hotmart, Wiapy...) | Cadastrar o produto |
+| **ElevenLabs** | Voz dos vídeos |
+| **Utmify** | Saber qual anúncio gerou cada venda |
+| **Google Drive** | Ler materiais de apoio |
+| **Higgsfield / Google Flow** | Vídeos com IA (pago, sempre com o seu ok) |
+
+**Extras recomendados:** peça pro Claude instalar o **humanizer** (tira a "cara de IA" dos textos), o **hyperframes** (monta e legenda os vídeos) e o **playwright-cli** (navega na internet gastando menos).
+
+</details>
+
+<details>
+<summary><b>❓ Perguntas comuns</b></summary>
+
+<br>
+
+**Preciso saber programar?**
+Não. Você conversa com o Claude em português, do jeito que falaria com uma pessoa.
+
+**Funciona pra produto caro?**
+Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
+
+**Ela vai gastar meu dinheiro sozinha?**
+Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E na sua conta de anúncios ela deixa rascunho e só ativa se você pedir.
+
+**E se eu fechar o Claude no meio?**
+A agência guarda onde cada oferta parou. É só pedir "continua a oferta do Planner".
+
+**Funciona em outros idiomas?**
+Sim, em qualquer um. Você diz o país e o idioma do mercado e a agência pesquisa, escreve e produz nele, do jeito que o público de lá fala.
 
 </details>
 
 ---
 
-[Histórico de mudanças](CHANGELOG.md) · [Licença MIT](LICENSE)
+<div align="center">
+
+Licença **MIT** (veja [LICENSE](LICENSE))
+
+</div>
