@@ -1,3 +1,10 @@
+# Conversão, monetização e recuperação
+
+- Três especialistas entram no fluxo do CEO, da ficha ao diagnóstico. Permanecem os 17 comandos e habilidades existentes. Atualize a pasta, execute `python ferramentas/codex_agencia.py sincronizar` no Codex e abra outra conversa.
+- Os cinco guias em referencias/estrategias organizam cem aplicações por etapa. As sugestões são hipóteses, sem publicação, disparo ou cobrança. Os casos 032 e 064 receberam aprofundamento por fonte secundária. Para 054 e 142 só havia descrição verificável, sem criar regra de desempenho a partir dela.
+- ferramentas/diagnostico.py calcula taxas e contribuição incremental e classifica situações sem enviar mensagens. Testes em ferramentas/testes/test_decisoes.py.
+- As novas ofertas e o curador usam 14-aprendizado, a mesma pasta do histórico oficial. A pasta legada continua consultável e intacta.
+
 # Validação e resultados por oferta
 
 - O CEO e os especialistas de ambos os ambientes usam referencias/decisoes.md por etapa. As referências de mineração, modelagem, mercados, laboratório e jornada encaminham a prova da ficha para a produção.

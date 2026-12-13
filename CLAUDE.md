@@ -28,6 +28,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 |---|---|---|
 | Escrita humanizada, idioma e tratamento por mercado | `referencias/escrita-humanizada.md` | todo agente que escreve, ao escrever e antes de entregar; revisor |
 | Preferências padrão, aprendizados, o que ficou desatualizado | `referencias/padroes-da-agencia.md` | estrategista (ficha), copywriters, criativos, revisor |
+| Diagnóstico, monetização e recuperação | `referencias/decisoes.md` | CEO seleciona a etapa e o guia temático indicado nela. |
 | Simulação de compradores, escassez e comparação com vendas reais | `referencias/laboratorio.md` | CEO e simulador-de-publico nas modelagens, ficha, revisão e resultados |
 | Raio-X e 10 modelagens | `referencias/arquiteto-de-modelagem.md` (+ `metodo-6-pilares.md`) | analista e gerador, fase 1 |
 | Mineração e palavras-chave | `.claude/skills/minerador-de-oferta/` | minerador, fase 1 |
@@ -113,3 +114,5 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 O CEO fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
+
+Para queda de conversão acione `especialista-cro`, para ticket, adicionais e recompra `estrategista-de-monetizacao`, para abandono e pagamento pendente `especialista-em-recuperacao`. Siga as passagens em `referencias/coordenacao.md` e consulte apenas o tema aplicável em `referencias/decisoes.md`.

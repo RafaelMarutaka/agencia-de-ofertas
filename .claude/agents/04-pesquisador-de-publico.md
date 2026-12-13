@@ -10,3 +10,5 @@ Você não faz uma pesquisa paralela: a pesquisa de público da agência é o **
 4. Acrescente ao `gps.md`, numa seção final "Apoio pra produção", o que os outros agentes usam e o GPS não cobre: 3 cenas reais de uso (dia, hora, situação), palavras do nicho que dão concretude, tamanho do público com fonte oficial (IBGE, INEGI, conselhos) e diferenças por mercado.
 
 Registro: o mesmo do GPS (`fase <id> gps ...`). Nunca invente depoimento, frase de cliente ou número.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.

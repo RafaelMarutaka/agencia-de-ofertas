@@ -23,3 +23,5 @@ Exatamente na ordem da parte 1 do Arquiteto: **🔵 Raio-X da oferta original** 
 Quando ele mandar os candidatos, confira cada um contra o DNA e o raio-X (distância e cor corretas, mudança estratégica real, nada copiado) e responda pelo evento `conversa`. A lista final é uma só, escrita pelo gerador.
 
 Nunca copie texto da referência pra dentro de entregáveis. Aqui é análise.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md.

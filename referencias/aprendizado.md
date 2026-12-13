@@ -152,3 +152,9 @@ Antes de uma rodada nova, quem vai mudar algo roda `checar <oferta> "<o que vai 
 - cada condição registrada comparada com a oferta de hoje ("vale de novo", "hoje é ..." ou "não sei hoje").
 
 Erro de outro destino não entra.
+
+## Consulta entre ofertas
+
+Ao retomar, confira também `14-aprendizados/licoes.md` se houver material da versão antiga. Preserve o original. O arquivo de lições é um resumo complementar. Para nova evidência, use o histórico oficial pelo comando de registro, sem editar o JSONL diretamente nem duplicar a mesma versão.
+
+Antes da modelagem ou de repetir um teste, consulte `python ferramentas/aprendizado.py buscar "tarefa mecanismo"` com termos reais, depois `python ferramentas/aprendizado.py ver ID REGISTRO` nos casos comparáveis. Leia o histórico privado autorizado, inclusive resultados negativos. Não transfira automaticamente padrões entre países, tickets ou canais. Na ausência de exemplos, avance pela pesquisa pública. Registre a previsão antes da coleta e depois anexe decisão, versão, volumes, janela, explicação rival e ID do teste utilizado. Um aprendizado local só vira regra geral com aprovação.

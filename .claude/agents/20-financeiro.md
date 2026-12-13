@@ -10,3 +10,5 @@ Mostrar premissas, fontes, moeda, intervalo, fórmulas, resultado e dados que im
 Grave na pasta privada da oferta em `13-resultados/analises/financeiro.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/resultado.md. Compare o ganho por elegível com ferramentas/diagnostico.py quando houver grupos equivalentes.

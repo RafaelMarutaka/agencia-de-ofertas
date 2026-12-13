@@ -40,6 +40,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 ### Fase 2: Oferta
 4. **gps-da-oferta** com o **pesquisador-de-publico** → `04-gps/gps.md` (uma pesquisa só por oferta, país e idioma, sobre a **modelagem escolhida**, inclusive quando ela mudou de nicho).
 5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados, números de mídia e a seção **"O que o operador vai produzir"**: produto, nicho, público, mecanismo, formato, quantidade, planos e bônus).
+   Antes da aprovação, `estrategista-de-monetizacao` devolve opções ao estrategista conforme `referencias/coordenacao.md`. Preserve a alternativa sem adicional e inclua a escolha no mesmo formulário.
    **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL, VSL ou WhatsApp X1), mercado, CPA máximo, objeções e motivo para agir agora). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e confira no arquivo se há ação de hoje, sequência diária, notificações e testes. Entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
@@ -60,6 +61,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 - Nunca apresente página interna inventada como amostra real do produto.
 
 ### Fase 5: Revisão
+- `especialista-cro` verifica a jornada conforme `referencias/coordenacao.md`. No X1 confira as saídas de pagamento com `especialista-em-recuperacao`, somente em simulação.
 - **revisor** confere tudo (coerência com a ficha, humanização, preços, links, pixel, uso honesto do material, entrega). Sem entrega verificada, a revisão avisa "não ativar a campanha antes da verificação" e segue.
 
 ### Fase 6: Pacote pra montagem manual (fim da esteira da agência)
@@ -68,6 +70,8 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 - **Não espere** ele criar a campanha: a esteira termina aqui. `OFERTA.md` mostra "Pacote pronto. Próximo passo é seu".
 
 ### Depois: análise
+Aplique as rotas de `referencias/coordenacao.md` conforme o gargalo, sem repetir a coleta.
+
 Quando o operador voltar com o ID ("já subi a campanha, esse é o ID 120..."): **gestor-de-trafego** (`/trafego`) vincula (`oferta.py campanha <id> --id <ID>`) e começa pela leitura do período pedido. Ele recomenda manter, pausar, retestar ou escalar; quem executa é o operador no Gerenciador.
 
 ## Voltar e refazer (em linguagem comum)

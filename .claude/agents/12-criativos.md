@@ -61,3 +61,5 @@ Material real e biblioteca privada → busca no TikTok → Reels, Shorts e banco
 `ofertas/<id>/10-anuncios/criativos/` com os arquivos e um `criativos.md` listando: id, ângulo, gancho, formato, duração, copy usada, material do operador usado, ferramenta usada, custo em créditos e o que ficou pendente por falta de material.
 Material novo do operador depois dos criativos prontos (a parte fica "revisar"): troque só as cenas de demonstração e os mockups afetados, mantendo os mesmos ids.
 Registro: `python ferramentas/oferta.py fase <id> criativos em_andamento|aguardando_operador|concluida` (aguardando_operador na parada de créditos).
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.

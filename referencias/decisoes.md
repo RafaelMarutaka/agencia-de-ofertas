@@ -45,3 +45,35 @@ CPMR aqui é gasto por mil pessoas alcançadas. Compare com frequência, CPM, re
 No prompt do webapp defina uma primeira tarefa útil, alvo de até 60 segundos quando viável, e a ação concreta de retorno no dia seguinte. Preserve inventário completo, progresso e lembretes opcionais. Meça ativação, tarefas repetidas em dias diferentes, desistência dos lembretes e suporte, sem ativar telemetria externa por padrão. Após uso ofereça uma pergunta dispensável sobre a próxima necessidade, sem condicionar o acesso.
 
 Antes de propor contato, reconcilie o estado. Pago sai da recuperação. Acesso falhou segue para suporte. Reembolso ou disputa suspende abordagem. Só após uso e com permissão, analise recência da última compra válida, frequência de pedidos distintos e valor líquido por cliente (RFM), por moeda e janela, em dados privados. Sem vínculo confiável, não segmente. Se a ficha e o provedor autorizarem, ofereça upgrade opcional pela diferença positiva entre o preço aprovado do plano superior e o crédito elegível efetivamente pago na mesma moeda. Exiba o cálculo e peça confirmação antes de cobrança. Sem adicional quando a ficha proíbe. Compare margem entre todos os elegíveis, inclusive recusas, contra controle. Nenhuma mensagem automática.
+
+## Guias da etapa
+
+Estes são testes possíveis, não uma lista obrigatória. Use apenas a seção do problema observado. Os números 01 a 100 identificam aplicações locais e # identifica o episódio de Segredos da Escala que motivou a investigação. São adaptações, sem garantia de desempenho. A ficha e os limites do operador prevalecem.
+
+- Mineração, GPS e expansão → `referencias/estrategias/mercado.md`.
+- Modelagem, promessa e copy → `referencias/estrategias/oferta.md`.
+- Vídeos, variações e VSL → `referencias/estrategias/criativos.md`.
+- Quiz, página, checkout, X1 e recuperação → `referencias/estrategias/conversao.md`.
+- Medição, escala, webapp, recompra, revisão e prioridade → `referencias/estrategias/resultado.md`.
+
+## Matriz de decisão local
+
+Quando houver dados apropriados, use `python ferramentas/diagnostico.py CAMINHO` com um JSON local por cenário. Guarde apenas agregados ou estados anônimos na pasta privada. O script não consulta plataformas. Confira primeiro os dados financeiros e as janelas por referencias/analise-integral.md. Demonstrações fictícias
+
+```json
+{"tipo":"cro","etapas":[1000,400,360,18]}
+```
+
+Ordem documentada no relatório, por exemplo entradas, fim do quiz, play e aprovação. Cada pessoa conta uma vez por etapa e só use eventos aninhados. Ignore caminhos opcionais separados. As taxas são frações. Ausência de dado pede null. O denominador inicial inclui abandonos.
+
+```json
+{"tipo":"monetizacao","comparaveis":true,"controle":{"elegiveis":100,"recebido":8000,"estornos":0,"custos":0},"variante":{"elegiveis":100,"recebido":9600,"estornos":0,"custos":2000}}
+```
+
+Apenas grupos com mesma moeda, prazo e critério de inclusão. Informe a menor unidade monetária. Some mídia, taxas, entrega e atendimento uma vez. Inclua recusas no total de elegíveis. O incremento é a diferença das margens por elegível, sem inferência automática de causalidade.
+
+```json
+{"tipo":"recuperacao","estado":"pendente","conciliado":true,"consentimento":true,"janela":true,"desistiu":false,"duplicado":false}
+```
+
+Estados normalizados pelo responsável financeiro. Disputa, reembolso e estornado seguem ao suporte. Pago com acesso confirmado (`acesso` verdadeiro) encerra, pago sem acesso segue ao suporte. Abandono, recusado, pendente e expirado exigem conciliação confiável e todas as permissões comerciais antes de qualquer rascunho. Pendência aguarda baixa, expiração exige verificar validade. Outros estados exigem conferência. Toda saída mantém enviar falso. Nunca solicite novo pagamento por atraso na baixa. Não trate uma simulação como autorização.

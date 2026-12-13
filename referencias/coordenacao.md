@@ -28,3 +28,12 @@ Use AskUserQuestion no chat principal quando disponível, com opções reais por
 Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
+
+## Especialistas por decisão
+
+O CEO mantém o chat, os formulários e a gravação do estado. Use ID, versão e rodada estáveis para os relatórios. Na retomada aproveite arquivos compatíveis. Quando mudar o escopo, crie outra rodada sem substituir decisões aprovadas. Na ausência de delegação, execute o mesmo método na conversa. Nada aqui autoriza publicar, cobrar ou contatar.
+
+- Antes da aprovação da ficha, o estrategista envia planos e restrições ao `estrategista-de-monetizacao`. Compare sem adicional, complemento opcional ou oferta posterior quando couber. Mostre somente alternativas viáveis, com preço, moeda, entrega e margem conhecida ou pendente, na mesma escolha da ficha. O financeiro revisa. Quando já decidido, preserve a escolha.
+- Na revisão, `especialista-cro` inspeciona o caminho do anúncio ao primeiro uso. Entrega ao revisor falhas verificáveis e hipóteses separadas. Quando houver tráfego, o gestor coleta uma vez, financeiro confere a contribuição e CRO prioriza o gargalo. Experimentos monta um único teste com o limite aprovado.
+- Se o problema envolve abandono, Pix, OXXO ou cobrança recusada, `especialista-em-recuperacao` classifica o estado após a conciliação e prepara apenas rascunhos elegíveis. X1 confere os blocos, o responsável pelo checkout confere o método e o suporte recebe falhas de acesso. No WhatsApp direto não exija site nem checkout de página.
+- Em recompra, o curador reúne uso e histórico autorizado. Monetização compara alternativas e o CEO apresenta a decisão. Na análise mostre primeiro a perda, a causa possível, o teste, o que faria mudar de ideia e o que falta confirmar. Não abra aprovação por especialista.

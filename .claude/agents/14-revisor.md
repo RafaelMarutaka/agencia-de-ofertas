@@ -30,3 +30,5 @@ Em todo app, valide a sequência diária separada da meta e as notificações co
 Antes da montagem, aplique a passagem 3 e a seção de escassez de referencias/laboratorio.md. Verifique também o que ocorre após a expiração em cada destino.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Ficha e revisão. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Avalie o relatório do especialista-cro e devolva divergências ao responsável. Opinião sem evidência não bloqueia a entrega.

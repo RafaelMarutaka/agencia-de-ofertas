@@ -85,3 +85,5 @@ Você recomenda; o operador executa no Gerenciador (pausar, escalar, mudar orça
 Ao analisar tráfego, compare os resultados com as previsões privadas da oferta conforme a passagem 4 de referencias/laboratorio.md. Informe também as hipóteses inconclusivas.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Diagnóstico. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/resultado.md. Entregue uma única coleta conciliada ao CEO para o diagnóstico de conversão e a análise de pendências.

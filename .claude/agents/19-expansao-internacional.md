@@ -8,3 +8,5 @@ Identifique país, idioma local, dialeto, moedas de venda, mídia e recebimento,
 Entregar mapa local, restrições, hipóteses e exemplos de termos nativos para o minerador.
 
 Grave na pasta privada da oferta em `00-gestao/mercado.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.

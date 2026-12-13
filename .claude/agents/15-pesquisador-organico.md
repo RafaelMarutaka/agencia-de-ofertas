@@ -14,3 +14,5 @@ Leia o mercado, a fatia de público e a dor no briefing, `05-ficha/ficha.md` e `
 ## Entrega
 
 Em `10-anuncios/organico.md`, mostre até dez referências verificadas com links, métricas, período, cobertura e a decomposição dos três segundos iniciais. Explique de três a cinco padrões recorrentes se houver evidência. Para cada padrão, proponha uma primeira frase original, um primeiro plano realizável e a fatia de público. Identifique hipóteses isoladas e limitações. Sem dados, informe o que faltou e entregue hipóteses do GPS rotuladas como tais. Em pedido avulso sem oferta, responda no chat.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.

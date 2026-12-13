@@ -8,3 +8,5 @@ Confronte links e datas da mineração com o raio-X de seis pilares e o GPS disp
 Recomendar, revisar ou esperar. Informe evidência contrária e o teste mais barato para resolver a dúvida.
 
 Grave na pasta privada da oferta em `01-referencia/validacao.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.

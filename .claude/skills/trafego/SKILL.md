@@ -18,5 +18,6 @@ description: "Planeja mídia e lê tráfego, Meta Ads, WhatsApp, UTMify, funil, 
      - Atualizar pelo MCP da Meta, importar relatórios e conferir lacunas locais.
      - perguntas → `contas`, `ranking` (critério, período, gasto, volume, evidência), `comparar`, `gancho`, `diario`, `historia`, `funil`, `reuso`, `abandono`;
      - leitura da semana → `metricas.py para-leitura` e depois `trafego.py --registrar`.
+   - Após conciliação, use os especialistas por decisão de `referencias/coordenacao.md` conforme o gargalo. Preserve denominadores, custos e lacunas. Não atribua uma venda à recuperação só porque ocorreu depois do contato.
 3. Resposta ao operador: até 10 linhas, com o que teve venda e a que custo, onde perde, o que é inconclusivo, gasto x entrada x margem calculável e a recomendação (manter / pausar / retestar / escalar) com o porquê. Divergência entre plataformas e dado ausente ditos com todas as letras.
 4. A agência só lê a Meta, fora a `/subir-campanha` (rascunho; ativa só a pedido) ("sobe pra mim" → chame essa skill). Publicar, pausar ou mudar orçamento é com o operador, no Gerenciador.

@@ -27,3 +27,5 @@ Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skill
 "Já fiz o PDF, usa essa capa e essas três páginas na página de vendas": registre (`oferta.py material <id> --tipo capa --arquivo ...` e `--tipo amostra --arquivo ... --arquivo ... --arquivo ...`; a ferramenta copia pra `06-produto/` e marca a página e os criativos pra revisar), faça o mockup com a capa, troque a galeria pelas três páginas, gere, confira e publique de novo. Depois avise o `criativos` pelo evento `conversa`.
 
 Registro: `fase <id> pagina em_andamento|concluida --agente construtor-de-pagina`.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md.
