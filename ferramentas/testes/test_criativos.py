@@ -1,4 +1,5 @@
 """Regressões locais. Execute com python -m unittest discover -s ferramentas/testes."""
+import json
 import sys
 from pathlib import Path
 import unittest
@@ -7,15 +8,41 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import criativos
 import oferta
+import montagem
 
 
 class TestCriativos(unittest.TestCase):
     def test_buscas(self):
         urls = criativos.buscar(" mão & tecido ")
-        self.assertEqual(set(urls), {"Pexels", "Pixabay", "Mixkit"})
+        self.assertEqual(list(urls), ["TikTok", "Pexels", "Pixabay", "Mixkit"])
+        self.assertEqual(urls["TikTok"], "https://www.tiktok.com/search?q=m%C3%A3o%20%26%20tecido")
         self.assertTrue(all("%26" in v and " " not in v for v in urls.values()))
         with self.assertRaises(ValueError):
             criativos.buscar(" ")
+
+    def test_montagem_recusa_arquivo_de_imagem(self):
+        base = Path(__file__).resolve().parent
+        with patch.object(oferta, "carregar", return_value={}), patch.object(
+            oferta, "pasta", return_value=base
+        ), patch.object(Path, "exists", return_value=True), patch.object(
+            Path, "is_file", return_value=True
+        ), patch.object(Path, "write_text"), patch.object(Path, "read_text") as ler:
+            for arquivo, recusar in [("foto.JPG", True), ("animacao.gif", True),
+                                     ("capa.png", True), ("corte.mp4", False)]:
+                ler.return_value = json.dumps({"anuncios": [{"id": "A1", "arquivo": arquivo}]})
+                with patch.object(Path, "stat", return_value=Path(__file__).stat()):
+                    erros = montagem.montar("teste")[2]
+                self.assertEqual(any("entregue vídeo" in e for e in erros), recusar)
+
+    def test_abertura_em_ambos_os_mercados(self):
+        raiz = Path(__file__).resolve().parents[2]
+        for d in ("producao-de-criativos", "producao-de-criativos-latam"):
+            ref = raiz / ".claude" / "skills" / d / "references"
+            guia = (ref / "etapa-materiais.md").read_text(encoding="utf-8")
+            self.assertIn("ação visível desde 0 s", guia)
+            self.assertIn("primeiro no TikTok", guia)
+            self.assertNotIn("cena de abertura quando nenhum fundo", guia)
+            self.assertIn("0 s", (ref / "etapa-conferencia.md").read_text(encoding="utf-8"))
 
     def test_rankings_independentes(self):
         a = dict(plataforma="TikTok", url="https://example.org/1", views=1000,

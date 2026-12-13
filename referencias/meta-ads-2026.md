@@ -19,7 +19,7 @@ O criativo é a segmentação. O Andromeda filtra milhões de anúncios pelo con
 - **Mude a mensagem, não a oferta.** O mesmo produto pra situações diferentes: iniciante / quem já faz / quem quer escalar. Tire as fatias do `04-gps/gps.md`.
 - **Nomeie a situação.** "Pra enfermeira do plantão noturno" dá ao modelo um alvo mais claro que uma frase genérica.
 - **Assunto claro nos 3 primeiros segundos:** fala + texto na tela + produto em quadro dizendo o benefício. Curiosidade sem ligação com a oferta atrai a pessoa errada. Criativo vago ou "artístico" chega no público errado.
-- **Estático valida argumento rápido.** Ex.: 4 ângulos × 3 imagens. O argumento que vender vira vídeo. Conteúdo com cara de feed (foto de celular, demonstração simples, história verdadeira) costuma vencer o anúncio com cara de anúncio em público frio.
+- **Teste os argumentos em vídeo.** Cada ângulo começa com uma ação do nicho e mantém clipes em movimento no corpo. Imagens são complementares após o gancho.
 - **Ganchos:** testar 3 a 5 primeiras frases com o resto da copy igual. Escolher o vencedor por retenção inicial + CTR de link + conversão, não só CTR (clique mais caro pode dar venda mais barata).
 - **Criativo cansado:** preserve a ideia. Primeiro imagens/cenas novas com a mesma copy, depois headlines novas com a imagem vencedora, só então a copy inteira. Um anúncio novo por variação; o original segue rodando enquanto der lucro.
 - **IA da Meta** (tamanhos, fundos, versão em vídeo) só pra multiplicar um vencedor. Conceito novo é nosso.

@@ -95,6 +95,9 @@ def montar(oid):
         elif not caminho.is_file() or not caminho.resolve().is_relative_to(base.resolve()) or not caminho.stat().st_size:
             faltas.append(f"{aid}: arquivo não encontrado ({arquivo})")
             ok_arq = "FALTA"
+        elif caminho.suffix.lower() not in {".mp4", ".mov", ".webm", ".mkv", ".m4v", ".avi", ".mpeg", ".mpg"}:
+            faltas.append(f"{aid}: entregue vídeo com ação na abertura e no corpo. Revise o formato de {arquivo}")
+            ok_arq = "VÍDEO PENDENTE"
         else:
             ok_arq = "ok"
         for campo, rot in (("texto_principal", "texto principal"), ("titulo", "título")):

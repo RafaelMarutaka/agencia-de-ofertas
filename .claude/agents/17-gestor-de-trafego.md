@@ -14,6 +14,8 @@ Leia `05-ficha/ficha.md` (destino, mercado, ticket, margem disponível, CPA máx
 Registro: `python ferramentas/oferta.py fase <id> plano-de-midia concluida`.
 
 ## 2. Pacote de montagem manual (fim da fase de lançamento)
+
+Antes de incluir uma peça, confira a revisão da abertura e do corpo em vídeo segundo `referencias/ganchos-e-broll.md`. Se só houver fotos, encaminhe ao diretor de B-rolls para buscar vídeos do nicho primeiro no TikTok. Sem vídeo aprovado, sinalize a pendência. A extensão do arquivo não comprova movimento.
 Depois da revisão, junte o que o operador vai usar no Gerenciador:
 1. Escreva `ofertas/<id>/11-campanha/anuncios.json` (modelo já vem na pasta): conta, campanha (nome, objetivo, estrutura, orçamento), pixel, e **um item por anúncio** com `id` (o mesmo da copy e do arquivo), `conjunto`, `arquivo` (caminho relativo à pasta da oferta, ex.: `10-anuncios/criativos/A1-G1.mp4`), `formato`, `texto_principal`, `titulo`, `descricao`, `botao` (o do padrão ou da decisão da oferta) e `destino` (link da página publicada). Copie a copy exatamente como está em `copy-anuncios.md` (versão revisada).
 2. Gere e confira: `python ferramentas/montagem.py <id> --registrar`. Ele escreve `11-campanha/montagem-manual.md` (por anúncio: arquivo, copy, botão, destino, URL do site e parâmetros de URL com as UTMs da Utmify) e marca a parte `montagem` concluída, ou bloqueada com o que falta (arquivo, link da página, botão).

@@ -22,6 +22,8 @@ Estrutura alternativa aos 4 blocos, que deu bom no Atlas 120 · Massoterapia Chi
 
 ## 5. Cena de abertura (só a decisão)
 
+Descreva a ação em vídeo que já ocorre em 0 s e o movimento que sustenta o corpo. Sem clipes, indique ao diretor os termos de busca do nicho para pesquisar primeiro no TikTok. Use imagens só como apoio após a abertura.
+
 O primeiro segundo decide se a pessoa para. Aqui você só decide **o que** aparece nele e escreve na ficha (CENA DE ABERTURA). Quem acha ou gera essa cena e monta é a base.
 - **Ovelha negra:** cena de vida real que destoa do feed (casa, luz comum, mão, bagunça de quem está fazendo), não comercial de estúdio.
 - **Efeito espelho:** o gesto **do hábito em flagrante** (rabiscando na hora, procurando no celular no meio do atendimento, desfazendo o que fez errado).

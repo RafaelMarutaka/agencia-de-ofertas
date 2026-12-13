@@ -123,7 +123,7 @@ def adaptar(s, caminho):
         s = entre(s, "1. Chamar", "## 1.", "Use references/etapa-formulario.md no chat principal.")
     if caminho.endswith("/etapa-materiais.md"):
         s = entre(s, "## Imagens complementares", "**Quando:**",
-                  "## Imagens complementares para cenas sem clipes\n\n" + IMAGENS)
+                  "## Imagens de apoio após o gancho, sem substituir vídeo\n\n" + IMAGENS)
         s = entre(s, "**Caminho 1: Codex CLI", "**Conferência:**",
                   "Use o recurso de imagem da própria sessão conforme a regra acima.")
         s = re.sub(r"(?m)^- \*\*Onde roda:.*", "- Use arquivos locais autorizados e mídia com direito de uso.", s)

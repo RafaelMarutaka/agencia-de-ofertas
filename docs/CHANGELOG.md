@@ -1,3 +1,9 @@
+# Vídeo desde a abertura
+
+- Claude e Codex seguem a mesma regra em criação, variações e anúncios para VSL. A primeira ação já aparece em 0 s. Fotos, capas e mockups só complementam o vídeo depois do gancho.
+- O diretor de B-rolls procura as cenas em falta no TikTok primeiro e confere a autorização de uso. `ferramentas/criativos.py buscar` agora inclui o TikTok antes dos bancos de vídeo.
+- O revisor assiste à abertura e ao corpo. `ferramentas/montagem.py` barra arquivos de imagem por extensão. Os testes em `ferramentas/testes/test_criativos.py` cobrem a prioridade da busca, os dois mercados e o bloqueio de imagem.
+
 # Produtos, ganchos e cenas de apoio
 
 - `README.md`, `docs/codex.md` e `docs/cenas.md` apresentam os 22 agentes e a instalação a partir da main.

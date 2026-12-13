@@ -17,6 +17,7 @@ def buscar(termo):
         raise ValueError("Informe a ação ou o objeto a pesquisar.")
     q = quote(termo, safe="")
     return {
+        "TikTok": f"https://www.tiktok.com/search?q={q}",
         "Pexels": f"https://www.pexels.com/search/videos/{q}/",
         "Pixabay": f"https://pixabay.com/videos/search/{q}/",
         "Mixkit": "https://mixkit.co/free-stock-video/" + quote(termo.replace(" ", "-"), safe="") + "/",

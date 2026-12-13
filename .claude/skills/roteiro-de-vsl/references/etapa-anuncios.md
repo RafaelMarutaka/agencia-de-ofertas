@@ -47,7 +47,7 @@ Exemplo de 1º CTA: "Gravei uma apresentação curta mostrando como funciona [m�
 
 **Direção pro editor e designer:** por faixa de tempo: cena, enquadramento, texto na tela, b-roll, efeito sonoro pontual, onde entra o produto real e o depoimento. Ovelha negra/espelho na abertura quando couber. Efeitos escolhidos pra aquele produto e público, sem receita repetida. Avisar o que precisa ser gravado de verdade.
 
-**Fechar a leva:** plano de teste (Criativo | Hook | Imagem de abertura | Hipótese; primeiro e segundo a testar e por quê), checklist de aprovação e, se pedido, texto do Meta Ads: texto principal + título (~40 caracteres) + descrição (~30), sem preço, PDF ou bônus.
+**Fechar a leva:** plano de teste (Criativo | Hook | Ação em vídeo desde 0 s | Hipótese; primeiro e segundo a testar e por quê), checklist de aprovação e, se pedido, texto do Meta Ads: texto principal + título (~40 caracteres) + descrição (~30), sem preço, PDF ou bônus.
 
 ## 7. Modo Mini-VSL: 3 hooks + 1 body (formato fixo)
 

@@ -20,7 +20,7 @@ Mostra isso pro operador e espera o "pode gerar". Sem resposta, não gera. Vale 
 3. **Estimar antes de gerar** (ver regra nº 1). Se passar do teto da oferta, propor cortes antes de pedir o ok.
 4. **Rascunho barato, final caro.** Testar prompt e enquadramento em imagem (ChatGPT ou modelo de imagem barato) ou no modelo de vídeo mais barato/rápido. Só depois que o enquadramento estiver certo, gerar a versão final.
 5. **1 variação por vez.** Nada de gerar 4 variações "pra ver". Ajusta o prompt e gera de novo.
-6. **Image-to-video em vez de text-to-video** sempre que der: gera a imagem certa primeiro (ChatGPT) e anima. Erra menos, gasta menos.
+6. Em anúncios, use a imagem apenas como referência para gerar uma ação. Corte a pausa da geração e confira se a ação começa no primeiro quadro. Zoom sobre foto não atende. **Image-to-video em vez de text-to-video** sempre que der: gera a imagem certa primeiro (ChatGPT) e anima. Erra menos, gasta menos.
 7. **Nunca repetir uma geração pra "tentar de novo"** sem mudar o prompt.
 8. **Teto por oferta:** definido na ficha (campo "Orçamento de IA"). Se não tiver, perguntar antes do primeiro lote.
 

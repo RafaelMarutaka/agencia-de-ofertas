@@ -2,7 +2,7 @@
 
 Escopo: mockups do produto (sempre a partir da capa e das amostras reais que o operador mandou em `06-produto/`), imagens do checkout e de apoio aos criativos. Imagens que vão DENTRO da página de vendas (mockup do hero, prévias, capas de bônus) seguem `.claude/skills/pagina-de-vendas/references/imagens-chatgpt.md`.
 
-Usado por: construtor-de-pagina (mockups e imagens da página), criativos (mockups, cenas e fundos estáticos), cadastro-de-produto (imagem do checkout a partir do mockup). Mockups vão pra `06-produto/mockups/` e são listados em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado), pra um agente reaproveitar o do outro.
+Usado por: construtor-de-pagina (mockups e imagens da página), criativos (mockups e sobreposições de apoio após o gancho), cadastro-de-produto (imagem do checkout a partir do mockup). Mockups vão pra `06-produto/mockups/` e são listados em `06-produto/mockups/mockups.md` (arquivo, de qual material saiu, onde é usado), pra um agente reaproveitar o do outro.
 
 ## Como
 **Sempre no modo Work do ChatGPT** (seletor "Chat / Work" no topo). Se o Work não gerar a imagem ou não aceitar o anexo, pare e avise; não troque pro Chat por conta própria.
@@ -25,7 +25,7 @@ Texto na imagem: <só se precisar, curto, em PT-BR/espanhol>."
 - Mockup em celular/tablet
 - Kit completo (produto + bônus)
 - Imagem do checkout (1:1) e banner do topo do checkout
-- 3 imagens 9:16 de cena de uso (pessoa do público usando o material) pra página e criativos estáticos
+- 3 imagens 9:16 de cena de uso (pessoa do público usando o material) pra página e como apoio depois do gancho em vídeo
 
 ## Cuidados
 - Sem rosto de pessoa real conhecida, sem marca de terceiros, sem "antes e depois" de corpo.

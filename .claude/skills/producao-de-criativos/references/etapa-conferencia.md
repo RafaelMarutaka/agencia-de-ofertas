@@ -19,6 +19,8 @@
   - **área segura do Meta (4.1):** snapshots com as faixas proibidas pintadas; nenhuma legenda, bullet, selo ou botão encostando nelas
   - **fundos:** nenhum clipe com legenda, texto, @ ou marca d'água aparecendo; nenhuma cena do Flow com cara estranha ou boca mexendo
   - **tirando o som, os 3 primeiros segundos fazem sentido** (gancho legível no frame 0, legenda desde a primeira palavra)
+  - confira cada exportação no mudo desde 0 s. A primeira cena já mostra ação em vídeo. Rejeite foto, zoom sobre imagem, cartela ou pausa inicial
+  - confira o corpo até o CTA. Imagens são apoio depois do gancho. Se faltou vídeo, volte à busca online começando pelo TikTok. Não entregue slides como criativo
   - a abertura tem cara de vida real (ovelha negra + efeito espelho)
 
 ### 6.1 Revisão quadro a quadro antes do render (obrigatória)

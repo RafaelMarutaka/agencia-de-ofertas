@@ -158,8 +158,8 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
 | | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
-| | 🎞️ **Diretor de B-rolls** | Busca cenas de apoio no Pexels, Pixabay, Mixkit e na biblioteca privada para cada fala. |
-| | 🎬 **Criativos** | Produz as imagens e os vídeos e prepara variações das peças validadas. |
+| | 🎞️ **Diretor de B-rolls** | Confere os vídeos disponíveis. Quando falta cena, pesquisa primeiro no TikTok e depois em outras redes e bancos como o Pexels. Verifica a autorização de uso. |
+| | 🎬 **Criativos** | Abre cada anúncio com vídeo em movimento, mantém vídeo no corpo e usa imagens só como apoio depois do gancho. |
 | **Funil de vendas** | 📝 **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
 | | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |
 | | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
