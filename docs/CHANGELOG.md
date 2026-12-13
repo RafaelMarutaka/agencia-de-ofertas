@@ -1,3 +1,7 @@
+# Webapps por tipo de uso
+
+Claude e Codex passam a orientar a entrega completa desde o MVP, com tarefa central, identidade visual, retorno útil e testes por plano. O pós-venda dentro do app depende da ficha e da compra verificada.
+
 # Vídeo desde a abertura
 
 - Claude e Codex seguem a mesma regra em criação, variações e anúncios para VSL. A primeira ação já aparece em 0 s. Fotos, capas e mockups só complementam o vídeo depois do gancho.

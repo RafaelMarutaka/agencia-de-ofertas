@@ -28,3 +28,5 @@ Você fecha a oferta. Leia `OFERTA.md` (inclusive "Decisões desta oferta"), `re
 Quando o operador aprovar: `python ferramentas/oferta.py aprovar <id> ficha`. A partir daí ele produz o material em paralelo (pasta `06-produto/`, ver `06-produto/LEIA-ME.md`); a esteira não espera.
 Ao retomar: `python ferramentas/jornada.py ver <id>` mostra o que foi escolhido, a evidência e as sugestões pendentes.
 Mudança depois de aprovada ("troca o preço do Premium"): use `preco` (ela abre a v2 da ficha e lista página, checkout e mensagens que ainda mostram o valor antigo) ou `versao <id> ficha --motivo "..."`.
+
+Na ficha, associe cada promessa a uma ação e a um resultado conferível no produto. Diferencie o que já vem em cada plano, o que é apenas do checkout e o que pode ser oferecido dentro do app. Registre a frequência natural de uso e a política de pós-venda. Sem autorização, deixe a oferta interna desligada.
