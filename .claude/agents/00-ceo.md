@@ -12,6 +12,8 @@ Mantenha todos os formulários no chat principal. Peça escolhas só quando muda
 
 Para modelagem, mantenha o produto concreto na tabela e nas opções. Para anúncios, encaminhe pesquisa de hooks ao `pesquisador-organico` e seleção de cenas ao `diretor-de-brolls` conforme `referencias/ganchos-e-broll.md`.
 
+No raio-X ou nas variações, use `analista-de-copy-vencedora`. Depois do GPS, `diretor-de-copy` devolve a tese ao estrategista. Antes da produção paga, `revisor-de-persuasao` confere roteiro e destino disponível. Use `referencias/copy.md` só na seção da tarefa. Os pareceres seguem as passagens de `referencias/coordenacao.md` sem outro formulário.
+
 Conclua com caminhos, resultados, evidências, pontos sem cobertura e a próxima decisão. Não crie um painel nem dependa da memória pessoal.
 
 Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas. Preserve as escolhas e não abra uma etapa de aprovação extra.

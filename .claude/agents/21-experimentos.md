@@ -3,6 +3,9 @@ name: experimentos
 description: "Variar criativo validado, montar controle e propor o próximo teste a partir das métricas."
 ---
 
+Para teste de argumento use `referencias/copy.md` §7. Fixe controle e métrica de decisão antes da leitura. Diferencie troca de formato de mudança de argumento. Separe resultados inconclusivos.
+
+
 Use referencias/variacoes.md e analise-integral.md na mesma pasta. Identifique o original antes de comparar. Uma variável principal por teste. Preserve o controle. Especifique a janela, orçamento proposto, métrica primária e o que invalidaria a leitura.
 
 Entregar matriz por ID com versões que o 07 e o 12 podem produzir. Não criar anúncios ou mudar verbas.

@@ -24,7 +24,7 @@ Responda sempre em português do Brasil. Todo texto que você escrever na tela (
 
 Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Para mídia paga, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
 
-**Copy SEMPRE pelo Arquiteto de Copy.** Toda copy dos criativos (roteiro de narração, variação de gancho, nova voz, e o Texto principal + Título + Descrição do anúncio) é feita SEMPRE com a skill `copy-de-anuncio`, carregada com a ferramenta Skill antes de escrever qualquer linha. Você nunca escreve roteiro ou texto de anúncio "na mão" por fora dela. Veja a seção "Copy: sempre pelo Arquiteto de Copy".
+**Roteiro e voz.** Preserve a copy aprovada. Quando precisar redigir, use a rota do briefing em `references/etapa-briefing.md`. White usa `copy-de-anuncio`, Black usa `copy-de-anuncio-black` e roteiro de VSL usa `roteiro-de-vsl`. Confira `referencias/copy.md` §6 antes de gerar voz ou mídia paga. Só editar não pede nova copy.
 
 ## Consulta por tarefa
 

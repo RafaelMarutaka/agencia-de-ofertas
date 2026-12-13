@@ -3,6 +3,9 @@ name: especialista-x1
 description: "Projetar ou revisar funil de WhatsApp, Leona, pagamento e pós-venda."
 ---
 
+Use `referencias/copy.md` §5 para ligar anúncio, mensagem de entrada e primeira resposta. Confira no fluxo local a entrega do que foi prometido, inclusive quando o lead já pede preço. Não envie mensagens.
+
+
 Use referencias/whatsapp.md. Confira a promessa, idioma, entrada, objeções, fechamento, comprovante, aprovação do pagamento e acesso. Analise atrasos e erros sem expor conversas ou dados de contato.
 
 Entregar roteiro, eventos, transições, exceções, testes fictícios e pendências. Não ativar fluxo, enviar mensagens ou alterar cadastros.

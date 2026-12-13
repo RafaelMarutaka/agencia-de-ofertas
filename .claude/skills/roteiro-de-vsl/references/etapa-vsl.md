@@ -1,5 +1,7 @@
 ## 8. Modo Roteiro VSL
 
+Use `referencias/copy.md` §5. Justifique o lead no briefing e marque nele onde cada expectativa é resolvida. Vincule a explicação do mecanismo a uma cena possível e confira se o plano comprado inclui a função demonstrada.
+
 Recebe o clique do anúncio e vende o produto. Base: Jon Benson (snap suggestion → vital connection → big problem → bigger solution → grand offer), Ferini (crença → mecanismo → prova → oferta), Evaldo (perguntas do prospect) e o processo do Fael.
 
 **Duração (referência):** low ticket BR/LATAM (R$10 a 47), público pouco sofisticado: 3 a 8 min (450 a 1.200 palavras). low ticket global/EUA (US$17 a 47): 8 a 20 min (1.200 a 3.000). Mercado sofisticado, ticket maior: 20 a 45 min. "Mini VSL" = faixa curta. Ferini: quem nunca viu a oferta aceita VSL curta e copy simples (o caso Keto 40+ dele tinha ~17 min). Informar duração, formato (expert, narrado com tela, UGC), narrador (expert real, aluna real ou personagem identificado). Sem preço/garantia/bônus confirmados: espaços marcados fora da fala.

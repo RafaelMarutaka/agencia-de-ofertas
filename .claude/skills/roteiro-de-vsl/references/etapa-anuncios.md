@@ -1,5 +1,7 @@
 ## 6. Modo Anúncio pra VSL (estrutura oficial)
 
+Aplique `referencias/copy.md` §§4 e 5. Onde o formato pedir 3 hooks + 1 body, leia cada abertura seguida da mesma primeira frase do corpo. A ponte deve funcionar nas três versões e o vídeo seguinte precisa entregar a pergunta anunciada.
+
 Criativo falado que leva o **clique qualificado** pra VSL. Vende o valor de assistir, não o produto. Sem ficha nesta conversa: fazer a Estratégia antes e mostrar só o resumo. Se a lead da VSL já existe, o anúncio casa com ela.
 
 **Padrão de leva:** 3 anúncios de ângulos diferentes (ex.: quebra de crença, rotina/identificação, oportunidade/demonstração), cada um com 3 hooks e body único = 9 aberturas pra teste. Duração padrão ~70 a 110s; compacta (45 a 60s) só se pedir: hook → identificação → mecanismo → produto → prova curta → CTA único.

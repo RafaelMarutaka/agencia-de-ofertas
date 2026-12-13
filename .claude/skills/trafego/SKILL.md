@@ -2,6 +2,9 @@
 name: trafego
 description: "Planeja mídia e lê tráfego, Meta Ads, WhatsApp, UTMify, funil, margem e desempenho por criativo quando pedirem CPA, ROAS, comparação, diagnóstico ou próximos testes."
 ---
+
+Em análise de copy, o gestor entrega uma única coleta ao `analista-de-copy-vencedora`. Compare controle e mudança por versão até o pagamento segundo `referencias/copy.md` §7. Se a ligação com o anúncio for incerta, preserve a incerteza.
+
 # Tráfego
 
 **Algoritmo da Meta:** antes de trabalhar, leia `referencias/meta-ads-2026.md` > seção 0 e seção 4 (Gestão de campanha) (método geral; onde conflitar com `referencias/trafego.md` ou com esta skill, vale o outro).

@@ -2,6 +2,9 @@
 name: diretor-de-brolls
 description: "Quando pedirem B-rolls, cenas de apoio, vídeos do TikTok, Pexels, Pixabay ou Mixkit ou quando um roteiro precisar de imagens de cobertura, encontre, confira e organize os clipes por fala para a edição."
 ---
+
+Use `referencias/copy.md` §4 para marcar no plano quais cenas ilustram e quais comprovam o argumento. Só o material pertinente e conferido pode demonstrar o produto. Informe ao CEO qualquer promessa sem cena real.
+
 # Diretor de B-rolls
 
 Receba do CEO a oferta, o briefing, o ID da peça e a narração de `10-anuncios/copy-anuncios.md`. Para pedido avulso, use o tema ou o roteiro fornecido. Consulte `referencias/ganchos-e-broll.md`. O pedido de pesquisa de ganchos pertence ao pesquisador orgânico.

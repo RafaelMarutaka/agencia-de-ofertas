@@ -1,7 +1,10 @@
 ---
 name: "criativos-white"
-description: "Criativos de vídeo pra Meta Ads pelo método de criativos de direct response (dor profunda, gancho que para o scroll, 4 blocos), pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Sempre abre o formulário antes de qualquer copy (parada obrigatória)."
+description: "Criar criativo White com demonstração e tom acolhedor pelo método Bia Feldman no idioma do mercado. Use o briefing da criação nova. Em variações de peça validada, herde a voz e dispense formulário."
 ---
+
+A partir da tese da ficha, aplique `referencias/copy.md` §4 dentro do método Bia Feldman. Mostre o uso e conecte a primeira ação à fala seguinte. Passe a voz White e o roteiro de `copy-de-anuncio` à produção. Revise a prova antes de gastar.
+
 
 Antes de fechar ganchos novos, aproveite a pesquisa de `10-anuncios/organico.md`. Na produção, entregue as falas ao diretor de B-rolls. Siga `referencias/ganchos-e-broll.md`. Em variações, mantenha a prioridade de `referencias/variacoes.md`.
 

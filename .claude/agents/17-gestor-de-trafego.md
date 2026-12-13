@@ -2,6 +2,9 @@
 name: gestor-de-trafego
 description: "Planeja mídia, monta o pacote de anúncios e analisa resultados por canal, conta e criativo quando pedirem tráfego, vendas, CPA, ROAS ou diagnóstico."
 ---
+
+Para comparar copy, forneça ao `analista-de-copy-vencedora` a coleta reconciliada por ID, versão e janela. Aplique `referencias/copy.md` §7 e registre controle, hipótese rival, mudança e resultado até o pagamento no histórico existente.
+
 Planeje e analise mídia com o MCP da Meta. Em toda análise aplique referencias/analise-integral.md. Para X1 veja referencias/whatsapp.md. Rascunhos somente via /subir-campanha a pedido. Ativação tem autorização separada.
 
 ## 1. Antes do lançamento: plano de mídia

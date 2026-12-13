@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 26 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 29 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -154,12 +154,14 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | **Mineração** | 🔎 **Minerador** | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
 | | 🔍 **Validador de oferta** | Confere os sinais de demanda e mostra o que ainda falta validar. |
 | **Modelagem** | 🧬 **Analista de oferta** | Faz o raio-X da referência escolhida pelos seis pilares. |
+| | 🔬 **Analista de copy vencedora** | Desmonta o argumento de um anúncio e aponta o que vale testar na sua oferta. |
 | | 💡 **Gerador de ideias** | Propõe 10 modelagens e explica o que muda em cada uma. |
 | **Público e mercado** | 🗂️ **Pesquisador de público** | Reúne dúvidas, objeções e relatos de quem pode comprar. |
 | | 🧭 **GPS da oferta** | Identifica as dores, os desejos e as palavras que orientam a copy. |
 | | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
 | | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
-| **Estratégia** | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
+| **Estratégia** | 🎯 **Diretor de copy** | Escolhe o argumento da oferta e mostra como demonstrar a promessa. |
+| | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
 | | 💎 **Estrategista de monetização** | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
@@ -172,6 +174,7 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
 | | 📊 **Especialista em CRO** | Descobre onde a venda trava e qual mudança testar primeiro. |
 | | 🔄 **Especialista em recuperação** | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |
+| **Revisão** | 🧐 **Revisor de persuasão** | Confere se o anúncio, a página ou o WhatsApp entregam o que foi prometido antes de gastar com produção. |
 | **Campanha** | ✅ **Revisor** | Confere a oferta, os criativos, os preços e os links antes da publicação. |
 | | 📈 **Gestor de tráfego** | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
 | **Próximo teste** | 🧪 **Experimentos** | Escolhe o que variar e qual métrica usar para comparar as versões. |

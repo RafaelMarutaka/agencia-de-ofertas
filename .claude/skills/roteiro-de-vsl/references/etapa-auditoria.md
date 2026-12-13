@@ -1,5 +1,7 @@
 ## 9. Modo Auditoria
 
+Aplique `referencias/copy.md` §§6 e 7. Registre o ponto da promessa e o da resposta. Diferencie ausência de prova, quebra no destino e hipótese de retenção. Compare resultados por versão até o pagamento quando houver dados.
+
 Desmontar a copy com critério e entregar a correção. Duro com o texto, respeitoso com quem escreveu, explicando o porquê de cada erro (é isso que ensina o júnior). Sem "não posso revelar": o método é pra ser ensinado.
 
 1. **Regras violadas** (erro → por que derruba → regra/referência). Checar: gancho de panfleto (saudação, "você sabia", "arte milenar"); fala do produto e não da pessoa; sem segmentação; sem grande ideia nem mecanismo; característica no lugar de dor ("aulas em alta qualidade, suporte, certificado"); adjetivo no lugar de prova (Hopkins); promessa vaga ("mudar sua vida"); incongruência com o produto real (chamar manual de "curso", prometer aula/suporte/certificado que não existe); preço no anúncio ou "por apenas" como argumento; CTA de pressão pra tráfego frio ("compre agora mesmo") pulando o clique pra VSL; objeção ignorada; sem prova; tom de IA/folheto; formato (sem hook visual, sem texto de tela, sem legenda); compliance.

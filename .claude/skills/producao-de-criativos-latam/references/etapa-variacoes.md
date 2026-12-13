@@ -2,7 +2,7 @@
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
 
-**Antes de variar, desmonte o vencedor.** Assista o vídeo (ou o mp4 que ele mandar) e anote: a copy do gancho e onde ele termina, o visual do gancho (cena, enquadramento, card), o avatar (quem aparece, aparência, cenário), o formato, o body, o CTA e o conceito visual. Mostre isso em poucas linhas junto com o plano das variações, na mesma aprovação. Isso é o que fica igual.
+Reutilize a leitura do `analista-de-copy-vencedora` conforme `referencias/copy.md` §§1 e 7. Identifique a primeira cena, a ponte, o corpo, o CTA, a voz e o formato do controle. Explique em poucas linhas qual elemento será testado e por quê. Prossiga no trabalho local. Preserve as confirmações de custo e direitos.
 
 **Regra de todos os tipos:** cada variação mexe só no que o tipo manda mexer. Todo o resto continua idêntico ao vencedor (mesmo áudio recortado do mp3 dele, mesmo body, mesmo CTA, mesmo conceito visual), pra que o resultado do teste diga o que funcionou.
 
@@ -47,7 +47,7 @@ Quando ele disser que um criativo ganhou e quer testar ganchos (ou levar o vence
 A mesma mensagem do vencedor num formato novo, com a copy adaptada ao formato pelo Arquiteto, em espanhol do país do passo 0.5. Começa com 3 hooks pra 1 body (3 vídeos). O body do formato novo é gravado uma vez e os 3 hooks entram na frente dele, com a mesma montagem do teste de gancho acima.
 - **Formatos:** UGC; expert falando com autoridade; podcast; headline + cinematografia; TED talk; caixa de perguntas; mitos x fatos; react; só cinematografia; ad feio; back and forth (perguntas e respostas feitas pela mesma pessoa do UGC).
 - O core continua o do vencedor (dor, promessa, mecanismo, oferta). O Arquiteto reescreve só o que o formato pede: em mitos x fatos, a dor vira mitos derrubados; na caixa de perguntas, a objeção vira a pergunta; no podcast e no back and forth, a fala vira diálogo.
-- Ele escolhe o formato. Se não escolher, sugira 2 ou 3 que combinem com a oferta, em meia linha cada, e diga por quê.
+- Se o operador não escolheu formato, selecione pela hipótese de teste e preserve os elementos de controle. Registre qualquer mudança simultânea.
 Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Para mídia paga, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
 - **Ad feio:** de propósito com cara de amador (texto simples, print, celular na mão, pouco efeito). Aqui a regra de variedade de efeitos (4.0) dá lugar ao visual cru, mas área segura, legenda e nada inventado continuam valendo.
 - Nome: `<produto>-C2H1-formato-<nome-do-formato>_stories-reels_1080x1920.mp4`.

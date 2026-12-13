@@ -73,6 +73,7 @@ A dor pertence ao campo Problema. Perguntas, slogans e nomes de campanha cabem e
 ### Cada ficha
 - **Número, cor** e uma frase: o que mudou e o que foi preservado.
 - **Título** idêntico ao Produto da tabela. Inclua nicho, subnicho, problema, comunicação, entrega, público, mecanismo/promessa e diferencial. Se houver nome fantasia, mostre-o à parte.
+- **Mecanismo e cena proposta**. Em cada uma das dez fichas mostre a ação do comprador, o obstáculo removido e o resultado visível, segundo `referencias/copy.md` §1. Identifique o que ainda precisa ser produzido. Mantenha as cinco colunas da tabela.
 - **Plano Básico**: preço sugerido na moeda do mercado e tudo o necessário pra cumprir a promessa principal.
 - **Plano Completo**: preço sugerido na mesma moeda, o principal e **exatamente três bônus**.
 - Pra cada bônus: qual ferramenta a pessoa abre ou preenche, quando usa e que tarefa, decisão ou retrabalho ela facilita. Os três bônus cobrem situações de uso diferentes. Não repetir o mesmo trio genérico nas dez ofertas.

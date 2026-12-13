@@ -12,12 +12,14 @@ Use um ID estável por oferta e mercado. Para comparar, crie IDs irmãos por mer
 
 - Novo pedido de pesquisa → minerador. Com briefing parcial, mostrar os filtros preenchidos para revisão. Se já autorizou a busca com aqueles filtros, siga. Link escolhido → analista-de-oferta. Retomar → /oferta. Desempenho → /trafego. Variações → referencias/variacoes.md, sem briefing de criação.
 - Referência → validador-de-oferta confere evidências. Operador escolhe. Analista-de-oferta faz o raio-X. Gerador-de-ideias e analista comparam as dez modelagens pelo método. Operador escolhe. Pesquisador-de-publico e gps-da-oferta completam lacunas. Expansao-internacional atua quando mercado ou idioma mudar.
+- Na referência escolhida, `analista-de-copy-vencedora` (29) devolve ao 02 a lógica da peça em paralelo aos seis pilares. Sem peça acessível, use apenas o material disponível e indique o limite. O 03 mostra função e demonstração proposta nas dez opções antes da escolha.
+- Após o GPS, `diretor-de-copy` (28) entrega a tese ao 05. O estrategista incorpora na ficha, e 07, 08 e 22 recebem a mesma versão aprovada. Se a ficha antiga não contiver a tese, derive-a no briefing sem mudar o aprovado.
 - Estrategista-de-oferta reúne ficha, financeiro confere limites e o operador aprova. Só então permitem-se produção e plano. O entregável real permanece com o operador. O roteiro para produzi-lo pode andar em paralelo.
 - Distribua tarefas com a ferramenta Agent usando o name real. Informe ID, pasta absoluta, mercado, etapa, versão, canal, escolhas, fontes, arquivo exclusivo, critérios e operações vedadas. Cada especialista devolve o caminho conferido, evidências, limitações e eventuais opções pendentes. O CEO registra as alterações do índice em série com oferta.py. Se a ferramenta não estiver disponível, informe a limitação e use o método local sem alegar delegação.
 - Após a ficha, avance em paralelo com plano de mídia, referências orgânicas, briefing de produto e prévias. Para sites, 08 e 09 cuidam do texto e da construção. Para WhatsApp direto, 22 prepara a conversa no lugar da página. 10 trata o pagamento quando necessário. Para a fase checkout do X1 registre a revisão do fluxo e da forma de pagamento, sem criar checkout fictício.
 - Na criação nova, o CEO apresenta White/Black e o formulário escolhido. Registre a rodada em 00-gestao/briefing-<rodada>.md. Envie o mesmo arquivo ao 07 e ao 12. Só refaça o formulário se mudar de voz ou de rodada. Ao variar use a exceção própria.
 - Pedido avulso de análise de viral ou gancho → `pesquisador-organico`. Pedido de B-roll ou banco de imagens em movimento → `diretor-de-brolls`. Ambos seguem `referencias/ganchos-e-broll.md`.
-- Para um novo anúncio, 15 entrega o relatório de ganchos ao 07 antes de fechar a copy. Com o roteiro, 24 prepara as cenas enquanto 12 cuida da locução autorizada. O CEO reúne o plano e a narração para 12 editar. O agente 14 confere fontes, cortes e a demonstração do produto. Use `oferta.py fase` para acompanhar `organico` e `broll`. Marque `nao_se_aplica` com o motivo quando a etapa for dispensada. Uma falha de acesso não invalida as outras fontes.
+- Para um novo anúncio, 15 entrega o relatório de ganchos ao 07 antes de fechar a copy. O 24 pode pesquisar cenas desde o rascunho. Antes da locução ou geração paga, aplique a revisão de persuasão e confirme a autorização específica de custo. Só então 12 executa a parte paga. O CEO reúne o plano e a narração para 12 editar. O agente 14 confere fontes, cortes e a demonstração do produto. Use `oferta.py fase` para acompanhar `organico` e `broll`. Marque `nao_se_aplica` com o motivo quando a etapa for dispensada. Uma falha de acesso não invalida as outras fontes.
 - O revisor checa a prévia e o fluxo antes de pedir publicação. Marketing, checkout e geração paga são autorizações separadas. Confira novamente o destino publicado. O gestor termina em montagem-manual.md. Rascunho somente a pedido. Nenhum comando deste projeto autoriza ativação.
 - Em pedidos de resultado, o gestor verifica a cobertura, financeiro valida custos e experimentos desenha o teste. O especialista X1 analisa as conversas quando aplicável. O curador registra apenas o que estiver sustentado.
 
@@ -28,6 +30,13 @@ Use AskUserQuestion no chat principal quando disponível, com opções reais por
 Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
+
+## Passagens de copy
+
+Use `referencias/copy.md` na seção da tarefa. O CEO distribui os pareceres, os donos dos arquivos registram. Não crie uma nova fase, formulário ou aprovação.
+
+- Com o primeiro roteiro, `revisor-de-persuasao` (30) compara promessas e provas antes de gastar. Revise também texto ou X1 sem mídia paga antes da entrega. Se faltar o destino final, confira o rascunho e deixe o clique para a integração. Pendência factual segura só a parte afetada. O 14 verifica a versão final e as pendências.
+- Em variações, pule o fluxo de criação nova. O 17 reúne dados uma vez, o 29 compara peça e controle, o 07 altera a variável definida e o 30 revisa a mudança. Acione o 28 novamente só se for preciso trocar a tese. Retome pelo artefato alterado e reaproveite o restante.
 
 ## Especialistas por decisão
 

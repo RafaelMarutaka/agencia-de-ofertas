@@ -1,5 +1,7 @@
 ## 4. Modo Estratégia (pesquisa + ficha)
 
+Recupere a tese do `diretor-de-copy` ou monte o resumo com `referencias/copy.md` §§2 e 3. Distinga estágio de consciência e saturação da promessa. Defina a objeção que a demonstração precisa resolver.
+
 **Fatos do produto:** confirmado (conteúdo, quantidade, acesso, tempo de uso, garantia, bônus, preço, expert) e lacunas. Se a página não diz que tem vídeo, não tem vídeo.
 
 **Pesquisa real, no idioma e no país do mercado:**

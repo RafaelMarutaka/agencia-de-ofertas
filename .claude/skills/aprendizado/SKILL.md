@@ -2,6 +2,9 @@
 name: aprendizado
 description: Histórico de aprendizado das ofertas (direct response com TSL ou VSL). Registra em linguagem comum mudança, teste, erro, leitura e decisão no histórico único da oferta, e responde o que mudou desde a última rodada, por que abandonamos um gancho, o que estava no ar quando as vendas caíram, em que minuto a VSL mostra o produto e quantos chegaram, que dúvidas apareceram entre quem pagou e quem não pagou, se um erro já aconteceu em outra oferta e qual decisão tomar primeiro. Use para "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "mudei a headline da página do México", "coloquei a demonstração mais cedo na VSL", "abre o histórico desta oferta", "o que vale fazer agora?".
 ---
+
+Para teste de copy, registre conforme `referencias/copy.md` §7 o argumento de controle, a mudança, o resultado financeiro e a explicação rival nos campos de histórico existentes. Inclua resultados inconclusivos e negativos.
+
 # Aprendizado das ofertas
 
 O método e as definições estão em `referencias/aprendizado.md` (fonte única). As ferramentas são `ferramentas/aprendizado.py`, `ferramentas/trafego.py --registrar` e `ferramentas/gps_contagem.py --objecoes`. Nenhum agente novo: o dono do histórico é o `gestor-de-trafego`, e cada agente registra o que produziu ou viu (seção "Aprendizado" de cada um).
