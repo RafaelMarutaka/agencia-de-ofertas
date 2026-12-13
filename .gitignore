@@ -15,3 +15,9 @@ privado/
 .env.*
 .claude/settings.local.json
 .mcp.json
+
+# Adaptações locais sincronizadas pelo instalador do Codex
+/.codex/agents/
+/.agents/skills/
+/.agents/agencia/
+/.agencia-codex.lock

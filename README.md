@@ -10,6 +10,7 @@
 <br>
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+[![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
 ![Agentes](https://img.shields.io/badge/agentes-21-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
@@ -29,7 +30,7 @@ Quero montar uma oferta de curso de confeitaria pra iniciantes, no Brasil
 
 ## 🤔 O que é isso, em português claro
 
-Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. Este projeto é essa agência, feita de agentes de IA que rodam dentro do **Claude Code**.
+Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. Este projeto é essa agência, feita de agentes de IA que rodam no **Claude Code** ou no **Codex com acesso à pasta**.
 
 Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra uma página de vendas, e a página leva ao checkout. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
 
@@ -62,7 +63,18 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 ### 1. Instale a agência uma vez
 
-Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
+**Codex ou ChatGPT com acesso à pasta** · Selecione uma pasta vazia no Codex e cole o pedido abaixo.
+
+```text
+Instale a Agência de Ofertas nesta pasta vazia usando a branch codex-support de
+https://github.com/RafaelMarutaka/agencia-de-ofertas.git
+Leia AGENTS.md e docs/codex.md, prepare as dependências e os dados privados,
+preserve a configuração existente e verifique a instalação.
+```
+
+[Como instalar e conferir no Codex](docs/codex.md)
+
+**Claude Code** · Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
 
 ```text
 Instale a Agência de Ofertas nesta pasta.
@@ -74,7 +86,7 @@ e prepare a pasta privada das ofertas. No final, me diga qual pasta abrir.
 
 ### 2. Faça seu primeiro pedido
 
-Abra a pasta da agência no Claude Code e inicie uma nova conversa. O **CEO** já vem configurado para coordenar a equipe. Experimente este pedido.
+Abra a pasta da agência na ferramenta escolhida e inicie uma nova conversa. O **CEO** já vem configurado para coordenar a equipe. Experimente este pedido.
 
 > Quero vender moldes de roupas para pets na Argentina. Pesquise anúncios em espanhol e compare página de vendas com WhatsApp X1. Me mostre as melhores referências para eu escolher.
 
@@ -82,10 +94,10 @@ O CEO aproveita o que você já informou, pergunta o que falta e chama os agente
 
 ### 3. Continue de onde parou
 
-Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. Se preferir usar comandos, `/nova-oferta` inicia uma oferta e `/oferta` retoma uma que você salvou.
+Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. No Claude, use `/nova-oferta` ou `/oferta`. No Codex, use `$nova-oferta` ou `$oferta`.
 
 <details>
-<summary><strong>Instalação manual e configuração da pasta de dados</strong></summary>
+<summary><strong>Instalação manual no Claude Code e configuração da pasta de dados</strong></summary>
 
 Com Git e Python 3.12 ou superior instalados, abra o terminal na pasta do projeto. Use um ambiente Python isolado e execute os comandos abaixo.
 
@@ -186,7 +198,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 <br>
 
 **Preciso saber programar?**
-Não. Você conversa com o Claude em português, do jeito que falaria com uma pessoa.
+Não. Você conversa com o CEO em português, do jeito que falaria com uma pessoa.
 
 **Funciona pra produto caro?**
 Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
@@ -194,7 +206,7 @@ Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sug
 **Ela vai gastar meu dinheiro sozinha?**
 Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E na sua conta de anúncios ela deixa rascunho e só ativa se você pedir.
 
-**E se eu fechar o Claude no meio?**
+**E se eu fechar o chat no meio?**
 A agência guarda onde cada oferta parou. É só pedir "continua a oferta do Planner".
 
 **Funciona em outros idiomas?**

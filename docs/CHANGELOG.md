@@ -1,3 +1,10 @@
+# Agência no Codex e no ChatGPT
+
+- `AGENTS.md` orienta o chat principal como CEO, com as mesmas decisões, dados privados e aprovações da agência.
+- `ferramentas/codex_agencia.py` gera os agentes, habilidades e formulários locais, verifica divergências e faz backup ao atualizar.
+- `.gitignore` mantém cópias geradas e bloqueios locais fora do Git.
+- `README.md` e `docs/codex.md` explicam a instalação por mensagem, a retomada e os limites de cada sessão.
+
 # Organização da agência
 
 Os guias estão em `docs/`. As dependências estão em `ferramentas/requirements.txt` e os modelos em `ferramentas/modelos/`. A biblioteca de cenas usa a área privada. A pasta de ofertas do clone antigo continua disponível como origem de migração. Os testes e exemplos da versão anterior estão preservados no histórico de `f22f1ca`.
