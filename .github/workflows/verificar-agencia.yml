@@ -1,0 +1,20 @@
+name: Conferência dos agentes
+on:
+  push:
+    branches: [validar-vturb-26]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s ferramentas/testes -v
+      - run: python ferramentas/codex_agencia.py sincronizar
+      - run: python ferramentas/codex_agencia.py verificar
