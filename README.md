@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 22 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 23 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -11,7 +11,7 @@
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
-![Agentes](https://img.shields.io/badge/agentes-22-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-23-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -129,6 +129,7 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
 | Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
 | Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
+| Simular compradores | "Simule as objeções desta oferta e me mostre o que testar primeiro." |
 | Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
 | Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
 | Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
@@ -154,6 +155,7 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | **Público e mercado** | 🗂️ **Pesquisador de público** | Reúne dúvidas, objeções e relatos de quem pode comprar. |
 | | 🧭 **GPS da oferta** | Identifica as dores, os desejos e as palavras que orientam a copy. |
 | | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
+| | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
 | **Estratégia** | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |

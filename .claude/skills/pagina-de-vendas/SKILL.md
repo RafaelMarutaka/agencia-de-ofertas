@@ -156,7 +156,9 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 - **"De R$" honesto:** Básico + soma dos valores dos bônus (padrão R$ 27,00 cada).
 - **Pop-up do Básico:** Completo ~R$ 10 mais barato (29,90 → 19,90; 24,90 → 17,90), com link próprio.
 - **Garantia** padrão 30 dias; troque `garantia.dias` se o checkout usar 7.
-- **Faixa do topo:** `"data_de_hoje": true` mostra a data do dia (padrão da agência).
+- **Faixa do topo.** Siga a ficha e, no projeto, a seção de escassez de `referencias/laboratorio.md`. Em `topbar.texto` escreva um benefício permanente no idioma da oferta. O legado `data_de_hoje` usa uma faixa neutra. Revise textos manuais, bônus, CTAs, checkout e pop-up para eliminar prazos móveis.
+- Apenas com condição real confirmada, acrescente `topbar.prazo` com `aprovado` booleano verdadeiro, `beneficio` (ex.: “Kit extra incluído”), `inicio` e `fim` em ISO 8601 com minutos e deslocamento UTC coerente com `fuso` IANA na raiz, `fonte` (referência privada sem chave) e `apos` (o que muda no provedor). Para idiomas além de pt/es/en, informe também `ate` traduzido. Sem confirmação omita o objeto inteiro. Não preencha aprovação por conta própria.
+- A faixa usa o relógio do aparelho entre início inclusivo e fim exclusivo. Sem JavaScript exibe o benefício permanente. Ela não altera preços, estoque ou direitos. Antes de publicar, confira a condição no provedor e o destino após o vencimento. Use algo permanente se a página ou o checkout não puder acompanhar a mudança.
 - Não prometer entregável fora do briefing. Nicho técnico/saúde: FAQ diz o que não substitui.
 - Imagens: caminho local (do ChatGPT) vira `img/*.webp` otimizado; URL externa passa direto.
   Sem imagem, o script desenha mockup, capas dos bônus e selo em CSS/SVG.

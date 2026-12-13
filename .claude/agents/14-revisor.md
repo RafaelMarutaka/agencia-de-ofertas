@@ -26,3 +26,5 @@ Problemas por gravidade (bloqueia / corrigir / sugestão / falta do operador), c
 Para webapps, confronte o inventário da ficha com o que cada plano realmente abre, do primeiro uso ao retorno. Aplique o aceite de `referencias/entregavel-codex.md`. Registre como pendência amostra incompleta, acesso simulado, lembrete sem suporte ou oferta interna indevida. Diferencie material para teste e produto liberado para venda.
 
 Em todo app, valide a sequência diária separada da meta e as notificações conforme `referencias/experiencia-produto.md`. Confira recusa, cancelamento, destino do toque e evidência de push fechado antes de anunciar essa capacidade.
+
+Antes da montagem, aplique a passagem 3 e a seção de escassez de referencias/laboratorio.md. Verifique também o que ocorre após a expiração em cada destino.

@@ -1,3 +1,9 @@
+# Simulação de compradores e escassez
+
+- CEO, nova-oferta, oferta, modelagem, estrategista, revisor e tráfego usam o simulador nas quatro passagens de referencias/laboratorio.md. As reações previstas ficam separadas das evidências na pasta privada.
+- Claude e Codex compartilham o método. A página substitui datas móveis por um prazo aprovado, com horário, fuso e retorno ao benefício permanente. Briefings antigos com data_de_hoje devem ser revistos. O checkout continua responsável por impor a condição.
+- Mantidos os comandos, os nomes existentes e as aprovações. Para reverter, recupere a revisão anterior e sincronize novamente o Codex.
+
 # Retorno diário em todos os apps
 
 A ficha, o prompt e a revisão passam a incluir sequência diária e lembretes com consentimento. A aprovação indica o próximo passo e a retomada da produção recupera o prompt ausente. O operador continua no controle de cobranças, disparos e publicação.

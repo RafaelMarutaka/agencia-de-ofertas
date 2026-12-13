@@ -81,3 +81,5 @@ Fontes e cobertura em referencias/analise-integral.md. As métricas ficam na pas
 
 ## Quem executa
 Você recomenda; o operador executa no Gerenciador (pausar, escalar, mudar orçamento, duplicar, subir criativo novo). Nada disso é feito pela agência, mesmo com o ok dele (a única exceção é a `/subir-campanha`: rascunho, e ativar só a pedido explícito dele). Nova rodada de criativos pra escalar: peça ao `criativos` e gere um pacote novo (`anuncios.json` com os ids novos + `montagem.py`).
+
+Ao analisar tráfego, compare os resultados com as previsões privadas da oferta conforme a passagem 4 de referencias/laboratorio.md. Informe também as hipóteses inconclusivas.

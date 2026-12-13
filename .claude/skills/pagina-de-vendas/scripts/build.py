@@ -22,24 +22,24 @@ from icones import ICONES  # noqa: E402
 
 # textos fixos da página por idioma ("idioma" no JSON: "pt-BR" padrão, "es", "es-MX", "es-419"...)
 TEXTOS = {
-    "pt": {"lang": "pt-BR", "topo": "⏰ OFERTA SOMENTE HOJE:", "de": "DE", "cta": "QUERO MEU ACESSO AGORA", "gratis": "HOJE GRÁTIS", "gratis_curto": "GRÁTIS",
+    "pt": {"lang": "pt-BR", "topo": "Conheça os planos", "de": "DE", "cta": "QUERO MEU ACESSO AGORA", "gratis": "INCLUÍDO", "gratis_curto": "GRÁTIS",
            "bonus_tit": "BÔNUS *EXCLUSIVOS*", "acesso_com": "ACESSO IMEDIATO COM O ", "valor_bonus": "VALOR TOTAL DOS BÔNUS",
            "tudo_incluido": "Tudo incluído no", "acesso_imediato": "ACESSO IMEDIATO", "garantia_rodape": "{d} dias de garantia incondicional",
            "pag_seguro": "Pagamento seguro via PIX ou Cartão", "pag_unico": "PAGAMENTO ÚNICO", "so_material": "SÓ O MATERIAL, SEM OS BÔNUS",
            "cta_basico": "QUERO O PLANO BÁSICO", "recomendado": "MAIS RECOMENDADO", "tudo_liberado": "TUDO LIBERADO", "cta_completo": "QUERO O PLANO COMPLETO",
            "selo1": "GARANTIA", "selo2": "INCONDICIONAL", "garantia_tit": "CONFIAMOS *TANTO* NO MATERIAL QUE DAMOS *{d} DIAS* DE GARANTIA",
            "selos_final": ["{d} dias de garantia", "Acesso imediato", "Sem mensalidade"], "direitos": "Todos os direitos reservados.",
-           "fechar": "Fechar", "oferta_unica": "Oferta única", "upsell_tit": "Espera! Leve o {c} por muito menos", "upsell_cta": "Quero o {c} por {p}",
+           "fechar": "Fechar", "oferta_unica": "Opção de upgrade", "upsell_tit": "Espera! Leve o {c} por muito menos", "upsell_cta": "Quero o {c} por {p}",
            "upsell_nao": "Não, quero continuar só com o Básico", "bonus_n": "BÔNUS", "sem_bonus": "Sem os {n} bônus exclusivos", "inclui_bonus": "Inclui todos os {n} bônus", "leva": "e você leva o *{c}*", "leva_bonus": "e você leva o *{c}* com {n} bônus", "somente_no": "SOMENTE NO ", "pill_dores": "VOCÊ SE IDENTIFICA?", "pill_publico": "PARA QUEM É", "pill_planos": "INVESTIMENTO", "tit_planos": "ESCOLHA SEU *PLANO*", "tit_faq": "AINDA COM *DÚVIDA?*",
            "rodape": ["Este site não faz parte do Facebook, Instagram ou Google, nem é endossado por essas empresas.", "Material educativo e de consulta. Não substitui orientação profissional nem as instruções do fabricante."]},
-    "es": {"lang": "es", "topo": "⏰ OFERTA SOLO HOY:", "de": "DE", "cta": "QUIERO MI ACCESO AHORA", "gratis": "HOY GRATIS", "gratis_curto": "GRATIS",
+    "es": {"lang": "es", "topo": "Conoce los planes", "de": "DE", "cta": "QUIERO MI ACCESO AHORA", "gratis": "INCLUIDO", "gratis_curto": "GRATIS",
            "bonus_tit": "BONOS *EXCLUSIVOS*", "acesso_com": "ACCESO INMEDIATO CON EL ", "valor_bonus": "VALOR TOTAL DE LOS BONOS",
            "tudo_incluido": "Todo incluido en el", "acesso_imediato": "ACCESO INMEDIATO", "garantia_rodape": "{d} días de garantía incondicional",
            "pag_seguro": "Pago seguro", "pag_unico": "PAGO ÚNICO", "so_material": "SOLO EL MATERIAL, SIN LOS BONOS",
            "cta_basico": "QUIERO EL PLAN BÁSICO", "recomendado": "MÁS RECOMENDADO", "tudo_liberado": "TODO INCLUIDO", "cta_completo": "QUIERO EL PLAN COMPLETO",
            "selo1": "GARANTÍA", "selo2": "INCONDICIONAL", "garantia_tit": "CONFIAMOS *TANTO* EN EL MATERIAL QUE DAMOS *{d} DÍAS* DE GARANTÍA",
            "selos_final": ["{d} días de garantía", "Acceso inmediato", "Sin mensualidades"], "direitos": "Todos los derechos reservados.",
-           "fechar": "Cerrar", "oferta_unica": "Oferta única", "upsell_tit": "¡Espera! Llévate el {c} por mucho menos", "upsell_cta": "Quiero el {c} por {p}",
+           "fechar": "Cerrar", "oferta_unica": "Opción de mejora", "upsell_tit": "¡Espera! Llévate el {c} por mucho menos", "upsell_cta": "Quiero el {c} por {p}",
            "upsell_nao": "No, quiero seguir solo con el Básico", "bonus_n": "BONO", "sem_bonus": "Sin los {n} bonos exclusivos", "inclui_bonus": "Incluye los {n} bonos", "leva": "y te llevas el *{c}*", "leva_bonus": "y te llevas el *{c}* con {n} bonos", "somente_no": "SOLO EN EL ", "pill_dores": "¿TE IDENTIFICAS?", "pill_publico": "PARA QUIÉN ES", "pill_planos": "INVERSIÓN", "tit_planos": "ELIGE TU *PLAN*", "tit_faq": "¿TODAVÍA TIENES *DUDAS?*",
            "rodape": ["Este sitio no forma parte de Facebook, Instagram ni Google, ni está respaldado por esas empresas.", "Material educativo y de consulta. No reemplaza la orientación profesional ni las instrucciones del fabricante."]},
 }
@@ -82,14 +82,14 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 TEXTOS["en"]=dict(zip(TEXTOS["pt"],[
-    "en","⏰ TODAY ONLY","FROM","GET ACCESS NOW","FREE TODAY","FREE",
+    "en","Explore the plans","FROM","GET ACCESS NOW","INCLUDED","FREE",
     "EXCLUSIVE *BONUSES*","GET INSTANT ACCESS WITH ","TOTAL BONUS VALUE",
     "Everything included in","INSTANT ACCESS","{d}-day money-back guarantee",
     "Secure payment","ONE-TIME PAYMENT","MATERIAL ONLY, NO BONUSES",
     "GET THE BASIC PLAN","RECOMMENDED","FULL ACCESS","GET THE COMPLETE PLAN",
     "MONEY BACK","GUARANTEE","*{d} DAYS* TO TRY IT",
     ["{d}-day guarantee","Instant access","No subscription"],"All rights reserved.",
-    "Close","One-time offer","Save on {c}","Get {c} for {p}","Continue with Basic"
+    "Close","Upgrade option","Save on {c}","Get {c} for {p}","Continue with Basic"
     ,"BONUS","Without the {n} exclusive bonuses","Includes all {n} bonuses","Get *{c}* with {n} bonuses",
     "Get *{c}*","ONLY IN ","SOUND FAMILIAR?","WHO IT IS FOR","PRICE","CHOOSE YOUR *PLAN*","QUESTIONS?",
     ["This site is independent of Facebook, Instagram and Google.","Educational material for reference."]
@@ -133,10 +133,10 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 .btn .arw{display:inline-block;margin-left:4px;transition:transform .2s ease}.btn:hover .arw{transform:translateX(3px)}
 .t-accent .btn{background:#fff;color:var(--ac-deep);box-shadow:0 18px 40px rgba(0,0,0,.25),0 0 0 6px rgba(255,255,255,.15)}
 /* faixa do topo */
-.topbar{background:var(--topbar-bg);color:var(--topbar-text);text-align:center;padding:10px 12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:clamp(9.5px,2.9vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar{background:var(--topbar-bg);color:var(--topbar-text);text-align:center;padding:10px 12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:clamp(9.5px,2.9vw,13px);white-space:normal;overflow-wrap:anywhere}
 .topbar--listrado{background:repeating-linear-gradient(-45deg,var(--hl) 0 14px,#111 14px 28px);padding:8px 12px}
 .topbar--listrado span.tb{display:inline-block;background:#111;color:#fff;padding:5px 14px;border-radius:3px}
-.topbar--listrado span.tb #today{color:var(--hl)}
+.topbar [hidden]{display:none}
 .topbar--fino{background:var(--dark);color:var(--hl);border-bottom:1px solid rgba(255,255,255,.08)}
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:24px 16px 60px}
@@ -471,8 +471,21 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 
 JS = r"""
 (function(){"use strict";
-var M=__MESES__,d=new Date(),el=document.getElementById("today");
-if(el)el.textContent=new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"long",timeZone:__FUSO__ || undefined}).format(d).toUpperCase();
+var faixa=document.getElementById("oferta-com-prazo");
+if(faixa){
+  var padrao=document.getElementById("beneficio-permanente");
+  var inicio=Number(faixa.dataset.inicio),fim=Number(faixa.dataset.fim),alarme;
+  function conferirPrazo(){
+    clearTimeout(alarme);
+    var agora=Date.now(),ativa=agora>=inicio && agora<fim;
+    faixa.hidden=!ativa;
+    padrao.hidden=ativa;
+    if(agora<fim)alarme=setTimeout(conferirPrazo,Math.min(60000,(ativa?fim:inicio)-agora));
+  }
+  conferirPrazo();
+  document.addEventListener("visibilitychange",conferirPrazo);
+  window.addEventListener("pageshow",conferirPrazo);
+}
 var faq=document.getElementById("faq");
 if(faq)faq.addEventListener("click",function(e){var b=e.target.closest(".faq-q");if(!b)return;var open=b.getAttribute("aria-expanded")==="true";
 this.querySelectorAll(".faq-q").forEach(function(q){q.setAttribute("aria-expanded","false");q.lastElementChild.textContent="+";document.getElementById(q.getAttribute("aria-controls")).hidden=true;});
@@ -599,11 +612,34 @@ class Pagina:
         tb = self.c.get("topbar", {})
         if isinstance(tb, str):
             tb = {"texto": tb}
-        if tb.get("data_de_hoje"):
-            hoje = datetime.now(ZoneInfo(self.fuso)).date() if self.fuso else date.today()
-            txt = f'{t(tb.get("texto", self.L["topo"]))} <span id="today">{hoje.isoformat() if self.lg not in ('pt','es') else str(hoje.day)+' DE '+self.meses[hoje.month - 1]+' DE '+str(hoje.year)}</span>'
-        else:
-            txt = t(tb.get("texto", self.ex[9]))
+        # Em briefings antigos a própria mensagem contém "somente hoje".
+        base = self.L["topo"] if tb.get("data_de_hoje") else (tb.get("texto") or self.L["topo"])
+        txt = t(base)
+        prazo = tb.get("prazo")
+        if prazo is not None:
+            if not isinstance(prazo, dict) or prazo.get("aprovado") is not True or not self.fuso:
+                raise ValueError("Prazo exige aprovação explícita e fuso IANA da oferta.")
+            for campo in ("beneficio", "inicio", "fim", "fonte", "apos"):
+                if not isinstance(prazo.get(campo), str) or not prazo[campo].strip():
+                    raise ValueError("Falta topbar.prazo." + campo)
+            zona = ZoneInfo(self.fuso)
+            def instante(chave):
+                data = datetime.fromisoformat(prazo[chave])
+                if data.tzinfo is None or data.second or data.microsecond or data.astimezone(zona).utcoffset() != data.utcoffset():
+                    raise ValueError("Confira hora, minuto e deslocamento UTC no fuso da oferta.")
+                return data
+            ini, fim = instante("inicio"), instante("fim")
+            if fim <= ini:
+                raise ValueError("O fim da oferta deve ser posterior ao início.")
+            ate = {"pt": "até", "es": "hasta", "en": "until"}.get(self.lg) or prazo.get("ate")
+            if not ate:
+                raise ValueError("Informe topbar.prazo.ate no idioma do mercado.")
+            data = fim.strftime("%m/%d/%Y" if self.idioma.lower()=="en-us" else "%Y-%m-%d" if self.lg not in ("pt","es") else "%d/%m/%Y")
+            limite = f'{data} {fim:%H:%M} ({self.fuso}, UTC{fim.isoformat()[-6:]})'
+            txt = (f'<span id="beneficio-permanente">{txt}</span>'
+                   f'<span hidden id="oferta-com-prazo" data-inicio="{int(ini.timestamp()*1000)}" '
+                   f'data-fim="{int(fim.timestamp()*1000)}">{t(prazo["beneficio"])} '
+                   f'{t(ate)} {t(limite)}</span>')
         estilo = self.V.get("topo", "solido")
         if estilo == "listrado":
             txt = f'<span class="tb">{txt}</span>'
@@ -1050,7 +1086,7 @@ __PRELOAD__{self.rastreio()}
 <style>{css}</style></head><body>
 __SPRITE__
 {corpo}
-<script>{JS.replace("__FUSO__",json.dumps(self.fuso)).replace("__SALES__", vendas).replace("__MESES__", json.dumps(self.meses, ensure_ascii=False))}</script>
+<script>{JS.replace("__SALES__", vendas)}</script>
 </body></html>"""
 
 

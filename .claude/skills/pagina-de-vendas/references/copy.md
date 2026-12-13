@@ -8,7 +8,7 @@ Resumo da análise em `analise-10-paginas.md`.
 Marcação: `|` quebra linha, `*x*` pinta na cor da paleta, `**x**` negrito.
 
 ## Topo
-`⏰ OFERTA SOMENTE HOJE:` + data do dia (padrão da agência) ou `⏰ CONDIÇÃO ESPECIAL DE LANÇAMENTO`.
+Mostre o benefício de começar agora. Para prazo aprovado, siga o contrato de topbar no SKILL.md. Sem renovação diária automática.
 
 ## Hero
 - **Badge:** "GUIA VISUAL PARA <PÚBLICO>" / "APP PROFISSIONAL PARA <PÚBLICO>" / "FEITO PRA <PÚBLICO>".
@@ -54,7 +54,7 @@ Truque das páginas de equipamento hospitalar e lavadora: comparar o custo do pr
 
 ## Bônus
 Pílula "SOMENTE NO PLANO COMPLETO"; "BÔNUS *EXCLUSIVOS*"; cada card: BÔNUS 0X, título do
-briefing, descrição de 1 linha com uso prático, ~~R$ 27,00~~ HOJE GRÁTIS. Total riscado.
+briefing, descrição de 1 linha com uso prático, ~~R$ 27,00~~ INCLUÍDO. Total riscado.
 
 ## Planos
 - Básico: "SÓ O <PRODUTO>, SEM OS BÔNUS", 3 itens ✓ + "Sem os 3 bônus exclusivos" ✕.

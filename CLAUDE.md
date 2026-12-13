@@ -28,6 +28,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 |---|---|---|
 | Escrita humanizada, idioma e tratamento por mercado | `referencias/escrita-humanizada.md` | todo agente que escreve, ao escrever e antes de entregar; revisor |
 | Preferências padrão, aprendizados, o que ficou desatualizado | `referencias/padroes-da-agencia.md` | estrategista (ficha), copywriters, criativos, revisor |
+| Simulação de compradores, escassez e comparação com vendas reais | `referencias/laboratorio.md` | CEO e simulador-de-publico nas modelagens, ficha, revisão e resultados |
 | Raio-X e 10 modelagens | `referencias/arquiteto-de-modelagem.md` (+ `metodo-6-pilares.md`) | analista e gerador, fase 1 |
 | Mineração e palavras-chave | `.claude/skills/minerador-de-oferta/` | minerador, fase 1 |
 | Página e modelos | `.claude/skills/pagina-de-vendas/`, `referencias/modelos-de-pagina.md` | copywriter-pagina e construtor, produção |

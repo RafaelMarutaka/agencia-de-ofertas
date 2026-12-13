@@ -12,3 +12,5 @@ Toda análise de desempenho próprio começa no MCP da Meta Ads autorizado. Desc
 ## Entrega
 
 Guardar no diretório privado da oferta em 13-resultados/fontes os relatórios completos minimizados, sem dados pessoais, chaves ou conversas brutas. Registrar no manifesto por fonte o intervalo, horário, filtros, IDs, páginas lidas, detalhamentos, campos indisponíveis, divergências e completude. Em 13-resultados/analises guardar cálculos e conclusões. No chat mostrar evidências, hipótese, métrica decisiva e ação sugerida. Sem ativar, pausar, escalar ou mudar orçamento.
+
+Na leitura de uma oferta, compare as hipóteses anteriores com as evidências disponíveis conforme a passagem 4 de referencias/laboratorio.md. Sem previsão anterior, identifique a análise retrospectiva.

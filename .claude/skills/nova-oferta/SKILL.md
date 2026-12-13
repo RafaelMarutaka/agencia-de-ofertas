@@ -26,18 +26,21 @@ Mineração → **escolha da referência (O operador)** → raio-X → 10 modela
 
 Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt-codex.md`** (ver `referencias/entregavel-codex.md`) e o operador roda no Codex pra gerar o webapp do entregável (pasta `06-produto/`). A esteira não espera por ele. Quem depende do material avança no que dá e registra exatamente o que falta.
 
+Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
+
 ### Fase 1: Inteligência
 1. **Referência.** Com nicho: o agente `minerador` executa a skill `minerador-de-oferta` (a mesma de `/minerar`: uma rodada de buscas, uma oferta por linha). Ela mostra o top 5 com links e destino e **para: "Qual eu destrincho?"**. Com link ou material: pule a mineração; o minerador só monta o cartão `01-referencia/referencia.md`.
    **PARADA 1 (escolha da oferta original):** espere o operador. Registro: `oferta.py escolha <id> referencia ...`.
 2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`.
 3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela de dez produtos concretos conforme a parte 3 de `referencias/arquiteto-de-modelagem.md` + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
+   Antes da escolha, inclua a recomendação simulada da passagem 1 de `referencias/laboratorio.md` sem reduzir as dez opções.
    **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor e produto descritivo igual ao da tabela); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
    As duas escolhas são separadas e são do operador. Se ele delegar uma delas, escolha, registre com `--delegada --motivo` e diga o motivo.
 
 ### Fase 2: Oferta
 4. **gps-da-oferta** com o **pesquisador-de-publico** → `04-gps/gps.md` (uma pesquisa só por oferta, país e idioma, sobre a **modelagem escolhida**, inclusive quando ela mudou de nicho).
 5. **estrategista-de-oferta** → `05-ficha/ficha.md` (preços e bônus confirmados, números de mídia e a seção **"O que o operador vai produzir"**: produto, nicho, público, mecanismo, formato, quantidade, planos e bônus).
-   **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL ou VSL), mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e confira no arquivo se há ação de hoje, sequência diária, notificações e testes. Entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
+   **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL, VSL ou WhatsApp X1), mercado, CPA máximo, objeções e motivo para agir agora). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e confira no arquivo se há ação de hoje, sequência diária, notificações e testes. Entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
 - **pesquisador-organico** compara alcance, curtidas e aberturas no TikTok, Reels e Shorts. Entregue `10-anuncios/organico.md` ao 07 antes de fechar os hooks, com lacunas explícitas.

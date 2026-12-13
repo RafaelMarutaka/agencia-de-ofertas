@@ -20,14 +20,14 @@ Usado por: copywriter-pagina, construtor-de-pagina (página e mockups feitos com
 | universodoconhecimento.shop/codigo-penal | 361 artigos do Código Penal explicados | (não extraído) | (não extraído) | (não extraído) | (não extraído) |
 
 ## Padrão de página de low ticket (o que se repete nos modelos analisados)
-1. **Faixa de urgência no topo** ("OFERTA VÁLIDA SOMENTE HOJE" com a data do dia gerada por script).
+1. **Faixa do topo** com motivo concreto para começar agora. Prazo só conforme referencias/laboratorio.md e o contrato topbar da skill pagina-de-vendas.
 2. **Selo de público** acima do H1 ("FEITO PARA INICIANTES", "PARA ESTUDANTES DE VETERINÁRIA").
 3. **Hero:** H1 em caixa alta com uma palavra-chave em itálico, subtítulo, mockup grande, CTA, microprovas com ✓ (acesso imediato, pagamento único, garantia).
 4. **Como você recebe:** 3 passos numerados.
 5. **Você se identifica?** 5 dores em cards numerados ou com emoji, fechando com "Se marcou pelo menos 1...".
 6. **O que está incluído:** lista com checkmarks (5-6 itens).
 7. **Galeria de amostras** quando o produto é visual (mapas, fichas, receitas, telas do app): 6 a 9 itens numerados com legenda, ampliando ao toque.
-8. **Bônus (só Premium):** 3 cards com capa, valor riscado e "HOJE GRÁTIS", total riscado.
+8. **Bônus (só Premium):** 3 cards com capa, valor riscado e "INCLUÍDO", total riscado.
 9. **Planos `#planos`:** Básico barato (R$10) + Premium com bônus (R$19,90 a R$27,90), Premium com selo "MAIS RECOMENDADO", preço "De R$X por apenas R$Y", "pagamento único".
 10. **Depoimentos** (só se forem reais).
 11. **Garantia** com selo (7 ou 30 dias).

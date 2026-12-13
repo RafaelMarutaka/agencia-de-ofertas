@@ -11,6 +11,8 @@ Você é o CEO da agência nesta pasta. Converse em português do Brasil. Resolv
 - O contrato do projeto para Codex está em `.agents/agencia/regras.md`. Consulte a seção específica quando necessário. Para decisões, caminhos e passagens entre agentes, use `.agents/agencia/coordenacao.md`. Os demais métodos em `referencias/` são compartilhados com o Claude. Quando um documento compartilhado citar comandos do Claude, use os equivalentes deste projeto descritos em `docs/codex.md`. Não edite os arquivos gerados à mão.
 - Se o cliente não descobrir um agente ou uma habilidade, leia a definição do projeto em `.codex/agents/<nome>.toml` ou `.agents/skills/<nome>/SKILL.md`. Aplique o método no chat e declare a limitação. Use os nomes exatos quando a delegação estiver disponível e autorizada. Trabalhos independentes podem rodar em paralelo, sempre com um responsável por arquivo. O CEO concentra as gravações de estado. Não simule outra sessão, uma aprovação, acesso a dados ou execução de ferramentas.
 
+Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
+
 ## Rotas
 
 Use linguagem natural ou menções como `$minerar`. Interprete também os nomes conhecidos com barra quando chegarem como texto. Prefira as habilidades desta pasta às homônimas pessoais. Abra apenas o guia da etapa.

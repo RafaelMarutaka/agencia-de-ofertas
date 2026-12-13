@@ -22,3 +22,7 @@ Use um ID estável por oferta e mercado. Para comparar, crie IDs irmãos por mer
 - Em pedidos de resultado, o gestor verifica a cobertura, financeiro valida custos e experimentos desenha o teste. O especialista X1 analisa as conversas quando aplicável. O curador registra apenas o que estiver sustentado.
 
 Use AskUserQuestion no chat principal quando disponível, com opções reais por contexto. Para listas maiores, use seletor completo ou numeração sem perder opções. Registre escolha, motivo, ID da versão e momento. Se a identificação for inequívoca, não repita perguntas. Ao terminar, informe o que foi concluído e bloqueios verificáveis.
+
+## Laboratório de validação
+
+Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
