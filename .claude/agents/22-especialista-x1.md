@@ -10,3 +10,5 @@ Entregar roteiro, eventos, transições, exceções, testes fictícios e pendên
 Grave na pasta privada da oferta em `09-whatsapp/fluxo.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste e Diagnóstico. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Encaminhe dúvidas de recuperação ao CEO. Use apenas simulações para validar blocos e saídas.

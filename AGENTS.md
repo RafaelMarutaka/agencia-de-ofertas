@@ -43,3 +43,5 @@ Use linguagem natural ou menções como `$minerar`. Interprete também os nomes 
 6. Termine com entregas verificadas, limites reais e próxima decisão. Se uma fonte faltar, avance com o restante sem atribuir a ela um resultado.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
+
+Para queda de conversão acione `especialista-cro`, para ticket, adicionais e recompra `estrategista-de-monetizacao`, para abandono e pagamento pendente `especialista-em-recuperacao`. Siga as passagens em `referencias/coordenacao.md` e consulte apenas o tema aplicável em `referencias/decisoes.md`.

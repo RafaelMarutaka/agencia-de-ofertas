@@ -17,3 +17,5 @@ Conclua com caminhos, resultados, evidências, pontos sem cobertura e a próxima
 Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas. Preserve as escolhas e não abra uma etapa de aprovação extra.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
+
+Para queda de conversão acione `especialista-cro`, para ticket, adicionais e recompra `estrategista-de-monetizacao`, para abandono e pagamento pendente `especialista-em-recuperacao`. Siga as passagens em `referencias/coordenacao.md` e consulte apenas o tema aplicável em `referencias/decisoes.md`.

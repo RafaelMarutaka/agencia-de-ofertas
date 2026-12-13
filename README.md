@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 23 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 26 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -11,7 +11,7 @@
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
-![Agentes](https://img.shields.io/badge/agentes-23-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-26-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -129,6 +129,9 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
 | Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
 | Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
+| Revisar a conversão | "Chega muita gente ao checkout e pouca gente paga. Onde trava?" |
+| Recuperar vendas | "Confira os pedidos pendentes e prepare respostas sem enviar." |
+| Avaliar um upsell | "O que posso oferecer depois da compra sem tirar nada do Básico?" |
 | Simular compradores | "Simule as objeções desta oferta e me mostre o que testar primeiro." |
 | Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
 | Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
@@ -157,6 +160,7 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
 | | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
 | **Estratégia** | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
+| | 💎 **Estrategista de monetização** | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
 | | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
@@ -166,6 +170,8 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |
 | | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
 | | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
+| | 📊 **Especialista em CRO** | Descobre onde a venda trava e qual mudança testar primeiro. |
+| | 🔄 **Especialista em recuperação** | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |
 | **Campanha** | ✅ **Revisor** | Confere a oferta, os criativos, os preços e os links antes da publicação. |
 | | 📈 **Gestor de tráfego** | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
 | **Próximo teste** | 🧪 **Experimentos** | Escolhe o que variar e qual métrica usar para comparar as versões. |

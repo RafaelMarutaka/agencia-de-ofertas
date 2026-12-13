@@ -65,3 +65,5 @@ Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/apren
   Registre no histórico: `aprendizado.py registrar <id> --tipo aprendizado|limitacao --titulo "..." --evidencia "04-gps/objecoes.md: ..."`.
 
 - **Ao lado dos números:** o gestor mostra com `metricas.py funil` onde o caminho perde. Leve as objeções do mesmo período e dos mesmos anúncios quando houver vínculo. A objeção explica a perda só como hipótese, com o tamanho de cada grupo.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.

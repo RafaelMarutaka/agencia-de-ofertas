@@ -508,7 +508,7 @@ def cmd_nova(a):
         o["partes"]["pagina"].update(estado="nao_se_aplica", nota="WhatsApp direto")
         o["partes"]["checkout"].update(caminhos=["09-whatsapp/fluxo.md"], agente="especialista-x1")
     for sub in ("00-gestao", "09-whatsapp", "10-anuncios/validados", "10-anuncios/variacoes",
-                "13-resultados/fontes", "13-resultados/analises", "14-aprendizados"):
+                "13-resultados/fontes", "13-resultados/analises", "14-aprendizado"):
         (pasta(oid) / sub).mkdir(exist_ok=True,parents=True)
     (pasta(oid) / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8")
     salvar(o, f"oferta criada a partir de {a.entrada[0]}: {a.entrada[1]}")

@@ -34,3 +34,5 @@ Método: `referencias/aprendizado.md` > 4.
   Queda no player é um trecho a investigar: recupere o trecho, a promessa do anúncio e as edições anteriores antes de propor regravar tudo.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Para VSL, confira também a seção VSL de referencias/estrategias/criativos.md.

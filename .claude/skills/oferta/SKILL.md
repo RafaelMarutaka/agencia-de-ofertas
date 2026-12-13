@@ -62,3 +62,5 @@ Regras:
 Ao retomar a produção de uma oferta com ficha aprovada, confira `06-produto/prompt-codex.md` conforme `referencias/entregavel-codex.md`. Recupere o prompt ausente e preserve as edições existentes. Consultas de status ou métricas não alteram o produto.
 
 Ao retomar, conferir ou alterar uma oferta, consulte referencias/laboratorio.md para a passagem afetada. Reaproveite as simulações da mesma versão. Não crie previsões retroativas.
+
+Na retomada preserve escolhas e versões. Para queda de conversão acione `especialista-cro`, para ticket, adicionais e recompra `estrategista-de-monetizacao`, para abandono e pagamento pendente `especialista-em-recuperacao`. Siga as passagens em `referencias/coordenacao.md` e consulte apenas o tema aplicável em `referencias/decisoes.md`.

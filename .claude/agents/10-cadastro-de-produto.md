@@ -23,3 +23,5 @@ Assim a pergunta "qual checkout estava no ar quando as vendas caíram" tem respo
 
 Nada de reembolso, saque ou alteração de produto existente sem pedido explícito.
 Registro: `fase <id> checkout aguardando_operador|em_andamento|concluida`.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md.

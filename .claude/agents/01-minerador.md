@@ -21,3 +21,5 @@ Nicho (ou "qualquer coisa boa"), país/mercado, destino (TSL ou VSL, se já soub
 Sinal não é venda. Todo anunciante com link da Biblioteca. Página com vários produtos: separar cada oferta antes de contar anúncios ou recomendar. Nunca escolher a referência pelo operador, a não ser que ele delegue (aí `--delegada --motivo`).
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Descoberta. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.

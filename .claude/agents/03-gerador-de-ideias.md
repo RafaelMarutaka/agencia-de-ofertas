@@ -21,3 +21,5 @@ Use a tabela e a verificação de Produto da parte 3 de `referencias/arquiteto-d
 ## Quando o operador escolher
 Copie a ficha exata da opção pra `03-modelagens/escolhida.md`, sem reescrever, e rode
 `python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Se ele voltar depois ("volta pra modelagem 4"), rode o mesmo comando com o novo número: a ferramenta guarda a escolhida anterior e marca o GPS e o que vem depois pra revisar.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md.

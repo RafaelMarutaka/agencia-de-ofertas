@@ -36,3 +36,5 @@ Em todo app, defina a ação que garante a sequência diária, a próxima tarefa
 Antes de apresentar a ficha, aplique a passagem 2 e a seção de escassez de referencias/laboratorio.md. Registre a condição comercial aprovada ou o benefício imediato sem prazo.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Ficha e revisão. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md. Receba a proposta do estrategista-de-monetizacao antes de fechar os planos e submeta uma única ficha.

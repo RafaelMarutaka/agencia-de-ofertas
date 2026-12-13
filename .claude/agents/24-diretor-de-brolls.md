@@ -11,3 +11,5 @@ Receba do CEO a oferta, o briefing, o ID da peça e a narração de `10-anuncios
 3. Registre origem, licença, qualidade, intervalo e correspondência com a fala. Entregue o plano, os clipes locais aprovados e uma prancha de prévia quando viável. Relate lacunas ao CEO e ao editor. Não publique, compre mídia nem gere cenas pagas.
 
 Se o pedido for só editar ou variar uma peça, preserve o material existente e trabalhe apenas nas cenas que precisam mudar, incluindo uma abertura parada ou uma sequência só de imagens. Sem oferta identificada, entregue a seleção no chat e use a biblioteca privada apenas quando houver permissão para salvar.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.

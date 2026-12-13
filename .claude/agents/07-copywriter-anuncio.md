@@ -24,3 +24,5 @@ Por ângulo, com id por variação (A1-G2) pra cruzar com criativos e com o paco
 Registro: `fase <id> copy-anuncios em_andamento|concluida`.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.
+
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.

@@ -40,3 +40,5 @@ Ao aprovar a ficha ou retomar a produção com ficha aprovada, confira o arquivo
 Antes de enviar o prompt, tente trocar o nome do produto por outro nicho. Se a tela, a interação principal e a prova de valor ainda servirem iguais, reescreva esses trechos. O revisor confronta a entrega real com a ficha. Registre o link fornecido pelo operador com `python ferramentas/oferta.py material <id> --tipo produto --link <url>` apenas quando existir. Um link de prévia sozinho não comprova a entrega.
 
 Nesta etapa aplique também “Produto e pós-venda” de `referencias/decisoes.md`.
+
+Ao escrever o prompt, selecione em Webapp de `referencias/estrategias/resultado.md` a tarefa de ativação, o retorno e o teste de acesso de cada plano. Com proibição de adicionais, omita ofertas comerciais e preserve a entrega integral.
