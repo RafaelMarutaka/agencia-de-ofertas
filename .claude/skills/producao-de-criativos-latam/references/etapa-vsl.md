@@ -2,7 +2,7 @@
 
 Use quando ele pedir "VSL", "video de ventas", ou mandar um vídeo bruto com mais de ~3 min de narração vendendo. Mesmo visual e mesmas regras do criativo, com ritmo de vídeo longo: a pessoa precisa aguentar assistir até a oferta.
 
-Se a VSL é dele (vídeo pronto) e a fala cita bônus, preço ou ancoragem, a edição acompanha a fala dele (pilha de valor, contador) e você avisa na entrega. Roteiro de VSL que você escreve pelo Arquiteto segue as regras fixas: sem PDF, sem preço, sem bônus, só o produto principal.
+Se o operador enviou o vídeo pronto, preserve a fala e sinalize qualquer divergência com a ficha antes da entrega. Para roteiro novo nesta base, preserve o padrão LATAM do passo 10. Se a ficha aprovada exigir condições na VSL, siga a ficha e confira valor, moeda e plano. Não acrescente condições por conta própria.
 
 ### 9.1 Mapa da VSL
 Depois da transcrição, marque os capítulos pela fala (nem toda VSL tem todos):
@@ -37,13 +37,13 @@ Render de VSL demora (~5 min por minuto de vídeo). Confira no `npx hyperframes 
 
 ## 10. Roteiro em espanhol (quando ele pedir pra criar)
 
-**Primeiro carregue a skill `copy-de-anuncio` e escreva por ela** (seção "Copy: sempre pelo Arquiteto de Copy"). As regras abaixo complementam o Arquiteto com o que é específico de criativo LATAM e de VSL; se alguma parecer conflitar, vale a mais restritiva (nada inventado, nada do que ele mandou não citar).
+Para anúncio, herde `copy-de-anuncio` na rota White ou `copy-de-anuncio-black` na rota Black. Para vídeo de vendas, use `roteiro-de-vsl` com o formato LATAM indicado aqui. Revise a ponte entre anúncio e vídeo conforme `referencias/copy.md` §5. As condições da ficha e as restrições expressas do operador valem durante toda a edição.
 
 Escreva **do zero em espanhol**, pensando como alguém do país, nunca traduzindo um roteiro BR palavra por palavra. Se ele mandar um roteiro BR pra adaptar, mantenha a estrutura e a promessa e reescreva a fala.
 
 - **Criativo (duração que você escolher, de 15s até 3 min; em vídeo mais longo, aprofunde a cena da dor e quebre mais objeções antes do CTA)**: gancho de dor ou curiosidade em 1 frase (≤ 3s) → identificação rápida → o que é o produto com número concreto → como recebe (conforme as condições de entrega do briefing) → CTA com ação clara que aponta pro botão do anúncio (4.5).
 - **VSL**: siga o mapa 9.1. Frases curtas, uma ideia por frase, perguntas que a pessoa responderia "sí" na cabeça, exemplos do dia a dia do país (moeda local, lugares comuns como mercado, tianguis no México, transporte, a família).
-- Regras fixas da oferta em todo roteiro, inclusive VSL: sem PDF, sem preço, sem bônus, só o produto principal.
+- Por padrão nesta base, concentre a fala no produto principal, sem citar PDF, preço ou bônus. Na VSL de vendas siga a exceção explícita da seção 9. Não transfira a exceção para a copy do anúncio.
 - Escreva os números do jeito que vão ser falados ("mil quinientos moldes") e anote ao lado como vão aparecer na tela ("+1,500 MOLDES").
 - Passe tudo pelo passo 0.6 e pela seção 5 de `referencias/escrita-humanizada.md`. Leia em voz alta: se soa a dublagem ou a texto de chatbot, reescreva.
 - Nunca invente depoimento, número de alunos, resultado, preço, garantia, escassez nem condição de entrega ou pagamento. Se precisar de prova e ele não deu, deixe marcado pra ele preencher e avise fora do texto.

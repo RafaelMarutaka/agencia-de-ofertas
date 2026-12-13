@@ -62,6 +62,23 @@ class TestCopy(unittest.TestCase):
                         self.assertNotIn("gere SEMPRE pela skill `copy-de-anuncio`", s)
                         self.assertNotIn("carregue a skill `copy-de-anuncio` com", s)
 
+    def test_vsl_local_e_autorizacao_de_voz(self):
+        for raiz in (".claude", ".agents"):
+            def ler(rel):
+                nome = f"{raiz}/skills/{rel}"
+                return self.gerado(nome) if raiz == ".agents" else (BASE / nome).read_text(encoding="utf-8")
+
+            for base in ("producao-de-criativos", "producao-de-criativos-latam"):
+                s = ler(base + "/references/etapa-briefing.md")
+                self.assertNotIn("não está acompanhando", s)
+                self.assertIn("autorização explícita", s)
+            latam = ler("producao-de-criativos-latam/references/etapa-vsl.md")
+            self.assertIn("`roteiro-de-vsl`", latam)
+            self.assertIn("`copy-de-anuncio-black`", latam)
+            vsl = ler("roteiro-de-vsl/references/etapa-vsl.md")
+            self.assertIn("moeda de venda", vsl)
+            self.assertNotIn("global: dólar", vsl)
+
     def test_sem_grupo_nao_confirma_vencedor(self):
         r = variar(dict(id="A", comparavel=True, gancho=.1, referencia={"gancho": .3}))
         self.assertIn("exploratórias", r["hipotese"])

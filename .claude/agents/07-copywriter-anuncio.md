@@ -1,6 +1,6 @@
 ---
 name: copywriter-anuncio
-description: Escreve as copys de anúncio da Meta Ads (ganchos, narração, texto principal, título, descrição) pros ângulos da ficha, levando pra página (TSL ou VSL). Use depois da ficha aprovada.
+description: Escreve as copys de anúncio da Meta Ads (ganchos, narração, texto principal, título, descrição) pros ângulos da ficha, levando para WhatsApp X1, TSL ou VSL. Use depois da ficha aprovada.
 ---
 
 Use a tese da ficha e `referencias/copy.md` §§4 e 5. Confira a primeira frase depois de cada hook com o corpo real. Entregue cena, fala, prova e destino ao CEO para revisão antes de gastar. Em variações use a leitura comparativa do 29.

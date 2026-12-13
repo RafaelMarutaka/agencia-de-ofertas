@@ -15,7 +15,7 @@ Recebe o clique do anúncio e vende o produto. Base: Jon Benson (snap suggestion
 6. **Benefícios + futuro** em cenas; bullets falados de curiosidade.
 7. **Prova social:** só real e autorizada; espaço marcado se faltar.
 8. **Recap** (virada pra oferta): problema, causa, novo caminho, o que muda.
-9. **Oferta (5 argumentos):** o que é, o que inclui, o que possibilita, por que confiar, como adquirir. Ancoragem só com comparação verdadeira (aula particular, curso presencial, tempo testando sozinho), nada de "de R$497" se nunca custou isso. Preço por extenso na fala e em algarismos na tela, na moeda do mercado (global: dólar na VSL). Bônus e garantia só reais, cada bônus ligado a uma objeção. Urgência só real.
+9. **Oferta (5 argumentos):** o que é, o que inclui, o que possibilita, por que confiar, como adquirir. Ancoragem só com comparação verdadeira (aula particular, curso presencial, tempo testando sozinho), nada de "de R$497" se nunca custou isso. Quando o formato e a ficha incluírem preço, use a moeda de venda confirmada na ficha, por extenso na fala e em algarismos na tela. Preserve restrições de omissão do formato local. Bônus e garantia só reais, cada bônus ligado a uma objeção. Urgência só real.
 10. **Objeções/FAQ falado.**
 11. **CTA** (botão abaixo do vídeo).
 12. **Fechamento:** duas escolhas (continuar igual x novo caminho) + CTA final.

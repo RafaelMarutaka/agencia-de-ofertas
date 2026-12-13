@@ -35,7 +35,7 @@ Como passar o briefing pro Arquiteto, sem repetir perguntas:
 - Siga o Arquiteto por inteiro: pesquisa real do público a cada rodada de copy (inclusive variação de gancho; nunca pule), leitura rápida, contagem de palavras, CTA de Direct Response, nada inventado. Ele soma ao roteiro anti-cara-de-IA de `referencias/escrita-humanizada.md`, não substitui.
 
 Depois:
-- Mostre os roteiros no formato do Arquiteto pra ele aprovar. Com o ok (ou se ele disse pra seguir direto, ou não está acompanhando), gere a voz com o texto aprovado, palavra por palavra.
+- Mostre os roteiros no formato do Arquiteto pra ele aprovar. Antes da voz, confira `referencias/copy.md` §6. Use o texto aprovado palavra por palavra. Para geração paga, mostre o custo e aguarde autorização explícita para o lote. Ausência do operador não autoriza gasto.
 - Gancho, selos, cards e CTA da tela saem das frases do roteiro aprovado e do briefing. Não crie promessa nova na tela.
 - Roteiro que o operador mandou pronto: use o dele como está. Se ele pedir pra ajustar, o ajuste também é pelo Arquiteto.
 - Modo só editar: a narração do vídeo dele não muda. O Arquiteto entra só se ele pedir o texto do anúncio ou um roteiro novo.
@@ -69,8 +69,8 @@ Descubra qual é o pedido antes de qualquer coisa, porque muda o trabalho inteir
 
 **Modo MONTAR DO ZERO (clipes + entregável).** Ele manda vários vídeos curtos (clipes de IA de ~5–10s, geralmente sem fala, os "coringas") e o entregável (gravação de tela, PDF, vídeo do produto), às vezes com roteiro, às vezes só com o nome do produto. Aí você faz tudo, como sempre: roteiro, voz no ElevenLabs, escolha dos clipes, montagem e edição.
 - **Não precisa usar todos os clipes.** Use só os melhores pra fala daquele criativo. Sobrar clipe é normal: o que não entrou serve pra outro criativo ou variação.
-- Ordem: briefing → mapa de ângulos (seção "Ângulos por público") → roteiro pelo Arquiteto de Copy → voz → tempo das palavras (passo 3, rodando no áudio gerado) → B-rolls próprios ou licenciados e, se faltar vídeo, busca online primeiro no TikTok antes de avaliar geração paga (seção "Fundos dos criativos") → escolha e corte dos fundos e clipes em cima dos blocos da fala → imagens complementares, se faltar cena (seção "Imagens complementares") → edição (passo 4 em diante).
-- Roteiro: se ele mandou, use. Se não, gere pela rota escolhida (seção "Copy: sempre pelo Arquiteto de Copy"), um roteiro por criativo, sem inventar preço, garantia, escassez nem condição, e mostre pra ele aprovar; com o ok (ou se ele disse pra seguir direto, ou não está acompanhando), gere a voz e siga.
+- Ordem: briefing → mapa de ângulos (seção "Ângulos por público") → roteiro pela rota escolhida → revisão e autorização aplicável → voz → tempo das palavras (passo 3, rodando no áudio gerado) → B-rolls próprios ou licenciados e, se faltar vídeo, busca online primeiro no TikTok antes de avaliar geração paga (seção "Fundos dos criativos") → escolha e corte dos fundos e clipes em cima dos blocos da fala → imagens complementares, se faltar cena (seção "Imagens complementares") → edição (passo 4 em diante).
+- Roteiro: se ele mandou, use. Se não, gere pela rota escolhida (seção "Copy: sempre pelo Arquiteto de Copy"), um roteiro por criativo, sem inventar preço, garantia, escassez nem condição, e mostre pra ele aprovar. Siga as confirmações de roteiro e custo acima antes da voz.
 - Voz: `creative_list_voices` e escolha uma voz brasileira que combine com o nicho e o público (ex.: mulher madura e calma pra religioso). Diga qual escolheu.
 
 Como escolher os clipes:
