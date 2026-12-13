@@ -1,5 +1,7 @@
 ## 6. Conferir
 
+Depois do render, antes da entrega, aplique a Revisão audiovisual de `referencias/ganchos-e-broll.md` com o `diretor-de-qualidade-audiovisual`. Confira o corte inteiro mudo, o som isolado e o conjunto por ID e versão. Snapshots isolados não substituem a reprodução.
+
 - `npx hyperframes lint` e depois `npx hyperframes check`. Tem que passar; avisos de texto pequeno, sobreposição e contraste se corrigem.
 - `npx hyperframes snapshot --at <tempos> --no-end -o <pasta>`. Pegue o frame 0, o gancho, cada selo, o pico de cada transição usada (se houver flash, pra conferir que não ficou branco fora de hora), o rótulo do CTA e, se existirem, o celular e o fechamento. Olhe as imagens:
   - legenda legível em fundo claro

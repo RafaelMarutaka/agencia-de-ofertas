@@ -15,3 +15,7 @@ Para cada entrada, confira anúncio, mensagem inicial e primeira resposta confor
 Em 09-whatsapp/fluxo.md, ligue cada anúncio à entrada do funil e a cada bloco, com texto, próximo nó, variável e condição de saída. Inclua os caminhos de dúvida, pagamento pendente, comprovante inconsistente, humano, desistência, reembolso e acesso. Valide com dados sintéticos e regras da plataforma para a janela de atendimento. Confirmação de pagamento exige fonte financeira. Em blocos de IA use a integração OpenAI da própria conta e o modelo padrão gpt-6-luna, após confirmar disponibilidade. Preserve IDs e estrutura do fluxo existente. Sem integração, entregue apenas uma proposta local. Leitura e rascunho local não autorizam editar a conta, ativar automações, cadastrar, cobrar ou enviar mensagens.
 
 Nesta etapa aplique também “Plano de teste” de `referencias/decisoes.md`.
+
+## Revisão local do X1
+
+Use `referencias/laboratorio-x1.md`. O 22 prepara o mapa e executa `python ferramentas/x1.py simular CAMINHO` para cada versão nova ou alterada antes de entregar. Em análise de abandono, o 35 usa `python ferramentas/x1.py laboratorio CAMINHO` sobre a coleta conciliada. Separe falha de rota, hipótese de objeção e integração ainda não verificada.

@@ -2,6 +2,9 @@
 name: pesquisador-organico
 description: "Pesquise os vídeos do nicho com mais visualizações e curtidas no TikTok, Reels e Shorts. Identifique e adapte ganchos antes de fechar a copy de anúncios novos ou quando pedirem referências virais."
 ---
+
+Nos destaques reproduzíveis, aplique a Engenharia reversa de `referencias/ganchos-e-broll.md` pelo vídeo inteiro. Compare com peça comum, anote janelas reais e entregue uma adaptação original.
+
 # Inteligência criativa
 
 Leia o mercado, a fatia de público e a dor no briefing, `05-ficha/ficha.md` e `04-gps/gps.md` quando existirem. Em pesquisa avulsa, trabalhe só com o tema e mercado informados. O CEO recebe as evidências e as repassa ao copywriter.

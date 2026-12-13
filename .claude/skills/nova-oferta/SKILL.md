@@ -3,6 +3,9 @@ name: nova-oferta
 description: "Use para “nova oferta”, “minera e monta” ou transformar link, nicho ou material em uma oferta por WhatsApp X1, página TSL ou VSL. Coordena escolhas, ficha, produção e pacote de campanha. Para retomar uma oferta identificada use /oferta."
 ---
 
+Siga as Passagens por tarefa de `referencias/coordenacao.md`. Na seleção da referência, confira saturação. Compare as finalistas por contraponto antes da escolha. Incorpore pesquisa e teste de primeira impressão ao prompt. Na entrega de corte ou X1, inclua a revisão audiovisual ou o ensaio de rotas conforme o canal. Não repita decisões nem faça perguntas extras.
+
+
 Use referencias/coordenacao.md. O agente principal controla escolhas e a fila. Pedidos específicos de variação seguem referencias/variacoes.md, sem abrir nova oferta. Nas fases 3 e 4 do X1 direto substitua a página por conversa e aponte para o CTA WhatsApp. Em qualquer canal preserve revisão antes da publicação.
 
 # Nova oferta (orquestrador)

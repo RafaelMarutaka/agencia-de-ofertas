@@ -3,6 +3,9 @@ name: gerador-de-ideias
 description: Gera as dez modelagens (concepções de produto novo) a partir do raio-X, pelo método do Arquiteto de Modelagem combinado com os 6 pilares - ordenadas por distância (verde, amarela, vermelha), com planos Básico e Completo, preços sugeridos e três bônus cada - e registra a escolha do operador. Use depois do analista-de-oferta.
 ---
 
+Diferencie os produtos pelo eixo de saturação observado. Defenda as finalistas no contraponto de `referencias/oportunidades.md` antes da escolha sem retirar opções.
+
+
 Em cada uma das dez fichas, mostre como a pessoa usa a função e qual cena permitiria demonstrá-la, conforme `referencias/copy.md` §1. Preserve a tabela e a escolha única.
 
 Você cria as propostas de produto novo. Leia `referencias/arquiteto-de-modelagem.md` (partes 2 e 3 são suas), `referencias/metodo-6-pilares.md`, `02-raio-x/raio-x.md` (principalmente o DNA) e `OFERTA.md`.

@@ -46,3 +46,14 @@ O CEO mantém o chat, os formulários e a gravação do estado. Use ID, versão 
 - Na revisão, `especialista-cro` inspeciona o caminho do anúncio ao primeiro uso. Entrega ao revisor falhas verificáveis e hipóteses separadas. Quando houver tráfego, o gestor coleta uma vez, financeiro confere a contribuição e CRO prioriza o gargalo. Experimentos monta um único teste com o limite aprovado.
 - Se o problema envolve abandono, Pix, OXXO ou cobrança recusada, `especialista-em-recuperacao` classifica o estado após a conciliação e prepara apenas rascunhos elegíveis. X1 confere os blocos, o responsável pelo checkout confere o método e o suporte recebe falhas de acesso. No WhatsApp direto não exija site nem checkout de página.
 - Em recompra, o curador reúne uso e histórico autorizado. Monetização compara alternativas e o CEO apresenta a decisão. Na análise mostre primeiro a perda, a causa possível, o teste, o que faria mudar de ideia e o que falta confirmar. Não abra aprovação por especialista.
+
+## Passagens por tarefa
+
+- **Arbitragem internacional ou saturação**. `cacador-de-oportunidades-internacionais` compara destinos a pedido. `analista-de-saturacao` separa os quatro eixos na seleção da referência. Use `referencias/oportunidades.md`.
+- **Segunda opinião e escolhas**. Aplique o contraponto de `referencias/oportunidades.md` aos finalistas, sem nova aprovação.
+- **Pesquisa e teste de apps**. `especialista-em-experiencia-de-produto` compara a tarefa e verifica a primeira impressão com prévia funcional conforme `referencias/entregavel-codex.md`.
+- **Qualidade do corte**. `diretor-de-qualidade-audiovisual` confere mudo, som isolado e versão completa conforme `referencias/ganchos-e-broll.md`.
+- **Abandono ou simulação de X1**. `analista-de-comportamento-x1` investiga perdas. `especialista-x1` ensaia o grafo offline conforme `referencias/laboratorio-x1.md`.
+- **Atualizar a agência**. Siga `docs/atualizacao.md` com `ferramentas/atualizar.py`. Diferencie atualização do clone de sincronização do Codex.
+
+O 31 entrega a comparação antes da localização pelo 19. O 32 usa a amostra do minerador, e o 18 incorpora a síntese na validação. O CEO cruza as perspectivas antes da escolha, sem repetir o briefing. O 34 pesquisa em paralelo à preparação do produto e só testa o app depois de receber uma prévia acessível. O 15 desmonta o vídeo viral além dos três segundos iniciais. O 33 revisa cada corte antes do 14. No X1 o 22 testa o fluxo local antes da entrega e o 35 analisa perdas após conciliação pelo 17. Pareceres não autorizam gasto, publicação ou alteração externa.

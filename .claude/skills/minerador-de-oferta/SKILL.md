@@ -3,6 +3,9 @@ name: minerador-de-oferta
 description: "Minera ofertas na Biblioteca de Anúncios da Meta e no orgânico (TikTok, Shorts, Reels), separa cada oferta por produto, valida sinais de procura e escala, ranqueia e para pro operador escolher a oferta original. Da escolhida grava o cartão da referência (fontes, destino e evidências) que a agência usa no raio-X e nas 10 modelagens. É a mesma implementação de /minerar e do agente minerador. Chamada sozinha abre um formulário."
 ---
 
+Em arbitragem internacional, compare destinos a pedido. Antes da recomendação confira os quatro eixos de saturação com `referencias/oportunidades.md`. Na seleção entre modelagens aplique o contraponto sem mudar a tabela.
+
+
 No raio-X incorpore a leitura do `analista-de-copy-vencedora` conforme `referencias/copy.md` §1. Antes da escolha, inclua mecanismo e cena proposta em cada uma das dez fichas. Preserve os seis pilares e a tabela.
 
 

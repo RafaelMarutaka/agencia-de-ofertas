@@ -27,6 +27,11 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Assunto | Arquivo | Quem lê / em que etapa |
 |---|---|---|
 | Escrita humanizada, idioma e tratamento por mercado | `referencias/escrita-humanizada.md` | todo agente que escreve, ao escrever e antes de entregar; revisor |
+| Arbitragem, quatro eixos de saturação e contraponto | `referencias/oportunidades.md` | CEO, cacador-de-oportunidades-internacionais e analista-de-saturacao |
+| Pesquisa de apps e teste de primeira impressão | `referencias/entregavel-codex.md` | especialista-em-experiencia-de-produto |
+| Corte mudo, som e conjunto por versão | `referencias/ganchos-e-broll.md` | diretor-de-qualidade-audiovisual |
+| Conversas perdidas e simulação de rotas | `referencias/laboratorio-x1.md` | analista-de-comportamento-x1 e especialista-x1 |
+| Atualizar a agência no computador | `docs/atualizacao.md` | CEO, via `ferramentas/atualizar.py` |
 | Preferências padrão, aprendizados, o que ficou desatualizado | `referencias/padroes-da-agencia.md` | estrategista (ficha), copywriters, criativos, revisor |
 | Diagnóstico, monetização e recuperação | `referencias/decisoes.md` | CEO seleciona a etapa e o guia temático indicado nela. |
 | Simulação de compradores, escassez e comparação com vendas reais | `referencias/laboratorio.md` | CEO e simulador-de-publico nas modelagens, ficha, revisão e resultados |

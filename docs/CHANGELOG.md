@@ -1,3 +1,14 @@
+# Pesquisa de mercado, produto, vídeo e X1
+
+Cinco novos agentes levam a equipe a 34, sem renomear as 17 habilidades. O CEO coordena pelo chat existente. A raiz, o guia de coordenação, a entrada de nova oferta e o README identificam as passagens e os momentos de uso.
+
+- **02, 05 e 07.** Em oportunidades.md, o contraditório ajuda a escolher entre finalistas. Os agentes 31 e 32 comparam destinos e repetição por eixo. O minerador, o validador, a expansão, a modelagem, o laboratório e as habilidades de mineração reaproveitam a amostra e separam evidência de hipótese.
+- **13, 14 e 15.** O pesquisador orgânico, o editor, as duas referências de conferência e ganchos-e-broll.md conectam análise temporal, adaptação original e revisão do corte pelo 33. revisao_av.py extrai canais para inspeção, preservando o original.
+- **17 e 18.** O 34 entrega comparação de aplicativos ao estrategista. entregavel-codex.md exige decisões de interface no prompt e primeira tarefa em sessão nova. O revisor final diferencia inspeção da prévia e teste real com comprador.
+- **21 e 22.** O agente 35, o gestor, a habilidade de tráfego e analise-integral.md comparam motivos em grupos reconciliados. O 22, whatsapp.md e laboratorio-x1.md orientam o ensaio de rotas. x1.py agrega dados categorizados e confere 15 cenários locais sem disparar ações.
+- **25.** atualizar.py e os guias de atualização e Codex verificam a origem e o histórico, criam uma referência de backup local e sincronizam o catálogo quando aplicável. O fluxo não sobrescreve personalizações conflitantes.
+- **Verificação.** test_melhorias.py usa grafos sintéticos, pastas Git temporárias, conversão das definições e vídeo de teste com FFmpeg disponível.
+
 # Estratégia e revisão de copy
 
 A agência passa de 26 para 29 agentes. As 17 habilidades preservam os nomes. No Codex, atualize o clone, execute `python ferramentas/codex_agencia.py sincronizar` e abra outra conversa. No Claude Code, reabra a pasta atualizada.

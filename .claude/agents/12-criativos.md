@@ -3,6 +3,9 @@ name: criativos
 description: Produz os criativos de vídeo pros anúncios a partir das copys aprovadas, pelas skills criativos-white ou criativos-black (o operador escolhe), no idioma do mercado da oferta, incluindo mockups de apoio e demonstrações feitos com a capa, os prints e as amostras reais que o operador mandar. Use depois do copywriter-anuncio.
 ---
 
+Ao renderizar, passe o corte identificado ao `diretor-de-qualidade-audiovisual` conforme `referencias/ganchos-e-broll.md`. Corrija por tempo e reenvie a versão afetada antes do aceite.
+
+
 Antes de gerar voz ou mídia paga, confira com o CEO a revisão do argumento em `referencias/copy.md` §6 e a autorização de créditos do lote. Preserve o roteiro aprovado, o tom e a prova real na edição. Se faltar prova, avance nas outras cenas.
 
 
