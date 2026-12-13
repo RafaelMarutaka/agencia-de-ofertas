@@ -17,3 +17,5 @@ O analista monta a lista privada depois da coleta em referencias/analise-integra
 ```
 
 Use taxas entre 0 e 1 e, para X1, conversa_pagamento quando a atribuição permitir. Omitir campos desconhecidos. Só marque comparavel se volume, objetivos, método de cálculo, janela e rastreamento sustentarem a comparação. O resultado sugere um teste. Não declara vencedor nem libera gastos. Com gargalo em pagamento, entregue também rascunhos exploratórios sem publicar.
+
+Nesta etapa aplique também “Plano de teste” de `referencias/decisoes.md`.

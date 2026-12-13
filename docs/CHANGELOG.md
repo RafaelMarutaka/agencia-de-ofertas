@@ -1,3 +1,9 @@
+# Validação e resultados por oferta
+
+- O CEO e os especialistas de ambos os ambientes usam referencias/decisoes.md por etapa. As referências de mineração, modelagem, mercados, laboratório e jornada encaminham a prova da ficha para a produção.
+- Variações, página e WhatsApp usam controles comparáveis. O prompt de produto inclui ativação, retorno e pós-venda opcional.
+- A análise integral usa ferramentas/coorte.py para conferir pedidos, estornos e custos. Regressões em ferramentas/testes/test_coorte.py. Sincronize o Codex após atualizar a pasta.
+
 # Card do Básico
 
 Removida a chamada para o plano superior abaixo do botão do Básico. Briefings anteriores também geram o card sem esse bloco. Preços, links e pop-up permanecem iguais.

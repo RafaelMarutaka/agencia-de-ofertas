@@ -26,3 +26,5 @@ Use AskUserQuestion no chat principal quando disponível, com opções reais por
 ## Laboratório de validação
 
 Para validar por IA ou simular compradores, use `simulador-de-publico` e `referencias/laboratorio.md`. Aplique nas dez modelagens, ao fechar a ficha, na revisão antes da montagem e na análise pós-tráfego. Inclua na ficha o motivo para agir agora e confira a escassez em todos os canais. Hipóteses simuladas não comprovam vendas.
+
+Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.

@@ -45,3 +45,5 @@ Usa o histórico de vendas que o gestor de tráfego já importa (`metricas.py im
 - `decidir <id> <S> aplicar`: só antes da ficha aprovada, quando o estrategista incorpora o achado no rascunho que o operador vai aprovar.
 - `decidir <id> <S> recusar --motivo "..."`: fica registrado e não volta a ser proposto com os mesmos dados.
 - O checkout recebe só `jornada.py para-checkout <id>`: a configuração aprovada, com a lista do que **não** configurar.
+
+Nesta etapa aplique também “Ficha e revisão” de `referencias/decisoes.md`.

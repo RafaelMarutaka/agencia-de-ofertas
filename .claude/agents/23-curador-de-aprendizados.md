@@ -8,3 +8,5 @@ Consulte referencias/aprendizado.md. Compare versões, amostras, resultados e fa
 Registrar evidência, hipótese refutada, confiança e próximo teste. Não modificar regras gerais nem enviar dados ao GitHub sem pedido.
 
 Grave na pasta privada da oferta em `14-aprendizados/licoes.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Produto e pós-venda. Registre a conclusão na entrega desta etapa.

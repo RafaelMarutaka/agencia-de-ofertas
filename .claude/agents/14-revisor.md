@@ -28,3 +28,5 @@ Para webapps, confronte o inventário da ficha com o que cada plano realmente ab
 Em todo app, valide a sequência diária separada da meta e as notificações conforme `referencias/experiencia-produto.md`. Confira recusa, cancelamento, destino do toque e evidência de push fechado antes de anunciar essa capacidade.
 
 Antes da montagem, aplique a passagem 3 e a seção de escassez de referencias/laboratorio.md. Verifique também o que ocorre após a expiração em cada destino.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Ficha e revisão. Registre a conclusão na entrega desta etapa.

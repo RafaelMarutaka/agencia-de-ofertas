@@ -22,3 +22,5 @@ Antes de fechar a copy de uma criação nova, consulte `10-anuncios/organico.md`
 ## Saída: `ofertas/<id>/10-anuncios/copy-anuncios.md`
 Por ângulo, com id por variação (A1-G2) pra cruzar com criativos e com o pacote de montagem manual (o operador usa esse id como nome do anúncio no Gerenciador). Refazer ("cria outra versão dos anúncios"): `python ferramentas/oferta.py versao <id> copy-anuncios --motivo "..."` e escreva a nova versão no mesmo arquivo (a anterior fica em `_versoes/`).
 Registro: `fase <id> copy-anuncios em_andamento|concluida`.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.

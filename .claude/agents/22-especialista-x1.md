@@ -8,3 +8,5 @@ Use referencias/whatsapp.md. Confira a promessa, idioma, entrada, objeções, fe
 Entregar roteiro, eventos, transições, exceções, testes fictícios e pendências. Não ativar fluxo, enviar mensagens ou alterar cadastros.
 
 Grave na pasta privada da oferta em `09-whatsapp/fluxo.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste e Diagnóstico. Registre a conclusão na entrega desta etapa.

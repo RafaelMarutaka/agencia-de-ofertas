@@ -40,3 +40,5 @@ Na ficha, sempre proponha um motivo concreto para começar. Se uma decisão come
 - **Oferta contínua.** Na falta de limite confirmado, destaque o primeiro benefício e mostre como começar. Exemplo: “Calcule o custo do primeiro lote agora”. Para propor uma promoção futura, informe o que precisa ser aprovado e mantenha a versão contínua até confirmação.
 
 Em página, consulte também o contrato de topbar da skill pagina-de-vendas. Fora da faixa, não deixe prazos vencidos no preço, bônus, pop-up, CTA, VSL, anúncios, mensagens ou app. Exija encerramento sincronizado no provedor e substituição ou retirada das peças datadas. Se não houver como garantir isso, use a versão contínua. Não altere preços, publique, envie ou ative campanhas sem comando expresso.
+
+Nesta etapa aplique também “Ficha e revisão” de `referencias/decisoes.md`.

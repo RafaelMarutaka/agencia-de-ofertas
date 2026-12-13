@@ -38,3 +38,5 @@ Escreva uma ordem executável, autossuficiente e específica desta oferta. Incor
 Ao aprovar a ficha ou retomar a produção com ficha aprovada, confira o arquivo real. Se faltar ou estiver vazio, gere agora sem pedir outra aprovação. Se existir, preserve edições do operador, confira a versão da ficha e corrija somente as lacunas, com cópia antes de substituir. Reabra o arquivo e confira promessa completa por plano, navegação, ação diária, sequência, lembretes e testes. Informe caminho e versão da ficha. Se não puder gravar, entregue o prompt completo no chat e declare a pendência. Registrar aprovação no Python sozinho não escreve o prompt.
 
 Antes de enviar o prompt, tente trocar o nome do produto por outro nicho. Se a tela, a interação principal e a prova de valor ainda servirem iguais, reescreva esses trechos. O revisor confronta a entrega real com a ficha. Registre o link fornecido pelo operador com `python ferramentas/oferta.py material <id> --tipo produto --link <url>` apenas quando existir. Um link de prévia sozinho não comprova a entrega.
+
+Nesta etapa aplique também “Produto e pós-venda” de `referencias/decisoes.md`.

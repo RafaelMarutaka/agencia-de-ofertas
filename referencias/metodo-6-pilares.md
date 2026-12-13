@@ -233,3 +233,5 @@ Se uma frase servir para qualquer produto sem mudar nada, reescreva usando
 características desta proposta.
 REFERÊNCIA
 [COLE AQUI O LINK DA PÁGINA, A COPY OU OS DADOS DO LOWSPY]
+
+Nesta etapa aplique também “Descoberta” de `referencias/decisoes.md`.

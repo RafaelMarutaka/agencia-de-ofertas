@@ -8,3 +8,5 @@ Use referencias/variacoes.md e analise-integral.md na mesma pasta. Identifique o
 Entregar matriz por ID com versões que o 07 e o 12 podem produzir. Não criar anúncios ou mudar verbas.
 
 Grave na pasta privada da oferta em `10-anuncios/variacoes/plano.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.

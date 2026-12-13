@@ -111,3 +111,5 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 
 ## Como os agentes trabalham juntos
 O CEO fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
+
+Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.

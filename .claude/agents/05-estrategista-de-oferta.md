@@ -34,3 +34,5 @@ Na ficha, associe cada promessa a uma ação e a um resultado conferível no pro
 Em todo app, defina a ação que garante a sequência diária, a próxima tarefa e o lembrete que abre essa tarefa, mesmo quando o uso principal é ocasional. Siga `referencias/experiencia-produto.md`.
 
 Antes de apresentar a ficha, aplique a passagem 2 e a seção de escassez de referencias/laboratorio.md. Registre a condição comercial aprovada ou o benefício imediato sem prazo.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Ficha e revisão. Registre a conclusão na entrega desta etapa.

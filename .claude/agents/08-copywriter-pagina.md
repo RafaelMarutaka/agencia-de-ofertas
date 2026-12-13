@@ -32,3 +32,5 @@ Método: `referencias/aprendizado.md` > 4.
   - `historico <id>`: o que já foi tentado;
   - `04-gps/objecoes.md`: dúvidas observadas, sem confundir hipótese com objeção.
   Queda no player é um trecho a investigar: recupere o trecho, a promessa do anúncio e as edições anteriores antes de propor regravar tudo.
+
+Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.

@@ -66,3 +66,5 @@ Extraído em 2026-11-30 com `getComputedStyle` no navegador embutido do Claude, 
 **Pop-up "Espere!"**: vetilustrada usa gradiente azul #1f7ad6 → #0d4f9a no botão; massoterapia usa verde #1e9e7e → #0f6b55.
 
 **Como reutilizar:** fundo escuro do nicho no hero e nas seções de venda, seções claras (creme/quase branco) intercaladas, botão principal num gradiente que contrasta com o fundo (laranja no azul, verde claro no verde-carvão, dourado no vinho), botão do plano barato sólido e escuro, uma só cor de destaque pra palavra-chave do H1 e os realces.
+
+Nesta etapa aplique também “Plano de teste” de `referencias/decisoes.md`.

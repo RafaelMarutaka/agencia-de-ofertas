@@ -93,3 +93,5 @@ Nome dos campos em português. Zero travessão, escrita humanizada (`escrita-hum
 Na modelagem, preço e bônus são **propostas comerciais**. A confirmação definitiva acontece na ficha aprovada pelo estrategista (`05-ficha/ficha.md`). Isso substitui a instrução antiga do gerador de "não criar preço nem bônus".
 
 Antes da escolha entre as dez, entregue ao CEO a tabela completa para a simulação comparativa de referencias/laboratorio.md, passagem 1. Mantenha o formato e a numeração.
+
+Nesta etapa aplique também “Descoberta” de `referencias/decisoes.md`.
