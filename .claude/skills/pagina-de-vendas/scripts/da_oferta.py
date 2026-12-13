@@ -26,9 +26,9 @@ AQUI = Path(__file__).resolve().parent
 
 def achar_raiz():
     for p in [Path.cwd(), *Path.cwd().parents]:
-        if (p / "ofertas").is_dir() and (p / "ferramentas" / "oferta.py").exists():
+        if (p / "CLAUDE.md").is_file() and (p / "ferramentas" / "oferta.py").is_file():
             return p
-    raise SystemExit("Rode na pasta do repositório agencia-de-ofertas (não achei ofertas/ e ferramentas/oferta.py).")
+    raise SystemExit("Rode na pasta do repositório agencia-de-ofertas (não achei CLAUDE.md e ferramentas/oferta.py).")
 
 
 from valores import numero as num, moeda, formatar

@@ -4,8 +4,8 @@ Tudo em português do Brasil (ver regra 7 do SKILL.md). Zero travessão.
 
 ## 1. Onde salvar
 
-- Mineração: `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no repositório.
-- Referência escolhida: `ofertas/<id>/01-referencia/referencia.md` (modelo em `ofertas/_modelo/01-referencia/referencia.md`) + material recebido em `ofertas/<id>/01-referencia/fontes/`. A escolha também vai pro `oferta.json` via `python ferramentas/oferta.py escolha <id> referencia ...`.
+- Mineração: `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` na área privada indicada por `python ferramentas/dados.py pasta`.
+- Referência escolhida: `ofertas/<id>/01-referencia/referencia.md` (modelo em `ferramentas/modelos/oferta/01-referencia/referencia.md`) + material recebido em `ofertas/<id>/01-referencia/fontes/`. A escolha também vai pro `oferta.json` via `python ferramentas/oferta.py escolha <id> referencia ...`.
 - Vídeos baixados: `ofertas/<id>/10-anuncios/referencias-organicas/` (fora do que vai pra anúncio).
 - Raio-X, modelagens, GPS e ficha NÃO são desta skill (ver `OFERTA.md` da oferta pra saber onde cada um fica).
 - Sem repositório na sessão: salvar no diretório de trabalho com os mesmos nomes e enviar os arquivos ao operador.
@@ -63,7 +63,7 @@ Comentários pedindo o material (traduzidos pro português, com link):
 
 ## 3. Cartão da referência
 
-Usar o modelo `ofertas/_modelo/01-referencia/referencia.md`. Um cartão por oferta escolhida, com:
+Usar o modelo `ferramentas/modelos/oferta/01-referencia/referencia.md`. Um cartão por oferta escolhida, com:
 - identificação (anunciante, page_id, produto traduzido, irmãos fora da contagem, mercado, canal);
 - fontes com link (Biblioteca da página, anúncio mais antigo ativo do produto, busca que achou, destino, checkout público, arquivos em `fontes/`);
 - evidências só do produto, com rótulo (Observado, Alegação do anunciante, Leitura, Não consegui ver);

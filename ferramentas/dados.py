@@ -58,13 +58,25 @@ def salvar(msg=None, push=False):
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     cmd = args[0] if args else "status"
-    base = raiz() / "ofertas"
+    area = raiz()
+    base = area / "ofertas"
+    if cmd == "cenas":
+        cenas = (area / "biblioteca-cenas").resolve()
+        if not cenas.is_relative_to(area) or cenas == area:
+            raise SystemExit("Biblioteca fora da área privada.")
+        print(cenas)
+        return
     if cmd in ("status", "pasta", "salvar"):
         print(base)
         return
     if cmd not in ("migrar", "restaurar"):
-        raise SystemExit("Use status, pasta ou migrar [--confirmar].")
+        raise SystemExit("Use status, pasta, cenas ou migrar [--confirmar].")
     antiga = RAIZ / "ofertas"
+    if not antiga.is_dir():
+        print("Nenhuma pasta de ofertas antigas neste projeto.")
+        return
+    if antiga.resolve().parent != RAIZ or base.resolve().parent != area:
+        raise SystemExit("Verifique a origem e o destino da migração.")
     origens = [p for p in antiga.iterdir() if p.is_dir() and
                ((p / "oferta.json").is_file() or (p / "status.md").is_file() or p.name == "_mineracao")]
     for p in origens:

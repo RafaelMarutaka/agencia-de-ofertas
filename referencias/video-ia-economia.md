@@ -1,7 +1,7 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
 Usado por: criativos, pesquisador-organico (na parte de "como recriar").
-Só usar se o operador tiver assinatura ativa. Se não tiver crédito, cair pra vídeos orgânicos, `biblioteca-cenas/` e imagens do ChatGPT.
+Só usar se o operador tiver assinatura ativa. Se não tiver crédito, cair pra vídeos orgânicos, biblioteca privada de cenas e imagens do ChatGPT.
 
 ## Ferramentas
 - **Higgsfield**: conector `Higgsfield` (generate_video, generate_image, estimate_video_cost, balance, upscale_video). Ver saldo com `balance` no começo da oferta.
@@ -34,7 +34,7 @@ Nunca gerar pessoa real conhecida nem imitar criador específico. UGC encenado n
 ## Cenas coringa (gerar uma vez, reaproveitar sempre)
 A ideia: um banco de clipes curtos por nicho que serve pra vários criativos e várias ofertas do mesmo nicho. Gera uma vez, usa dezenas de vezes.
 
-Guardar em `biblioteca-cenas/<nicho>/` (fora da pasta da oferta, pra reaproveitar) com um `indice.md`: arquivo, descrição, duração, formato, prompt usado, onde já foi usado.
+Guardar na pasta `<nicho>/` da biblioteca privada indicada por `python ferramentas/dados.py cenas` (fora da pasta da oferta, pra reaproveitar) com um `indice.md`: arquivo, descrição, duração, formato, prompt usado, onde já foi usado.
 
 Lista base por nicho (9:16, 720p, 5 a 15 s, sem texto na cena):
 - mãos folheando/abrindo o material impresso na mesa
@@ -46,5 +46,5 @@ Lista base por nicho (9:16, 720p, 5 a 15 s, sem texto na cena):
 - fundo neutro em loop pra colocar texto por cima
 - transição/zoom em textura do nicho
 
-Antes de gerar cena nova, o agente de criativos procura no `biblioteca-cenas/` se já tem uma que serve.
+Antes de gerar cena nova, o agente de criativos procura na biblioteca privada (`python ferramentas/dados.py cenas`) se já tem uma que serve.
 Cenas coringa podem vir dos padrões de fundo do `organico.md` (o que está estourando no TikTok).

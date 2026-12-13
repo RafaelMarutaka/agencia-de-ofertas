@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MODELO = RAIZ / "config" / "privado.exemplo.json"
+MODELO = RAIZ / "ferramentas" / "modelos" / "privado.exemplo.json"
 import dados
 ARQ = dados.raiz() / "privado" / "config.json"
 
@@ -38,10 +38,8 @@ NECESSIDADES = {
                  "sem_eles": "roda só com o clone: ferramentas/montagem.py gera 11-campanha/montagem-manual.md pro operador montar"},
     "trafego": {"campos": [], "conectores": ["MCP da Meta Ads (contas listadas na hora)", "Utmify", "plataforma de checkout"],
                 "sem_eles": "ler só as fontes acessíveis e marcar a cobertura (null = sem dado)"},
-    "metricas": {"campos": ["dados.pasta"], "conectores": ["MCP da Meta Ads (token opcional, só pro sincronizar automático)",
-                                                                              "repositório privado agencia-de-ofertas-dados"],
-                 "sem_eles": "puxar os números pelo MCP da Meta; sem MCP: importar a exportação CSV do Gerenciador (entrada/meta/); sem repositório privado: "
-                             "os dados ficam só nesta máquina (python ferramentas/dados.py onde)"},
+    "metricas": {"campos": [], "conectores": ["MCP da Meta Ads"],
+                 "sem_eles": "Importar o CSV do Gerenciador. Consulte a pasta privada com python ferramentas/dados.py pasta."},
 }
 
 

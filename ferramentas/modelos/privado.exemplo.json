@@ -63,6 +63,6 @@
   },
   "repositorio_privado_ofertas": {
     "url": "",
-    "_obs": "Opcional: repositório git PRIVADO montado em ofertas/ pra versionar e transportar as ofertas reais (ver referencias/portabilidade.md)."
+    "_obs": "Campo legado. Mantenha vazio. As ofertas ficam na área privada local definida por AGENCIA_DADOS, fora do Git."
   }
 }

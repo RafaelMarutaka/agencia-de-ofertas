@@ -4,7 +4,7 @@ Abra o Claude Code na raiz confiável do projeto. A configuração de projeto se
 
 ## Caminhos privados
 
-Resolva `python ferramentas/dados.py pasta` antes de gravar. O retorno é a pasta absoluta das ofertas. Em todos os textos do projeto, `ofertas/<id>/` significa uma subpasta desse retorno, inclusive ao passar caminhos para scripts. Somente o modelo do clone, testes e exemplos usam a pasta versionada. A conta fica em AGENCIA_DADOS/privado/config.json. O padrão local é a pasta Agencia de Ofertas - Dados na home. Peça acesso ao diretório externo se a sessão restringir leitura ou escrita. Não grave dados reais no clone como alternativa.
+Resolva `python ferramentas/dados.py pasta` antes de gravar. O retorno é a pasta absoluta das ofertas. Em todos os textos do projeto, `ofertas/<id>/` significa uma subpasta desse retorno, inclusive ao passar caminhos para scripts. O modelo versionado fica em `ferramentas/modelos/oferta/`. A mineração avulsa usa a subpasta `_mineracao/` do diretório privado de ofertas. Obtenha a biblioteca de cenas com `python ferramentas/dados.py cenas`. A conta fica em AGENCIA_DADOS/privado/config.json. O padrão local é a pasta Agencia de Ofertas - Dados na home. Peça acesso ao diretório externo se a sessão restringir leitura ou escrita. Não grave dados reais no clone como alternativa.
 
 Use um ID estável por oferta e mercado. Para comparar, crie IDs irmãos por mercado e canal e registre a ligação como decisão. Não some moedas. Configure separadamente país, idioma, moeda de venda, da mídia e de recebimento e fuso IANA da conta. Não deduza idioma dos EUA nem moeda de uma região. Não use ticket convertido como validação.
 

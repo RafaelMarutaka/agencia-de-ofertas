@@ -27,7 +27,7 @@ Vale pra `criativos-white` e `criativos-black`, e pra base que elas carregam.
 - Leia `10-anuncios/organico.md` (do pesquisador-organico), `10-anuncios/copy-anuncios.md` e o `11-campanha/plano-de-midia.md` (quantos criativos por teste) e use os padrões de fundo que estão dando certo no TikTok. O fundo padrão são os próprios vídeos orgânicos, como a skill manda. Onde não houver orgânico bom, crie com:
   - **ChatGPT do operador** (`referencias/imagens-chatgpt.md`): cenas estáticas e fundos 9:16, mockups do material, imagens pra animar.
   - **Higgsfield / Google Flow** (se o operador tiver assinatura), seguindo à risca `referencias/video-ia-economia.md`: 720p, cenas de até 15 s, SEMPRE mostrar a estimativa de créditos do lote pro operador e esperar o ok antes de gerar, image-to-video, modelo potente (Seedance 2.5) só pra UGC.
-  - **cenas coringa**: antes de gerar qualquer clipe, procure em `biblioteca-cenas/<nicho>/`. Se não tiver, gere a cena já pensando em reaproveitar e registre no `indice.md`.
+  - **cenas coringa**: antes de gerar qualquer clipe, procure na pasta `<nicho>/` da biblioteca privada indicada por `python ferramentas/dados.py cenas`. Se não tiver, gere a cena já pensando em reaproveitar e registre no `indice.md`.
   - **roteiro de gravação** pro operador quando o padrão for "mãos fazendo" ou POV real.
 - Vídeo orgânico baixado entra no anúncio como a skill manda (sem o áudio original). Avise na entrega o risco de direito autoral e entregue a lista de links de origem. Material de concorrente continua fora (regra 7 do `CLAUDE.md`).
 - Cada arquivo leva o id da copy (ex.: `A1-G2.mp4`): é o nome do anúncio no pacote de montagem manual que o operador usa no Gerenciador e na leitura de resultados.

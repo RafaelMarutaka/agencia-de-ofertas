@@ -27,7 +27,7 @@ A agência não depende da memória pessoal de nenhuma conta do Claude. Tudo que
 Pra saber o que falta numa conta: `python ferramentas/config.py verificar` (ou `--etapa checkout`). O agente que travar numa dependência registra exatamente qual (`oferta.py fase <id> <parte> bloqueada --bloqueio "falta checkout.plataforma"`) e segue com as etapas independentes.
 
 ## Configuração privada
-1. `python ferramentas/config.py iniciar` cria `privado/config.json` a partir de `config/privado.exemplo.json`.
+1. `python ferramentas/config.py iniciar` cria `privado/config.json` a partir de `ferramentas/modelos/privado.exemplo.json`.
 2. Preencha: contas e pixels da Meta, checkout, vozes preferidas, ids do Drive.
 3. `privado/` nunca vai pro repositório público (está no `.gitignore`).
 

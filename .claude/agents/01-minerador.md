@@ -14,7 +14,7 @@ Nicho (ou "qualquer coisa boa"), país/mercado, destino (TSL ou VSL, se já soub
 
 ## Saída
 - `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` no formato de `references/formatos-de-saida.md` da skill.
-- Depois que o operador escolhe: o cartão `ofertas/<id>/01-referencia/referencia.md` (modelo em `ofertas/_modelo/01-referencia/`), com fontes, destino e evidências **só daquele produto**, e a escolha registrada:
+- Depois que o operador escolhe: o cartão `ofertas/<id>/01-referencia/referencia.md` (modelo em `ferramentas/modelos/oferta/01-referencia/`), com fontes, destino e evidências **só daquele produto**, e a escolha registrada:
   `python ferramentas/oferta.py escolha <id> referencia "<link da Biblioteca ou destino>" --titulo "<produto> (<anunciante>)"`
 
 ## Regras que não mudam

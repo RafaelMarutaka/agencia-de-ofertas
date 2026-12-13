@@ -465,7 +465,7 @@ def nova_estrutura(oid, nome, entrada_tipo, entrada_valor, mercado, idioma):
     p = pasta(oid)
     if (p / "oferta.json").exists():
         raise SystemExit(f"Já existe a oferta '{oid}'. Use 'estado {oid}' pra retomar.")
-    modelo = RAIZ / "ofertas" / "_modelo"
+    modelo = RAIZ / "ferramentas" / "modelos" / "oferta"
     if modelo.exists():
         shutil.copytree(modelo, p, dirs_exist_ok=True)
     for info in PARTES.values():

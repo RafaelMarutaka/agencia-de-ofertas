@@ -1,21 +1,17 @@
+# Arquivos temporários e ambiente local
 __pycache__/
 *.pyc
-ofertas/*/07-pagina/site/prints/
+.venv/
+.pytest_cache/
+*.bak
+_backup/
 
-# Dados privados de cada conta (Pix, ids, pixels, ofertas reais). Ver referencias/portabilidade.md
+# Dados privados e diretórios de versões anteriores
+/ofertas/
+/biblioteca-cenas/
+/config/
 privado/
-ofertas/*
-!ofertas/_modelo/
-!ofertas/_mineracao/
-ofertas/_mineracao/*
-!ofertas/_mineracao/.gitkeep
 .env
 .env.*
-*.bak
 .claude/settings.local.json
 .mcp.json
-biblioteca-cenas/media/
-_backup/
-.pytest_cache/
-!ofertas/README.md
-ofertas/_indice.json
