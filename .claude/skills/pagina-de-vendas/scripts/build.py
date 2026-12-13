@@ -370,21 +370,6 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 .plans-foot{margin-top:30px}
 .plans-foot span,.final-foot span{display:inline-flex;align-items:center;gap:6px}
 .plans-foot .ic,.final-foot .ic{width:15px;height:15px;color:var(--tac)}
-.plan-nudge{display:none}
-@media(max-width:621px){
-.plan-nudge{display:block;position:relative;margin-top:16px;padding:14px 16px;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 0%,var(--card-dark) 0%,var(--navy) 60%,var(--dark) 100%);box-shadow:0 18px 40px -22px rgba(var(--ac-rgb),.6),0 0 0 1px rgba(var(--ac-rgb),.35);color:#fff;overflow:hidden}
-.pn-stat{display:flex;align-items:center;gap:12px}
-.pn-stat b{font-family:var(--f-t);font-size:22px;line-height:1;font-weight:var(--t-w);color:var(--ac);white-space:nowrap}
-.pn-stat span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.3;font-weight:700;color:rgba(255,255,255,.85)}
-.pn-stat em{font-style:normal;color:var(--hl)}
-.ic.pn-arw{width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(var(--ac-rgb),.16);color:var(--ac);stroke-width:2.5;animation:pula 1.6s ease-in-out infinite}
-@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-.pn-base{display:block;margin-top:8px;color:#fff;font-size:12px;line-height:1.45;opacity:.85}
-.pn-stat .ic{flex-shrink:0}
-.pn-stat .pn-gift{width:28px;height:28px;color:var(--hl)}
-.pn-bar{display:block;margin-top:10px;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.pn-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ac-deep),var(--ac))}
-}
 /* depoimentos */
 .deps{padding:80px 0;overflow:hidden}
 .deps .wrap{max-width:1200px;padding:0 20px}
@@ -469,7 +454,7 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 .upsell-price .new{font-family:var(--f-t);color:var(--ac);font-size:36px;font-weight:var(--t-w)}
 .upsell-yes{display:block;width:100%;background:linear-gradient(180deg,var(--btn-from) 0%,var(--btn-to) 100%);color:var(--btn-text);padding:16px;border-radius:var(--r-btn);text-align:center;font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;box-shadow:0 14px 30px -10px rgba(var(--btn-rgb),.55)}
 .upsell-no{display:inline-block;margin-top:14px;color:rgba(255,255,255,.5);font-size:13px;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.dot,.pn-arw,.mockup img,.mk-stage{animation:none}*,::before,::after{transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.dot,.mockup img,.mk-stage{animation:none}*,::before,::after{transition-duration:.01ms!important}}
 """
 
 JS = r"""
@@ -857,55 +842,9 @@ class Pagina:
 {f'<p class="deps-sub">{t(d["sub"])}</p>' if d.get("sub") else ""}
 </div><div class="marquee"><div class="dep-track" id="dep-track">{"".join(cards)}{dup}</div></div></section>"""
 
-    def destaque_plano(self, p, nome, bonus):
-        """Apenas agregados conferidos. Não publica a fonte privada no HTML."""
-        nd = p.get("nudge")
-        nd = nd if isinstance(nd, dict) else {}
-        dados = nd.get("compras")
-        idioma = self.lg
-        mensagens = {
-            "pt": ("dos compradores", "escolheram o", "O", "inclui", "Confira o que vem no", "de"),
-            "es": ("de los compradores", "eligieron el", "El", "incluye", "Descubre qué incluye el", "de"),
-            "en": ("of buyers", "chose", "With", "you also get", "See what's included in", "of"),
-        }
-        plano = f'<em>{a(nome)}</em>'
-        texto = t(self.ex[7].format(c=nome))
-        icone = self.i("gift" if bonus else "star", "pn-gift")
-        extra = ""
-        if idioma in mensagens:
-            publico, verbo, com, recebe, veja, de = mensagens[idioma]
-            titulo = (bonus[0].get("titulo") or "").replace("*", "").strip() if bonus else ""
-            texto = (f"{com} {plano} {recebe} {a(titulo)}" if titulo
-                     else f"{veja} {plano}")
-            if isinstance(dados, dict) and dados.get("verificado") is True:
-                total, qtd = dados.get("total"), dados.get("completo")
-                fonte = dados.get("fonte")
-                try:
-                    inicio = date.fromisoformat(dados["inicio"])
-                    fim = date.fromisoformat(dados["fim"])
-                except (KeyError, TypeError, ValueError):
-                    inicio, fim = date.max, date.min
-                hoje = datetime.now(ZoneInfo(self.fuso)).date() if self.fuso else date.today()
-                if (type(total) is int and type(qtd) is int and total >= 30
-                        and total < 2 * qtd <= 2 * total and inicio <= fim <= hoje
-                        and isinstance(fonte, str) and fonte.strip()):
-                    segmento = dados.get("publico")
-                    if dados.get("publico_verificado") is True and isinstance(segmento, str) and segmento.strip():
-                        publico = segmento.strip()
-                    percentual = min(99 if qtd < total else 100, (100 * qtd + total // 2) // total)
-                    if percentual > 50:
-                        icone = f"<b>{percentual}%</b>"
-                        texto = f"{a(publico)} {verbo} {plano}"
-                        fmt = "%Y-%m-%d" if idioma == "en" else "%d/%m/%Y"
-                        extra = (f'<span class="pn-bar" aria-hidden="true"><i style="width:{percentual}%"></i></span>'
-                                 f'<small class="pn-base">{qtd} {de} {total} · {inicio:{fmt}} – {fim:{fmt}}</small>')
-        return (f'<a class="plan-nudge" href="#premium"><span class="pn-stat">{icone}'
-                f'<span>{texto}</span>{self.i("arrow-down", "pn-arw")}</span>{extra}</a>')
-
     def planos(self):
         p = self.c["planos"]
         b, c = p["basico"], p["completo"]
-        curto = c.get("nome_curto", self.ex[4])
         bonus = (self.c.get("bonus") or {}).get("itens", [])
         bli = "".join(f'<li><span class="mk-i ok">{self.i("check")}</span><span>{t(s)}</span></li>' for s in b["itens"])
         nao = b.get("nao") or ([self.L["sem_bonus"].format(n=len(bonus))] if bonus else [])
@@ -915,7 +854,6 @@ class Pagina:
             cli += f'<li><span class="gf">{self.i("gift")}</span><span>{self.L["bonus_n"]} {n:02d}: {t(x["titulo"])}<i>{t(x["descricao"])}</i></span></li>'
         if bonus:
             cli += f'<li class="hl"><span>{self.i("star")}</span><span>{t(c.get("destaque", self.L["inclui_bonus"].format(n=len(bonus))))}</span></li>'
-        nudge = self.destaque_plano(p, curto, bonus)
         def pimg(x, nome):
             if not x.get("imagem"):
                 return ""
@@ -935,7 +873,7 @@ class Pagina:
 <div class="plan-grid">
 <div class="plan basic"><h3>{t(b.get("nome", self.ex[2]))}</h3><div class="cap">{t(b.get("cap", self.L["so_material"]))}</div>{pimg(b, "plano-basico")}
 <ul>{bli}</ul><div class="spacer"></div>{pbox(b)}
-<a class="cta" data-checkout href="{a(b.get("link") or "#planos")}">{t(b.get("cta", self.L["cta_basico"]))}</a>{nudge}</div>
+<a class="cta" data-checkout href="{a(b.get("link") or "#planos")}">{t(b.get("cta", self.L["cta_basico"]))}</a></div>
 <div class="plan premium" id="premium"><div class="tag"><span class="dot" aria-hidden="true"></span>{t(c.get("tag", self.L["recomendado"]))}</div>
 <h3>{t(c.get("nome", self.ex[3]))}</h3><div class="cap">{t(c.get("cap", self.L["tudo_liberado"]))}</div>{pimg(c, "plano-completo")}
 <ul>{cli}</ul><div class="spacer"></div>{pbox(c)}

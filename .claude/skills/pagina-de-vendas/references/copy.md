@@ -62,14 +62,7 @@ briefing, descrição de 1 linha com uso prático, ~~R$ 27,00~~ INCLUÍDO. Total
   "Inclui todos os 3 bônus"; "De R$ <soma real> por apenas".
 - Rodapé: "30 dias de garantia incondicional · Pagamento seguro via PIX ou Cartão".
 
-### Destaque abaixo do botão do Básico
-
-A seta no celular leva ao plano superior, sem trocar a escolha nem abrir o checkout. Use `planos.completo.nome_curto` igual ao nome comercial aprovado (Premium ou Completo). Não escreva a diferença de preço nessa chamada.
-
-1. Consulte o relatório de pagamentos autorizado da mesma oferta, versão, canal e mercado. Use um período fechado representativo, sem escolher a janela pelo resultado. Conte compradores únicos com primeiro pedido pago e confirmado, excluindo testes, duplicações, cancelamentos, estornos, upgrades posteriores e pedidos pendentes. Para o mesmo plano em dois preços, conte uma pessoa uma vez. Se houver lacunas, omita os dados. Não use simulações, cliques, faturamento ou números do concorrente.
-2. Em `planos.nudge.compras`, informe `total` e `completo` inteiros (todos e os que escolheram o superior), `inicio` e `fim` em AAAA-MM-DD, `fonte` como referência interna sem dados pessoais e `verificado` booleano verdadeiro só após conciliar. O build calcula o percentual inteiro e a barra juntos. Exibe também contagens e período. Use só com maioria visível e ao menos 30 compradores, limite editorial para evitar amostras muito pequenas. A faixa mostra um histórico, sem prever vendas.
-3. O padrão usa “dos compradores”. O campo `publico` pode trazer “das costureiras”, “de las personas que compraron” ou equivalente no idioma da oferta apenas se o segmento de toda a base estiver confirmado. Nesse caso marque `publico_verificado` verdadeiro. O tema do produto não comprova profissão nem gênero.
-4. Para lançamentos e dados insuficientes, priorize como primeiro bônus o que mais resolve uma objeção, respeitando a ficha. O gerador destaca o título real. Sem bônus, convida a comparar os planos. Número, texto e barra livres do nudge antigo são ignorados. Para idiomas fora de pt/es/en, traduza o convite em `rotulos[7]` sem estatística. Reconfira a base ao atualizar a página.
+O botão de compra encerra o card do Básico. Apresente as vantagens do plano superior no próprio card dele.
 
 ## Pop-up ao clicar no Básico
 "Espera! Leve o Completo por muito menos" + o que os bônus são, entre parênteses + De/Por.

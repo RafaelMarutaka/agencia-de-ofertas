@@ -1,3 +1,7 @@
+# Card do Básico
+
+Removida a chamada para o plano superior abaixo do botão do Básico. Briefings anteriores também geram o card sem esse bloco. Preços, links e pop-up permanecem iguais.
+
 # Destaque do plano superior no celular
 
 O card do Básico leva ao plano superior com prova de compra calculada a partir de contagens conferidas ou uma vantagem concreta. O texto de diferença de preço e os percentuais livres saem do destaque. Os preços, botões e a escolha do comprador continuam iguais.

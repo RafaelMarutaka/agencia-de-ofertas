@@ -150,7 +150,7 @@ Tom de uma seção: `"tons": {"bonus": "accent"}` (dark, dark2, light, white, ac
 
 ## Regras fixas
 
-- **Destaque do Básico no celular.** Consulte a seção Planos de `references/copy.md`. Prefira a proporção real de compradores que escolheram o plano superior. Sem evidência, mostre um bônus real ou o convite para comparar, sem cobrar a diferença na chamada. Depoimentos, contagens e pop-up de vendas exigem dados reais. Simulação de público não é prova de compra.
+- **Plano Básico.** O card termina no botão de compra em todas as telas. Depoimentos, contagens e pop-up de vendas exigem dados reais. Simulação de público não é prova de compra.
 - **"De R$" honesto:** Básico + soma dos valores dos bônus (padrão R$ 27,00 cada).
 - **Pop-up do Básico:** Completo ~R$ 10 mais barato (29,90 → 19,90; 24,90 → 17,90), com link próprio.
 - **Garantia** padrão 30 dias; troque `garantia.dias` se o checkout usar 7.
