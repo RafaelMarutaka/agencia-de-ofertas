@@ -18,7 +18,7 @@
   - o criativo não repete o kit de efeitos dos anteriores (4.0, Variedade)
   - **modo só editar: duração e cortes iguais ao original** (`ffprobe` na duração e `select='gt(scene,0.3)'` nos instantes dos cortes)
   - **área segura do Meta (4.1):** snapshots com as faixas proibidas pintadas; nenhuma legenda, bullet, selo ou botão encostando nelas
-  - **fundos:** nenhum orgânico com legenda, texto, @ ou marca d'água aparecendo; nenhuma cena do Flow com cara estranha ou boca mexendo
+  - **fundos:** nenhum clipe com legenda, texto, @ ou marca d'água aparecendo; nenhuma cena do Flow com cara estranha ou boca mexendo
   - **tirando o som, os 3 primeiros segundos fazem sentido** (gancho legível no frame 0, legenda desde a primeira palavra)
   - a abertura tem cara de vida real (ovelha negra + efeito espelho)
 - Releia **todo texto de tela** contra o passo 0.6 e a tabela 0.5 (moeda, separador, tú/vos, nada de espanhol da Espanha, nada de portunhol).
@@ -85,7 +85,7 @@ Depois, no arquivo:
 ## 8. Entrega
 
 - Mande **só o MP4 1080x1920** com SendUserFile (display attach), com o nome do passo 7.
-- Por criativo, acrescente em poucas linhas: o ângulo, os fundos orgânicos usados (link de origem), as cenas do Flow (quantas e créditos gastos), a música (nome, autor, fonte, licença) e a confirmação de que a folha de contato da área segura passou.
+- Por criativo, acrescente em poucas linhas: o ângulo, os B-rolls usados (origem, licença, crédito e trecho), as cenas do Flow (quantas e créditos gastos), a música (nome, autor, fonte, licença) e a confirmação de que a folha de contato da área segura passou.
 - Resposta curta, **em português**: o que saiu, o conceito visual em 1 linha (fonte, paleta, efeitos assinatura), mercado e variante usados (ex.: "México, tú, $ MXN"), a linha do tempo rápida (gancho, selos, celular, CTA e fechamento com os tempos; em VSL, os capítulos), o briefing usado (o que veio dele e o que ficou em aberto), o destino e o botão do CTA (e se foi você que escreveu o texto, com a tradução em português entre parênteses), no modo só editar a confirmação de que duração e cortes ficaram iguais ao original, no modo montar do zero a voz usada e os clipes que entraram e sobraram, e avisos que importem (narração que destoa do briefing, vídeo mudo, sotaque fora do mercado, resolução baixa, sem cena de produto pro celular, vídeo original que já veio com música, efeitos sintetizados que você não pôde ouvir).
 - Ofereça um único próximo passo, se fizer sentido (ex.: o Texto principal + Título + Descrição do anúncio pelo Arquiteto de Copy, uma variação de criativo validado (hook visual, avatar, copy do hook, formato ou empilhamento), a mesma peça pra outro país, ou o slam se o criativo tiver uma lista que combine). Qualquer copy nova desse próximo passo também sai pelo `copy-de-anuncio`.
 - Deixe o projeto HyperFrames e os scripts no diretório de trabalho. Ajuste = editar o script ou a cena e renderizar de novo.

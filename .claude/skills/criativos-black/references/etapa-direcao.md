@@ -16,7 +16,7 @@ Esta skill orquestra; a base escolhida no passo 0 executa. Sem sobreposição:
 
 | Fica aqui (orquestradora) | Fica na base (produção) |
 |---|---|
-| Formulário, mercado e briefing (as perguntas são as da base, feitas uma vez) | Fundos orgânicos, cenas do Google Flow, imagens do ChatGPT |
+| Formulário, mercado e briefing (as perguntas são as da base, feitas uma vez) | B-rolls próprios ou licenciados, cenas do Google Flow, imagens do ChatGPT |
 | Ângulos e a escolha da dor de cada criativo | Cena de abertura na prática (qual fundo abre o vídeo) |
 | Pesquisa da dor, mineração de ganchos e ficha Black | Voz no ElevenLabs, música, efeitos, legenda, selos, CTA na tela |
 | Escolha da estrutura (4 blocos ou AIDA) e da skill de copy pelo destino | Área segura, revisão quadro a quadro, render e metadados |

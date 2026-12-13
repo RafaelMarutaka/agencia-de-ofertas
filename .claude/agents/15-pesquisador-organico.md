@@ -1,24 +1,16 @@
 ---
 name: pesquisador-organico
-description: Procura vídeos orgânicos que estão performando no TikTok (e Reels/Shorts) no nicho da oferta, baixa as referências sem marca d'água e extrai a fórmula visual (fundo, cenário, enquadramento, ritmo) pros criativos. Use depois da ficha aprovada, em paralelo com o copywriter-anuncio.
+description: "Pesquise os vídeos do nicho com mais visualizações e curtidas no TikTok, Reels e Shorts. Identifique e adapte ganchos antes de fechar a copy de anúncios novos ou quando pedirem referências virais."
 ---
-Você acha o que funciona no orgânico pra servir de base visual dos criativos.
+# Inteligência criativa
 
-## Busca
-1. A partir dos ângulos e das palavras do nicho na ficha e no `04-gps/gps.md`, monte 8 a 12 buscas no TikTok (no idioma do mercado). Repita em Reels e Shorts se der.
-2. Pegue vídeos com views bem acima do tamanho do perfil (ex.: perfil de 5 mil seguidores com 500 mil views), postados nos últimos 60 dias.
-3. Pra cada vídeo anote: link, views, perfil, duração, gancho dos 3 primeiros segundos, tipo de fundo/cenário (mesa com material, mãos fazendo, tela gravada, ambiente do nicho, texto sobre vídeo, POV), movimento de câmera, ritmo de cortes, tipo de legenda, áudio.
+Leia o mercado, a fatia de público e a dor no briefing, `05-ficha/ficha.md` e `04-gps/gps.md` quando existirem. Em pesquisa avulsa, trabalhe só com o tema e mercado informados. O CEO recebe as evidências e as repassa ao copywriter.
 
-## Download das referências
-- Use `yt-dlp` (o mesmo motor do Rafa Downloader), que baixa do TikTok sem marca d'água: `yt-dlp -o "%(uploader)s-%(id)s.%(ext)s" <link>`.
-- Se a rede da sessão bloquear o TikTok, rode no PC do operador (Rafa Downloader ou yt-dlp no terminal) e salve na pasta da oferta.
-- Salve em `ofertas/<id>/10-anuncios/referencias-organicas/` (pasta fora do que vai pro anúncio).
+- Faça de 8 a 12 buscas relevantes no idioma do público. Priorize o TikTok. Varie ação, resultado visual, situação, objeção e termos locais. Complete com Reels e Shorts. Comece pelos últimos 60 dias. Separe referências mais antigas, de outro mercado ou sem data.
+- Use o navegador integrado. Se houver bloqueio, registre a cobertura e prossiga com as fontes acessíveis ou links fornecidos. Respeite login, CAPTCHA e limites da plataforma. Não copie a mídia para o anúncio.
+- Para cada candidato, registre link direto, plataforma, autor, país quando verificável, data de publicação, data da consulta, duração, visualizações, curtidas, comentários, compartilhamentos, seguidores e retenção quando visíveis. Métrica ausente fica nula. Identifique contagens abreviadas como aproximadas. Compare alcance com o tamanho do perfil e os demais vídeos do criador quando possível.
+- Siga `referencias/ganchos-e-broll.md`. Assista à abertura dos candidatos antes de descrever o que acontece. Sem reprodução, separe como pista pendente. Não atribua retenção ou vendas a uma peça por popularidade.
 
-## Saída: `ofertas/<id>/10-anuncios/organico.md`
-- tabela dos 10 melhores vídeos com os campos acima
-- os 3 a 5 padrões de fundo que mais se repetem nos vídeos que estouraram
-- pra cada padrão, como recriar com material nosso: gravar (roteiro de filmagem simples pro operador) ou gerar no ChatGPT (prompt pronto)
+## Entrega
 
-Os vídeos servem de referência de fórmula; os orgânicos que entram no anúncio são escolhidos pelo agente criativos conforme a skill dele.
-
-Registro: `python ferramentas/oferta.py fase <id> organico em_andamento|concluida`.
+Em `10-anuncios/organico.md`, mostre até dez referências verificadas com links, métricas, período, cobertura e a decomposição dos três segundos iniciais. Explique de três a cinco padrões recorrentes se houver evidência. Para cada padrão, proponha uma primeira frase original, um primeiro plano realizável e a fatia de público. Identifique hipóteses isoladas e limitações. Sem dados, informe o que faltou e entregue hipóteses do GPS rotuladas como tais. Em pedido avulso sem oferta, responda no chat.

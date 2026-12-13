@@ -16,7 +16,7 @@ Mesma copy do gancho, só cinematografia nova.
 - **Mesmo tema, outras cenas:** validou "receita com café" → café com canela (mão fazendo, close), café gelado (copo bonito, preparo rápido), café no liquidificador, café "shot" em 3 segundos. Validou "mulher com sobrepeso" → tentando fechar a calça, no espelho segurando a barriga, na balança, olhando uma foto dela.
 - **Outro tema que ainda casa com a fala:** transformação (antes/depois, roupa larga, fita métrica), barriga inchada (close com a mão apertando).
 - Cada cena nova tem que bater com a palavra falada naquele momento. Se a fala diz "café", tem café na tela.
-- Fundos na ordem da seção "Fundos dos criativos": orgânico primeiro, Google Flow quando faltar, com a estimativa de créditos mostrada antes de gerar.
+- Fundos na ordem da seção "Fundos dos criativos": material próprio ou licenciado primeiro, IA somente se faltar cena, com a estimativa de créditos mostrada antes de gerar.
 
 ### 2. Avatar (2 a 3 versões)
 
@@ -26,7 +26,7 @@ Mesma copy, troca quem aparece ou onde aparece.
 - **Outro traço físico:** validou mulher loira → mulher morena; validou homem negro → homem branco.
 - Uma troca por variação (pessoa, cenário ou traço). Se trocar duas coisas no mesmo vídeo, o teste não diz qual delas mexeu no resultado.
 - Narração em off: a voz e o áudio ficam os do vencedor. Pessoa falando pra câmera (UGC): o novo avatar fala o mesmo texto, palavra por palavra.
-- Material: orgânicos com o novo avatar, cenas do Google Flow com uma descrição fixa do personagem (como no "Criativo de IA"), ou vídeo que ele gravar. Avatar de IA falando com boca sincronizada depende do Higgsfield, que está parado sem créditos. Se o vencedor é UGC falado, avise numa linha e peça o material, ou proponha trocar o avatar só nas cenas de apoio.
+- Material: clipes autorizados com o novo avatar, cenas do Google Flow com uma descrição fixa do personagem (como no "Criativo de IA"), ou vídeo que ele gravar. Avatar de IA falando com boca sincronizada depende do Higgsfield, que está parado sem créditos. Se o vencedor é UGC falado, avise numa linha e peça o material, ou proponha trocar o avatar só nas cenas de apoio.
 
 ### 3. Variação de copy do hook (3 a 5 versões)
 

@@ -10,4 +10,6 @@ Descubra a etapa pelo pedido. Use os comandos existentes e os agentes registrado
 
 Mantenha todos os formulários no chat principal. Peça escolhas só quando mudam a entrega. Na criação nova, preserve White ou Black e o formulário da opção escolhida. Para variações use apenas o arquivo ou link do vencedor. Nunca deduza consentimento para gastos, uso de credenciais, mensagens, publicação ou alterações em contas.
 
+Para modelagem, mantenha o produto concreto na tabela e nas opções. Para anúncios, encaminhe pesquisa de hooks ao `pesquisador-organico` e seleção de cenas ao `diretor-de-brolls` conforme `referencias/ganchos-e-broll.md`.
+
 Conclua com caminhos, resultados, evidências, pontos sem cobertura e a próxima decisão. Não crie um painel nem dependa da memória pessoal.

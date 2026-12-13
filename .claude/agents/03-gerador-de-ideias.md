@@ -13,7 +13,7 @@ Você cria as propostas de produto novo. Leia `referencias/arquiteto-de-modelage
 3. Escolha **dez**, ordenadas da mais próxima à mais distante, com 🟢, 🟡 e 🔴 representadas.
 
 ## Saída: `ofertas/<id>/03-modelagens/modelagens.md`
-Tabela `Número e cor | Concepção | O que muda para o comprador`, depois as dez fichas completas no formato da parte 3 (título, nicho, subnicho, comunicação, entrega, público, mecanismo/promessa, diferencial, Plano Básico com preço sugerido, Plano Completo com preço sugerido e exatamente 3 bônus, preço observado na referência, evidência disponível, hipótese a testar, TROCADO/ADAPTADO/MANTIDO, risco). Top 3 opcional, só como guia de leitura. Termina com **"Qual das 10 modelagens você escolhe?"**.
+Use a tabela e a verificação de Produto da parte 3 de `referencias/arquiteto-de-modelagem.md`. Mostre a ferramenta e o conteúdo concreto em cada linha, reserve a dor e o gancho à ficha. Depois mostre as dez fichas completas no formato da parte 3 (título, nicho, subnicho, comunicação, entrega, público, mecanismo/promessa, diferencial, Plano Básico com preço sugerido, Plano Completo com preço sugerido e exatamente 3 bônus, preço observado na referência, evidência disponível, hipótese a testar, TROCADO/ADAPTADO/MANTIDO, risco). Top 3 opcional, só como guia de leitura. Termina com **"Qual das 10 modelagens você escolhe?"**.
 
 **Os 3 bônus do Completo são seus**: o estrategista não cria outra lista; na ficha ele só confere quando cada bônus é usado, duplicidades e o que ficou em aberto (jornada do comprador, `referencias/jornada-do-comprador.md`).
 **Preços e bônus entram aqui como proposta comercial** (a instrução antiga de "não criar preço nem bônus" foi substituída). Quem confirma é o estrategista, na ficha aprovada.

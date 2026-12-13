@@ -8,7 +8,7 @@ Selecione uma pasta vazia e cole o pedido abaixo. Se a agência já estiver inst
 
 ```text
 Instale a Agência de Ofertas nesta pasta vazia.
-Use https://github.com/RafaelMarutaka/agencia-de-ofertas.git na branch codex-support.
+Use https://github.com/RafaelMarutaka/agencia-de-ofertas.git na branch main.
 Confira Git e Python 3.12 ou superior. Leia AGENTS.md e docs/codex.md.
 Rode python ferramentas/codex_agencia.py instalar --iniciar-dados --dependencias
 e depois python ferramentas/codex_agencia.py verificar.
@@ -42,12 +42,16 @@ Se o cliente não carregar as instruções automaticamente, peça “Leia o AGEN
 
 ## Antes de operar
 
-1. Peça “Confira a instalação e liste os agentes, as habilidades e as conexões disponíveis, sem acessar contas”. Verifique se `$nova-oferta` aparece no catálogo. A versão inicial tem 21 agentes e 17 habilidades.
+1. Peça “Confira a instalação e liste os agentes, as habilidades e as conexões disponíveis, sem acessar contas”. Verifique se `$nova-oferta` aparece no catálogo. Esta versão tem 22 agentes e 17 habilidades.
 2. Peça “Simule um briefing para WhatsApp na Argentina, em ARS. Mostre as opções de criativo e pare antes da produção”. Confira idioma, canal, opções White e Black, sem refazer perguntas respondidas.
 3. Abra outra conversa e peça para retomar uma oferta já salva. Confira o ID e a última decisão antes de gravar.
 4. Conecte só os serviços necessários. Para métricas, priorize o MCP da Meta e concilie as demais fontes disponíveis. Para voz, use ElevenCreative MCP. Use navegador integrado, perfil pessoal apenas para login ou bloqueio autorizado. Sem acesso, relate a lacuna. Os conectores do Claude precisam estar disponíveis também na sessão do Codex.
 
 Mídia paga exige estimativa e aprovação prévia. Campanha fica em rascunho. Se o conector não garantir rascunho, entregue o pacote local. Cadastro, checkout, cobrança, exclusão, mensagem e publicação exigem autorização específica.
+
+## Criativos
+
+O pesquisador identifica padrões nos primeiros três segundos dos vídeos. O diretor de B-rolls cuida das cenas de apoio. Veja [pesquisa, licenças e conferência](../referencias/ganchos-e-broll.md). Para testar sem contas, rode `python ferramentas/criativos.py buscar "sewing machine"`. O comando monta links. A sessão usa o navegador para examinar os resultados. A conferência de arquivos locais usa `ffprobe` do FFmpeg.
 
 ## Como atualizar
 

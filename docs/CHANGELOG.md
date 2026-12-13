@@ -1,3 +1,12 @@
+# Produtos, ganchos e cenas de apoio
+
+- `README.md`, `docs/codex.md` e `docs/cenas.md` apresentam os 22 agentes e a instalação a partir da main.
+- `CLAUDE.md`, `AGENTS.md`, CEO, `referencias/coordenacao.md`, `nova-oferta` e `oferta` encaminham pesquisa, copy e seleção de cenas aos responsáveis também na retomada.
+- O gerador de ideias e `referencias/arquiteto-de-modelagem.md` usam produto e conteúdo na tabela, na ficha e na escolha das dez propostas. Perguntas e slogans ficam na comunicação.
+- O pesquisador orgânico compara aberturas, alcance e curtidas. O copywriter adapta a ideia. O novo `diretor-de-brolls` busca mídia autorizada e o revisor confere as fontes do editor.
+- `referencias/ganchos-e-broll.md` e `referencias/video-ia-economia.md` distinguem inspiração, banco de vídeos e geração paga. As skills White, Black e de produção BR e LATAM usam essa ordem em briefing, materiais, variações e conferência.
+- `ferramentas/oferta.py` acompanha a etapa broll e preserva criações já iniciadas. `ferramentas/criativos.py` prepara buscas, compara métricas disponíveis e verifica arquivos e cortes. Para conferir as regressões, use `python -m unittest discover -s ferramentas/testes`.
+
 # Agência no Codex e no ChatGPT
 
 - `AGENTS.md` orienta o chat principal como CEO, com as mesmas decisões, dados privados e aprovações da agência.

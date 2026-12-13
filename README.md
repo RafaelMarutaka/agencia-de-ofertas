@@ -2,7 +2,7 @@
 
 # 🏭 Agência de Ofertas
 
-### Uma equipe de 21 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
+### Uma equipe de 22 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
 
 **Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
 **Você aprova, produz o seu produto e sobe a campanha.**
@@ -11,7 +11,7 @@
 
 ![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 [![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
-![Agentes](https://img.shields.io/badge/agentes-21-1f6feb?style=for-the-badge)
+![Agentes](https://img.shields.io/badge/agentes-22-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
 ![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
@@ -37,7 +37,7 @@ Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra um
 | | |
 |---|---|
 | 🔎 **Pesquisa referências** | Compara anúncios, páginas e conversas X1. Tempo em veiculação é um sinal, sem comprovar lucro. |
-| 💡 **Cria a sua versão** | Mostra 10 jeitos de fazer um produto parecido, mas seu. Você escolhe um. |
+| 💡 **Cria a sua versão** | Mostra 10 produtos com o que a pessoa recebe, diferencial e preços dos dois planos. |
 | 🧭 **Entende o público** | Pesquisa as dores, os desejos e o jeito de falar de quem compra. |
 | ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
 | 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, no idioma do seu mercado. |
@@ -66,13 +66,15 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 **Codex ou ChatGPT com acesso à pasta** · Selecione uma pasta vazia no Codex e cole o pedido abaixo.
 
 ```text
-Instale a Agência de Ofertas nesta pasta vazia usando a branch codex-support de
+Instale a Agência de Ofertas nesta pasta vazia usando a versão principal de
 https://github.com/RafaelMarutaka/agencia-de-ofertas.git
 Leia AGENTS.md e docs/codex.md, prepare as dependências e os dados privados,
 preserve a configuração existente e verifique a instalação.
 ```
 
 [Como instalar e conferir no Codex](docs/codex.md)
+
+Já usa o Codex nesta pasta? Depois de atualizar o repositório, peça “Sincronize a agência com `python ferramentas/codex_agencia.py sincronizar` e confira os 22 agentes”. Abra uma conversa nova para recarregar o catálogo.
 
 **Claude Code** · Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
 
@@ -130,6 +132,8 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
 | Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
 | Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
+| Pesquisar hooks | "Quais vídeos de costura pet mais chamaram atenção no TikTok argentino? Adapte as aberturas para minha oferta." |
+| Encontrar B-rolls | "Busque cenas de costura no Pexels para cada fala do roteiro. Mostre os cortes e as fontes." |
 | Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
 | Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
 | Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
@@ -152,8 +156,9 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
 | **Estratégia** | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
-| **Anúncios** | 📱 **Pesquisador orgânico** | Busca referências de hooks, cenas e formatos no TikTok e no Reels. |
+| **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
 | | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
+| | 🎞️ **Diretor de B-rolls** | Busca cenas de apoio no Pexels, Pixabay, Mixkit e na biblioteca privada para cada fala. |
 | | 🎬 **Criativos** | Produz as imagens e os vídeos e prepara variações das peças validadas. |
 | **Funil de vendas** | 📝 **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
 | | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |

@@ -7,3 +7,5 @@ Crie uma subpasta por nicho. Em cada uma, mantenha um `indice.md` com nome do ar
 Se você já tinha cenas na antiga `biblioteca-cenas/` do projeto, copie os arquivos e índices para o novo local sem sobrescrever os existentes. Confira a cópia e mantenha o original até concluir a revisão. O comando de migração de ofertas não move vídeos.
 
 [Critérios de escolha das cenas](../referencias/video-ia-economia.md)
+
+[Pesquisa de ganchos e B-rolls por fala](../referencias/ganchos-e-broll.md)

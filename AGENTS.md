@@ -19,9 +19,11 @@ Use linguagem natural ou menções como `$minerar`. Interprete também os nomes 
 |---|---|
 | Nova oferta, nicho, link ou produto | `nova-oferta`. Com referência escolhida, pule a busca ampla. Com oferta salva, use `oferta`. |
 | Mineração | `minerar` ou `minerador-de-oferta`. Minerador e validador verificam anúncios, orgânico e canal. Em X1, sufixo api uma vez e conferência do destino. Consulte `referencias/whatsapp.md`. |
-| Modelagem e público | Analista e gerador aplicam os seis pilares. Operador escolhe a referência e uma das dez modelagens. Depois, pesquisa e `gps-da-oferta`. |
+| Modelagem e público | Analista e gerador aplicam os seis pilares. Operador escolhe a referência e uma das dez modelagens. Na tabela e no seletor, Produto identifica o que a pessoa recebe, conforme a parte 3 de `referencias/arquiteto-de-modelagem.md`. Depois, pesquisa e `gps-da-oferta`. |
 | Ficha | Estratégia, expansão e financeiro definem mercado, canal, idioma, moedas, fuso e margem. Aprovação da ficha antes da produção. O operador produz e confere o entregável real. |
-| Criativos novos | Escolha White, Black ou ambos. Use `criativos-white` ou `criativos-black`, depois a copy e produção correspondentes. Preserve 3 hooks + 1 body quando aplicável. |
+| Pesquisar ganchos do nicho | `pesquisador-organico` compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. Entrega `10-anuncios/organico.md` ao copywriter. |
+| B-rolls, clipes e cenas de apoio | `diretor-de-brolls` localiza cenas próprias ou licenciadas no Pexels, Pixabay e Mixkit. Veja `referencias/ganchos-e-broll.md` antes de passar o plano ao editor. |
+| Criativos novos | Escolha White, Black ou ambos. Use `criativos-white` ou `criativos-black`, aplique a pesquisa à copy e encaminhe o roteiro ao diretor antes da edição. Um hook por ângulo no teste inicial. Preserve 3 hooks + 1 body quando solicitado. |
 | Variação validada | Prioridade sobre o formulário de criação. Se faltar a peça, peça só “Envie os criativos validados.” Com a peça, siga `referencias/variacoes.md` e a análise integral. Herde canal, voz e mercado. |
 | Site ou conversa | `pagina-de-vendas` e, se aplicável, `roteiro-de-vsl`. No X1 direto o especialista-x1 prepara a conversa em vez da página. Valide o caminho até o pagamento. |
 | Tráfego | `trafego` e `referencias/analise-integral.md`. Consulte todas as páginas e métricas pertinentes, MCP da Meta primeiro, depois UTMify, checkout, player e Leona conforme o caso. Declare lacunas. Só compras conciliadas contam como pagas. |

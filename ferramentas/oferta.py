@@ -79,9 +79,10 @@ PARTES = {
     "produto":             {"nome": "Material (produção do operador)", "caminhos": ["06-produto/"], "agente": OPERADOR, "deps": ["ficha"], "manual": True},
     "checkout":            {"nome": "Cadastro e checkout", "caminhos": ["08-checkout/checkout.md"], "agente": "cadastro-de-produto", "deps": ["ficha"]},
     "pagina":              {"nome": "Página de vendas", "caminhos": ["07-pagina/"], "agente": "construtor-de-pagina", "deps": ["ficha", "gps", "checkout"]},
+    "organico":            {"nome": "Pesquisa de ganchos", "caminhos": ["10-anuncios/organico.md", "10-anuncios/organico.json"], "agente": "pesquisador-organico", "deps": ["ficha"]},
     "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps"]},
-    "organico":            {"nome": "Referências orgânicas", "caminhos": ["10-anuncios/organico.md"], "agente": "pesquisador-organico", "deps": ["ficha"]},
-    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios"]},
+    "broll":               {"nome": "Cenas de apoio", "caminhos": ["10-anuncios/broll/"], "agente": "diretor-de-brolls", "deps": ["copy-anuncios"]},
+    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios", "broll"]},
     "plano-de-midia":      {"nome": "Plano de mídia", "caminhos": ["11-campanha/plano-de-midia.md"], "agente": "gestor-de-trafego", "deps": ["ficha"]},
     "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["checkout", "pagina", "copy-anuncios", "criativos"]},
     "montagem":            {"nome": "Pacote de montagem manual (Meta)", "caminhos": ["11-campanha/anuncios.json", "11-campanha/montagem-manual.md"],
@@ -112,7 +113,7 @@ LEGADO = {
     "raio-x": ["raio-x.md"], "modelagens": ["ideias.md", "modelagem.md"], "gps": ["publico.md"],
     "ficha": ["ficha.md"], "produto": ["produto/"], "pagina": ["pagina-copy.md", "pagina/"],
     "copy-anuncios": ["copy-anuncios.md"], "organico": ["organico.md"],
-    "criativos": ["criativos/", "criativos.md"], "revisao": ["revisao.md"],
+    "broll": ["10-anuncios/broll/plano.md"], "criativos": ["criativos/", "criativos.md"], "revisao": ["revisao.md"],
 }
 LEGADO_ANTIGAS = {"campanha": ["campanha.md"]}
 
@@ -169,9 +170,12 @@ def normalizar(o):
     for nome in list(partes):
         if nome in PARTES_ANTIGAS:
             antigas[nome] = partes.pop(nome)
+    legado_sem_broll = "broll" not in partes
     for nome, info in PARTES.items():
         if nome not in partes:
             partes[nome] = {"estado": "pendente", "versao": 1, "aprovada": None, "agente": info["agente"], "versoes": []}
+    if legado_sem_broll and partes["criativos"]["estado"] != "pendente":
+        partes["broll"].update(estado="nao_se_aplica", nota="Criação iniciada antes da etapa de B-roll.")
     if partes["montagem"]["estado"] == "pendente" and antigas.get("campanha", {}).get("estado") not in (None, "pendente"):
         partes["montagem"].update(estado="nao_se_aplica",
                                   nota="campanha desta oferta foi montada pela agência no fluxo antigo (ver 11-campanha/campanha.md)")
@@ -736,7 +740,7 @@ def cmd_preco(a):
             if r.get("tipo") in ("produto", "oferta", "checkout", "upsell", "order_bump", "link_pagamento"):
                 o["pendencias"].append({"texto": f"conferir preço em {r.get('plataforma', '')} {r['tipo']} {r.get('id', '')} ({r.get('nome', '')})",
                                         "origem": "troca de preço", "quando": agora()})
-        for parte in ("pagina", "checkout", "copy-anuncios", "criativos", "revisao", "montagem", "plano-de-midia"):
+        for parte in ("pagina", "checkout", "copy-anuncios", "broll", "criativos", "revisao", "montagem", "plano-de-midia"):
             if o["partes"][parte]["estado"] in ("concluida", "aprovada"):
                 o["partes"][parte].update(estado="desatualizada", nota=f"revisar: {msg}")
     salvar(o, msg)
@@ -1009,6 +1013,8 @@ def cmd_migrar(a):
             if parte and re.search(r"feito|ok|pronto|conclu", sit, re.I):
                 o["partes"][parte]["estado"] = "concluida" if o["partes"][parte]["estado"] != "aprovada" else "aprovada"
     (p / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8") if not (p / "historico.md").exists() else None
+    if o["partes"]["broll"]["estado"] == "pendente":
+        o["partes"].pop("broll")
     normalizar(o)
     salvar(o, "migrada do formato antigo (arquivos continuam onde estavam)")
     print(f"{oid} migrada. Arquivos antigos continuam nos mesmos caminhos.")

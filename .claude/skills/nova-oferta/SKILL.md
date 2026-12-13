@@ -30,8 +30,8 @@ Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt
 1. **Referência.** Com nicho: o agente `minerador` executa a skill `minerador-de-oferta` (a mesma de `/minerar`: uma rodada de buscas, uma oferta por linha). Ela mostra o top 5 com links e destino e **para: "Qual eu destrincho?"**. Com link ou material: pule a mineração; o minerador só monta o cartão `01-referencia/referencia.md`.
    **PARADA 1 (escolha da oferta original):** espere o operador. Registro: `oferta.py escolha <id> referencia ...`.
 2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`.
-3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela das dez + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
-   **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor, título); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
+3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela de dez produtos concretos conforme a parte 3 de `referencias/arquiteto-de-modelagem.md` + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
+   **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor e produto descritivo igual ao da tabela); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
    As duas escolhas são separadas e são do operador. Se ele delegar uma delas, escolha, registre com `--delegada --motivo` e diga o motivo.
 
 ### Fase 2: Oferta
@@ -40,6 +40,7 @@ Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt
    **PARADA 3 (ficha):** ficha resumida (título, promessa, entrega, o que ele vai produzir, planos e preços, 3 bônus, escada, destino (TSL ou VSL), mercado, CPA máximo). Aprovou: `oferta.py aprovar <id> ficha`. Logo depois escreva `06-produto/prompt-codex.md` seguindo `referencias/entregavel-codex.md` e entregue o caminho. Diga numa linha onde ele coloca o material: `ofertas/<id>/06-produto/` (capa, amostras, final, bônus; explicado em `06-produto/LEIA-ME.md`) ou um link na conversa.
 
 ### Fase 3: Produção da agência (paralelo, todos lendo a ficha aprovada)
+- **pesquisador-organico** compara alcance, curtidas e aberturas no TikTok, Reels e Shorts. Entregue `10-anuncios/organico.md` ao 07 antes de fechar os hooks, com lacunas explícitas.
 - **copywriter-anuncio** recebe a escolha White, Black ou um de cada e os detalhes do lote conforme referencias/formularios.md. Use criativos-white com copy-de-anuncio ou criativos-black com copy-de-anuncio-black. Reaproveite o mesmo briefing na produção. Teste inicial sem variar ganchos salvo pedido ou formato 3 hooks + 1 body.
 - **copywriter-pagina** → `07-pagina/briefing.json`
 - **cadastro-de-produto** prepara o rascunho
@@ -51,6 +52,7 @@ Em paralelo, a partir da ficha aprovada: **a agência escreve `06-produto/prompt
 ### Fase 4: Montagem (página, checkout, criativos)
 - Cadastro autorizado pela operação específica. No X1 direto o especialista-x1 valida a rota de pagamento e registra fluxo em 09-whatsapp/fluxo.md. Registro da fase checkout cobre essa verificação.
 - Para sites, construtor-de-pagina gera prévia local com --previa. Após a conferência de links e preços, executar da_oferta.py <id> --conferir. Publicar apenas após revisão e autorização expressa. Para X1 direto, validar conversa sem página.
+- **diretor-de-brolls** seleciona cenas próprias e de banco para o roteiro e entrega o plano ao editor conforme `referencias/ganchos-e-broll.md`. Sem cenas de apoio, registre `broll nao_se_aplica` com o motivo.
 - **criativos**: **PARADA 5 (créditos)** antes de qualquer geração paga, com a estimativa do lote. O resto não espera. Demonstrações e mockups só com o material do operador; o que faltar fica marcado em `criativos.md`.
 - Nunca apresente página interna inventada como amostra real do produto.
 

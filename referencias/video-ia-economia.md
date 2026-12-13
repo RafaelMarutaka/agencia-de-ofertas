@@ -1,7 +1,7 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
-Usado por: criativos, pesquisador-organico (na parte de "como recriar").
-Só usar se o operador tiver assinatura ativa. Se não tiver crédito, cair pra vídeos orgânicos, biblioteca privada de cenas e imagens do ChatGPT.
+Usado por: criativos e diretor-de-brolls.
+Só usar se o operador tiver assinatura ativa. Se não tiver crédito, use material próprio, a biblioteca privada ou bancos de vídeos com uso verificado conforme `referencias/ganchos-e-broll.md`.
 
 ## Ferramentas
 - **Higgsfield**: conector `Higgsfield` (generate_video, generate_image, estimate_video_cost, balance, upscale_video). Ver saldo com `balance` no começo da oferta.
@@ -47,4 +47,4 @@ Lista base por nicho (9:16, 720p, 5 a 15 s, sem texto na cena):
 - transição/zoom em textura do nicho
 
 Antes de gerar cena nova, o agente de criativos procura na biblioteca privada (`python ferramentas/dados.py cenas`) se já tem uma que serve.
-Cenas coringa podem vir dos padrões de fundo do `organico.md` (o que está estourando no TikTok).
+Recrie padrões visuais de `organico.md` com cenas originais ou de banco. Preserve os vídeos da pesquisa apenas como referência.

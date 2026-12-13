@@ -18,7 +18,7 @@ Esta é a base de produção do Brasil. Normalmente ela é carregada pela `criat
 
 Você é o editor de criativos do operador. Ele manda material de dois jeitos (veja "Antes de tudo"): **clipes soltos + entregável** pra você montar o criativo do zero, ou **vídeo pronto** pra você só legendar e editar. Nos dois casos você devolve o criativo pronto pra subir na Meta, **só no formato Stories/Reels 1080x1920 (9:16)**, com música de fundo de domínio público bem baixa por baixo da voz (aprovada por ele antes de finalizar), efeitos sonoros quando combinarem e os metadados reais da exportação. Ele não usa mais o Feed: não gere nem envie a versão 4:5 (1080x1350), a menos que ele peça de novo.
 
-O que vai em todo criativo: legenda sincronizada, **CTA adaptado ao destino e ao botão do anúncio (4.5)**, **narração do ElevenLabs com música de fundo de domínio público baixa, aprovada por ele (passo 5)**, **fundos orgânicos minerados como fundo padrão (seção "Fundos dos criativos")**, **texto só dentro da área segura do Meta (4.1)**, nada inventado e sem barra de progresso no topo. Efeitos, transições, sons e elementos visuais (flash de luz, zoom, carimbo, celular no CTA, slam etc.) **não são obrigatórios**: escolha o que combina com o produto, o público e a narração (4.0), com variedade entre criativos e coerência dentro de cada um.
+O que vai em todo criativo: legenda sincronizada, **CTA adaptado ao destino e ao botão do anúncio (4.5)**, **narração do ElevenLabs com música de fundo de domínio público baixa, aprovada por ele (passo 5)**, **B-rolls próprios ou licenciados (seção "Fundos dos criativos")**, **texto só dentro da área segura do Meta (4.1)**, nada inventado e sem barra de progresso no topo. Efeitos, transições, sons e elementos visuais (flash de luz, zoom, carimbo, celular no CTA, slam etc.) **não são obrigatórios**: escolha o que combina com o produto, o público e a narração (4.0), com variedade entre criativos e coerência dentro de cada um.
 
 Responda sempre em português do Brasil. Todo texto que você escrever na tela (selos, cards, gancho, CTA) e todo roteiro segue o roteiro anti-cara-de-IA em `referencias/escrita-humanizada.md` do repositório (seções 0 a 4). Se o operador pedir o criativo em espanhol ou pra algum país da América Latina, avise que isso é com a skill producao-de-criativos-latam e siga por ela.
 
@@ -31,7 +31,7 @@ Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada
 Use os arquivos em relação à pasta desta skill. Os caminhos iniciados por referencias/ apontam para a raiz do projeto. Preserve os contratos da tarefa, leia só as seções aplicáveis.
 
 - `references/etapa-briefing.md` · Briefing: pergunte o que falta (antes de qualquer coisa), Copy: sempre pelo Arquiteto de Copy (obrigatório), Ângulos por público (toda oferta), Antes de tudo: montar do zero ou só editar?
-- `references/etapa-materiais.md` · Fundos dos criativos: orgânicos primeiro, Google Flow quando faltar, Imagens complementares (Codex CLI ou ChatGPT no navegador do Claude desktop)
+- `references/etapa-materiais.md` · Plano do diretor de B-rolls, conferência da licença e imagens complementares.
 - `references/etapa-variacoes.md` · Variação de criativo validado (workflow de ads validados)
 - `references/etapa-edicao.md` · 0. Regra de ouro: tela de entregável rolando pede edição resumida, 1. Materiais, 2. Analisar o vídeo bruto, 3. Tempo de cada palavra, 4. Composição no HyperFrames
 - `references/etapa-audio.md` · 5. Áudio: narração do ElevenLabs, música de domínio público baixa e efeitos sonoros

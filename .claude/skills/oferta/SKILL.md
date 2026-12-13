@@ -43,6 +43,8 @@ Método: `referencias/jornada-do-comprador.md`.
 |---|---|---|---|
 | "refaz só a página", "troca a imagem do topo" | `versao <id> pagina --motivo "..."` | construtor-de-pagina (skill `pagina-de-vendas`, `da_oferta.py <id> --conferir`) | mineração, GPS, criativos |
 | "troca o preço do Premium/Completo pra X" | `preco <id> --plano completo --valor "X"` | estrategista confirma a ficha v nova; a ferramenta lista página, checkout e copy com o valor antigo | mineração, modelagem, GPS |
+| "pesquisa os ganchos virais" | `versao <id> organico --motivo "..."` se houver relatório anterior | pesquisador-organico | copy já aprovada, clipes |
+| "troca só os B-rolls" | `versao <id> broll --motivo "..."` e versionar a edição antes de substituí-la | diretor-de-brolls, criativos | voz, copy, abertura e CTA, salvo pedido |
 | "cria outra versão dos anúncios" | `versao <id> copy-anuncios --motivo "..."` e/ou `versao <id> criativos --motivo "..."` | copywriter-anuncio / criativos | página, produto |
 | "volta pra modelagem 4" | `escolha <id> modelagem 4 --cor ... --titulo "..."` (titulo e cor da ficha 4 em `modelagens.md`) | gerador copia a ficha 4 pra `escolhida.md`; GPS e ficha ficam "revisar" | mineração, raio-X |
 | "refaz o raio-X com esse texto da página" | salve em `01-referencia/fontes/`, `versao <id> raio-x --motivo "..."` | analista-de-oferta | mineração |

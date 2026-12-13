@@ -3,6 +3,8 @@ name: "criativos-black"
 description: "Criativos na versão BLACK: método com copy agressiva do copy-de-anuncio-black, pro Brasil ou LATAM à escolha, produzidos pela producao-de-criativos ou pela producao-de-criativos-latam. Também varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Use quando pedir criativo black ou mais agressivo. Sempre abre o formulário antes de qualquer copy (parada obrigatória)."
 ---
 
+Antes de fechar ganchos novos, aproveite a pesquisa de `10-anuncios/organico.md`. Na produção, entregue as falas ao diretor de B-rolls. Siga `referencias/ganchos-e-broll.md`. Em variações, mantenha a prioridade de `referencias/variacoes.md`.
+
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.

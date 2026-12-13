@@ -38,7 +38,7 @@ Depois do DNA, o analista acrescenta o que já fazia: tabela dos 6 pilares (como
 
 1. Explorar candidatos internamente (uns 25) pelas fontes de ideia do método dos 6 pilares e pelos filtros comerciais. O analista revisa os candidatos contra o raio-X e o DNA (evento `conversa` entre os dois) antes da lista final.
 2. Apresentar **dez concepções completas**, cada uma capaz de sustentar uma oferta principal.
-3. Formato padrão: infoproduto realizável como material digital em PDF. Se o briefing pedir app ou outro formato, adaptar a entrega ao modo real de uso.
+3. Use o formato combinado na ficha de entrada ou no briefing. Na agência, o padrão é webapp. Nomeie a ferramenta que o comprador recebe dentro dele. Se o pedido especificar PDF, planilha ou outro formato, descreva esse material de forma concreta.
 4. Variar público, problema, ocasião, mecanismo, ferramenta entregue, segmento ou nicho. Em cada proposta, dizer a **mudança estratégica principal** e o que o comprador passa a conseguir fazer. Trocar só o título ou o número de páginas não cria outro produto.
 5. Ordenar da mais próxima à mais distante e dar uma cor à concepção inteira, contemplando as três distâncias:
    - 🟢 **Próxima**: mesmo público e universo de uso, com outro recorte, problema ou aplicação.
@@ -54,13 +54,25 @@ Calibragem: partindo de um guia que ajuda mecânicos a localizar falhas pelo sin
 ## Parte 3. Mostrar as dez fichas e deixar o operador escolher
 
 ### Ordem da entrega (um arquivo só, e o mesmo conteúdo no chat)
-1. Tabela `Número e cor | Concepção | O que muda para o comprador` com as dez.
+1. Mostre as dez linhas no formato `Nº e cor | Produto (o que a pessoa recebe) | Diferencial | Básico | Completo`. Use os preços sugeridos com a moeda do mercado. A coluna Produto deve fazer sentido sozinha, inclusive no celular.
 2. Logo abaixo, as **dez fichas completas**. Um top 3 pode orientar a leitura, mas qualquer uma das dez pode ser escolhida.
 3. Pergunta final: **"Qual das 10 modelagens você escolhe?"**
 
+### Como nomear o produto
+
+Escreva **tipo de ferramenta ou material + conteúdo específico + recurso que define o uso**. Comece por um substantivo concreto no idioma do material. Por exemplo, simulador, atlas, baralho de revisão ou calculadora. Use quantidades apenas se fizerem parte do escopo proposto. Um formato genérico como “app” ou “PDF” sozinho deixa o produto em aberto.
+
+| Evite na coluna Produto | Produto (o que a pessoa recebe) | Diferencial |
+|---|---|---|
+| Por que errei? | Simulador da prova teórica da CNH com correção comentada | Monta o próximo treino com questões dos temas em que a pessoa errou. |
+| Placas lado a lado | Atlas interativo de placas de trânsito semelhantes | Destaca o detalhe visual que diferencia cada par. |
+| Quem passa primeiro? | Quiz de preferência em cruzamentos ilustrados | Permite escolher a ordem dos veículos e depois mostra a regra aplicada. |
+
+A dor pertence ao campo Problema. Perguntas, slogans e nomes de campanha cabem em Comunicação. No Diferencial, descreva uma função ou uma situação de uso que distingue a proposta. Antes de exibir, esconda mentalmente as demais colunas. Se uma linha não disser o que se abre e o que há dentro, reescreva essa linha. Compare as dez entregas e substitua duplicatas que só mudam o nome ou gancho.
+
 ### Cada ficha
 - **Número, cor** e uma frase: o que mudou e o que foi preservado.
-- **Título, nicho, subnicho, comunicação, entrega, público, mecanismo/promessa e diferencial.**
+- **Título** idêntico ao Produto da tabela. Inclua nicho, subnicho, problema, comunicação, entrega, público, mecanismo/promessa e diferencial. Se houver nome fantasia, mostre-o à parte.
 - **Plano Básico**: preço sugerido na moeda do mercado e tudo o necessário pra cumprir a promessa principal.
 - **Plano Completo**: preço sugerido na mesma moeda, o principal e **exatamente três bônus**.
 - Pra cada bônus: qual ferramenta a pessoa abre ou preenche, quando usa e que tarefa, decisão ou retrabalho ela facilita. Os três bônus cobrem situações de uso diferentes. Não repetir o mesmo trio genérico nas dez ofertas.
@@ -71,7 +83,7 @@ Calibragem: partindo de um guia que ajuda mecânicos a localizar falhas pelo sin
 Nome dos campos em português. Zero travessão, escrita humanizada (`escrita-humanizada.md`).
 
 ### A escolha
-- Se houver seletor (AskUserQuestion aceita no máximo 4 opções; o formulário do visualizador aceita mais), usar escolha única com **número, cor e título** das dez. Sem seletor que comporte as dez, aceitar número ou título pelo chat.
+- Se houver seletor com espaço para dez itens, usar escolha única com **número, cor e produto descritivo idêntico ao da tabela** das dez. Sem seletor que comporte as dez, aceitar número ou título pelo chat.
 - Quando o operador responder "a 4": recuperar a ficha **exata** da opção 4 em `modelagens.md` e copiar pra `03-modelagens/escolhida.md` sem reescrever (redação, planos, preços sugeridos e bônus).
 - Registrar: `python ferramentas/oferta.py escolha <id> modelagem 4 --cor amarela --titulo "<título>"`.
 - Se o operador delegar a escolha ("escolhe você"), escolher, registrar com `--delegada --motivo "<por quê>"` e dizer o motivo em uma linha.
