@@ -30,3 +30,5 @@ Ao retomar: `python ferramentas/jornada.py ver <id>` mostra o que foi escolhido,
 Mudança depois de aprovada ("troca o preço do Premium"): use `preco` (ela abre a v2 da ficha e lista página, checkout e mensagens que ainda mostram o valor antigo) ou `versao <id> ficha --motivo "..."`.
 
 Na ficha, associe cada promessa a uma ação e a um resultado conferível no produto. Diferencie o que já vem em cada plano, o que é apenas do checkout e o que pode ser oferecido dentro do app. Registre a frequência natural de uso e a política de pós-venda. Sem autorização, deixe a oferta interna desligada.
+
+Em todo app, defina a ação que garante a sequência diária, a próxima tarefa e o lembrete que abre essa tarefa, mesmo quando o uso principal é ocasional. Siga `referencias/experiencia-produto.md`.

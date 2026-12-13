@@ -5,7 +5,7 @@ Agência de ofertas digitais por página TSL, VSL ou WhatsApp X1. O CEO coordena
 "Operador" é quem usa a agência. A agência serve pra qualquer ticket (baixo, médio ou alto) e qualquer nicho.
 
 **Duas coisas o operador faz à mão, fora da agência:**
-- **O entregável é um webapp feito no Codex.** Depois da ficha aprovada a agência escreve o prompt `ofertas/<id>/06-produto/prompt-codex.md` (regras em `referencias/entregavel-codex.md`), com a tarefa central do comprador, a experiência de retorno e o inventário completo desde o MVP. O operador roda no Codex. Nenhum agente gera o conteúdo do produto fora desse prompt. Ele coloca os arquivos em `ofertas/<id>/06-produto/` ou manda o link; a agência usa a capa, os prints e as amostras reais dele pra mockups, galeria, demonstrações e criativos.
+- **O entregável é um webapp feito no Codex.** Depois da ficha aprovada a agência escreve o prompt `ofertas/<id>/06-produto/prompt-codex.md` (regras em `referencias/entregavel-codex.md`), com a tarefa central do comprador, sequência diária, notificações contextuais e inventário completo desde o MVP. Reabra e confira o arquivo antes de informar o caminho. O operador roda no Codex. Nenhum agente gera o conteúdo do produto fora desse prompt. Ele coloca os arquivos em `ofertas/<id>/06-produto/` ou manda o link; a agência usa a capa, os prints e as amostras reais dele pra mockups, galeria, demonstrações e criativos.
 - **A campanha na Meta.** A agência prepara criativos, textos, títulos, descrições, botão, destino, UTMs e o resumo de montagem por anúncio, e pode deixar a campanha montada em rascunho (`/subir-campanha`); o operador revisa e publica no Gerenciador. Depois manda o ID e o `gestor-de-trafego` analisa.
 
 ## Este repositório é a memória da agência

@@ -1,3 +1,7 @@
+# Retorno diário em todos os apps
+
+A ficha, o prompt e a revisão passam a incluir sequência diária e lembretes com consentimento. A aprovação indica o próximo passo e a retomada da produção recupera o prompt ausente. O operador continua no controle de cobranças, disparos e publicação.
+
 # Webapps por tipo de uso
 
 Claude e Codex passam a orientar a entrega completa desde o MVP, com tarefa central, identidade visual, retorno útil e testes por plano. O pós-venda dentro do app depende da ficha e da compra verificada.

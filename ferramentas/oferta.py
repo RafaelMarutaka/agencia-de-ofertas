@@ -574,6 +574,22 @@ def cmd_estado(a):
     armazenamento.gravar((pasta(o["id"]) / "oferta.json"), json.dumps(o, ensure_ascii=False, indent=2) + "\n")
     escrever_indice_oferta(o)
     print((pasta(o["id"]) / "OFERTA.md").read_text(encoding="utf-8"))
+    if o["partes"]["ficha"]["estado"] == "aprovada":
+        _aviso_prompt(o["id"], retomada=True)
+
+
+def _aviso_prompt(oid, retomada=False):
+    alvo = pasta(oid) / "06-produto" / "prompt-codex.md"
+    try:
+        existe = alvo.is_file() and bool(alvo.read_text(encoding="utf-8-sig").strip())
+    except (OSError, UnicodeError):
+        print(f"Não consegui ler {alvo}. Confira o arquivo antes de substituir.", file=sys.stderr)
+        return
+    if retomada and existe:
+        return
+    acao = "Revise" if existe else "Gere"
+    print(f"{acao} {alvo} conforme referencias/entregavel-codex.md. "
+          "Confira a sequência diária e as notificações no arquivo antes de entregar.", file=sys.stderr)
 
 
 def cmd_fase(a):
@@ -607,6 +623,8 @@ def cmd_fase(a):
         print("aviso: " + aviso, file=sys.stderr)
     salvar(o, f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}" + (f" ({a.nota or a.bloqueio})" if (a.nota or a.bloqueio) else ""))
     print(f"{o['id']} · {a.parte} → {a.estado}")
+    if a.parte == "ficha" and a.estado == "aprovada":
+        _aviso_prompt(o["id"])
 
 
 def cmd_aprovar(a):

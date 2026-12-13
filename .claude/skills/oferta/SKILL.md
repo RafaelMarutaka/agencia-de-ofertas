@@ -58,3 +58,5 @@ Regras:
 - Recurso criado (produto, checkout, pixel): reaproveite pelo id (`recursos <id>`), nunca crie outro igual. Campanha da Meta só entra como recurso vinculado (`campanha <id> --id ...`), porque quem cria é o operador.
 - Troca de preço depois do cadastro: o checkout precisa ser atualizado na plataforma; isso é ação real, peça confirmação antes.
 - Entrega: amostra pronta ≠ produto final pronto ≠ entrega verificada. Só a verificada libera vender (ativar a campanha que o operador criou).
+
+Ao retomar a produção de uma oferta com ficha aprovada, confira `06-produto/prompt-codex.md` conforme `referencias/entregavel-codex.md`. Recupere o prompt ausente e preserve as edições existentes. Consultas de status ou métricas não alteram o produto.
