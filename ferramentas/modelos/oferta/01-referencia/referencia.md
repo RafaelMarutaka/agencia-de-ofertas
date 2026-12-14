@@ -9,7 +9,8 @@
 - Produto (oferta principal deste cartão, traduzido pro português):
 - Produtos irmãos do mesmo anunciante (fora da contagem):
 - Mercado / país / moeda:
-- Destino: TSL (página em texto) | VSL (página com vídeo)
+- Destino observado: X1 direto | TSL (texto, com ou sem vídeo de apoio) | VSL (vídeo até o pitch) | inconclusivo
+- Prova do destino: CTA inicial, conteúdo visível, pitch e liberação da compra vinculada à reprodução (tempos e fonte, se VSL)
 
 ## Fontes (links)
 - Biblioteca, página inteira: https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=
@@ -22,7 +23,7 @@
 ## Evidências (deste produto, sem somar os irmãos)
 | Sinal | Valor | Rótulo |
 |---|---|---|
-| Anúncios ativos do produto | | Observado |
+| IDs ativos distintos do produto no país e canal | | Observado |
 | Duplicação (mesmo criativo/destino) | | Observado |
 | Dias no ar do anúncio ativo mais antigo (mínimo) | | Observado |
 | Variações de texto/gancho | | Observado |
@@ -30,7 +31,7 @@
 | Orgânico (vídeos acima da régua) | | Observado |
 | Preço e planos vistos | | Observado |
 | Números que o anunciante declara | | Alegação do anunciante |
-| Nota da mineração (1 a 5) e por quê | | Leitura |
+| Nota da mineração (0 a 10) e por quê | | Leitura |
 
 ## O que o raio-X ainda precisa ver
 - 

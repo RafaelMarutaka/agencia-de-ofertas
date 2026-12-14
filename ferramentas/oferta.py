@@ -725,6 +725,20 @@ def cmd_fase(a):
     x1 = a.parte == "pagina" and o.get("canal") == "whatsapp"
     if x1 and a.estado != "nao_se_aplica":
         raise SystemExit("Para X1, registre o fluxo em checkout.")
+    canais = getattr(a, "canais_mineracao", None)
+    if canais:
+        if a.parte != "referencia" or a.estado != "em_andamento":
+            raise SystemExit("Indique os canais ao iniciar a mineração da referência.")
+        info["canais_mineracao"] = list(dict.fromkeys(canais))
+        info.pop("ofertas_por_canal", None)
+    if (a.parte == "referencia" and a.estado == "aguardando_operador"
+            and not o["decisoes"].get("referencia")):
+        import mineracao
+        arquivo = pasta(o["id"]) / "01-referencia" / "mineracao.json"
+        try:
+            info["ofertas_por_canal"] = mineracao.exigir(arquivo, info.get("canais_mineracao"))
+        except (OSError, ValueError) as e:
+            raise SystemExit(f"Confira 01-referencia/mineracao.json. {e}") from e
     if a.estado == "bloqueada" and not a.bloqueio.strip():
         raise SystemExit("Informe o motivo exato com --bloqueio.")
     if a.estado == "nao_se_aplica" and not x1:
@@ -1412,6 +1426,7 @@ def main(argv=None):
 
     s = sp.add_parser("fase"); s.add_argument("id"); s.add_argument("parte"); s.add_argument("estado", choices=ESTADOS)
     s.add_argument("--agente"); s.add_argument("--nota"); s.add_argument("--bloqueio", default="")
+    s.add_argument("--canais-mineracao", nargs="+", choices=("x1", "tsl", "vsl"))
     s.set_defaults(f=cmd_fase)
 
     s = sp.add_parser("aprovar"); s.add_argument("id"); s.add_argument("parte"); s.add_argument("--nota"); s.set_defaults(f=cmd_aprovar)
