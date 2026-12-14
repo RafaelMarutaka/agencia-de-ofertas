@@ -6,7 +6,7 @@ __pycache__/
 *.bak
 _backup/
 
-# Dados privados e diretórios de versões anteriores
+# Ofertas, cenas, credenciais e configurações privadas
 /ofertas/
 /biblioteca-cenas/
 /config/
