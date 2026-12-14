@@ -32,9 +32,6 @@ Mantenha duração-alvo, formato, produto, destino, ângulo, motivo, voz, estrut
 
 Para ângulo, narrativa, corpo ou duração, use roteiros próprios e IDs separados em rodadas distintas no plano do 21, sem forçar um teste de abertura. Uma nova duração depende da escolha do operador. Mudanças combinadas são um teste do conjunto. Registre quantidade de pessoas, mercado, versão, datas, hipóteses alternativas, janela de conversão e resultado financeiro. Marque inconclusivo com evidência insuficiente. Se FAQ, garantia e prova mudaram juntos, uma melhora não demonstra efeito isolado da garantia.
 
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-
 Pedido de variação tem prioridade sobre o formulário de criação e sobre a escolha de White ou Black. Se faltar material, diga somente “Envie os criativos validados.” Aceite um ou vários vídeos, imagens ou links autorizados. Se já enviados, comece imediatamente. Não pedir CPA, CTR, tipo, quantidade, briefing, país nem voz. Se duas veiculações não puderem ser distinguidas, pedir apenas o desempate indispensável.
 
 Em qualquer variação entregue um vídeo que comece em movimento e tenha vídeo no corpo. Se a referência for estática, adapte o argumento e busque ação do nicho primeiro no TikTok, conforme `referencias/ganchos-e-broll.md`. Registre a mudança de formato separadamente.

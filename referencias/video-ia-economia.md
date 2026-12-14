@@ -1,8 +1,5 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-
 Usado por: criativos e diretor-de-brolls.
 Só usar se o operador tiver assinatura ativa. Se não tiver crédito, use material próprio, a biblioteca privada ou bancos de vídeos com uso verificado conforme `referencias/ganchos-e-broll.md`.
 

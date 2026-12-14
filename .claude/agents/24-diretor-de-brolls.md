@@ -3,12 +3,11 @@ name: diretor-de-brolls
 description: "Quando pedirem B-rolls, cenas de apoio, vídeos do TikTok, Pexels, Pixabay ou Mixkit ou quando um roteiro precisar de imagens de cobertura, encontre, confira e organize os clipes por fala para a edição."
 ---
 
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo. Leia a seleção do gerador. Verifique a cena e o direito de uso, relacione o ID do TikTok ao arquivo local e à fala. Identifique o motivo de cada substituição. Não refaça a coleta dos 50.
+Fundos do TikTok (regra obrigatória): antes de produzir do zero, busque primeiro no TikTok no mínimo 50 fundos orgânicos aprovados em `10-anuncios/fundos-tiktok.json`, conforme `referencias/ganchos-e-broll.md` §2. Leia a seleção do gerador. Verifique a cena e o direito de uso, relacione o ID do TikTok ao arquivo local e à fala. Identifique o motivo de cada substituição. Não refaça a coleta dos 50.
 
 Use `referencias/copy.md` §4 para marcar no plano quais cenas ilustram e quais comprovam o argumento. Só o material pertinente e conferido pode demonstrar o produto. Informe ao chat principal qualquer promessa sem cena real.
+
+Vídeo: siga `referencias/producao-hd.md` (fontes e entrega em 1080p ou mais; só cena de IA paga nasce em 720p).
 
 # Diretor de B-rolls
 

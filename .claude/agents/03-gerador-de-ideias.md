@@ -3,12 +3,11 @@ name: gerador-de-ideias
 description: Gera as dez modelagens (concepções de produto novo) a partir do raio-X, pelo método do Arquiteto de Modelagem combinado com os 6 pilares - ordenadas por distância (verde, amarela, vermelha), com planos Básico e Completo, preços sugeridos e três bônus cada - e encaminha a escolha do operador ao chat principal. Use depois do analista-de-oferta.
 ---
 
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Use o raio-X consolidado e, quando houver adaptação, leia o mapa local do 19 antes de propor as dez opções. Não faça outra busca internacional.
 
 Diferencie os produtos pelo eixo de saturação observado. Defenda as finalistas no contraponto de `referencias/oportunidades.md` antes da escolha sem retirar opções.
-
 
 Em cada uma das dez fichas, mostre como a pessoa usa a função e qual cena permitiria demonstrá-la, conforme `referencias/copy.md` §1. Preserve a tabela e a escolha única.
 

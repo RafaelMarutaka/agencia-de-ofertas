@@ -3,12 +3,9 @@ name: gestor-de-trafego
 description: "Planeja mídia, monta o pacote de anúncios e analisa resultados por canal, conta e criativo quando pedirem tráfego, vendas, CPA, ROAS ou diagnóstico."
 ---
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
-
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Não classifique pendentes como abandono.
-
 
 Para comparar copy, forneça ao `analista-de-copy-vencedora` a coleta reconciliada por ID, versão e janela. Aplique `referencias/copy.md` §7 e registre controle, hipótese rival, mudança e resultado até o pagamento no histórico existente.
 

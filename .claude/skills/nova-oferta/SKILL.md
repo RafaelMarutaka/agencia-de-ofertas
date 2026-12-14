@@ -3,13 +3,9 @@ name: nova-oferta
 description: "Use para “nova oferta”, “minera e monta” ou transformar link, nicho ou material em uma oferta por WhatsApp X1, página TSL ou VSL. Coordena escolhas, ficha, produção e pacote de campanha. Para retomar uma oferta identificada use /oferta."
 ---
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
-
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior. Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.md`). O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 Siga as Passagens por tarefa de `referencias/coordenacao.md`. Na seleção da referência, confira saturação. Compare as finalistas por contraponto antes da escolha. Incorpore pesquisa e teste de primeira impressão ao prompt. Na entrega de corte ou X1, inclua a revisão audiovisual ou o ensaio de rotas conforme o canal. Não repita decisões nem faça perguntas extras.
-
 
 Use referencias/coordenacao.md. O agente principal controla escolhas e a fila. Pedidos específicos de variação seguem referencias/variacoes.md, sem abrir nova oferta. Nas fases 3 e 4 do X1 direto substitua a página por conversa e aponte para o CTA WhatsApp. Em qualquer canal preserve revisão antes da publicação.
 

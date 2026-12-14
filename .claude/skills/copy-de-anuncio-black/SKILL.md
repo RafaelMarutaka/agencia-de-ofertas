@@ -5,18 +5,13 @@ description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narra�
 
 Consulte `referencias/cinco-classicos.md` nas seções A a D. Para nova fala use os sinais do GPS, escolha o princípio de atenção e registre `estrategia` conforme `referencias/producao-hd.md`. Conserve as escolhas do operador. Mantenha fontes e revisão fora da narração.
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
-
-
 Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 Dentro de `criativos-black`, use `referencias/copy.md` §§4 e 5. Localize o custo demonstrável do hábito e a ação possível. Sem dado real, mostre o retrabalho observável. Não atribua perda ou diagnóstico ao espectador. Entregue a ponte para o corpo e confira o destino nos dois formatos.
 
-
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
-Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo chat principal.
-
+Para variar criativo validado, abra o formulário da criativos-white/-black no modo de variar e depois siga `referencias/variacoes.md`.
 
 # Arquiteto de Copy BLACK
 
@@ -78,7 +73,7 @@ Campos essenciais: oferta (página de vendas colada, link, arquivo ou descritivo
 
 ## 4. Pesquisa real antes de escrever
 
-Use pesquisa real antes de criar copy. Na agência, aproveite o GPS e o material do 15. Pesquise na web somente o que faltar, estiver desatualizado ou mudar de mercado. Em pedido avulso sem base, pesquise público e nicho. Para novas peças explore dúvidas e situações ainda não usadas. Contagem e tradução fiel dispensam nova coleta.
+Sempre pesquise de fato o público e o nicho na web antes de escrever, inclusive em "faz mais" da mesma oferta (aí procure dores e cenas novas pra não repetir). O GPS e o `10-anuncios/organico.md` são o ponto de partida, não o fim da pesquisa. Só dispensa pesquisa contar palavras ou devolver tradução fiel de copy já entregue.
 
 1. Da página, extraia: público, dor, objeções, promessa real, produto principal (separado dos bônus), modo de acesso.
 2. Na web (Reddit, fóruns, comentários, grupos, FAQs, avaliações, Biblioteca de Anúncios), procure falas espontâneas: o que o público faz de improviso, onde passa vergonha, o que perde, que desculpa usa, vocabulário nativo. Ideal: 3 fontes independentes, no idioma e mercado da peça.
@@ -139,18 +134,18 @@ Em vídeo mais longo que 45s, escale os tempos e use o tempo a mais pra aprofund
 
 **Modelo base:** siga os tipos de hook e o body de `referencias/modelo-hook-aida.md` (modelar o tipo, nunca copiar a frase).
 
-Estrutura padrão da fala nova. Para outro formato, siga a escolha expressa do operador.
+Padrão da agência para fala nova. Funcionou no Atlas 120 · Massoterapia Chinesa (nov/2026), nas versões normal e BLACK; os vencedores ficaram entre 82 e 98s. Use sempre que o operador não escolher outra estrutura.
 
 | Bloco | O que a fala faz no BLACK |
 | --- | --- |
-| 1. HOOK (até 10 s) | Chame o grupo pela situação. Confronte o hábito e mostre a consequência concreta. Escolha um princípio adequado ao estágio e faça a ponte para uma resposta demonstrável. |
+| 1. HOOK (~10s, ~30 a 36 palavras em PT-BR, ~33 a 40 em espanhol) | Um micro público (subpúblico + ângulo) diferente por roteiro, chamado pelo hábito e nunca por rótulo ou atributo pessoal. Junta **contraintuitivo** (o que ele faz "certo" é o problema), **curiosidade** (pergunta que o vídeo fecha) e **segredo antigo** (só com origem tradicional ou histórica real; nunca inventar história, data ou mestre). Segunda pessoa, com o golpe na dor ou no inimigo nos primeiros 3s, terminando numa frase que puxa a primeira cena do body. |
 | 2. BODY (Interesse e Desejo) | Mostre o custo concreto do hábito, nomeie o produto, abra o entregável e demonstre o uso que resolve a dúvida inicial. Confronte o hábito sem inventar exclusividade ou prometer resultado imediato. |
 | 3. CTA 1 | Uma linha de fricção e a chamada com o nome do botão do destino ("Toque em Saiba mais"). |
 | 4. PÓS-CTA | "Além de você aprender [o que o produto principal ensina], você vai descobrir [mais uma coisa real do produto principal que ainda não foi dita]". Só itens do produto principal, nunca bônus. |
 | 5. CTA FINAL | Curto, com o nome do botão de novo. Sem urgência falsa. |
 
 - **Duração:** até 3 minutos; passar de 2 min só quando a dor, o entregável ou as objeções pedirem. Hook nos primeiros ~10s; ~55 a 65% de tensão antes do produto continua valendo.
-- **Vários roteiros.** Um conceito por ID na descoberta, com hook, cena e corpo próprios. Pode repetir o grupo com outro motivo ou estágio justificado. Para o próximo teste, siga a decisão do 21 ou o pedido expresso em `referencias/variacoes.md`.
+- **Vários roteiros:** cada um com micro público e hook diferentes; o body pode variar pouco. Quando um vencer, a próxima leva é de hooks novos em cima do mesmo body.
 - **Saída:** `COPY BLACK 01 — AIDA | Subpúblico: [grupo] | Ângulo: [motivo] | [consciência] | [sofisticação] | ~[duração] • [n] palavras` e a narração num parágrafo corrido.
 
 Proibido na solução: "o guia ajuda a mudar essa relação", "permite uma jornada", "vale conhecer", "você pode ter clareza", "transforme", "desbloqueie", explicação de professor. Solução = ação que se vê ("abre, escolhe o caso, entrega a ficha pronta").

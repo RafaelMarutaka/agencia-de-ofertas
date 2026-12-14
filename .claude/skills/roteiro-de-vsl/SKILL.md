@@ -5,18 +5,11 @@ description: "Copy de direct response pra ofertas com VSL (substitui o plugin co
 
 Consulte `referencias/cinco-classicos.md` nas seções A, B e D. Ajuste a abertura ao conhecimento do público, retome o anúncio e mostre a prova. Para ads use uma abertura por corpo por padrão e a ficha `estrategia` em `referencias/producao-hd.md`.
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. O CTA prepara o clique para assistir. A apresentação completa mantém seu roteiro longo. A seção 7 só se aplica ao pedido específico de mini-VSL.
-
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
 Por modo, consulte `referencias/copy.md` §§2 e 3 na estratégia, §§4 e 5 no anúncio ou roteiro e §§6 e 7 na auditoria. Use a tese da ficha existente. Anote a resposta de cada curiosidade no briefing. Preserve o formato de cada modo.
-
 
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma VSL validada, siga referencias/variacoes.md e preserve o tom e a estrutura do controle.
-
 
 # Arquiteto de VSL
 

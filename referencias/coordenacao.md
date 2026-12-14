@@ -1,7 +1,6 @@
 # Operação em um chat
 
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior. Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
-
+Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.md`). O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 Abra o Claude Code na raiz confiável do projeto. A configuração de projeto seleciona ceo. Se a sessão não honrar essa configuração, use `claude --agent ceo`. Em /agents confira os nomes registrados. O CLI da agência é executado da raiz com Python 3.12+.
 
@@ -15,7 +14,7 @@ Use um ID estável por oferta e mercado. Para comparar, crie IDs irmãos por mer
 
 Antes de distribuir, consulte a linha aplicável em `referencias/rotas.md` para gatilho, entrada, entrega e destinatário. Mineração em país definido começa pelo 01. Só compare países antes da busca se o pedido for escolher onde minerar. Para adaptar uma referência, resolva o mercado depois do raio-X e antes do 03.
 
-Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho em TikTok, Reels e Shorts. Compare cada destaque a vídeos semelhantes da mesma rede, explicite o alcance relativo e descreva a ação de 0 a 3 s. Sem evidência comparável, classifique como hipótese. Views isoladas não medem retenção de três segundos, cliques ou vendas. Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md` e registre `10-anuncios/fundos-tiktok.json` antes do plano do 24. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo.
+Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho em TikTok, Reels e Shorts. Compare cada destaque a vídeos semelhantes da mesma rede, explicite o alcance relativo e descreva a ação de 0 a 3 s. Sem evidência comparável, classifique como hipótese. Views isoladas não medem retenção de três segundos, cliques ou vendas. 
 
 - Novo pedido de pesquisa → minerador. Com briefing parcial, mostrar os filtros preenchidos para revisão. Se já autorizou a busca com aqueles filtros, siga. Link escolhido → analista-de-oferta. Retomar → /oferta. Desempenho → /trafego. Variações → referencias/variacoes.md, sem briefing de criação.
 - Mostre ao menos 10 ofertas por canal com nota de 0 a 10. Operador escolhe. Analista-de-oferta faz o raio-X. Gerador-de-ideias e analista comparam as dez modelagens pelo método. Operador escolhe. 04 prepara as fontes. Só o 16 escreve coleta e GPS, acrescentando o apoio recebido do 04.

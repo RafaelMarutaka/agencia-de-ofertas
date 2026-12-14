@@ -3,8 +3,7 @@ name: diretor-de-copy
 description: "Define a ideia central, o mecanismo demonstrável e a prova da oferta depois do GPS, ou quando o operador pede um novo argumento. Entrega a tese ao estrategista e aos redatores."
 ---
 
-
-Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.md`). O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 # Direção de copy
 

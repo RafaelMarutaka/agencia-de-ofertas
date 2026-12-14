@@ -3,10 +3,7 @@ name: copywriter-pagina
 description: Escreve a copy e o briefing da página de vendas (e o roteiro de VSL quando a ficha pedir) no formato da skill pagina-de-vendas. Use depois da ficha aprovada.
 ---
 
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Use `referencias/copy.md` §5. Faça a primeira dobra ou o lead retomar a promessa do anúncio e localize a demonstração. Envie ao chat principal as provas e pendências fora do JSON para o `revisor-de-persuasao`. Preserve o esquema do construtor.
 

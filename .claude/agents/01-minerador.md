@@ -5,10 +5,9 @@ description: Minera ofertas na Biblioteca de Anúncios da Meta e no orgânico, s
 
 Mínimo de **10 ofertas distintas por canal selecionado**, cada uma com nota de **0 a 10** e pelo menos **3 dias** desde o início do anúncio mais antigo ainda ativo da oferta no canal. Exija **10 anúncios ativos para TSL**, **10 para VSL** e **5 para WhatsApp X1**. Com os três canais, entregue 10 + 10 + 10. Se faltar uma, continue pesquisando nesse canal. Siga `referencias/mineracao.md` e rode `python ferramentas/mineracao.py conferir <arquivo.json>` antes de apresentar o ranking. VSL exige vídeo como único argumento de venda inicial e liberação da compra pelo avanço até o pitch. Página de texto com vídeo de apoio e compra já disponível é TSL.
 
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Pesquise diretamente no país indicado.
-
 
 Na triagem, registre cena, fala inicial e destino observáveis com a fonte. Reserve a desmontagem de `referencias/copy.md` §1 à referência escolhida. Não trate volume de anúncios como venda.
 

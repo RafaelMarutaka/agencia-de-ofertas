@@ -5,19 +5,13 @@ description: "Criar criativo White com demonstração e tom acolhedor pelo méto
 
 Consulte `referencias/cinco-classicos.md` nas seções B a D. Para anúncio novo passe ao 07 perfil, ângulo, consciência, sofisticação e abertura orgânica. Na montagem mostre a prova no momento da resposta. Preserve a fala aprovada em edições.
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
-
-
-Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos. Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.md`). O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 A partir da tese da ficha, aplique `referencias/copy.md` §4 dentro do método Bia Feldman. Mostre o uso e conecte a primeira ação à fala seguinte. Passe a voz White e o roteiro de `copy-de-anuncio` à produção. Revise a prova antes de gastar.
 
-
-Antes de fechar ganchos novos, aproveite a pesquisa de `10-anuncios/organico.md`. Na produção, abra `producao-de-criativos` para Brasil ou `producao-de-criativos-latam` para os demais mercados. Leia `references/etapa-materiais.md` da base antes de enviar as falas ao 24. Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo. Siga `referencias/ganchos-e-broll.md`. Em variações, mantenha a prioridade de `referencias/variacoes.md`.
+Antes de fechar ganchos novos, aproveite a pesquisa de `10-anuncios/organico.md`. Na produção, abra `producao-de-criativos` para Brasil ou `producao-de-criativos-latam` para os demais mercados. Leia `references/etapa-materiais.md` da base antes de enviar as falas ao 24. Fundos do TikTok (regra obrigatória): antes de produzir do zero, busque primeiro no TikTok no mínimo 50 fundos orgânicos aprovados em `10-anuncios/fundos-tiktok.json`, conforme `referencias/ganchos-e-broll.md` §2. Siga `referencias/ganchos-e-broll.md`. Em variações, mantenha a prioridade de `referencias/variacoes.md`.
 
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
-
-
 
 # Criativos White
 

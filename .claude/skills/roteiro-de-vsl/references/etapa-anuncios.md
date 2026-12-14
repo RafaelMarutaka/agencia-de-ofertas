@@ -4,7 +4,7 @@ Aplique `referencias/copy.md` §§4 e 5. O destino VSL mantém uma abertura por 
 
 Criativo falado que leva o **clique qualificado** pra VSL. Vende o valor de assistir, não o produto. Sem ficha nesta conversa: fazer a Estratégia antes e mostrar só o resumo. Se a lead da VSL já existe, o anúncio casa com ela.
 
-**Anúncio com destino VSL.** Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. Respeite a quantidade, a voz, o tempo e a estrutura do briefing. Adapte os dois CTAs ao conteúdo real da página. O detalhamento longo abaixo é referência opcional.
+**Anúncio com destino VSL.** 
 
 **Ângulos pedidos com frequência:**
 - Dor/vergonha: cena de constrangimento em terceira pessoa ou situação ("aquela hora de escrever o cartão na frente de todo mundo"); bater forte na cena, nunca no atributo; sem humilhar.

@@ -1,7 +1,6 @@
 ## 6. Conferir
 
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior. Confira `criativos.py conferir <id>` e `criativos.py entregas <id>` antes do aceite.
-
+Confira `criativos.py conferir <id>` e `criativos.py entregas <id>` antes do aceite.
 
 Confira o corte inteiro mudo, o som isolado e o conjunto por ID e versão. Snapshots isolados não substituem a reprodução.
 
@@ -57,6 +56,8 @@ Rode em segundo plano (~3 min pra 34s) e, enquanto isso, gere os efeitos sonoros
 ```bash
 VENC=(-c:v libx264 -preset veryfast -crf 18 -profile:v high -level:v 4.1 -pix_fmt yuv420p -r 30 -g 60 -maxrate 10M -bufsize 20M)
 AENC=(-c:a aac -b:a 160k -ar 48000 -ac 2)
+Vídeo: siga `referencias/producao-hd.md` (fontes e entrega em 1080p ou mais; só cena de IA paga nasce em 720p).
+
 # só metadados reais da exportação: nada de software ou data inventados
 META=(-map_metadata -1 -map_chapters -1 -brand mp42
   -metadata:s:v:0 language=por -metadata:s:a:0 language=por -movflags +faststart)

@@ -5,10 +5,7 @@ description: Cria ou refaz a página de vendas (TSL, com espaço pra VSL quando 
 
 Consulte `referencias/cinco-classicos.md` nas seções B e D. Retome a promessa da origem, mostre a prova localizável e revise a continuidade até o checkout.
 
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
 Confira a continuidade com o anúncio em `referencias/copy.md` §§5 e 6. Use a tese da ficha na primeira dobra e identifique onde se vê a prova. Guarde o parecer de revisão fora do JSON e da página pública. Em X1 direto não crie uma página por padrão.
-
 
 # Página de vendas
 

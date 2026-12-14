@@ -2,8 +2,7 @@
 
 Em `referencias/cinco-classicos.md` consulte só a tarefa atual. A orienta o diagnóstico, B a prova no produto, C a abertura, D a revisão e E a verificação de promessas e resultados. Reutilize as decisões do GPS e do 28.
 
-Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
-
+Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.md`). O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 Use só a seção da tarefa. A ficha governa o que se vende. A voz, os blocos e os arquivos de saída pertencem à habilidade do formato. Este guia ajuda a decidir o argumento dentro desses limites. A prioridade segue as regras da raiz, inclusive o pedido atual do operador acima dos padrões das habilidades. Use `referencias/escrita-humanizada.md` no texto final.
 

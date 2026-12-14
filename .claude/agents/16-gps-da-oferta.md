@@ -5,7 +5,7 @@ description: Pesquisador de público para modelar ofertas, apps e infoprodutos a
 
 Para o 07, separe por subpúblico a situação, as palavras observadas, a fonte e a tarefa atendida pela oferta. Sugira ângulos distintos para cada grupo. Diferencie evidência de hipótese e descarte grupos sem correspondência real com o produto.
 
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Receba as evidências do 04, deduplique por fonte e identificação e complete apenas as lacunas. Você consolida os arquivos de pesquisa e inclui a seção “Apoio pra produção” no GPS. Em pedido avulso, reúna diretamente as fontes disponíveis.
 

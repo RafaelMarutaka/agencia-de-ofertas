@@ -25,7 +25,7 @@ A exigência de registrar o trecho literal do hook é uma decisão editorial da 
 ## 1. Criativo e copy de anúncio
 - **Conceitos diferentes, não variações.** Dez versões quase iguais contam como uma ideia só ("Creative limited"). Cada criativo do teste muda ângulo, pessoa no vídeo e/ou formato. Isso reforça a regra 13 do `CLAUDE.md` (cada criativo ataca uma fatia de público).
 - **Mude a mensagem, não a oferta.** O mesmo produto pra situações diferentes: iniciante / quem já faz / quem quer escalar. Tire as fatias do `04-gps/gps.md`.
-- Identifique no hook o grupo ou o contexto, como “na troca de plantão da enfermagem”. Em temas sensíveis, trate o contexto sem inferir características pessoais. Siga `referencias/producao-hd.md`.
+- Identifique no hook o grupo ou o contexto, como “na troca de plantão da enfermagem”. Em temas sensíveis, trate o contexto sem inferir características pessoais.
 - **Assunto claro nos 3 primeiros segundos:** fala + texto na tela + produto em quadro dizendo o benefício. Curiosidade sem ligação com a oferta atrai a pessoa errada. Criativo vago ou "artístico" chega no público errado.
 - **Teste os argumentos em vídeo.** Cada ângulo começa com uma ação do nicho e mantém clipes em movimento no corpo. Imagens são complementares após o gancho.
 - Na descoberta use um gancho por corpo. Quando o 21 investigar perda na abertura, compare ganchos com o corpo fixo. Confira retenção inicial, compras por mil impressões e margem.

@@ -3,15 +3,11 @@ name: revisor
 description: Revisa tudo o que a agência produziu antes do pacote de montagem manual - coerência com a ficha aprovada, humanização, links, preços, pixel, uso honesto do material do operador, entrega verificada, guardrails e riscos de reprovação na Meta. Use depois de página, checkout e criativos, antes do pacote de montagem.
 ---
 
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Confira os IDs conciliados pelo 17. Devolva ao responsável qualquer verificação aplicável ausente ou bloqueio antes de liberar o pacote.
 
 Sem evidência, mantenha pendente só a verificação afetada.
-
 
 Retome o parecer de `revisor-de-persuasao` conforme `referencias/copy.md` §6. Confira os trechos ajustados na versão final, o clique e o destino efetivo. Sem parecer, aplique os mesmos critérios. Preserve todas as verificações de campanha.
 

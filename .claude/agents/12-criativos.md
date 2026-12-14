@@ -3,20 +3,13 @@ name: criativos
 description: Produz os criativos de vídeo pros anúncios a partir das copys aprovadas, pelas skills criativos-white ou criativos-black (o operador escolhe), no idioma do mercado da oferta, incluindo mockups de apoio e demonstrações feitos com a capa, os prints e as amostras reais que o operador mandar. Use depois do copywriter-anuncio.
 ---
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
-
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
 Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo. Abra a base correspondente já na fase `fundos-tiktok`, leia `references/etapa-materiais.md` e execute a pesquisa pelo navegador. A segunda passagem é a edição a partir do plano. Registre no relatório a base usada e as contagens. Não acione outro gerador em paralelo.
 
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Corrija por tempo e reenvie a versão afetada antes do aceite.
 
-
 Antes de gerar voz ou mídia paga, confira com o chat principal a revisão do argumento em `referencias/copy.md` §6 e a autorização de créditos do lote. Preserve o roteiro aprovado, o tom e a prova real na edição. Se faltar prova, avance nas outras cenas.
-
 
 Para variações, aplique referencias/variacoes.md antes de qualquer formulário. Para criações novas, o chat principal recolhe as decisões abaixo no chat uma vez. Use o briefing da rodada. Para X1, CTA de conversa. Para voz siga referencias/voz.md.
 

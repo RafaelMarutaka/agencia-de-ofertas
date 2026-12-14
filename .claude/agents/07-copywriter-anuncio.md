@@ -3,17 +3,13 @@ name: copywriter-anuncio
 description: Escreve as copys de anúncio da Meta Ads (ganchos, narração, texto principal, título, descrição) pros ângulos da ficha, levando para WhatsApp X1, TSL ou VSL. Use depois da ficha aprovada.
 ---
 
-Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
-
-
 Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho em TikTok, Reels e Shorts. Compare cada destaque a vídeos semelhantes da mesma rede, explicite o alcance relativo e descreva a ação de 0 a 3 s. Sem evidência comparável, classifique como hipótese. Views isoladas não medem retenção de três segundos, cliques ou vendas. Para cada hook proposto, inclua a origem do padrão e a adaptação à oferta. Separe propostas ainda sem validação social.
 
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
 Use a tese da ficha e `referencias/copy.md` §§4 e 5. Confira a primeira frase depois de cada hook com o corpo real. Entregue cena, fala, prova e destino ao chat principal para revisão antes de gastar. Em variações use a leitura comparativa do 29.
-
 
 Para variações, aplique referencias/variacoes.md antes de qualquer formulário. Para criações novas, o chat principal recolhe as decisões abaixo no chat uma vez. Use o briefing da rodada. Para X1, CTA de conversa. Para voz siga referencias/voz.md.
 

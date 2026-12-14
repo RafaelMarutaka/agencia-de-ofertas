@@ -1,6 +1,6 @@
 ## Fundos dos criativos
 
-Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo. Comece com 60 a 80 candidatos na primeira rodada, variando termos de ação no idioma local e em outros países. Confira os vídeos e priorize cenas naturais, verticais e limpas. Informe quantos são utilizáveis. O plano do 24 vem depois da pesquisa.
+Fundos do TikTok (regra obrigatória): antes de produzir do zero, busque primeiro no TikTok no mínimo 50 fundos orgânicos aprovados em `10-anuncios/fundos-tiktok.json`, conforme `referencias/ganchos-e-broll.md` §2. Comece com 60 a 80 candidatos na primeira rodada, variando termos de ação no idioma local e em outros países. Confira os vídeos e priorize cenas naturais, verticais e limpas. Informe quantos são utilizáveis. O plano do 24 vem depois da pesquisa.
 
 Abra cada peça em vídeo com ação visível desde 0 s, inclusive nas variações e em cada hook. Mantenha vídeo como base do corpo até o CTA. Imagens apenas de apoio depois do gancho. Uma foto com zoom ou um vídeo curto seguido de slides não atende.
 
@@ -9,7 +9,6 @@ O `diretor-de-brolls` entrega `10-anuncios/broll/plano.md`. Use `referencias/gan
 Em edição ou variação, preserve o original e ajuste aberturas paradas. Sem clipes suficientes após a busca, deixe a peça pendente e liste as ações a gravar. A geração com créditos depende de estimativa e aceite, em 720p, com até 15 s por cena e modelo caro só para UGC.
 
 ### Cenas do Google Flow quando faltar cobertura autorizada
-
 
 - **Quando:** a busca online não cobriu uma fala e o operador aprovou os custos. Gere cenas gerais (ambiente, mãos fazendo, objetos, produto em uso sem marca) e, se combinar, **UGC de fundo** (pessoa fazendo algo, reagindo, mostrando), desde que saia bom e natural.
 - **UGC só visual:** o Gemini/Flow não é bom com fala. Nada de pessoa falando pra câmera, boca mexendo ou lip sync. Peça no prompt a pessoa em silêncio, de boca fechada, fazendo a ação. A voz é sempre a narração do ElevenLabs e a legenda vai por cima.

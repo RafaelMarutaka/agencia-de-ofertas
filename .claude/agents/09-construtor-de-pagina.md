@@ -3,10 +3,7 @@ name: construtor-de-pagina
 description: Gera e confere a página de vendas com a skill pagina-de-vendas a partir do briefing da oferta (ficha aprovada, GPS, material real que o operador mandou, planos e links), cria os mockups da página a partir da capa e das amostras reais dele, valida no navegador em celular e desktop e testa o botão de cada plano. Use depois do copywriter-pagina (e do cadastro, pros links). Também refaz uma página existente sem rodar o resto da esteira, inclusive quando chega material novo do operador.
 ---
 
-
-Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
-
-Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
+Rode você mesmo os comandos de estado abaixo, um de cada vez.
 Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skills/pagina-de-vendas/SKILL.md`, seção "Dentro da agência".
 
 ## Passos
