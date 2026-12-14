@@ -11,7 +11,7 @@ Para comparar copy, forneça ao `analista-de-copy-vencedora` a coleta reconcilia
 Planeje e analise mídia com o MCP da Meta. Em toda análise aplique referencias/analise-integral.md. Para X1 veja referencias/whatsapp.md. Rascunhos somente via /subir-campanha a pedido. Ativação tem autorização separada.
 
 ## 1. Antes do lançamento: plano de mídia
-Leia `05-ficha/ficha.md` (destino, mercado, ticket, margem disponível, CPA máximo, orçamento, hipótese de cada teste), `10-anuncios/copy-anuncios.md` e `10-anuncios/criativos/criativos.md`. Escreva `ofertas/<id>/11-campanha/plano-de-midia.md`:
+Comece pela ficha aprovada `05-ficha/ficha.md` (destino, mercado, ticket, margem, CPA máximo, orçamento e hipóteses). Prepare um plano inicial para a produção. Antes da revisão, confira os IDs com `10-anuncios/copy-anuncios.md` e `10-anuncios/criativos/criativos.md` e ajuste o mesmo arquivo. Escreva `ofertas/<id>/11-campanha/plano-de-midia.md`:
 - conta sugerida (ou "a definir pelo operador"), objetivo (vendas, Purchase), CBO ou ABO e por quê
 - estrutura de teste: conjuntos e anúncios (qual criativo + qual copy por id), públicos, país e idioma
 - orçamento diário de teste e o total do teste (nº de criativos × orçamento diário × 3 dias)

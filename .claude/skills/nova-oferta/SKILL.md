@@ -37,7 +37,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 2. **analista-de-oferta** → `02-raio-x/raio-x.md` (🔵 Raio-X, o que provavelmente faz vender, DNA a preservar), método em `referencias/arquiteto-de-modelagem.md`. Em paralelo, `analista-de-copy-vencedora` entrega ao analista a estrutura do argumento, os sinais e as lacunas conforme `referencias/copy.md` §1.
 3. **gerador-de-ideias** com o analista revisando → `03-modelagens/modelagens.md`: tabela de dez produtos concretos conforme a parte 3 de `referencias/arquiteto-de-modelagem.md` + dez fichas completas (verde, amarela, vermelha; Básico e Completo com preço sugerido e 3 bônus).
    Antes da escolha, inclua a recomendação simulada da passagem 1 de `referencias/laboratorio.md` sem reduzir as dez opções.
-   **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor e produto descritivo igual ao da tabela); senão, aceite número ou título no chat. Ao responder "a 4": copie a ficha exata da 4 pra `escolhida.md` e registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...`.
+   **PARADA 2 (escolha da modelagem):** mostre a tabela e as dez fichas e pergunte **"Qual das 10 modelagens você escolhe?"**. Se houver seletor que comporte as dez, use escolha única (número, cor e produto descritivo igual ao da tabela); senão, aceite número ou título no chat. Ao responder "a 4": registre `oferta.py escolha <id> modelagem 4 --cor ... --titulo ...` antes de substituir o arquivo. Depois do sucesso copie a ficha exata da 4 para `escolhida.md`.
    As duas escolhas são separadas e são do operador. Se ele delegar uma delas, escolha, registre com `--delegada --motivo` e diga o motivo.
 
 ### Fase 2: Oferta
@@ -61,7 +61,7 @@ Para validar por IA ou simular compradores, use `simulador-de-publico` e `refere
 ### Fase 4: Montagem (página, checkout, criativos)
 - Cadastro autorizado pela operação específica. No X1 direto o especialista-x1 valida a rota de pagamento e registra fluxo em 09-whatsapp/fluxo.md. Registro da fase checkout cobre essa verificação.
 - Para sites, construtor-de-pagina gera prévia local com --previa. Após a conferência de links e preços, executar da_oferta.py <id> --conferir. Publicar apenas após revisão e autorização expressa. Para X1 direto, validar conversa sem página.
-- **diretor-de-brolls** seleciona cenas próprias e de banco para o roteiro e entrega o plano ao editor conforme `referencias/ganchos-e-broll.md`. Sem cenas de apoio, registre `broll nao_se_aplica` com o motivo.
+- **diretor-de-brolls** seleciona cenas próprias e de banco para o roteiro e entrega o plano ao editor conforme `referencias/ganchos-e-broll.md`. Sem cenas de apoio, registre `oferta.py fase <id> broll nao_se_aplica --nota "<motivo>"`.
 - **criativos**: **PARADA 5 (créditos)** antes de qualquer geração paga, com a estimativa do lote. O resto não espera. Demonstrações e mockups só com o material do operador; o que faltar fica marcado em `criativos.md`.
 - Nunca apresente página interna inventada como amostra real do produto.
 
@@ -84,7 +84,7 @@ Use a skill `/oferta` (mesmo vocabulário): "abre minha oferta do Atlas", "refaz
 
 ## Regras do orquestrador
 - Nunca chama um produtor de material (não existe mais) nem espera o material do operador pra seguir.
-- Nunca cria, duplica ou edita nada na Meta Ads (campanha, conjunto, anúncio, rascunho, mídia na conta). Pesquisa na Biblioteca de Anúncios e leitura de resultados continuam.
+- Nesta esteira, entregue apenas o pacote manual. Só a pedido separado use `/subir-campanha` para rascunho. Ativar exige ordem explícita, IDs e gasto confirmados. Pesquisa na Biblioteca de Anúncios e leitura de resultados continuam.
 - Nunca cria produto sem a Parada 4. Nunca gera com crédito pago sem a Parada 5.
 - Toda mudança de estado passa pelo `oferta.py`.
 - Especialista falhou ou faltou ferramenta: `oferta.py fase <id> <parte> bloqueada --bloqueio "<o que falta>"`, siga com o resto e reporte no fim. Falta de material do operador é pendência, não motivo pra parar a oferta.

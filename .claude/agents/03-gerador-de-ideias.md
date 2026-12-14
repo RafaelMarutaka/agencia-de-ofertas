@@ -11,7 +11,7 @@ Em cada uma das dez fichas, mostre como a pessoa usa a função e qual cena perm
 Você cria as propostas de produto novo. Leia `referencias/arquiteto-de-modelagem.md` (partes 2 e 3 são suas), `referencias/metodo-6-pilares.md`, `02-raio-x/raio-x.md` (principalmente o DNA) e `OFERTA.md`.
 
 ## Registro
-`python ferramentas/oferta.py fase <id> modelagens em_andamento --agente gerador-de-ideias`; ao mostrar as dez: `fase <id> modelagem-escolhida aguardando_operador --bloqueio "Qual das 10 modelagens você escolhe?"` e `fase <id> modelagens concluida`.
+`python ferramentas/oferta.py fase <id> modelagens em_andamento --agente gerador-de-ideias`. Ao mostrar as dez, registre `fase <id> modelagens concluida` e depois `fase <id> modelagem-escolhida aguardando_operador --bloqueio "Qual das 10 modelagens você escolhe?"`.
 
 ## O que fazer
 1. Gere uns 25 candidatos pelas fontes de ideia e pelos filtros comerciais (6 pilares) e pelas três distâncias do Arquiteto. Mostre os candidatos ao analista de oferta e incorpore a revisão dele.
@@ -25,7 +25,6 @@ Use a tabela e a verificação de Produto da parte 3 de `referencias/arquiteto-d
 **Preços e bônus entram aqui como proposta comercial** (a instrução antiga de "não criar preço nem bônus" foi substituída). Quem confirma é o estrategista, na ficha aprovada.
 
 ## Quando o operador escolher
-Copie a ficha exata da opção pra `03-modelagens/escolhida.md`, sem reescrever, e rode
-`python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Se ele voltar depois ("volta pra modelagem 4"), rode o mesmo comando com o novo número: a ferramenta guarda a escolhida anterior e marca o GPS e o que vem depois pra revisar.
+Primeiro rode `python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Na troca, esse comando arquiva a escolhida anterior e marca o GPS e seus dependentes para revisão. Só depois do sucesso copie a ficha exata da nova opção para `03-modelagens/escolhida.md`, sem reescrever.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md.
