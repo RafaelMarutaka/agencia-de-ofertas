@@ -22,8 +22,11 @@ Para comparar, registre `"teste_abertura":{"grupo":"G1","origem":"agente-21","co
 |---|---|---|
 | `gancho` | Fala inicial e sua chamada | Mesma situação e ângulo. Abertura distinta além de caixa, espaços e pontuação. |
 | `subpublico` | Perfil e trecho que identifica a situação no hook | Trocar `micro_publico`, `chamada_publico` e a abertura. Mesmo motivo, ponte, prova e demonstração. O 33 rejeita sinônimos do mesmo recorte. |
+| `consciencia` | Nível em `estrategia.consciencia` e texto do hook | Mantenha chamada literal, perfil, princípio, ângulo, mercado, corpo e edição. A nova abertura parte de outro conhecimento prévio e encaixa na mesma ponte. |
 | `ponte` | Somente a transição escrita | Gancho igual, retomada e fechamento iguais. Medir chegada ao fim da ponte entre quem iniciou a ponte e conferir vendas. |
 | `visual` | Cena inicial e respectiva família | Mesma fala e `audio_id` verificado. Informar `cena_inicial` e `familia_visual` em cada corte. Trocar só o nome do arquivo não vale. |
+
+Mantenha `sofisticacao` em todas as comparações. Só o teste de `gancho` permite trocar `principio_hook`. Só o teste de `consciencia` permite mudar o estágio. Se a nova abordagem exigir outro corpo, trate como novo conceito. Justifique cada teste pela perda observada conforme `referencias/cinco-classicos.md` E. Um controle vencedor não gera automaticamente mais hooks.
 
 Mantenha duração-alvo, formato, produto, destino, ângulo, motivo, voz, estrutura e botão. Confira tempo real e elementos visuais na edição. Para uma versão histórica, acrescente `"versao":"v3"` ao teste e consulte `10-anuncios/variacoes/controles/v3.json` na mesma oferta, com `oferta` (nome da pasta), `versao`, `idioma`, `canal` e `roteiro` completo do controle. Use a versão arquivada antes da rodada. Preserve o arquivo. Nesse caso o lote contém apenas os novos IDs. Se a referência não puder ser recuperada, deixe a comparação pendente. Só avance como exploração identificada.
 
@@ -52,3 +55,5 @@ O analista monta a lista privada depois da coleta em referencias/analise-integra
 Use taxas entre 0 e 1 e, para X1, conversa_pagamento quando a atribuição permitir. Omitir campos desconhecidos. Só marque comparavel se volume, objetivos, método de cálculo, janela e rastreamento sustentarem a comparação. O resultado sugere um teste. Não declara vencedor nem libera gastos. Com gargalo em pagamento, entregue também rascunhos exploratórios sem publicar.
 
 Nesta etapa aplique também “Plano de teste” de `referencias/decisoes.md`.
+
+Se o roteiro histórico for anterior ao campo `estrategia`, preserve o original. No registro de comparação, ao lado de `roteiro`, inclua `estrategia_legado` com a ficha retrospectiva completa e fontes verificadas. Sem elas a comparação permanece pendente. Novos lotes exigem `estrategia` em todas as peças.

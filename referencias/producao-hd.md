@@ -30,7 +30,7 @@ O CEO entrega ao 07 a ficha, o GPS, a peça orgânica comparável, o plano de m�
 
 | Trecho | O que escrever e mostrar | O que elimina o roteiro |
 |---|---|---|
-| Atenção | Primeiro quadro em ação. Até 10 s para uma situação de um micro público, uma quebra de expectativa e uma curiosidade. Registre o hook de referência e o que foi adaptado. | Pergunta vaga, fala que serviria em qualquer nicho, origem histórica ou depoimento inventado. |
+| Atenção | Primeiro quadro em ação. Até 10 s para uma situação de um micro público, um motivo de atenção e uma pergunta que a peça resolve. Registre o hook de referência e o que foi adaptado. | Pergunta vaga, fala que serviria em qualquer nicho, origem histórica ou depoimento inventado. |
 | Ponte e interesse | A última ideia do hook puxa o problema observado no GPS. Mostre o hábito, o erro ou o ponto em que a pessoa trava e o custo concreto. | O corpo recomeça a história, repete o hook ou troca de público. |
 | Mecanismo e desejo | Diga o nome real do produto. Mostre uma ação, uma tela ou ficha e o detalhe que resolve a dúvida. Feche a curiosidade e uma objeção. Mostre como muda o próximo uso. | Lista abstrata, superlativos sem prova, promessa sem demonstração. |
 | CTA 1 | Peça a ação pelo nome exato do botão e diga o que vem depois. Em X1 convide para conversar. Em TSL ou VSL explique o que verá na página. | Botão errado ou promessa diferente do destino. |
@@ -63,6 +63,16 @@ Grave `10-anuncios/roteiros.json` como lista, uma entrada por ID. Exemplo ilustr
   "micro_publico":"quem está fazendo geleia pela primeira vez",
   "angulo":"evitar que o doce endureça", "chamada_publico":"primeira panela de geleia",
   "fonte_hook":"<referência real e adaptação>", "prova":"<página e detalhe verificado>",
+  "estrategia":{
+    "consciencia":"problema", "sofisticacao":3,
+    "sinal_publico":"Hipótese de erro após esfriar. Confirmar nas dúvidas de iniciantes.",
+    "sinal_mercado":"Hipótese de promessa repetida de ponto certo. Conferir anúncios do nicho.",
+    "principio_hook":"identificacao",
+    "pergunta":"Como conferir o ponto antes de esfriar o pote?", "resposta_em":"demonstracao",
+    "provas":{"mecanismo":"Guia, ficha do ponto, foto do prato",
+              "demonstracao":"Guia, ficha do ponto, passo da gota",
+              "pos_cta":"Guia, ficha do ponto, campo de rendimento"}
+  },
   "produto":"Guia de Geleias", "botao":"Enviar mensagem",
   "hook":"A primeira panela de geleia virou bala depois que esfriou?",
   "ponte":"Olha o que acontece com uma gota no prato frio.",
@@ -75,6 +85,8 @@ Grave `10-anuncios/roteiros.json` como lista, uma entrada por ID. Exemplo ilustr
   "cta_final":"Toque em Enviar mensagem aqui embaixo."
 }]
 ```
+
+Para cada roteiro novo, preencha `estrategia` fora da fala. Use os códigos das seções A e C de `referencias/cinco-classicos.md`. `resposta_em` identifica um bloco presente entre o hook e o CTA 1. Em `provas` use os nomes dos blocos da peça e fontes localizáveis. São obrigatórios `mecanismo` e `pos_cta`, além de `hook` para `historia` e `novidade`. Documente também os demais blocos com afirmações verificáveis. O comando valida a estrutura. O 30 abre as fontes, compara as afirmações e revisa cada frase de `revisar`. Somente `narracao` vai à locução.
 
 No teste inicial, omita `teste_abertura`. Para várias aberturas controladas, siga `referencias/variacoes.md`.
 

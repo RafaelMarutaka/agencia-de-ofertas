@@ -1,5 +1,7 @@
 # Copy de resposta direta
 
+Em `referencias/cinco-classicos.md` consulte só a tarefa atual. A orienta o diagnóstico, B a prova no produto, C a abertura, D a revisão e E a verificação de promessas e resultados. Reutilize as decisões do GPS e do 28.
+
 Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
 

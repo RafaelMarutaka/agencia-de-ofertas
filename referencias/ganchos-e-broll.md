@@ -1,5 +1,7 @@
 # Da pesquisa viral à edição
 
+Para cada abertura selecionada em `organico.md`, registre o princípio dominante da seção C de `referencias/cinco-classicos.md` e a hipótese de atenção. Preserve o link, a abertura e as métricas originais. Na coleta bruta em `organico.json` a classificação é opcional. Ao usar `principio_hook` inclua `hipotese_hook`. Viralização não prova conversão nem autoriza uso do vídeo.
+
 Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
 
 
