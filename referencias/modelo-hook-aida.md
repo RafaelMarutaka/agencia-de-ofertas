@@ -4,7 +4,7 @@ Modelo forte, validado em anúncio real. A IA **modela o tipo** (a lógica de ca
 
 ## A ideia
 - **Mesmo body, hooks diferentes.** Cada hook de ~10 s chama um micro público (uma cena, um momento, um tipo de pessoa) e todos desembocam no mesmo body. O hook segmenta; o body vende.
-- **Objetivo único do hook: parar o scroll.** Ele junta três forças: **contraintuitivo**, **curiosidade** e **segredo antigo / truque com nome** (só com base real na oferta; nunca inventar origem histórica).
+- **Objetivo do hook: parar a pessoa certa.** Hook que para muita gente e traz comprador errado perde para o que para menos e vende mais; nunca prometa no hook o que o body não paga (`referencias/vturb-segredos-da-escala.md` §1). Ele junta três forças: **contraintuitivo**, **curiosidade** e **segredo antigo / truque com nome** (só com base real na oferta; nunca inventar origem histórica).
 
 ## Tipos de hook (modelar, não copiar)
 1. **Resultado em primeira pessoa depois do truque:** "Depois que eu comecei a fazer [o truque/método com nome] [no contexto], [resultado concreto que antes não acontecia]."
@@ -30,3 +30,5 @@ Hook visual: um vídeo de cena que combina com a frase (busque referência no Ti
 - Promessa de saúde, renda ou relacionamento: nada que a oferta não sustente; dado só com fonte.
 - Escrita humanizada (`referencias/escrita-humanizada.md`), idioma e gíria do mercado.
 - Na rodada de teste, mantenha o body fixo e varie só os hooks, um micro público por hook.
+- No passo 2 do body, a prova de como funciona vem antes de qualquer depoimento.
+- Quando os hooks novos sobre o body vencedor pararem de render, o passo seguinte é o mesmo body em outro formato de gravação (`referencias/vturb-segredos-da-escala.md` §7).

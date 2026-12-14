@@ -122,3 +122,36 @@ Use `referencias/variacoes.md` e a coleta integral do gestor. No comparativo por
 - Devolva ao gestor o controle, a mudança isolada, uma hipótese rival, métrica de decisão, limite de perda já autorizado e o que refutaria a ideia. Registre resultado favorável, desfavorável ou inconclusivo no histórico privado existente conforme `referencias/aprendizado.md`. Sem volume ou maturação suficientes, registre incerteza. Dados de uma oferta não viram regra global automaticamente.
 
 Leituras relacionadas · [Angélica Furtado #143](https://www.youtube.com/watch?v=ccdmYIGYob0), [Marconi Romulo #179](https://www.youtube.com/watch?v=2FMHhCHrOig), [Guilherme Chagas #181](https://www.youtube.com/watch?v=d-3ALDPJeIQ). Os episódios e textos são referências de estudo. Exemplos, combinações e critérios deste guia são aplicações editoriais da agência, sem garantia de desempenho.
+
+## 8. Regras tiradas do estudo dos podcasts e dos livros
+
+Uma linha por regra. O relato, os números e quem disse ficam em `referencias/vturb-segredos-da-escala.md` (VT, com a seção) e os livros em `referencias/cinco-classicos.md` F. Em conflito, valem as seções 1 a 7 e a ficha.
+
+**Hook e body do anúncio (07, 28, 30)**
+1. Julgue o hook pela venda de quem ele trouxe. Hook rate e CTR só localizam a perda (VT §1).
+2. Nenhum hook promete o que o body e o destino não pagam: confira CTR contra a retenção dos primeiros 10 s do destino (VT §1).
+3. Escreva o hook como tom de entrada + benefício ou dor, com um detalhe específico que só aquele subpúblico reconhece (VT §1).
+4. No body, prefira a prova de como funciona ao depoimento, e mostre a causa do problema antes da solução (VT §2).
+5. Antes de escrever, anote ideia central (o que vou provar e como), formato, quem fala e só então a estrutura (VT §2).
+6. O trecho entre o CTA 1 e o CTA final carrega curiosidade, prova ou a objeção que falta. Urgência só com limite real (VT §2, Cialdini em F).
+7. Um desejo com motivos diferentes vira anúncios diferentes: um motivo por hook (VT §3, Halbert em F).
+
+**Lead e VSL (08, skill `roteiro-de-vsl`, 30)**
+8. A primeira frase da lead junta promessa, prova e curiosidade. Depois, 3 a 4 provas da mesma promessa, a mais forte primeiro, e o fecho só com curiosidades (VT §4).
+9. A lead guarda a causa e a solução para depois: uma pergunta aberta, uma razão para ficar (VT §4, Great Leads em F).
+10. Escolha a lead pela conversão. Retenção só compara leads do mesmo tipo e do mesmo tamanho (VT §4).
+11. Com um anúncio vencedor, abra a VSL com o mesmo formato, a mesma voz e a mesma prova dele antes de escrever lead nova (VT §4).
+12. A causa do problema sai de algo que o público já vive e já diz, com a palavra dele (VT §4, `referencias/linguagem-do-publico.md`).
+13. Entre na oferta por uma comparação ou história, sem "agora vou apresentar o produto" (VT §4).
+
+**Oferta e página (estrategista, 08)**
+14. Apresente a oferta nesta ordem: o que é, promessa, prova, futuro com o produto, para quem, entregáveis, comparação, preço. Garantia e bônus depois do preço (VT §6).
+15. Depois do preço, continue: como comprar, garantia, bônus e uma objeção por vez (VT §6).
+16. Confira a oferta pela equação de valor: resultado desejado e chance percebida para cima, tempo e esforço para baixo ($100M Offers em F). Em low ticket, promessa pequena e crível vence pilha de bônus (VT §6).
+17. Upsell e bônus aceleram ou garantem a promessa do produto principal. "Próximo problema" fica para depois (VT §6, `referencias/jornada-do-comprador.md`).
+18. Preço falado, prazo e garantia são os reais. Nada de preço maior no vídeo que no checkout (VT §6 e §8).
+
+**Variação e teste (21, 29, gestor)**
+19. Depois da leva de hooks novos, a alavanca seguinte é regravar o mesmo body em outro formato (VT §7, `referencias/variacoes.md`).
+20. Uma variável nova por peça: formato novo entra com body validado, body novo entra em formato validado (VT §7).
+21. Compare cada criativo com o melhor histórico da própria oferta. Número de convidado não é meta (VT §7).

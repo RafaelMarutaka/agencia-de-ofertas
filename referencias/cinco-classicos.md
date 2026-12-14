@@ -64,3 +64,17 @@ Para cada afirmação objetiva, ligue bloco → afirmação → fonte verificáv
 O 21 define antes do teste o controle, a única mudança, a janela, a métrica principal e o critério de parada. O 17 reconcilia IDs e pagamentos, o 20 calcula custos e margem. Compare pedidos pagos únicos e margem por mil impressões (valor total correspondente × 1.000 / impressões), na mesma janela e base de atribuição. Sem denominador, rastreamento ou amostra suficiente, registre inconclusivo.
 
 Use os sinais intermediários para localizar a perda. Mais cliques com menos chegadas pede conferir destino e carregamento. Boa chegada com queda na demonstração pede revisar a ponte e a prova. Conversas sem pagamento pedem ler objeções e conferir o checkout. O 29 registra explicações alternativas antes de atribuir o efeito à copy. Só então o 21 escolhe a próxima variável.
+
+## F. Cinco livros que completam os clássicos
+
+Escolhidos por cobrirem o que A a E não cobrem (abertura de texto longo, oferta, gatilhos, público e desejo). Princípios resumidos com palavras da agência, sem trechos dos livros. As regras de uso estão em `referencias/copy.md` §8.
+
+| Livro | Por que entrou | O que a agência aplica |
+|---|---|---|
+| **Great Leads** (Michael Masterson e John Forde) | É o mapa de qual abertura usar em VSL e página. | Seis aberturas, da mais direta à mais indireta: oferta, promessa, problema e solução, segredo, proclamação e história. Quanto menos a pessoa sabe (seção A), mais indireta a abertura. Uma ideia, uma emoção, uma história e uma ação por peça. |
+| **$100M Offers** (Alex Hormozi) | Dá o critério para montar e conferir a oferta antes da copy. | Valor sobe com o resultado desejado e a chance percebida de chegar lá, e cai com o tempo de espera e o esforço. Bônus, garantia e nome existem para mexer nesses quatro pontos. |
+| **Influence** (Robert Cialdini) | Explica por que prova, autoridade e escassez funcionam e onde viram abuso. | Reciprocidade (entregar a amostra antes de pedir), compromisso, prova social, afinidade, autoridade e escassez. Cada um só com fato verificável (seção E). |
+| **The Boron Letters** (Gary Halbert) | Coloca o público antes do texto. | Primeiro ache quem já está procurando a solução, depois escreva. Texto com cara de conversa, lido em voz alta, parágrafos curtos. Estudar peças vencedoras copiando a estrutura, nunca o texto. |
+| **Cashvertising** (Drew Eric Whitman) | Lista prática dos desejos que movem compra e de como deixar a frase concreta. | Oito desejos básicos (sobreviver, comer bem, fugir de dor e medo, parceria, conforto, ser melhor que os outros, proteger quem ama, aprovação). Ligue o ângulo a um deles, com palavra simples e detalhe específico. |
+
+Ficaram de fora por já estarem em A, B e E: Breakthrough Advertising, Ogilvy on Advertising e Scientific Advertising. Nada do que esses cinco dizem contradiz as seções A a E.

@@ -4,6 +4,7 @@ Toda regra geral ou preferência padrão que o operador mudar ("a partir de agor
 
 | Data | Regra | Antes | Agora | Arquivo editado | Pedido |
 |---|---|---|---|---|---|
+| 2026-12-14 | Estudo VTurb e cinco livros | Episódios só como leitura relacionada; hook com "objetivo único: parar o scroll" | Relato por episódio em `referencias/vturb-segredos-da-escala.md`; 21 regras de uma linha em `copy.md` §8; livros em `cinco-classicos.md` F; hook passa a ser "parar a pessoa certa" e, depois dos hooks novos, o mesmo body em outro formato | vturb-segredos-da-escala.md, copy.md, cinco-classicos.md, modelo-hook-aida.md, CLAUDE.md | Pesquisa dos podcasts Segredos da Escala e dos livros de resposta direta |
 | 2026-12-13 | Especialistas e testes por etapa | Recomendações dispersas | chat principal coordena CRO, monetização e recuperação sem execução externa | referencias/coordenacao.md, referencias/decisoes.md | Implementar os lotes no Claude e no Codex |
 | 2026-12-08 | Algoritmo da Meta 2026 como método geral | Sem referência própria | `referencias/meta-ads-2026.md`, lido por seção pelas skills de criativo, copy, VSL, minerador, página, tráfego e subir-campanha; `trafego.md` vence em conflito | referencias/meta-ads-2026.md, 11 SKILL.md, CLAUDE.md | "atualiza todos" (posts Lona e Bodnar) |
 | 2026-12-08 | Skill atualizada fora do repo | Sem regra | Toda skill com cópia no repo é atualizada lá também, com commit e push | CLAUDE.md | "toda vez q atualizar alguma skill q usa no repo atualiza la tambem" |
