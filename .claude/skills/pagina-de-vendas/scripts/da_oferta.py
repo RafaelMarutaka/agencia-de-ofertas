@@ -41,6 +41,13 @@ def ativo(url):
     except ValueError:
         return False
 
+def valor_de(valor):
+    # O briefing também aceita a legenda completa do preço riscado.
+    if isinstance(valor, str):
+        return re.sub(r"^de\s+|\s+por\s+apenas$", "", valor.strip(), flags=re.I)
+    return valor
+
+
 def validar(o,cfg,previa=False):
     erros=[]
     planos=cfg.get("planos") or {}
@@ -68,6 +75,12 @@ def validar(o,cfg,previa=False):
         if not previa and (not ativo(href) or pl.get("link")!=href):
             erros.append("checkout inativo ou divergente: "+key)
         preco=pl.get("preco")
+        if key == "popup":
+            if "por" not in pl and preco is not None:
+                pl["por"] = preco
+            if preco is not None and (num(preco) != num(pl.get("por")) or moeda(preco) not in (None, cod)):
+                erros.append("preços conflitantes no popup")
+            preco = pl.get("por")
         tab=o.get("planos",{})
         ficha=next((tab[a].get("preco") for a in aliases if a in tab),None)
         if num(preco) is None or (not previa or ficha is not None) and num(preco)!=num(ficha):
@@ -84,7 +97,8 @@ def validar(o,cfg,previa=False):
     basico=num((planos.get("basico") or {}).get("preco"))
     if itens and None not in nums and basico is not None and cod:
         for obj,k,total in [(bonus,"total",sum(nums)),(planos.get("completo",{}),"de",basico+sum(nums))]:
-            if obj.get(k) and (num(obj[k])!=total or moeda(obj[k]) not in (None,cod)):
+            valor = valor_de(obj.get(k)) if k == "de" else obj.get(k)
+            if valor not in (None, "") and (num(valor)!=total or moeda(valor) not in (None,cod)):
                 erros.append("soma de bônus ou De divergente")
             elif not obj.get(k):
                 obj[k]=formatar(total,cod,cfg.get("idioma","pt-BR"))
@@ -99,12 +113,15 @@ def main():
     oid = args[0]
     sys.path.insert(0,str(raiz/"ferramentas"))
     import oferta
+    o = oferta.carregar(oid)
+    if o.get("canal") == "whatsapp":
+        raise SystemExit("Para X1 direto, valide o fluxo em 09-whatsapp/fluxo.md.")
     base = oferta.pasta(oid)
     previa = "--previa" in sys.argv or "--permitir-sem-link" in sys.argv
     briefing_arq = base / "07-pagina" / "briefing.json"
     if not briefing_arq.exists():
         raise SystemExit(f"Falta {briefing_arq} (o copywriter-pagina escreve ele).")
-    o = json.loads((base / "oferta.json").read_text(encoding="utf-8"))
+    oferta.exigir_dependencias(o, "pagina", inicio=previa)
     cfg = json.loads(briefing_arq.read_text(encoding="utf-8"))
     links = {l["nome"]: l["url"] for l in o.get("links", []) if l.get("status") == "ativo" and l.get("url")}
     mudou, divergencias = [], []
@@ -147,7 +164,7 @@ def main():
     site=base/"07-pagina"/("previa" if previa else "site")
     subprocess.run([sys.executable, str(AQUI / "build.py"), str(briefing_arq), str(site)], check=True)
     if "--conferir" in sys.argv:
-        extra = ["--permitir-sem-link"] if "--permitir-sem-link" in sys.argv else []
+        extra = ["--permitir-sem-link"] if previa else []
         r = subprocess.run([sys.executable, str(AQUI / "conferir.py"), str(site / "index.html"), *extra])
         sys.exit(r.returncode)
 
