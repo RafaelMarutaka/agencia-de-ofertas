@@ -194,6 +194,7 @@ def main(argv=None):
         print(__doc__)
         sys.exit(1)
     oid = ids[0]
+    oferta.exigir_dependencias(oferta.carregar(oid), "montagem")
     saida, anuncios, faltas, avisos = montar(oid)
     print(f"{saida}: {len(anuncios)} anúncio(s), {len(faltas)} falta(s), {len(avisos)} aviso(s)")
     for f in faltas:

@@ -564,10 +564,24 @@ def _item_de_texto(t):
     return nome, plano, (partes[1].strip() if len(partes) > 1 else ""), (partes[2].strip() if len(partes) > 2 else "")
 
 
+def confirmar_ficha(o):
+    """Confirma somente itens presentes na ficha, sem promover hipóteses da modelagem."""
+    texto = (oferta.pasta(o["id"]) / "05-ficha/ficha.md").read_text("utf8")
+    nomes = {chave_de("bonus", _item_de_texto(t)[0]) for t in _bonus_da_lista(texto)}
+    tipos = {"order bump": "bump", "upsell": "upsell", "downsell": "downsell"}
+    for tipo, valor in re.findall(r"^-\s*(Order bump|Upsell|Downsell):[ \t]*(.+)$", texto, re.M | re.I):
+        nomes.add(chave_de(tipos[tipo.lower()], _item_de_texto(valor)[0]))
+    for item in escada(o)["itens"].values():
+        if item["estado"] == "proposto" and chave_de(item["tipo"], item["nome"]) in nomes:
+            item["estado"] = "aprovado"
+            item["confirmado_na_ficha"] = o["partes"]["ficha"]["versao"]
+        elif item.get("confirmado_na_ficha") and item["estado"] == "aprovado" and chave_de(item["tipo"], item["nome"]) not in nomes:
+            item["estado"] = "proposto"
+
+
 def cmd_carregar(a):
     o = oferta.carregar(a.id)
     base = oferta.pasta(o["id"])
-    aprovada = ficha_aprovada(o)
     lidos, ignorados = [], []
     fontes = [("modelagem", base / "03-modelagens" / "escolhida.md"),
               ("ficha", base / "05-ficha" / "ficha.md")]
@@ -589,14 +603,15 @@ def cmd_carregar(a):
             if ch in escada(o)["itens"]:
                 ignorados.append(f"{nome} (já registrado)")
                 continue
-            if any(parecidos(nome, x["nome"]) >= 0.8 for x in escada(o)["itens"].values() if x["tipo"] == "bonus"):
+            if origem == "modelagem" and any(parecidos(nome, x["nome"]) >= 0.8
+                                            for x in escada(o)["itens"].values() if x["tipo"] == "bonus"):
                 ignorados.append(f"{nome} (igual a um bônus já registrado)")
                 continue
             upsert_item(o, "bonus", nome, planos=[plano or "completo"], momento=momento or None, necessidade=nec or None,
-                        origem=origem, estado="aprovado" if aprovada else "proposto",
+                        origem=origem, estado="proposto",
                         justificativa=f"vem da {'concepção escolhida' if origem == 'modelagem' else 'ficha'}, redação preservada")
             lidos.append(f"bônus {nome} ({origem})")
-        for m in re.finditer(r"^-\s*(Order bump|Upsell|Downsell):\s*(.*)$", txt, re.M | re.I):
+        for m in re.finditer(r"^-\s*(Order bump|Upsell|Downsell):[ \t]*(.*)$", txt, re.M | re.I):
             tipo = {"order bump": "bump", "upsell": "upsell", "downsell": "downsell"}[m.group(1).lower()]
             val = m.group(2).strip()
             aberto = not val or oferta.sem_acento(val) in ("a definir", "em aberto", "-", "nao", "nenhum")
@@ -605,10 +620,12 @@ def cmd_carregar(a):
             if ch in escada(o)["itens"] or (aberto and any(x["tipo"] == tipo for x in escada(o)["itens"].values())):
                 ignorados.append(f"{tipo} {nome} (já registrado)")
                 continue
-            upsert_item(o, tipo, nome, origem=origem, estado="aberto" if aberto else ("aprovado" if aprovada else "proposto"),
+            upsert_item(o, tipo, nome, origem=origem, estado="aberto" if aberto else "proposto",
                         justificativa=f"vem da {'concepção escolhida' if origem == 'modelagem' else 'ficha'}")
             lidos.append(f"{tipo} {nome} ({origem})")
-    if lidos:
+    if ficha_aprovada(o):
+        confirmar_ficha(o)
+    if lidos or ficha_aprovada(o):
         _salvar(o, "escada carregada da concepção escolhida e da ficha: " + "; ".join(lidos)[:300])
     escrever_md(o)
     print("Carregado: " + ("; ".join(lidos) if lidos else "nada novo"))
@@ -727,9 +744,9 @@ def cmd_ver(a):
 def cmd_para_checkout(a):
     o = oferta.carregar(a.id)
     e = escada(o)
-    print(f"# Configuração comercial aprovada: {o.get('nome') or o['id']}")
     if not ficha_aprovada(o):
-        print("ATENÇÃO: a ficha ainda não foi aprovada. Nada vai pro checkout antes disso.")
+        raise SystemExit("A ficha ainda não foi aprovada. Nada vai pro checkout antes disso.")
+    print(f"# Configuração comercial aprovada: {o.get('nome') or o['id']}")
     for p in ordem_planos(o):
         v = (o.get("planos") or {}).get(p) or {}
         bon = [i["nome"] for i in incluidos(o, p) if i.get("estado") == "aprovado"]

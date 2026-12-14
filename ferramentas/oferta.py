@@ -36,6 +36,8 @@ Tudo roda na raiz do repositório. Exemplos:
   python ferramentas/oferta.py importar privado/exportacoes/atlas-fisio-mx-2026-12-03.zip
 """
 import argparse
+import hashlib
+import ntpath
 import json
 import re
 import shutil
@@ -80,11 +82,11 @@ PARTES = {
     "checkout":            {"nome": "Cadastro e checkout", "caminhos": ["08-checkout/checkout.md"], "agente": "cadastro-de-produto", "deps": ["ficha"]},
     "pagina":              {"nome": "Página de vendas", "caminhos": ["07-pagina/"], "agente": "construtor-de-pagina", "deps": ["ficha", "gps", "checkout"]},
     "organico":            {"nome": "Pesquisa de ganchos", "caminhos": ["10-anuncios/organico.md", "10-anuncios/organico.json"], "agente": "pesquisador-organico", "deps": ["ficha"]},
-    "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps"]},
+    "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps", "organico"]},
     "broll":               {"nome": "Cenas de apoio", "caminhos": ["10-anuncios/broll/"], "agente": "diretor-de-brolls", "deps": ["copy-anuncios"]},
     "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios", "broll"]},
     "plano-de-midia":      {"nome": "Plano de mídia", "caminhos": ["11-campanha/plano-de-midia.md"], "agente": "gestor-de-trafego", "deps": ["ficha"]},
-    "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["checkout", "pagina", "copy-anuncios", "criativos"]},
+    "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["checkout", "pagina", "copy-anuncios", "criativos", "plano-de-midia"]},
     "montagem":            {"nome": "Pacote de montagem manual (Meta)", "caminhos": ["11-campanha/anuncios.json", "11-campanha/montagem-manual.md"],
                             "agente": "gestor-de-trafego", "deps": ["plano-de-midia", "revisao"]},
     "resultados":          {"nome": "Resultados e decisões", "caminhos": ["13-resultados/"], "agente": "gestor-de-trafego", "deps": ["montagem"]},
@@ -140,8 +142,16 @@ def sem_acento(txt):
 
 
 # ---------------------------------------------------------------- leitura e gravação
+def identificador_reservado(oid):
+    # A pasta precisa ser portátil mesmo quando criada fora do Windows.
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(oid)
+    from pathlib import PureWindowsPath
+    return PureWindowsPath(oid).is_reserved()
+
+
 def pasta(oid):
-    if not re.fullmatch(r"(?:_exemplo-)?[A-Za-z0-9][A-Za-z0-9_.-]*", oid) or oid.endswith(".") or Path(oid).is_reserved():
+    if not re.fullmatch(r"(?:_exemplo-)?[A-Za-z0-9][A-Za-z0-9_.-]*", oid) or oid.endswith(".") or identificador_reservado(oid):
         raise SystemExit("Identificador de oferta inválido.")
     base = pasta_ofertas()
     p = base / oid
@@ -155,6 +165,14 @@ def carregar(oid):
     if not arq.exists():
         raise SystemExit(f"Oferta '{oid}' não encontrada (sem {arq}). Use 'encontrar' ou 'migrar'.")
     return normalizar(json.loads(arq.read_text(encoding="utf-8")))
+
+
+def assinatura_texto(arquivo):
+    """Não invalida o aceite por troca de CRLF/LF ou de BOM entre computadores."""
+    if not arquivo.is_file():
+        return None
+    texto = arquivo.read_text("utf-8-sig").strip()
+    return hashlib.sha256(texto.encode("utf8")).hexdigest() if texto else None
 
 
 def normalizar(o):
@@ -183,6 +201,12 @@ def normalizar(o):
     if prod.get("estado") not in FEITO and prod.get("agente") != OPERADOR:
         prod["agente"] = OPERADOR
     o.setdefault("material", [])
+    ficha = partes["ficha"]
+    if ficha["estado"] == "aprovada" and ficha.get("assinatura_aprovada"):
+        atual = assinatura_texto(pasta(o["id"]) / "05-ficha/ficha.md")
+        if atual != ficha["assinatura_aprovada"]:
+            ficha.update(estado="desatualizada", nota="Ficha alterada após o aceite. Solicite nova aprovação.")
+            marcar_dependentes(o, "ficha", "ficha alterada após o aceite")
     return o
 
 
@@ -496,6 +520,8 @@ def cmd_nova(a):
     moedas = {c: getattr(a,c).strip().upper() for c in ("moeda","moeda_midia","moeda_recebimento")}
     if any(v and not re.fullmatch("[A-Z]{3}",v) for v in moedas.values()):
         raise SystemExit("Use códigos de moeda de três letras.")
+    if a.entrada[0] in ("link", "material") and not a.entrada[1].strip():
+        raise SystemExit("Informe a referência recebida.")
     if a.fuso:
         from zoneinfo import ZoneInfo
         try:
@@ -592,6 +618,51 @@ def _aviso_prompt(oid, retomada=False):
           "Confira a sequência diária e as notificações no arquivo antes de entregar.", file=sys.stderr)
 
 
+def conferir_saida(o, parte):
+    if o.get("legado"):
+        return
+    caminhos = {
+        "raio-x": "02-raio-x/raio-x.md", "modelagens": "03-modelagens/modelagens.md",
+        "gps": "04-gps/gps.md", "ficha": "05-ficha/ficha.md",
+        "checkout": "09-whatsapp/fluxo.md" if o.get("canal") == "whatsapp" else "08-checkout/checkout.md",
+        "pagina": "07-pagina/site/index.html", "organico": "10-anuncios/organico.md",
+        "broll": "10-anuncios/broll/plano.md",
+        "copy-anuncios": "10-anuncios/copy-anuncios.md", "criativos": "10-anuncios/criativos/criativos.md",
+        "plano-de-midia": "11-campanha/plano-de-midia.md", "revisao": "12-revisao/revisao.md",
+        "montagem": "11-campanha/montagem-manual.md",
+    }
+    rel = caminhos.get(parte)
+    if not rel:
+        return
+    arq = pasta(o["id"]) / rel
+    modelo = RAIZ / "ferramentas/modelos/oferta" / rel
+    if not arq.is_file() or not arq.read_text("utf8").strip() or (
+            modelo.is_file() and arq.read_text("utf8").strip() == modelo.read_text("utf8").strip()):
+        raise SystemExit(f"Falta preencher {rel} antes de concluir {parte}.")
+
+
+def exigir_dependencias(o, parte, *, inicio=False):
+    deps = PARTES[parte]["deps"]
+    if inicio and parte in ("pagina", "copy-anuncios"):
+        # A prévia e a pesquisa da copy avançam antes do checkout e do ranking.
+        deps = ["ficha"]
+    faltam = []
+    for d in deps:
+        estado = o["partes"][d]["estado"]
+        if (estado not in FEITO or (d in ("ficha", "modelagem-escolhida") and estado != "aprovada")
+                or (d == "referencia" and not o["decisoes"].get("referencia") and not o.get("legado"))):
+            faltam.append(d)
+    if faltam:
+        raise SystemExit("Dependências pendentes: " + ", ".join(faltam))
+    if parte == "gps" and not o.get("legado"):
+        escolhida = pasta(o["id"]) / "03-modelagens/escolhida.md"
+        assinatura = assinatura_texto(escolhida)
+        if not assinatura or assinatura == o["decisoes"].get("modelagem", {}).get("substitui_assinatura"):
+            raise SystemExit("Falta copiar a modelagem para 03-modelagens/escolhida.md.")
+    if parte == "resultados" and not campanhas_vinculadas(o):
+        raise SystemExit("Vincule a campanha do operador antes de registrar resultados.")
+
+
 def cmd_fase(a):
     o = carregar(a.id)
     if a.parte in PARTES_ANTIGAS:
@@ -600,13 +671,28 @@ def cmd_fase(a):
     if a.parte not in PARTES:
         raise SystemExit(f"Parte desconhecida: {a.parte}. Partes: {', '.join(ORDEM)}")
     info = o["partes"][a.parte]
-    if o.get("canal") in ("tsl", "vsl", "whatsapp") and a.estado in ("concluida", "aprovada"):
-        faltam = [d for d in PARTES[a.parte]["deps"] if o["partes"][d]["estado"] not in FEITO
-                  or (d == "ficha" and o["partes"][d]["estado"] != "aprovada")]
-        if faltam:
-            raise SystemExit("Dependências pendentes: " + ", ".join(faltam))
-        if a.parte == "pagina" and o["canal"] == "whatsapp":
-            raise SystemExit("Para X1, registre o fluxo em checkout.")
+    x1 = a.parte == "pagina" and o.get("canal") == "whatsapp"
+    if x1 and a.estado != "nao_se_aplica":
+        raise SystemExit("Para X1, registre o fluxo em checkout.")
+    if a.estado == "bloqueada" and not a.bloqueio.strip():
+        raise SystemExit("Informe o motivo exato com --bloqueio.")
+    if a.estado == "nao_se_aplica" and not x1:
+        if a.parte not in ("organico", "broll") or not (a.nota or "").strip():
+            raise SystemExit("Só dispense pesquisa orgânica ou B-roll com --nota e o motivo.")
+    if a.estado in ("concluida", "aprovada"):
+        if a.parte == "modelagem-escolhida" or (
+                a.parte == "referencia" and not o["decisoes"].get("referencia")):
+            raise SystemExit("Registre a decisão com escolha referencia ou escolha modelagem.")
+        if a.parte == "ficha" and a.cmd != "aprovar":
+            raise SystemExit("Use aprovar <id> ficha após o aceite do operador.")
+        exigir_dependencias(o, a.parte)
+        conferir_saida(o, a.parte)
+    elif a.estado in ("em_andamento", "aguardando_operador") and not PARTES[a.parte].get("manual"):
+        exigir_dependencias(o, a.parte, inicio=True)
+    if info["estado"] in FEITO and a.estado not in FEITO:
+        marcar_dependentes(o, a.parte, f"{a.parte} reaberta")
+    if a.estado in ("concluida", "aprovada") and (info.get("nota") or "").startswith("revisar:"):
+        info["nota"] = ""
     info["estado"] = a.estado
     if a.agente:
         info["agente"] = a.agente
@@ -616,11 +702,24 @@ def cmd_fase(a):
     info["atualizada"] = agora()
     if a.estado == "aprovada":
         info["aprovada"] = info.get("versao", 1)
+        if a.parte == "ficha" and not o.get("legado"):
+            info["assinatura_aprovada"] = assinatura_texto(pasta(o["id"]) / "05-ficha/ficha.md")
     if a.estado in ("concluida", "aprovada") and a.parte in ("pagina", "criativos") and not (o.get("entrega") or {}).get("amostra_pronta"):
-        aviso = (f"{PARTES[a.parte]['nome']} concluída sem amostra real do operador: galeria, demonstração e mockup ficam pendentes "
+        aviso = (f"{PARTES[a.parte]['nome']} sem amostra real do operador: galeria, demonstração e mockup ficam pendentes "
                  f"até ele mandar (nunca usar página interna inventada como amostra)")
-        o.setdefault("pendencias", []).append({"texto": aviso, "origem": "fase", "quando": agora()})
+        pendencias = o.setdefault("pendencias", [])
+        if not any(x["texto"] == aviso and not x.get("resolvida") for x in pendencias):
+            pendencias.append({"texto": aviso, "origem": "fase", "parte": a.parte, "quando": agora()})
         print("aviso: " + aviso, file=sys.stderr)
+    elif a.estado in ("concluida", "aprovada") and a.parte in ("pagina", "criativos"):
+        for x in o.get("pendencias", []):
+            if (x.get("origem") == "fase" and x.get("parte") == a.parte and not x.get("resolvida")
+                    and "sem amostra real do operador" in x["texto"]):
+                x["resolvida"] = agora()
+    if a.parte == "ficha" and a.estado == "aprovada" and o.get("escada") and not o.get("legado"):
+        import jornada
+        jornada.confirmar_ficha(o)
+        jornada.escrever_md(o)
     salvar(o, f"{PARTES[a.parte]['nome']}: {ROTULO[a.estado]}" + (f" ({a.nota or a.bloqueio})" if (a.nota or a.bloqueio) else ""))
     print(f"{o['id']} · {a.parte} → {a.estado}")
     if a.parte == "ficha" and a.estado == "aprovada":
@@ -628,6 +727,8 @@ def cmd_fase(a):
 
 
 def cmd_aprovar(a):
+    if a.parte not in PARTES:
+        raise SystemExit(f"Parte desconhecida: {a.parte}")
     a.estado, a.agente, a.bloqueio = "aprovada", None, ""
     a.nota = a.nota if a.nota is not None else f"aprovada pelo operador (v{carregar(a.id)['partes'][a.parte].get('versao', 1)})"
     cmd_fase(a)
@@ -636,7 +737,9 @@ def cmd_aprovar(a):
 def cmd_escolha(a):
     o = carregar(a.id)
     reg = {"valor": a.valor, "titulo": a.titulo or "", "quando": agora(), "delegada": a.delegada, "motivo": a.motivo or ""}
-    if a.delegada and not a.motivo:
+    if not a.valor.strip():
+        raise SystemExit("Informe uma escolha.")
+    if a.delegada and not (a.motivo or "").strip():
         raise SystemExit("Escolha delegada precisa de --motivo (o motivo fica registrado).")
     if a.tipo == "referencia":
         reg["link"] = a.link or (a.valor if a.valor.startswith("http") else "")
@@ -644,25 +747,32 @@ def cmd_escolha(a):
         o["decisoes"]["referencia"] = reg
         o["partes"]["referencia"].update(estado="concluida", nota=reg["titulo"] or reg["valor"], bloqueio="", atualizada=agora())
         if anterior and anterior.get("valor") != a.valor:
+            o.setdefault("decisoes_anteriores", []).append(anterior)
+            arquivar(o, "referencia", "a referência mudou")
             marcar_dependentes(o, "referencia", "a referência mudou")
         txt = f"Oferta original escolhida: {reg['titulo'] or reg['valor']}"
     else:
+        if not re.fullmatch(r"[1-9]|10", a.valor.strip()):
+            raise SystemExit("Escolha uma modelagem de 1 a 10.")
+        exigir_dependencias(o, "modelagem-escolhida")
         reg["numero"] = int(a.valor)
         reg["cor"] = a.cor or ""
         anterior = o["decisoes"].get("modelagem")
         if anterior and anterior.get("numero") != reg["numero"]:
+            reg["substitui_assinatura"] = assinatura_texto(pasta(o["id"]) / "03-modelagens/escolhida.md")
             o.setdefault("decisoes_anteriores", []).append(anterior)
             arquivar(o, "modelagem-escolhida", f"troca da modelagem #{anterior.get('numero')} pela #{reg['numero']}")
             marcar_dependentes(o, "modelagem-escolhida", f"modelagem trocada pra #{reg['numero']}")
+        elif anterior and anterior.get("substitui_assinatura"):
+            reg["substitui_assinatura"] = anterior["substitui_assinatura"]
         o["decisoes"]["modelagem"] = reg
         o["partes"]["modelagem-escolhida"].update(estado="aprovada", aprovada=o["partes"]["modelagem-escolhida"].get("versao", 1), bloqueio="",
                                                   nota=f"#{reg['numero']} {reg['cor']} {reg['titulo']}".strip(), atualizada=agora())
-        o["partes"]["modelagens"]["estado"] = "concluida" if o["partes"]["modelagens"]["estado"] != "aprovada" else "aprovada"
         if reg["titulo"] and (not o.get("nome") or o["nome"] == o["id"]):
             o["nome"] = reg["titulo"]
         txt = f"Modelagem escolhida: #{reg['numero']} {reg['titulo']}".strip()
     if a.delegada:
-        txt += f" (delegada ao Claude: {a.motivo})"
+        txt += f" (delegada ao agente: {a.motivo})"
     salvar(o, txt)
     print(txt)
 
@@ -708,9 +818,14 @@ def cmd_versao(a):
     o = carregar(a.id)
     if a.parte not in PARTES:
         raise SystemExit(f"Parte desconhecida: {a.parte}")
+    if not a.motivo.strip():
+        raise SystemExit("Informe o motivo da nova versão.")
+    if a.parte == "pagina" and o.get("canal") == "whatsapp":
+        raise SystemExit("Para X1, registre o fluxo em checkout.")
+    exigir_dependencias(o, a.parte, inicio=True)
     copiados = arquivar(o, a.parte, a.motivo)
     info = o["partes"][a.parte]
-    info.update(estado="em_andamento", nota=f"v{info['versao']}: {a.motivo}", atualizada=agora())
+    info.update(estado="em_andamento", bloqueio="", nota=f"v{info['versao']}: {a.motivo}", atualizada=agora())
     afetadas = [] if a.sem_cascata else marcar_dependentes(o, a.parte, f"{PARTES[a.parte]['nome']} foi pra v{info['versao']} ({a.motivo})")
     salvar(o, f"{PARTES[a.parte]['nome']}: nova versão v{info['versao']} ({a.motivo})")
     print(f"{PARTES[a.parte]['nome']} agora na v{info['versao']}. Versão anterior guardada: {', '.join(copiados) or 'sem arquivos ainda'}.")
@@ -731,6 +846,8 @@ def _padroes_preco(valor):
 
 def cmd_preco(a):
     o = carregar(a.id)
+    if not a.valor.strip() or not a.plano.strip():
+        raise SystemExit("Informe plano e valor.")
     planos = o.setdefault("planos", {})
     plano = planos.setdefault(a.plano, {"nome": a.plano})
     antigo = plano.get("preco")
@@ -738,9 +855,11 @@ def cmd_preco(a):
     if a.nome:
         plano["nome"] = a.nome
     msg = f"preço do plano {plano.get('nome', a.plano)}: {antigo or 'sem preço'} → {a.valor}"
-    if antigo and antigo != a.valor and o["partes"]["ficha"]["estado"] in FEITO | {"desatualizada"}:
+    if antigo != a.valor and o["partes"]["ficha"]["estado"] in FEITO | {"desatualizada"}:
         arquivar(o, "ficha", msg)
         o["partes"]["ficha"].update(estado="aguardando_operador", nota=f"confirmar {msg}", atualizada=agora())
+        if not antigo:
+            marcar_dependentes(o, "ficha", msg)
     achados = []
     if antigo and antigo != a.valor:
         pats = _padroes_preco(antigo)
@@ -795,8 +914,27 @@ def cmd_recursos(a):
             print(json.dumps(r, ensure_ascii=False))
 
 
+def invalidar_entrega(o):
+    if o.get("entrega", {}).pop("entrega_verificada", None):
+        for link in o["links"]:
+            if link["nome"] == "entrega":
+                link["status"] = "inativo"
+        for parte in ("revisao", "montagem"):
+            info = o["partes"][parte]
+            if info["estado"] in ("concluida", "aprovada"):
+                info.update(estado="desatualizada", nota="Verificar novamente o acesso do comprador.")
+
+
 def cmd_link(a):
     o = carregar(a.id)
+    anterior = next((l for l in o["links"] if l["nome"] == a.nome), None)
+    if anterior and (a.status != anterior["status"] or (a.url and a.url != anterior["url"])):
+        if a.nome in ("produto", "entrega"):
+            invalidar_entrega(o)
+        elif a.nome.startswith("checkout-"):
+            marcar_dependentes(o, "checkout", "link de checkout alterado")
+        elif a.nome == "pagina":
+            marcar_dependentes(o, "pagina", "destino alterado")
     for l in o["links"]:
         if l["nome"] == a.nome:
             l.update(url=a.url or l["url"], status=a.status, quando=agora())
@@ -814,6 +952,7 @@ def cmd_entrega(a):
         ent["amostra_pronta"] = {"quando": agora(), "nota": a.nota or ""}
         txt = "amostra pronta (já dá pra trabalhar página e criativos)"
     elif a.etapa == "final":
+        invalidar_entrega(o)
         if not ent.get("amostra_pronta"):
             ent["amostra_pronta"] = {"quando": agora(), "nota": "implícita no produto final"}
         ent["produto_final_pronto"] = {"quando": agora(), "nota": a.nota or ""}
@@ -821,7 +960,13 @@ def cmd_entrega(a):
     else:
         if not ent.get("produto_final_pronto"):
             raise SystemExit("Antes da entrega verificada, marque 'entrega <id> final' com o material completo conferido.")
-        if not a.link or not a.acesso_testado:
+        from urllib.parse import urlsplit
+        try:
+            url = urlsplit(a.link or "")
+            valido = url.scheme in ("https", "http") and url.hostname and not url.username and not re.search(r"\s", a.link)
+        except ValueError:
+            valido = False
+        if not valido or not a.acesso_testado:
             raise SystemExit("Entrega verificada precisa de --link (link de entrega) e --acesso-testado (acesso do comprador conferido).")
         ent["entrega_verificada"] = {"quando": agora(), "nota": a.nota or "", "link": a.link}
         o["links"] = [l for l in o["links"] if l["nome"] != "entrega"] + [{"nome": "entrega", "url": a.link, "status": "ativo", "quando": agora()}]
@@ -861,7 +1006,7 @@ def cmd_material(a):
         if not o.get("material") and not material_faltando(o):
             print("nada registrado")
         return
-    if not a.arquivo and not a.link:
+    if not a.arquivo and not (a.link or "").strip():
         raise SystemExit("Passe --arquivo <caminho> (pode repetir) ou --link <url>.")
     info = MATERIAL[a.tipo]
     itens = [{"tipo": a.tipo, "arquivo": _copiar_pra_oferta(o, arq, info["pasta"]), "link": "", "nota": a.nota or "", "quando": agora()}
@@ -878,6 +1023,7 @@ def cmd_material(a):
         n = sum(1 for x in lista if x["tipo"] == "amostra")
         ent["amostra_pronta"] = {"quando": agora(), "nota": f"{n} amostra(s) real(is) enviada(s) pelo operador"}
     if a.tipo == "produto":
+        invalidar_entrega(o)
         ent.setdefault("amostra_pronta", {"quando": agora(), "nota": "implícita no produto final"})
         ent["produto_final_pronto"] = {"quando": agora(), "nota": a.nota or "produto pronto, informado pelo operador"}
         if a.link:
@@ -901,8 +1047,8 @@ def cmd_material(a):
             pi["nota"] = pi["nota"][:-1] + f", {info['rotulo'].lower()})"
             afetadas.append(parte)
     if afetadas:
-        # a revisão confere tudo de novo; o pacote da Meta só muda se mudou algo que vai no anúncio ou no destino
-        cascata = ["revisao"] + (["montagem"] if set(afetadas) & {"pagina", "criativos"} else [])
+        # a revisão e seu pacote dependem das peças e do destino atualizados
+        cascata = ["revisao", "montagem"]
         for parte in cascata:
             if o["partes"][parte]["estado"] in ("concluida", "aprovada"):
                 o["partes"][parte].update(estado="desatualizada", nota=f"revisar: {motivo}")
@@ -920,6 +1066,8 @@ def cmd_material(a):
 def cmd_campanha(a):
     """Vincula à oferta uma campanha que o operador criou no Gerenciador (só leitura daqui pra frente)."""
     o = carregar(a.id)
+    if not a.cid.strip():
+        raise SystemExit("Informe o ID da campanha.")
     if a.rascunho:
         o.setdefault("rascunhos", {})[a.cid] = {"conta": a.conta, "nome": a.nome, "estado":"DRAFT"}
         salvar(o, "Rascunho sem veiculação " + a.cid)
