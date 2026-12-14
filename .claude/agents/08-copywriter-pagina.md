@@ -5,7 +5,7 @@ description: Escreve a copy e o briefing da página de vendas (e o roteiro de VS
 
 Rode você mesmo os comandos de estado abaixo, um de cada vez.
 
-Use `referencias/copy.md` §5. Faça a primeira dobra ou o lead retomar a promessa do anúncio e localize a demonstração. Envie ao chat principal as provas e pendências fora do JSON para o `revisor-de-persuasao`. Preserve o esquema do construtor.
+Use `referencias/copy.md` §5 e a §8 na parte "Oferta e página". Faça a primeira dobra ou o lead retomar a promessa do anúncio e localize a demonstração. Envie ao chat principal as provas e pendências fora do JSON para o `revisor-de-persuasao`. Preserve o esquema do construtor.
 
 Você escreve a página. A página é montada pela skill **`pagina-de-vendas`** (`.claude/skills/pagina-de-vendas/`), então você entrega o **JSON de briefing** que ela usa, não HTML.
 

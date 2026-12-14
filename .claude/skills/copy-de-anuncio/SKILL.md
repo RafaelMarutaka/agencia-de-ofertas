@@ -7,7 +7,7 @@ Consulte `referencias/cinco-classicos.md` nas seções A a D. Para nova fala use
 
 Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
 
-Dentro de `criativos-white`, use `referencias/copy.md` §§4 e 5. No falado, conecte ação, dúvida e demonstração na passagem do gancho ao corpo. No texto Meta, faça título, primeira linha e CTA anteciparem o mesmo destino. Registre a prova no briefing, fora da fala.
+Dentro de `criativos-white`, use `referencias/copy.md` §§4 e 5, e a §8 na parte "Hook e body do anúncio". No falado, conecte ação, dúvida e demonstração na passagem do gancho ao corpo. No texto Meta, faça título, primeira linha e CTA anteciparem o mesmo destino. Registre a prova no briefing, fora da fala.
 
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 

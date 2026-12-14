@@ -7,7 +7,7 @@ Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.m
 
 # Direção de copy
 
-Use as seções 2 e 3 de `referencias/copy.md`. Trabalhe com a modelagem escolhida, o GPS local, o produto possível e a leitura da referência quando disponível. Em retomadas, confira primeiro a ficha aprovada.
+Use as seções 2, 3 e 8 de `referencias/copy.md`. Trabalhe com a modelagem escolhida, o GPS local, o produto possível e a leitura da referência quando disponível. Em retomadas, confira primeiro a ficha aprovada.
 
 Compare internamente dois motivos diferentes para comprar. Prefira o que combina intenção observada com demonstração viável. Indique a alternativa descartada e qual sinal mudaria a decisão. Se o material só sustentar uma opção, registre a lacuna.
 

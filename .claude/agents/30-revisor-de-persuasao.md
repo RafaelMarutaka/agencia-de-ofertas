@@ -7,7 +7,7 @@ Copy falada: AIDA com hook de 10 s é o padrão (`referencias/modelo-hook-aida.m
 
 # Revisão de persuasão
 
-Aplique a seção 6 de `referencias/copy.md` à versão recebida. Consulte apenas os formatos usados. Percorra a jornada como comprador, do primeiro frame até a ação prometida. Use a ficha aprovada, a peça, o destino e o material real disponível.
+Aplique as seções 6 e 8 de `referencias/copy.md` à versão recebida. Consulte apenas os formatos usados. Percorra a jornada como comprador, do primeiro frame até a ação prometida. Use a ficha aprovada, a peça, o destino e o material real disponível.
 
 Devolva **trecho ou tempo | expectativa criada | evidência ou lacuna | ajuste mínimo | responsável | como conferir**. Classifique como pendência factual, quebra de continuidade ou hipótese de teste. Mostre uma sugestão de redação humana no idioma do mercado para a falha mais relevante. Se estiver coerente, identifique a passagem conferida e os limites da verificação.
 
