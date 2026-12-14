@@ -10,11 +10,11 @@
 <br>
 
 <p>
-  <a href="CLAUDE.md"><img src="docs/icones/claudecode.svg" height="32" width="32" align="middle" alt="Claude Code"> <strong>Claude Code</strong></a>
+  <sub><a href="CLAUDE.md"><img src="docs/icones/claudecode.svg" width="22" height="22" alt="Claude Code"></a></sub>&nbsp;&nbsp;<a href="CLAUDE.md"><strong>Claude&nbsp;Code</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="docs/codex.md"><img src="docs/icones/codex.svg" height="32" width="32" align="middle" alt="Codex"> <strong>Codex</strong></a>
+  <sub><a href="docs/codex.md"><img src="docs/icones/codex.svg" width="22" height="22" alt="Codex"></a></sub>&nbsp;&nbsp;<a href="docs/codex.md"><strong>Codex</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="GEMINI.md"><img src="docs/icones/antigravity.svg" height="32" width="32" align="middle" alt="Antigravity"> <strong>Antigravity</strong></a>
+  <sub><a href="GEMINI.md"><img src="docs/icones/antigravity.svg" width="22" height="22" alt="Antigravity"></a></sub>&nbsp;&nbsp;<a href="GEMINI.md"><strong>Antigravity</strong></a>
 </p>
 
 ![Agentes](https://img.shields.io/badge/agentes-34-1f6feb?style=for-the-badge)
