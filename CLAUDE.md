@@ -7,7 +7,7 @@ Antes de distribuir, consulte a linha aplicável em `referencias/rotas.md` para 
 
 Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho em TikTok, Reels e Shorts. Compare cada destaque a vídeos semelhantes da mesma rede, explicite o alcance relativo e descreva a ação de 0 a 3 s. Sem evidência comparável, classifique como hipótese. Views isoladas não medem retenção de três segundos, cliques ou vendas. Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo.
 
-Agência de ofertas digitais por página TSL, VSL ou WhatsApp X1. O CEO coordena o chat. Leia referencias/coordenacao.md para roteamento, permissões de pasta, entregas e decisões. Consulte referencias/whatsapp.md para X1, referencias/variacoes.md para variações, referencias/analise-integral.md em toda análise de desempenho e referencias/voz.md para ElevenLabs.
+Agência de ofertas digitais por página TSL, VSL ou WhatsApp X1. O chat principal coordena o chat. Leia referencias/coordenacao.md para roteamento, permissões de pasta, entregas e decisões. Consulte referencias/whatsapp.md para X1, referencias/variacoes.md para variações, referencias/analise-integral.md em toda análise de desempenho e referencias/voz.md para ElevenLabs.
 
 "Operador" é quem usa a agência. A agência serve pra qualquer ticket (baixo, médio ou alto) e qualquer nicho.
 
@@ -34,14 +34,10 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Assunto | Arquivo | Quem lê / em que etapa |
 |---|---|---|
 | Escrita humanizada, idioma e tratamento por mercado | `referencias/escrita-humanizada.md` | todo agente que escreve, ao escrever e antes de entregar; revisor |
-| Arbitragem, quatro eixos de saturação e contraponto | `referencias/oportunidades.md` | CEO, cacador-de-oportunidades-internacionais e analista-de-saturacao |
-| Pesquisa de apps e teste de primeira impressão | `referencias/entregavel-codex.md` | especialista-em-experiencia-de-produto |
-| Corte mudo, som e conjunto por versão | `referencias/ganchos-e-broll.md` | diretor-de-qualidade-audiovisual |
-| Conversas perdidas e simulação de rotas | `referencias/laboratorio-x1.md` | analista-de-comportamento-x1 e especialista-x1 |
-| Atualizar a agência no computador | `docs/atualizacao.md` | CEO, via `ferramentas/atualizar.py` |
+| Atualizar a agência no computador | `docs/atualizacao.md` | chat principal, via `ferramentas/atualizar.py` |
 | Preferências padrão, aprendizados, o que ficou desatualizado | `referencias/padroes-da-agencia.md` | estrategista (ficha), copywriters, criativos, revisor |
-| Diagnóstico, monetização e recuperação | `referencias/decisoes.md` | CEO seleciona a etapa e o guia temático indicado nela. |
-| Simulação de compradores, escassez e comparação com vendas reais | `referencias/laboratorio.md` | CEO e simulador-de-publico nas modelagens, ficha, revisão e resultados |
+| Diagnóstico, monetização e recuperação | `referencias/decisoes.md` | chat principal seleciona a etapa e o guia temático indicado nela. |
+| Simulação de compradores, escassez e comparação com vendas reais | `referencias/laboratorio.md` | chat principal e simulador-de-publico nas modelagens, ficha, revisão e resultados |
 | Raio-X e 10 modelagens | `referencias/arquiteto-de-modelagem.md` (+ `metodo-6-pilares.md`) | analista e gerador, fase 1 |
 | Mineração e palavras-chave | `.claude/skills/minerador-de-oferta/` | minerador, fase 1 |
 | Página e modelos | `.claude/skills/pagina-de-vendas/`, `referencias/modelos-de-pagina.md` | copywriter-pagina e construtor, produção |
@@ -83,7 +79,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 
 13. **Copy de anúncio e criativos: sempre pelas skills `criativos-white` ou `criativos-black`**, que puxam o `copy-de-anuncio` (ou o black) conforme o criativo. Nunca rode o `copy-de-anuncio` sozinho pra anúncio. Cumpra tudo o que essas duas skills mandam; o que não der, diga qual item e por quê. O teste inicial leva só os criativos necessários pra validar, 1 gancho por ângulo, salvo pedido expresso ou formato de VSL com 3 hooks + 1 body. Ganchos novos e variações só depois que um anúncio for validado. **Na criação nova, se a voz ainda estiver em aberto, mostre a pergunta com botões "Criativos white ou Criativos black" (`AskUserQuestion`, `referencias/formularios.md` > 4) e chame a skill do que o operador escolher.** A quantidade de anúncios sai do briefing. Para variações vale `referencias/variacoes.md`, sem repetir o formulário. No primeiro teste, **cada criativo ataca uma fatia de público diferente, com ângulo tirado da pesquisa de público** (`04-gps/gps.md`). Proponha as fatias e os ângulos com a fonte de cada um e deixe o operador escolher.
 14. Criação nova pede escolha White ou Black e o formulário da opção. Variação de peça validada exige apenas os criativos. Siga referencias/variacoes.md.
-15. O CEO conduz formulários e aprovações no chat. Consulte os arquivos da etapa conforme o contexto. Preserve os formatos, decisões comerciais e controles de segurança.
+15. O chat principal conduz formulários e aprovações no chat. Consulte os arquivos da etapa conforme o contexto. Preserve os formatos, decisões comerciais e controles de segurança.
 
 ## Decisões e privacidade
 Mudanças específicas ficam na oferta. /aprender propõe regras gerais sem dados pessoais. Publicar no GitHub ou substituir arquivos externos exige autorização própria. Confirme antes de credenciais, cadastros, pagamentos, exclusões, publicações, mensagens em nome do operador e ações irreversíveis.
@@ -124,7 +120,7 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 
 ## Como os agentes trabalham juntos
-O CEO fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
+O chat principal fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
 

@@ -5,9 +5,9 @@ description: "Planeja mídia, monta o pacote de anúncios e analisa resultados p
 
 Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
-Em perdas X1, passe ao `analista-de-comportamento-x1` os estados reconciliados por coorte conforme `referencias/laboratorio-x1.md`. Não classifique pendentes como abandono.
+Não classifique pendentes como abandono.
 
 
 Para comparar copy, forneça ao `analista-de-copy-vencedora` a coleta reconciliada por ID, versão e janela. Aplique `referencias/copy.md` §7 e registre controle, hipótese rival, mudança e resultado até o pagamento no histórico existente.
@@ -21,21 +21,21 @@ Comece pela ficha aprovada `05-ficha/ficha.md` (destino, mercado, ticket, margem
 - orçamento diário de teste e o total do teste (nº de criativos × orçamento diário × 3 dias)
 - hipótese de cada teste e o critério de decisão (quanto gastar sem venda antes de pausar, volume mínimo pra decidir)
 - nomes padronizados: `[OFERTA] [MERCADO] [TSL|VSL|X1] - TESTE - <data>` / `ABERTO - <ângulo>` / `<id do criativo>`
-Registro pelo CEO: `python ferramentas/oferta.py fase <id> plano-de-midia concluida`.
+Registro pelo chat principal: `python ferramentas/oferta.py fase <id> plano-de-midia concluida`.
 
 ## 2. Pacote de montagem manual (fim da fase de lançamento)
 
 Antes de incluir uma peça, confira a revisão da abertura e do corpo em vídeo segundo `referencias/ganchos-e-broll.md`. Se só houver fotos, encaminhe ao diretor de B-rolls para buscar vídeos do nicho primeiro no TikTok. Sem vídeo aprovado, sinalize a pendência. A extensão do arquivo não comprova movimento.
 Depois da revisão, junte o que o operador vai usar no Gerenciador:
 1. Escreva `ofertas/<id>/11-campanha/anuncios.json` (modelo já vem na pasta): conta, campanha (nome, objetivo, estrutura, orçamento), pixel, e **um item por anúncio** com `id` (o mesmo da copy e do arquivo), `conjunto`, `arquivo` (caminho relativo à pasta da oferta, ex.: `10-anuncios/criativos/A1-G1.mp4`), `formato`, `texto_principal`, `titulo`, `descricao`, `botao` (o do padrão ou da decisão da oferta) e `destino` (link da página publicada). Copie a copy exatamente como está em `copy-anuncios.md` (versão revisada).
-2. O CEO executa e você confere: `python ferramentas/montagem.py <id> --registrar`. Ele escreve `11-campanha/montagem-manual.md` (por anúncio: arquivo, copy, botão, destino, URL do site e parâmetros de URL com as UTMs da Utmify) e marca a parte `montagem` concluída, ou bloqueada com o que falta (arquivo, link da página, botão).
+2. O chat principal executa e você confere: `python ferramentas/montagem.py <id> --registrar`. Ele escreve `11-campanha/montagem-manual.md` (por anúncio: arquivo, copy, botão, destino, URL do site e parâmetros de URL com as UTMs da Utmify) e marca a parte `montagem` concluída, ou bloqueada com o que falta (arquivo, link da página, botão).
 3. Diga ao operador numa linha onde está o pacote e o que ainda falta, se faltar, e ofereça deixar em rascunho na Meta (`/subir-campanha`). Não espere ele publicar: a esteira da agência termina aqui.
 
 "Me mostra tudo que preciso pra subir essa oferta na Meta": rode `montagem.py <id>` de novo (confere arquivos e links atuais) e mostre `11-campanha/montagem-manual.md`.
 
 ## 3. Depois que o operador criou a campanha: leitura de desempenho
 "Já subi a campanha, esse é o ID. Analisa os últimos três dias":
-1. O CEO vincula: `python ferramentas/oferta.py campanha <id> --id <id da campanha> [--nome "..."] [--conta "..."]`. Uma oferta pode ter mais de uma campanha vinculada. Se o operador não disse de qual oferta é, ache pelo nome (`oferta.py encontrar`) ou pergunte.
+1. O chat principal vincula: `python ferramentas/oferta.py campanha <id> --id <id da campanha> [--nome "..."] [--conta "..."]`. Uma oferta pode ter mais de uma campanha vinculada. Se o operador não disse de qual oferta é, ache pelo nome (`oferta.py encontrar`) ou pergunte.
 2. Puxe, **no mesmo período, moeda e fuso**, só leitura: Meta Ads (`ads_get_ad_entities` filtrando pela campanha vinculada, com métricas por campanha, conjunto e anúncio), Utmify (`get_dashboard_summary`, `get_meta_ad_objects`, `get_utms_ad_objects`) e checkout (Wiapy `my_sales_list` / Hotmart) quando acessíveis. Os nomes dos anúncios seguem os ids do pacote, então cada resultado cruza com o criativo e a copy.
 3. Monte `ofertas/<id>/13-resultados/<inicio>_<fim>.json` no formato de `ferramentas/trafego.py` (null = dado ausente, 0 = zero de verdade; cobertura de cada fonte). Inclua o que o percurso pede (definições em `referencias/aprendizado.md`):
    - em toda leitura: `mercado`, `destino` (tsl | vsl), `janela_confirmacao_h`, `vendas_sem_anuncio` (só no total);
@@ -96,6 +96,6 @@ Ao analisar tráfego, compare os resultados com as previsões privadas da oferta
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Diagnóstico. Registre a conclusão na entrega desta etapa.
 
-Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/resultado.md. Entregue uma única coleta conciliada ao CEO para o diagnóstico de conversão e a análise de pendências.
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/resultado.md. Entregue uma única coleta conciliada ao chat principal para o diagnóstico de conversão e a análise de pendências.
 
 Aplique `referencias/conversao.md` conforme o destino. Informe contagens, janela e pagamentos conciliados, preservando dados ausentes. Separe conversas novas e recuperação.

@@ -10,7 +10,7 @@ Você não faz uma pesquisa paralela: a pesquisa de público da agência é o **
 1. Leia a escolhida, comentários, raio-X e pesquisas compatíveis no mesmo país e idioma. Se o nicho mudou, considere o novo comprador.
 2. Envie ao 16 as fontes com link, data e falas anonimizadas no formato do GPS, separando relatos e promessas. Indique lacunas sem duplicar a coleta.
 3. Envie o apoio para produção, com três situações de uso quando sustentadas, termos concretos, tamanho do público com fonte e diferenças locais. Não invente cenas, depoimentos ou números.
-4. Só o 16 edita `coleta.jsonl`, `linguagem.jsonl` e `gps.md`. O CEO cuida das versões e do registro da fase.
+4. Só o 16 edita `coleta.jsonl`, `linguagem.jsonl` e `gps.md`. O chat principal cuida das versões e do registro da fase.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.
 

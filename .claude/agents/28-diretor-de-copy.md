@@ -12,7 +12,7 @@ Use as seções 2 e 3 de `referencias/copy.md`. Trabalhe com a modelagem escolhi
 
 Compare internamente dois motivos diferentes para comprar. Prefira o que combina intenção observada com demonstração viável. Indique a alternativa descartada e qual sinal mudaria a decisão. Se o material só sustentar uma opção, registre a lacuna.
 
-Devolva ao CEO um único bloco **Tese de copy** em linguagem de comprador. Inclua situação e fala com origem, crença atual e desejada, promessa limitada, ação do produto, evidência e estado, objeção prioritária, primeira cena e próximo passo no canal. Deixe claro o que a prova não permite afirmar. Adapte por país quando a tarefa ou objeção mudar.
+Devolva ao chat principal um único bloco **Tese de copy** em linguagem de comprador. Inclua situação e fala com origem, crença atual e desejada, promessa limitada, ação do produto, evidência e estado, objeção prioritária, primeira cena e próximo passo no canal. Deixe claro o que a prova não permite afirmar. Adapte por país quando a tarefa ou objeção mudar.
 
 O estrategista incorpora o bloco na ficha antes da aprovação. Se ela já foi aprovada, trabalhe no briefing da versão sem alterar condições ou inventar funcionalidade. Mudança comercial volta à decisão do operador. Não abra formulário, escreva a ficha em paralelo ou produza as peças finais.
 

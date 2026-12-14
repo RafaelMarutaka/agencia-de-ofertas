@@ -6,7 +6,7 @@ description: Gera e confere a página de vendas com a skill pagina-de-vendas a p
 
 Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skills/pagina-de-vendas/SKILL.md`, seção "Dentro da agência".
 
 ## Passos
@@ -31,6 +31,6 @@ Você monta a página usando a skill **`pagina-de-vendas`**: siga `.claude/skill
 "Troca a imagem do topo", "refaz só a página": `python ferramentas/oferta.py versao <id> pagina --motivo "<pedido>"`, edite só o `briefing.json` (ou a imagem), gere e confira de novo. Não rode mineração, GPS nem criativos.
 "Já fiz o PDF, usa essa capa e essas três páginas na página de vendas": registre (`oferta.py material <id> --tipo capa --arquivo ...` e `--tipo amostra --arquivo ... --arquivo ... --arquivo ...`; a ferramenta copia pra `06-produto/` e marca a página e os criativos pra revisar), faça o mockup com a capa, troque a galeria pelas três páginas, gere e confira. Só publique de novo após revisão e autorização expressa. Depois avise o `criativos` pelo evento `conversa`.
 
-Registro pelo CEO: `fase <id> pagina em_andamento|concluida --agente construtor-de-pagina`.
+Registro pelo chat principal: `fase <id> pagina em_andamento|concluida --agente construtor-de-pagina`.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md.

@@ -43,11 +43,11 @@ class TestCopy(unittest.TestCase):
             with self.subTest(skill=nome):
                 self.assertIn(guia, self.gerado(f".agents/skills/{nome}/SKILL.md"))
 
-    def test_rotas_do_ceo(self):
+    def test_rotas_do_chat_principal(self):
         fontes = [(BASE / p).read_text(encoding="utf-8") for p in
-                  ("CLAUDE.md", "AGENTS.md", ".claude/agents/00-ceo.md",
+                  ("CLAUDE.md", "AGENTS.md",
                    "referencias/coordenacao.md", ".claude/skills/nova-oferta/SKILL.md")]
-        fontes.extend([self.agente("ceo"), self.gerado(".agents/agencia/regras.md"),
+        fontes.extend([self.gerado(".agents/agencia/regras.md"),
                        self.gerado(".agents/agencia/coordenacao.md"),
                        self.gerado(".agents/skills/nova-oferta/SKILL.md")])
         for nome in ("diretor-de-copy", "analista-de-copy-vencedora", "revisor-de-persuasao"):

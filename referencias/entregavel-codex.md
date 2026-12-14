@@ -35,7 +35,7 @@ Escreva uma ordem executável, autossuficiente e específica desta oferta. Incor
 
 ## Pesquisa comparativa
 
-O `especialista-em-experiencia-de-produto` compara dois ou três aplicativos relevantes para a tarefa real, incluindo um do nicho quando houver. Considere convivência com outros aplicativos já usados pelo público. Use rankings, avaliações de lojas ou adoção verificável no mercado para justificar a seleção. Se não houver dados de liderança, descreva como referências. Separe observação em app funcional, vídeo, captura, relato e hipótese.
+Considere convivência com outros aplicativos já usados pelo público. Use rankings, avaliações de lojas ou adoção verificável no mercado para justificar a seleção. Se não houver dados de liderança, descreva como referências. Separe observação em app funcional, vídeo, captura, relato e hipótese.
 
 Para cada aplicativo registre link, data, mercado, versão conhecida e tarefa observada. Compare, com o mesmo objetivo, a tela de entrada, número de decisões até o primeiro resultado, navegação inferior, cadastro, salvamento, retomada, gatilho de retorno, recursos pagos e saída. Estude elogios e reclamações recentes e recorrentes, indicando amostra e contexto. Descarte padrões que exigem dados, permissões ou assinatura incompatíveis com a oferta.
 

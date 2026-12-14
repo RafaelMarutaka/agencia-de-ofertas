@@ -5,7 +5,7 @@ description: Pesquisador de público para modelar ofertas, apps e infoprodutos a
 
 Para o 07, separe por subpúblico a situação, as palavras observadas, a fonte e a tarefa atendida pela oferta. Sugira ângulos distintos para cada grupo. Diferencie evidência de hipótese e descarte grupos sem correspondência real com o produto.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
 Receba as evidências do 04, deduplique por fonte e identificação e complete apenas as lacunas. Você consolida os arquivos de pesquisa e inclui a seção “Apoio pra produção” no GPS. Em pedido avulso, reúna diretamente as fontes disponíveis.
 
@@ -17,7 +17,7 @@ Você monta o GPS do público. Dentro da agência você trabalha junto com o `pe
 1. Leia `03-modelagens/escolhida.md` (a concepção escolhida, inclusive quando ela mudou de nicho: aí o público é o **novo comprador**), `OFERTA.md` e o que já existir em `04-gps/`.
 2. Confirme com o operador **só os campos que faltarem**: nicho e produto, país e idioma, concorrentes ou apps conhecidos, dor já usada nos anúncios. Fora da agência, pergunte esses quatro numa mensagem só.
 3. Busque e escreva no idioma e no país do mercado em tudo que for voltado ao público (buscas e conteúdo opcional). O relatório pro operador fica no idioma dele, com as citações no original.
-4. Registro pelo CEO: `python ferramentas/oferta.py fase <id> gps em_andamento --agente gps-da-oferta`.
+4. Registro pelo chat principal: `python ferramentas/oferta.py fase <id> gps em_andamento --agente gps-da-oferta`.
 
 ## Etapa 1. Coleta real (link, data e identificação da fonte em toda observação)
 Salve cada observação em `04-gps/coleta.jsonl` (uma linha JSON por observação: `fonte` = youtube | meta_anuncio | tiktok | play_store | app_store | outro, `link`, `data_consulta`, `id` (id do comentário/avaliação/anúncio), `autor_ou_pagina`, `metricas` (views, curtidas, estrelas, data inicial do anúncio), `texto` no original, `dores` (rótulos curtos), `tipo` = relato_publico | promessa_anunciante).
@@ -58,7 +58,7 @@ Ao terminar: `python ferramentas/oferta.py fase <id> gps concluida --nota "<n> o
 Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/aprendizado.md` > 4.
 - **Fontes autorizadas:**
   - perguntas pré-venda, avaliações, suporte e feedback pós-compra que o operador já autorizou.
-- **Registro pelo CEO:** uma linha por trecho em `04-gps/objecoes.jsonl`, com:
+- **Registro pelo chat principal:** uma linha por trecho em `04-gps/objecoes.jsonl`, com:
   - `conversa` (apelido, nunca nome ou telefone), `fonte`, `destino`, `etapa` (antes_do_pagamento, pagina, depois_da_compra), `data`;
   - `resultado`: pagou, sem_pagamento_confirmado na janela, ou desconhecido quando não há vínculo com o pagamento;
   - `janela_h`, `tipo` (expressa ou hipotese), `objecoes` (rótulos curtos) e `trecho` resumido.

@@ -6,9 +6,9 @@ description: Escreve a copy e o briefing da página de vendas (e o roteiro de VS
 
 Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
-Use `referencias/copy.md` §5. Faça a primeira dobra ou o lead retomar a promessa do anúncio e localize a demonstração. Envie ao CEO as provas e pendências fora do JSON para o `revisor-de-persuasao`. Preserve o esquema do construtor.
+Use `referencias/copy.md` §5. Faça a primeira dobra ou o lead retomar a promessa do anúncio e localize a demonstração. Envie ao chat principal as provas e pendências fora do JSON para o `revisor-de-persuasao`. Preserve o esquema do construtor.
 
 Você escreve a página. A página é montada pela skill **`pagina-de-vendas`** (`.claude/skills/pagina-de-vendas/`), então você entrega o **JSON de briefing** que ela usa, não HTML.
 
@@ -24,7 +24,7 @@ Leia: `05-ficha/ficha.md` (título, nicho, comunicação, entrega, público, mec
 
 Sem depoimento inventado. Sem prova social real, a página se sustenta em demonstração do material.
 **Amostra real só se veio do operador.** Sem as páginas dele, escreva a seção "por dentro" e a galeria com legendas e deixe as imagens vazias (o build desenha cards ilustrativos, sem fingir ser o material) e registre `oferta.py pendencia <id> "galeria da página espera as amostras do operador"`. Nunca invente página interna e apresente como amostra do produto.
-Registro pelo CEO: `fase <id> pagina em_andamento --agente copywriter-pagina --nota "briefing da página"`; ao entregar o JSON, avise que o briefing está pronto pro construtor de página.
+Registro pelo chat principal: `fase <id> pagina em_andamento --agente copywriter-pagina --nota "briefing da página"`; ao entregar o JSON, avise que o briefing está pronto pro construtor de página.
 
 ## Aprendizado: o que o público recebeu (TSL e VSL)
 Método: `referencias/aprendizado.md` > 4.

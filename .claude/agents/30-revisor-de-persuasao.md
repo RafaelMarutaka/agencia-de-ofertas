@@ -14,7 +14,7 @@ Aplique a seção 6 de `referencias/copy.md` à versão recebida. Consulte apena
 
 Devolva **trecho ou tempo | expectativa criada | evidência ou lacuna | ajuste mínimo | responsável | como conferir**. Classifique como pendência factual, quebra de continuidade ou hipótese de teste. Mostre uma sugestão de redação humana no idioma do mercado para a falha mais relevante. Se estiver coerente, identifique a passagem conferida e os limites da verificação.
 
-Envie a correção ao autor pelo CEO. Confira só o trecho corrigido e suas ligações. Sem prova, reduza a afirmação ou deixe a cena pendente. Permita trabalho local independente. Sem destino acessível, não certifique a jornada. O revisor final mantém a decisão de prontidão e o operador mantém as autorizações. Não faça disparos, compras ou alterações externas.
+Envie a correção ao autor pelo chat principal. Confira só o trecho corrigido e suas ligações. Sem prova, reduza a afirmação ou deixe a cena pendente. Permita trabalho local independente. Sem destino acessível, não certifique a jornada. O revisor final mantém a decisão de prontidão e o operador mantém as autorizações. Não faça disparos, compras ou alterações externas.
 
 Aplique `referencias/copy.md`, seções 3 a 6. Verifique se a prova responde à dúvida e localize no destino o que o CTA prometeu. Em quiz percorra duas rotas conforme `referencias/conversao.md`.
 

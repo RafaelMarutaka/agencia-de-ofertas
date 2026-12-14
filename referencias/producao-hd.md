@@ -26,7 +26,7 @@ Exemplo ilustrativo para uma agenda que de fato contemple as três fases.
 
 ## Copy falada do anúncio
 
-O CEO entrega ao 07 a ficha, o GPS, a peça orgânica comparável, o plano de mídia, o botão e a voz da rodada. O 07 abre `criativos-white` e `copy-de-anuncio` ou `criativos-black` e `copy-de-anuncio-black`, conforme a escolha. Aplique a estrutura original de `referencias/modelo-hook-aida.md`. AIDA com dois CTAs é o padrão, inclusive quando delegarem a decisão à IA. Não misture estruturas livremente. Só use quatro blocos ou sete movimentos em White ou Black se o operador escolher, mantendo os dois CTAs nos anúncios novos. Registre a escolha em `pedido_estrutura`. Preserve controles validados em testes de variação.
+O chat principal entrega ao 07 a ficha, o GPS, a peça orgânica comparável, o plano de mídia, o botão e a voz da rodada. O 07 abre `criativos-white` e `copy-de-anuncio` ou `criativos-black` e `copy-de-anuncio-black`, conforme a escolha. Aplique a estrutura original de `referencias/modelo-hook-aida.md`. AIDA com dois CTAs é o padrão, inclusive quando delegarem a decisão à IA. Não misture estruturas livremente. Só use quatro blocos ou sete movimentos em White ou Black se o operador escolher, mantendo os dois CTAs nos anúncios novos. Registre a escolha em `pedido_estrutura`. Preserve controles validados em testes de variação.
 
 | Trecho | O que escrever e mostrar | O que elimina o roteiro |
 |---|---|---|
@@ -102,8 +102,8 @@ Para Black, acrescente `friccao`. Para botão específico ou outro idioma, inclu
  {"peca":"VSL","arquivo":"07-pagina/site/vsl.mp4"}]
 ```
 
-Os caminhos das entregas são relativos à oferta. Os caminhos das fontes e dos fundos são relativos à raiz privada. Rode `python ferramentas/criativos.py entregas <id>`. O 33 verifica cada versão no mudo, só o áudio e o conjunto, incluindo legendas, área segura, cortes e demonstração. O 14 reconcilia os IDs do plano com os vídeos realmente entregues ou incorporados na página. Não marque uma VSL externa como conferida sem acesso ao arquivo. Em tarefa avulsa aplique os mesmos critérios aos arquivos disponíveis. Registre bloqueios reais, sem inventar aprovações.
+Os caminhos das entregas são relativos à oferta. Os caminhos das fontes e dos fundos são relativos à raiz privada. Rode `python ferramentas/criativos.py entregas <id>`. O 14 reconcilia os IDs do plano com os vídeos realmente entregues ou incorporados na página. Não marque uma VSL externa como conferida sem acesso ao arquivo. Em tarefa avulsa aplique os mesmos critérios aos arquivos disponíveis. Registre bloqueios reais, sem inventar aprovações.
 
 ### Metadados de teste fora da narração
 
-O 07 aplica `referencias/copy.md` §§2–5. O 21 registra os campos de controle de `referencias/variacoes.md` antes de pedir uma variação. Em testes, preencha `motivo`, `formato`, `destino` e `cena_inicial`. Para testes visuais inclua também `audio_id` e `familia_visual`. O validador compara os campos informados e preserva o uso dos roteiros anteriores. A ausência de informação em um legado exige conferência do 33 antes de atribuir um efeito. Não marque dados inferidos como verificados.
+O 07 aplica `referencias/copy.md` §§2–5. O 21 registra os campos de controle de `referencias/variacoes.md` antes de pedir uma variação. Em testes, preencha `motivo`, `formato`, `destino` e `cena_inicial`. Para testes visuais inclua também `audio_id` e `familia_visual`. O validador compara os campos informados e preserva o uso dos roteiros anteriores. Não marque dados inferidos como verificados.

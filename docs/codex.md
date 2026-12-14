@@ -15,7 +15,7 @@ e depois python ferramentas/codex_agencia.py verificar.
 Preserve os dados do Claude. Mostre o que ficou disponível e o que falta.
 ```
 
-Abra uma nova conversa na raiz, onde fica `AGENTS.md`. Experimente pedir “Quero pesquisar moldes para pets na Argentina, em espanhol, comparando página e WhatsApp. Primeiro me mostre os filtros”. O chat faz o papel de CEO. Você escolhe as referências, a modelagem e a ficha.
+Abra uma nova conversa na raiz, onde fica `AGENTS.md`. Experimente pedir “Quero pesquisar moldes para pets na Argentina, em espanhol, comparando página e WhatsApp. Primeiro me mostre os filtros”. O chat faz o papel de chat principal. Você escolhe as referências, a modelagem e a ficha.
 
 ## O que a instalação faz
 
@@ -29,16 +29,16 @@ Abra uma nova conversa na raiz, onde fica `AGENTS.md`. Experimente pedir “Quer
 | Recurso | Claude Code | Codex com a pasta aberta |
 |---|---|---|
 | Instruções | `CLAUDE.md` | `AGENTS.md` |
-| CEO | `claude --agent ceo` | Chat principal, coordenado por `AGENTS.md` |
+| chat principal | `claude --agent ceo` | Chat principal, coordenado por `AGENTS.md` |
 | Nova oferta | `/nova-oferta` | “Quero uma nova oferta” ou `$nova-oferta` |
 | Retomada | `/oferta` | “Continue a oferta…” ou `$oferta` |
-| Especialista | `.claude/agents/` | Delegação autorizada ou leitura do TOML pelo CEO |
+| Especialista | `.claude/agents/` | Delegação autorizada ou leitura do TOML pelo chat principal |
 | Método | `.claude/skills/` | Guia equivalente em `.agents/skills/` |
 | Escolha | Formulário do Claude | Controles disponíveis ou opções numeradas no chat |
 
 Para referências compartilhadas, leia os comandos com barra como pedidos à habilidade do mesmo nome. Troque caminhos de skills do Claude pelos equivalentes locais. Para o fluxo de coordenação, formulários e imagens use os guias gerados em `.agents/agencia/`. Em vez de comandos exclusivos do Claude para anexos, entregue o arquivo local verificado. O original continua disponível para o Claude.
 
-Se o cliente não carregar as instruções automaticamente, peça “Leia o AGENTS.md da raiz e atue como CEO desta agência”. Se a delegação estiver indisponível, o CEO deve consultar as definições e informar quais etapas executou diretamente. Não há garantia de botões ou subagentes em todos os clientes.
+Se o cliente não carregar as instruções automaticamente, peça “Leia o AGENTS.md da raiz e atue como chat principal desta agência”. Se a delegação estiver indisponível, o chat principal deve consultar as definições e informar quais etapas executou diretamente. Não há garantia de botões ou subagentes em todos os clientes.
 
 ## Antes de operar
 

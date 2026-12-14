@@ -2,7 +2,7 @@
 
 Siga `referencias/variacoes.md`. No teste de `consciencia` varie a abordagem inicial e o nível declarado mantendo chamada literal, princípio, corpo e edição comparáveis. Aplique o procedimento de gancho abaixo apenas para a variável autorizada.
 
-Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
+Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo chat principal.
 
 Reutilize a leitura do `analista-de-copy-vencedora` conforme `referencias/copy.md` §§1 e 7. Identifique a primeira cena, a ponte, o corpo, o CTA, a voz e o formato do controle. Explique em poucas linhas qual elemento será testado e por quê. Prossiga no trabalho local. Preserve as confirmações de custo e direitos.
 

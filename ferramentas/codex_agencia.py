@@ -46,7 +46,7 @@ indisponível, entregue o plano e os prompts. Não inicie um segundo cliente, n�
 procure credenciais nem abra outra conta. Verifique as imagens e registre o arquivo
 de cada uma na pasta privada da oferta. Não publique nada automaticamente."""
 CONTEXTO = """Use AGENTS.md e as permissões da sessão. Decisões, formulários e aprovações
-ficam no chat principal. Na tarefa delegada, devolva pendências ao CEO e não
+ficam no chat principal. Na tarefa delegada, devolva pendências ao chat principal e não
 delegue novamente. Use caminhos privados absolutos para as ofertas. Nas referências
 compartilhadas, interprete instruções de ferramentas conforme docs/codex.md.
 """
@@ -235,8 +235,8 @@ def compilar():
             else:
                 dados = f.read_bytes()
             incluir(".agents/skills/" + rel, dados)
-    if "ceo" not in agentes or "nova-oferta" not in skills:
-        raise ValueError("Falta o CEO ou a rota inicial.")
+    if "nova-oferta" not in skills:
+        raise ValueError("Falta a rota inicial.")
     return arquivos, agentes, skills
 
 

@@ -1,4 +1,4 @@
-"""Apoio local ao CEO. Dados agregados ou sintéticos, sem rede nem gravação."""
+"""Apoio local ao chat principal. Dados agregados ou sintéticos, sem rede nem gravação."""
 import argparse
 import json
 from pathlib import Path

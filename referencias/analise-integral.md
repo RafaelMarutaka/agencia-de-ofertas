@@ -17,4 +17,4 @@ Na leitura de uma oferta, compare as hipóteses anteriores com as evidências di
 
 Nesta etapa aplique também “Diagnóstico” de `referencias/decisoes.md`.
 
-Em diagnóstico de X1 com perdas, passe ao `analista-de-comportamento-x1` apenas os dados mínimos para `referencias/laboratorio-x1.md`. Indique quais mensagens, eventos e pagamentos não puderam ser relacionados. Não exporte contatos para preencher uma lacuna.
+Indique quais mensagens, eventos e pagamentos não puderam ser relacionados. Não exporte contatos para preencher uma lacuna.

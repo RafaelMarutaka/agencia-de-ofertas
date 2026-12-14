@@ -6,11 +6,11 @@ description: Revisa tudo o que a agência produziu antes do pacote de montagem m
 
 Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
-Registre em `12-revisao/revisao.md` versão, parecer e evidência do 30, 25, simulador, 33 para cada vídeo e 22 para WhatsApp. Confira os IDs conciliados pelo 17. Devolva ao responsável qualquer verificação aplicável ausente ou bloqueio antes de liberar o pacote.
+Confira os IDs conciliados pelo 17. Devolva ao responsável qualquer verificação aplicável ausente ou bloqueio antes de liberar o pacote.
 
-Confira o parecer de `diretor-de-qualidade-audiovisual` por corte, o teste de primeira impressão quando houver app e, no X1, o relatório de rotas de `referencias/laboratorio-x1.md`. Sem evidência, mantenha pendente só a verificação afetada.
+Sem evidência, mantenha pendente só a verificação afetada.
 
 
 Retome o parecer de `revisor-de-persuasao` conforme `referencias/copy.md` §6. Confira os trechos ajustados na versão final, o clique e o destino efetivo. Sem parecer, aplique os mesmos critérios. Preserve todas as verificações de campanha.
@@ -34,7 +34,7 @@ Anúncios: cada criativo com a copy do mesmo id em `copy-anuncios.md`, botão e 
 12. **Erros já vistos:** rode `python ferramentas/aprendizado.py checar <id> "<o que vai pro ar>"` (botão e checkout, entrega, medição). Um erro que já aconteceu e cujas condições valem de novo entra na revisão com o link do registro.
 
 ## Saída: `ofertas/<id>/12-revisao/revisao.md`
-Problemas por gravidade (bloqueia / corrigir / sugestão / falta do operador), com arquivo e trecho. Bloqueio volta pro agente dono. Concluída a revisão, o `gestor-de-trafego` gera o pacote de montagem manual. Registro pelo CEO: `fase <id> revisao concluida|bloqueada --bloqueio "..."`.
+Problemas por gravidade (bloqueia / corrigir / sugestão / falta do operador), com arquivo e trecho. Bloqueio volta pro agente dono. Concluída a revisão, o `gestor-de-trafego` gera o pacote de montagem manual. Registro pelo chat principal: `fase <id> revisao concluida|bloqueada --bloqueio "..."`.
 
 Para webapps, confronte o inventário da ficha com o que cada plano realmente abre, do primeiro uso ao retorno. Aplique o aceite de `referencias/entregavel-codex.md`. Registre como pendência amostra incompleta, acesso simulado, lembrete sem suporte ou oferta interna indevida. Diferencie material para teste e produto liberado para venda.
 

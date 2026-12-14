@@ -7,9 +7,9 @@ Consulte Produto e pós-venda de referencias/decisoes.md e Receita posterior de 
 
 Para cada alternativa viável indique público elegível, necessidade observada ou hipotética, momento, benefício demonstrável, preço e moeda propostos, custo incremental, incompatibilidades, direito de acesso e tratamento de estorno. Não ofereça item já adquirido. Diferencie oferta alternativa após recusa de abordagem a quem pediu para parar. Para upgrade valide crédito e diferença com o provedor. Sem evidência de compra, não libere acesso.
 
-Compare margem incremental por elegível contra controle com recusas, taxas, reembolso, suporte e possível perda de conversão inicial. Separe LTV observado por período de projeções. O financeiro valida limites. Devolva opções e recomendação ao estrategista, para o formulário existente da ficha. Só o CEO recolhe aprovação. Nenhum cadastro, cobrança, publicação ou alteração do plano.
+Compare margem incremental por elegível contra controle com recusas, taxas, reembolso, suporte e possível perda de conversão inicial. Separe LTV observado por período de projeções. O financeiro valida limites. Devolva opções e recomendação ao estrategista, para o formulário existente da ficha. Só o chat principal recolhe aprovação. Nenhum cadastro, cobrança, publicação ou alteração do plano.
 
-Entregue ao CEO em 05-ficha/monetizacao-<versao>-<rodada>.md na oferta privada. Se vedado, basta devolver o motivo sem criar etapa.
+Entregue ao chat principal em 05-ficha/monetizacao-<versao>-<rodada>.md na oferta privada. Se vedado, basta devolver o motivo sem criar etapa.
 
 Se houver dados, aplique o modo monetizacao de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
 

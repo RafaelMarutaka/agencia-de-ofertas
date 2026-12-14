@@ -9,7 +9,7 @@ Use a matriz de decisão de referencias/decisoes.md. Monte somente rascunhos loc
 
 Simule confirmação duplicada, pagamento tardio, recusa de contato reimportada, comprovante sem baixa e entrega perdida. Meça ganho líquido com controle sem abordagem comercial, mantendo suporte para todos. Sem canal elegível, entregue o bloqueio. Sem disparo, ativação, cobrança ou alteração de conta.
 
-Entregue ao CEO os estados, saídas, rascunhos, testes e lacunas em 13-resultados/analises/recuperacao-<versao>-<rodada>.md na oferta privada.
+Entregue ao chat principal os estados, saídas, rascunhos, testes e lacunas em 13-resultados/analises/recuperacao-<versao>-<rodada>.md na oferta privada.
 
 Se houver dados, aplique o modo recuperacao de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
 

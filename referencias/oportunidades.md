@@ -1,12 +1,12 @@
 # Escolha de oportunidades
 
-O CEO reaproveita a coleta do minerador, a validação e o histórico. Não abra uma pesquisa internacional para cada oferta local. Use a pasta privada da oferta ou uma subpasta por pesquisa em `_mineracao/`. Na ausência de delegação autorizada, aplique as perspectivas no chat, identificando a simulação.
+O chat principal reaproveita a coleta do minerador, a validação e o histórico. Não abra uma pesquisa internacional para cada oferta local. Use a pasta privada da oferta ou uma subpasta por pesquisa em `_mineracao/`. Na ausência de delegação autorizada, aplique as perspectivas no chat, identificando a simulação.
 
 ## Contraponto antes da decisão
 
 Use na recomendação entre finalistas das dez modelagens, antes de comprometer investimento relevante em novo mercado ou quando o operador pedir uma segunda opinião. Não repita na edição de rotina. Preserve as dez opções, a ficha, o formulário e os limites de autorização existentes.
 
-O CEO passa a mesma tarefa e os mesmos fatos aos participantes. Para reduzir indução, omita a preferência do CEO na primeira leitura. Cada um entrega uma conclusão independente, a evidência mais forte e o que mudaria sua opinião.
+O chat principal passa a mesma tarefa e os mesmos fatos aos participantes. Para reduzir indução, omita a preferência do chat principal na primeira leitura. Cada um entrega uma conclusão independente, a evidência mais forte e o que mudaria sua opinião.
 
 | Papel | Pergunta que precisa responder |
 |---|---|
@@ -15,7 +15,7 @@ O CEO passa a mesma tarefa e os mesmos fatos aos participantes. Para reduzir ind
 | Financeiro | Quanto sobra antes da mídia, qual CPA cabe na margem desejada e o que falta conhecer? Sem supor receita de upsell. |
 | Simulador de público | Qual é a dúvida mais difícil de resolver na situação de compra? Reutilize a leitura de `referencias/laboratorio.md` e marque a hipótese simulada. |
 
-O CEO registra no resumo da etapa **recomendação, melhor argumento contrário, divergência que importa, teste que separa as explicações e critério para mudar de ideia**. Resolva por qualidade da evidência e impacto, sem votação ou segunda reunião. Se faltar dado relevante, mantenha a incerteza e indique a verificação mais barata. Registre a previsão antes dos resultados. A escolha continua com o operador.
+O chat principal registra no resumo da etapa **recomendação, melhor argumento contrário, divergência que importa, teste que separa as explicações e critério para mudar de ideia**. Resolva por qualidade da evidência e impacto, sem votação ou segunda reunião. Se faltar dado relevante, mantenha a incerteza e indique a verificação mais barata. Registre a previsão antes dos resultados. A escolha continua com o operador.
 
 ## Arbitragem entre mercados
 

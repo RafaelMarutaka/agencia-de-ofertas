@@ -3,9 +3,9 @@
 Usado por: todos os agentes e skills que carregam outra skill. Vale pra `criativos-white`, `criativos-black`, `roteiro-de-vsl`, `minerador-de-oferta` e qualquer skill que tenha formulário.
 
 ## 1. Briefing por etapa
-- O CEO recolhe as escolhas no chat principal e distribui o briefing aos especialistas. Leia os documentos correspondentes à etapa, sem exigir uma leitura global. A única entrada para variações é a peça validada, conforme variacoes.md.
+- O chat principal recolhe as escolhas no chat principal e distribui o briefing aos especialistas. Leia os documentos correspondentes à etapa, sem exigir uma leitura global. A única entrada para variações é a peça validada, conforme variacoes.md.
 - Aplique o pedido atual do operador antes dos padrões das skills. Preserve aprovações, formatos e verificações exigidas. Reaproveite respostas do mesmo lote.
-- O CEO registra escolhas e repassa o arquivo da rodada. O especialista só devolve perguntas sobre decisões pendentes.
+- O chat principal registra escolhas e repassa o arquivo da rodada. O especialista só devolve perguntas sobre decisões pendentes.
 - Se um recurso faltar, informe a limitação e avance nas frentes independentes.
 - Na entrega mostre o resultado verificado e as pendências que mudam a próxima decisão.
 
@@ -71,7 +71,7 @@ Como ficaria a mensagem pro operador, gerada a partir do HTML atual da skill:
 Na forma 2 (botões), a mesma coisa vira rodadas: primeiro Mercado, Modo, Destino e Estrutura; depois País, Ferramenta de IA ou Variação, só se a primeira rodada abrir; depois Quantidade e Duração; por fim, os campos de texto numa mensagem.
 
 ## 4. White ou Black na criação nova
-Na criação nova o CEO apresenta os botões no chat principal. Se o pedido for variação, preserve a voz e pule a escolha e o formulário inteiro.
+Na criação nova o chat principal apresenta os botões no chat principal. Se o pedido for variação, preserve a voz e pule a escolha e o formulário inteiro.
 - **Criativos white:** voz que acolhe e tira a culpa. Bom pra público afetivo, religioso ou familiar, tema sensível (saúde, corpo, dinheiro, autoestima) e primeira leva de teste. Abre a skill `criativos-white` (copy pelo `copy-de-anuncio`).
 - **Criativos black:** voz que confronta o hábito de quem assiste, sem inventar nada. Bom quando a copy ataca um jeito errado de fazer, quando a leva white saturou ou quando ele quer mais agressivo. Abre a skill `criativos-black` (copy pelo `copy-de-anuncio-black`).
 

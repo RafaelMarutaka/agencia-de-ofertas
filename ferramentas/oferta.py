@@ -303,7 +303,7 @@ def passagem_mercado(o):
     if not destino:
         if o.get("comparar_destinos"):
             if not atualizado(COMPARACAO):
-                return ("cacador-de-oportunidades-internacionais", "Comparar destinos em 01-referencia/arbitragem.md")
+                return ("expansao-internacional", "Comparar destinos em 01-referencia/arbitragem.md")
             return (OPERADOR, "Definir o destino da comparação e registrar com dados --mercado")
         if o.get("localizar"):
             return (OPERADOR, "Definir o destino da adaptação com dados --mercado")

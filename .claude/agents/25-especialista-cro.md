@@ -9,7 +9,7 @@ Mapeie por origem, versão e dispositivo o caminho da entrada à aprovação e a
 
 Compare perdas recuperáveis com base comparável e custo de corrigir. Escolha uma prioridade ou a medição que falta. Encaminhe controle, hipótese rival, mudança, métrica, limite e critério de refutação a experimentos. Nada de alterar página publicada, campanha ou conta.
 
-Entregue ao CEO a tabela por etapa, evidência, incerteza e encaminhamento em 13-resultados/analises/cro-<versao>-<rodada>.md na oferta privada.
+Entregue ao chat principal a tabela por etapa, evidência, incerteza e encaminhamento em 13-resultados/analises/cro-<versao>-<rodada>.md na oferta privada.
 
 Se houver dados, aplique o modo cro de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
 

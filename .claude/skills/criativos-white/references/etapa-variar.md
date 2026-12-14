@@ -1,6 +1,6 @@
 ## 11. Variar criativo validado
 
-Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
+Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo chat principal.
 
 **1. Desmonte o vencedor com a lente do método.** Antes de qualquer variação, monte a ficha do criativo do vencedor (seção 3) a partir do vídeo dele: dor única, tipo de gancho, cena de abertura, ponte, ação com o produto. A ficha mostra o core que não pode mudar. Mostre junto com o plano das variações, na mesma aprovação da base.
 

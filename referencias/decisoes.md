@@ -1,6 +1,6 @@
 # Decisões por etapa
 
-O CEO aciona só a seção da tarefa atual. Guarde campos na ficha, no plano e no histórico privados já existentes. Não abra outra aprovação nem exija dados de vendas de uma oferta nova. Quando faltar evidência, marque a hipótese e continue o trabalho local.
+O chat principal aciona só a seção da tarefa atual. Guarde campos na ficha, no plano e no histórico privados já existentes. Não abra outra aprovação nem exija dados de vendas de uma oferta nova. Quando faltar evidência, marque a hipótese e continue o trabalho local.
 
 ## Descoberta
 

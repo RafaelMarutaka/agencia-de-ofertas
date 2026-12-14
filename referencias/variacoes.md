@@ -2,7 +2,7 @@
 
 ## Como decidir a variação
 
-A inspiração vem dos episódios [179, Marconi Romulo](https://segredosdaescala.com.br/episodios/179-marconi-romulo/) e [159, mesa de low ticket](https://segredosdaescala.com.br/episodios/159-davi-kaue-slender/). O procedimento abaixo é a aplicação da agência. O 17 reconcilia resultados, o 29 identifica perfil, motivação e argumento do controle, o 21 registra a hipótese e a variável, o 07 escreve, o 12 edita e o 33 confere. Compare com o original, sem substituí-lo.
+A inspiração vem dos episódios [179, Marconi Romulo](https://segredosdaescala.com.br/episodios/179-marconi-romulo/) e [159, mesa de low ticket](https://segredosdaescala.com.br/episodios/159-davi-kaue-slender/). O procedimento abaixo é a aplicação da agência. Compare com o original, sem substituí-lo.
 
 | Hipótese | Alteração permitida | O que preservar |
 |---|---|---|
@@ -14,14 +14,14 @@ Se mudar a demonstração ou o corpo para atender a outro perfil, registre novo 
 
 ### Contrato de comparação em `10-anuncios/roteiros.json`
 
-Na descoberta use uma abertura por corpo e uma peça por conceito. Em rodadas, escolha a perda observada. Evite criar versões extras de uma peça só porque o destino é VSL. No plano do 21 grave controle, versão, ID de cada corte, hipótese, métrica principal, condição de abandono e janela. Registre formato, destino e motivo em todos os cortes. Canal e idioma são da oferta. O 33 verifica a equivalência semântica e o arquivo realmente usado.
+Na descoberta use uma abertura por corpo e uma peça por conceito. Em rodadas, escolha a perda observada. Evite criar versões extras de uma peça só porque o destino é VSL. No plano do 21 grave controle, versão, ID de cada corte, hipótese, métrica principal, condição de abandono e janela. Registre formato, destino e motivo em todos os cortes. Canal e idioma são da oferta.
 
 Para comparar, registre `"teste_abertura":{"grupo":"G1","origem":"agente-21","controle":"A1","variavel":"gancho"}` em cada membro, inclusive A1. Cada peça tem ID distinto. Em pedido direto de versões, use `"origem":"pedido"` com `"pedido"` contendo a instrução no lugar de `"controle"`. O texto do pedido não comprova que existe um vencedor.
 
 | Variável | O que pode mudar | O que comprovar |
 |---|---|---|
 | `gancho` | Fala inicial e sua chamada | Mesma situação e ângulo. Abertura distinta além de caixa, espaços e pontuação. |
-| `subpublico` | Perfil e trecho que identifica a situação no hook | Trocar `micro_publico`, `chamada_publico` e a abertura. Mesmo motivo, ponte, prova e demonstração. O 33 rejeita sinônimos do mesmo recorte. |
+| `subpublico` | Perfil e trecho que identifica a situação no hook | Trocar `micro_publico`, `chamada_publico` e a abertura. Mesmo motivo, ponte, prova e demonstração.|
 | `consciencia` | Nível em `estrategia.consciencia` e texto do hook | Mantenha chamada literal, perfil, princípio, ângulo, mercado, corpo e edição. A nova abertura parte de outro conhecimento prévio e encaixa na mesma ponte. |
 | `ponte` | Somente a transição escrita | Gancho igual, retomada e fechamento iguais. Medir chegada ao fim da ponte entre quem iniciou a ponte e conferir vendas. |
 | `visual` | Cena inicial e respectiva família | Mesma fala e `audio_id` verificado. Informar `cena_inicial` e `familia_visual` em cada corte. Trocar só o nome do arquivo não vale. |

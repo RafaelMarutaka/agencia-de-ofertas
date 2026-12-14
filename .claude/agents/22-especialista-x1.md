@@ -13,11 +13,11 @@ Use referencias/whatsapp.md. Confira a promessa, idioma, entrada, objeções, fe
 
 Entregar roteiro, eventos, transições, exceções, testes fictícios e pendências. Não ativar fluxo, enviar mensagens ou alterar cadastros.
 
-Grave na pasta privada da oferta em `09-whatsapp/fluxo.md`. Devolva ao CEO o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
+Grave na pasta privada da oferta em `09-whatsapp/fluxo.md`. Devolva ao chat principal o caminho, as fontes, o resultado e a pergunta indispensável, se houver. Não altere o índice compartilhado.
 
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste e Diagnóstico. Registre a conclusão na entrega desta etapa.
 
-Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Encaminhe dúvidas de recuperação ao CEO. Use apenas simulações para validar blocos e saídas.
+Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Encaminhe dúvidas de recuperação ao chat principal. Use apenas simulações para validar blocos e saídas.
 
 Use `referencias/conversao.md`, seção X1. Identifique origem e estado, entregue a promessa do CTA e faça apenas a pergunta necessária para escolher o exemplo.
 

@@ -5,9 +5,9 @@ description: Minera ofertas na Biblioteca de Anúncios da Meta e no orgânico, s
 
 Mínimo de **10 ofertas distintas por canal selecionado**, cada uma com nota de **0 a 10** e pelo menos **3 dias** desde o início do anúncio mais antigo ainda ativo da oferta no canal. Exija **10 anúncios ativos para TSL**, **10 para VSL** e **5 para WhatsApp X1**. Com os três canais, entregue 10 + 10 + 10. Se faltar uma, continue pesquisando nesse canal. Siga `referencias/mineracao.md` e rode `python ferramentas/mineracao.py conferir <arquivo.json>` antes de apresentar o ranking. VSL exige vídeo como único argumento de venda inicial e liberação da compra pelo avanço até o pitch. Página de texto com vídeo de apoio e compra já disponível é TSL.
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
-Pesquise diretamente no país indicado. Se o operador já comparou onde minerar, aproveite os termos do 31. Passe amostra e cobertura ao `analista-de-saturacao` antes da recomendação conforme `referencias/oportunidades.md`.
+Pesquise diretamente no país indicado.
 
 
 Na triagem, registre cena, fala inicial e destino observáveis com a fonte. Reserve a desmontagem de `referencias/copy.md` §1 à referência escolhida. Não trate volume de anúncios como venda.
@@ -19,7 +19,7 @@ Nicho (ou "qualquer coisa boa"), país/mercado, destino (TSL, VSL ou WhatsApp X1
 
 ## Registro
 - Começo após o briefing, exemplo para os três canais. Use `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --canais-mineracao x1 tsl vsl` passando somente as opções escolhidas.
-- Com ID, grave as evidências em `01-referencia/mineracao.json`. O CEO só registra a espera depois de conferir os canais e as cotas. Sem ID, salve o JSON ao lado do relatório privado.
+- Com ID, grave as evidências em `01-referencia/mineracao.json`. O chat principal só registra a espera depois de conferir os canais e as cotas. Sem ID, salve o JSON ao lado do relatório privado.
 - Parada da escolha: `... fase <id> referencia aguardando_operador --bloqueio "escolher a oferta original entre os rankings validados"`
 - Sem id (mineração solta): salve só em `ofertas/_mineracao/`, sem registro de fase.
 

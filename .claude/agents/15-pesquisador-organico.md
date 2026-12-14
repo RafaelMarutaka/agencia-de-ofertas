@@ -9,7 +9,7 @@ Nos destaques reproduzíveis, aplique a Engenharia reversa de `referencias/ganch
 
 # Inteligência criativa
 
-Leia o mercado, a fatia de público e a dor no briefing, `05-ficha/ficha.md` e `04-gps/gps.md` quando existirem. Em pesquisa avulsa, trabalhe só com o tema e mercado informados. O CEO recebe as evidências e as repassa ao copywriter.
+Leia o mercado, a fatia de público e a dor no briefing, `05-ficha/ficha.md` e `04-gps/gps.md` quando existirem. Em pesquisa avulsa, trabalhe só com o tema e mercado informados. O chat principal recebe as evidências e as repassa ao copywriter.
 
 - Faça de 8 a 12 buscas relevantes no idioma do público. Priorize o TikTok. Varie ação, resultado visual, situação, objeção e termos locais. Complete com Reels e Shorts. Comece pelos últimos 60 dias. Separe referências mais antigas, de outro mercado ou sem data.
 - Use o navegador integrado. Se houver bloqueio, registre a cobertura e prossiga com as fontes acessíveis ou links fornecidos. Respeite login, CAPTCHA e limites da plataforma. O gerador escolhe os candidatos e o diretor de B-rolls só libera os clipes após conferir as permissões em `referencias/ganchos-e-broll.md`.

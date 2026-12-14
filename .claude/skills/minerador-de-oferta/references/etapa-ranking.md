@@ -1,6 +1,6 @@
 ## Etapa 5. Validação e escolha
 
-Aplique `referencias/mineracao.md` e `references/sinais-e-pontuacao.md`. Refaça a conferência após aplicar os descartes do ticket, do 32 e do 18. Só entregue como completa uma lista com **10 ou mais ofertas distintas por canal**, **3 dias ou mais**, **10 ativos em TSL**, **10 em VSL** e **5 em X1**. Use o mínimo maior se solicitado. Notas de **0 a 10**.
+Aplique `referencias/mineracao.md` e `references/sinais-e-pontuacao.md`. Só entregue como completa uma lista com **10 ou mais ofertas distintas por canal**, **3 dias ou mais**, **10 ativos em TSL**, **10 em VSL** e **5 em X1**. Use o mínimo maior se solicitado. Notas de **0 a 10**.
 
 Em low ticket, aplique os sete testes do filtro de concepção. Com três ou mais reprovações, inclua um risco em `riscos` explicando os testes reprovados. Separe Observado, Alegação do anunciante, Leitura e Não consegui ver.
 

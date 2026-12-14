@@ -105,16 +105,9 @@ class TestIntegracao(unittest.TestCase):
         self.assertEqual(len(agentes), len(set(agentes)))
         for n in ("cacador-de-oportunidades-internacionais", "analista-de-saturacao",
                   "diretor-de-qualidade-audiovisual", "especialista-em-experiencia-de-produto",
-                  "analista-de-comportamento-x1"):
-            self.assertIn(n, agentes)
-            toml = tomllib.loads(arqs[".codex/agents/"+n+".toml"].decode())
-            self.assertEqual(toml["name"], n)
-            for caminho in ("AGENTS.md", "CLAUDE.md", "referencias/coordenacao.md"):
-                self.assertIn(n, (BASE / caminho).read_text(encoding="utf-8"))
-            self.assertIn(n, arqs[".agents/agencia/coordenacao.md"].decode())
-        for lingua in ("producao-de-criativos", "producao-de-criativos-latam"):
-            self.assertIn("diretor-de-qualidade-audiovisual",
-                          arqs[f".agents/skills/{lingua}/references/etapa-conferencia.md"].decode())
+                  "analista-de-comportamento-x1", "validador-de-oferta", "curador-de-aprendizados",
+                  "ceo"):
+            self.assertNotIn(n, agentes)
         self.assertIn("contraponto", arqs[".agents/skills/nova-oferta/SKILL.md"].decode())
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg opcional")

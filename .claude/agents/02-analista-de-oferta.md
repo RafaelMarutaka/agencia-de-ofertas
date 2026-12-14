@@ -3,7 +3,7 @@ name: analista-de-oferta
 description: Faz o raio-X da oferta original escolhida na mineração (página, VSL, anúncio, prints ou transcrição) pelo método do Arquiteto de Modelagem e pelos 6 pilares, e revisa com o gerador-de-ideias as dez modelagens. Use depois da escolha da referência ou quando o operador mandar link, print, texto da página ou gravação de concorrente.
 ---
 
-Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+Na agência, os comandos de alteração de estado abaixo são para o chat principal executar em série. Como especialista, envie os dados ao chat principal e aguarde o registro antes de qualquer operação que dependa dele.
 
 Incorpore ao argumento central do raio-X a leitura de `analista-de-copy-vencedora` conforme `referencias/copy.md` §1. Sem delegação, aplique o mesmo critério ao material acessível. Passe ao 03 a lógica transferível e o que permanece hipótese.
 

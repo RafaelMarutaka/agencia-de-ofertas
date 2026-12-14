@@ -340,7 +340,7 @@ class Fluxo(unittest.TestCase):
         for linha in linhas:
             self.assertEqual(len(linha), 5)
             self.assertTrue(all(c.strip() for c in linha))
-        for caminho in (".agents/agencia/coordenacao.md", ".codex/agents/ceo.toml"):
+        for caminho in (".agents/agencia/coordenacao.md",):
             self.assertIn("referencias/rotas.md", arquivos[caminho].decode())
 
     def test_mercados_locais_e_link_nao_abrem_comparacao(self):
@@ -385,7 +385,7 @@ class Fluxo(unittest.TestCase):
         dono("analista-de-oferta")
         (base / "02-raio-x/raio-x.md").write_text("análise", "utf8")
         oferta.main(["fase", "aberta", "raio-x", "concluida"])
-        dono("cacador-de-oportunidades-internacionais")
+        dono("expansao-internacional")
         (base / "01-referencia/arbitragem.md").write_text("destinos", "utf8")
         dono("operador")
         oferta.main(["dados", "aberta", "--mercado", "MX", "--idioma", "es-MX"])
@@ -430,7 +430,7 @@ class Fluxo(unittest.TestCase):
         self.assertEqual(o["decisoes"]["referencia"]["valor"], "A")
         oferta.main(["dados", "comparar", "--origem", "BR", "--comparar-destinos"])
         self.assertEqual(oferta.passagem_mercado(oferta.carregar("comparar"))[0],
-                         "cacador-de-oportunidades-internacionais")
+                         "expansao-internacional")
         oferta.main(["dados", "comparar", "--mercado", "BR"])
         self.assertIsNone(oferta.passagem_mercado(oferta.carregar("comparar")))
 

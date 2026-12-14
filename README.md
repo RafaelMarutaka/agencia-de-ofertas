@@ -148,11 +148,11 @@ Escreva do seu jeito, sem decorar comandos.
 
 ## 👥 A equipe
 
-Você fala com o **CEO** durante toda a operação. Ele chama os especialistas conforme o pedido. Depois que você aprova a ficha, a equipe pode trabalhar nos anúncios e no funil ao mesmo tempo.
+Você fala com o **chat principal** durante toda a operação. Ele chama os especialistas conforme o pedido. Depois que você aprova a ficha, a equipe pode trabalhar nos anúncios e no funil ao mesmo tempo.
 
 | Etapa | Agente | O que faz |
 |---|---|---|
-| **Coordenação** | 👑 **CEO** | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
+| **Coordenação** | 👑 **chat principal** | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
 | **Mineração** | 🔎 **Minerador** | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
 | | 🌎 **Caçador de oportunidades internacionais** | Compara a mesma tarefa em outros países e procura sinais de demanda local. |
 | | 🔎 **Analista de saturação** | Mostra o que os concorrentes repetem no produto, na promessa, no mecanismo e no anúncio. |
@@ -221,7 +221,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 <br>
 
 **Preciso saber programar?**
-Não. Você conversa com o CEO em português, do jeito que falaria com uma pessoa.
+Não. Você conversa com o chat principal em português, do jeito que falaria com uma pessoa.
 
 **Funciona pra produto caro?**
 Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
