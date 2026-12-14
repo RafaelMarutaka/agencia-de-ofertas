@@ -10,6 +10,8 @@ Na busca X1, acrescente api uma vez no fim de cada expressão local. Exemplo bra
 
 No X1 o modelo é entregar primeiro e cobrar depois: hoje é a única forma que funciona no WhatsApp. A lead recebe o produto na conversa e só então recebe o pedido de pagamento. Todo fluxo X1 traz o roteiro de cobrança depois da entrega, com o momento de cada lembrete, quantos lembretes, o tom e o meio de pagamento, até o pagamento ou a desistência. A métrica principal do X1 é a taxa de pagamento entre quem recebeu a entrega, medida só com pagamentos confirmados na fonte financeira.
 
+No X1 do México o pagamento é só SPEI e OXXO, sem cartão nem link de checkout. O roteiro de cobrança prevê o prazo de vencimento do OXXO e a espera pela confirmação da transferência.
+
 ## Campanha e fluxo
 
 Para anúncios de conversa use CTA nativo no idioma local. Em 11-campanha/anuncios.json registre whatsapp_id no topo e, por anúncio, destino "whatsapp", botao "WhatsApp" ou "Enviar mensagem" localizado e mensagem_inicial. Verifique no conector a associação conta/página/WhatsApp, objetivo, evento e rastreio possíveis antes de propor o rascunho. Não imponha Site, pixel ou Compra ao X1. As UTMs de uma página não substituem a referência de origem da conversa.
