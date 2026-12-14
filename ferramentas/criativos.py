@@ -42,6 +42,9 @@ def ranking(itens):
     repetidos = []
     for item in itens:
         plataforma = campo(item, "plataforma").casefold()
+        if "principio_hook" in item:
+            roteiros.principio(item)
+            campo(item, "hipotese_hook")
         url = urlsplit(campo(item, "url"))
         if url.scheme != "https" or not url.hostname or not url.path.strip("/"):
             raise ValueError("Informe o link direto do vídeo em HTTPS.")

@@ -24,6 +24,25 @@ class TestCopy(unittest.TestCase):
         self.assertTrue(doc["description"].strip())
         return doc["developer_instructions"]
 
+    def test_classicos_chegam_aos_agentes_e_skills(self):
+        guia = "referencias/cinco-classicos.md"
+        self.assertTrue((BASE / guia).is_file())
+        for nome in (
+            "analista-de-oferta", "pesquisador-de-publico", "copywriter-anuncio",
+            "copywriter-pagina", "pesquisador-organico", "gps-da-oferta", "experimentos",
+            "especialista-x1", "diretor-de-copy", "analista-de-copy-vencedora",
+            "revisor-de-persuasao",
+        ):
+            with self.subTest(agente=nome):
+                self.assertIn(guia, self.agente(nome))
+        for nome in (
+            "copy-de-anuncio", "copy-de-anuncio-black", "criativos-white", "criativos-black",
+            "producao-de-criativos", "producao-de-criativos-latam", "pagina-de-vendas",
+            "roteiro-de-vsl", "gps-da-oferta",
+        ):
+            with self.subTest(skill=nome):
+                self.assertIn(guia, self.gerado(f".agents/skills/{nome}/SKILL.md"))
+
     def test_rotas_do_ceo(self):
         fontes = [(BASE / p).read_text(encoding="utf-8") for p in
                   ("CLAUDE.md", "AGENTS.md", ".claude/agents/00-ceo.md",

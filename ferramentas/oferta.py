@@ -747,6 +747,7 @@ def cmd_fase(a):
             try:
                 if a.parte == "copy-anuncios":
                     roteiros.lote(base, o)
+                    info["exige_estrategia"] = True
                 elif a.parte == "fundos-tiktok":
                     resumo = fundos.ler(base)
                     if resumo["faltam"]:
@@ -761,7 +762,8 @@ def cmd_fase(a):
                 else:
                     if o["partes"]["fundos-tiktok"]["estado"] != "nao_se_aplica":
                         fundos.exigir_banco(base)
-                        textos = roteiros.lote(base, o)
+                        legado = not o["partes"]["copy-anuncios"].get("exige_estrategia")
+                        textos = roteiros.lote(base, o, aceitar_legado=legado)
                     else:
                         textos = []  # Lote legado já iniciado.
                     cortes = criativos.executar("conferir", o["id"])["cortes"]

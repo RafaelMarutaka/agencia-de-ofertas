@@ -168,9 +168,14 @@ class Fluxo(unittest.TestCase):
                     dor="O doce já passou do ponto.", produto="Guia", mecanismo="O Guia mostra o ponto.",
                     demonstracao="Compare as duas fotos.", futuro="Veja a hora de tirar a panela do fogo.",
                     cta1="Toque em Saiba mais.", pos_cta="Confira também o rendimento.", cta_final="Saiba mais.")
+        item["estrategia"] = dict(consciencia="problema", sofisticacao=3, principio_hook="identificacao",
+            sinal_publico="Hipótese de dúvida no primeiro lote", sinal_mercado="Hipótese de promessas repetidas",
+            pergunta="Como reconhecer o ponto?", resposta_em="demonstracao",
+            provas=dict(mecanismo="página 3", pos_cta="página 4"))
         self.gravar("10-anuncios/roteiros.json", json.dumps([item]))
         self.gravar("10-anuncios/copy-anuncios.md", "A1 " + roteiros.conferir(item, {})["narracao"])
         self.cmd("fase", "copy-anuncios", "concluida")
+        self.assertTrue(oferta.carregar("local")["partes"]["copy-anuncios"]["exige_estrategia"])
 
     def fundos_prontos(self):
         banco = dict(buscas=[dict(data="2026-12-01", termo="doce", resultado="simulação")],

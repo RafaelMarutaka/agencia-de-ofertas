@@ -76,9 +76,18 @@ class TestCriativos(unittest.TestCase):
             with self.assertRaises(ValueError):
                 video_hd.exigir_hd(dict(largura=w, altura=h), "clipe", fonte=pago)
 
+    @staticmethod
+    def plano(**alterar):
+        base = dict(consciencia="problema", sofisticacao=3, principio_hook="identificacao",
+                    sinal_publico="Hipótese a partir da dúvida do primeiro uso",
+                    sinal_mercado="Hipótese de repetição da promessa",
+                    pergunta="Como faço a primeira etapa?", resposta_em="demonstracao",
+                    provas=dict(mecanismo="Ficha 2", pos_cta="Ficha 3"))
+        return dict(base, **alterar)
+
     def test_copy_aida_white_black_e_dois_ctas(self):
         o = dict(idioma="es-MX", canal="whatsapp")
-        item = dict(peca="A1", voz="white", micro_publico="principiantes", angulo="evitar desperdicio",
+        item = dict(peca="A1", voz="white", estrategia=self.plano(), micro_publico="principiantes", angulo="evitar desperdicio",
                     chamada_publico="primer corte", fonte_hook="debate", prova="página 4",
                     duracao_s=60, hook_s=8, produto="Guía", hook="¿Es tu primer corte de tela?", ponte="Mira esto.",
                     dor="La manga quedó corta.", mecanismo="La Guía indica el largo.",
@@ -94,7 +103,7 @@ class TestCriativos(unittest.TestCase):
                 roteiros.conferir(dict(item, **alteracao), o)
 
     def anuncio(self):
-        return dict(peca="A1", voz="black", micro_publico="gestantes", angulo="organização",
+        return dict(peca="A1", voz="black", estrategia=self.plano(), micro_publico="gestantes", angulo="organização",
                     chamada_publico="Na gestação", fonte_hook="cena", prova="página 2",
                     duracao_s=60, hook_s=5, produto="Agenda", hook="Na gestação, mais uma lista?",
                     ponte="Listas soltas somem.", dor="É fácil perder prazos.",
@@ -202,6 +211,13 @@ class TestCriativos(unittest.TestCase):
             doc = dict(o, oferta=pasta.name, versao="v1", roteiro=self.anuncio())
             arq.write_text(json.dumps(doc), encoding="utf8")
             self.assertEqual(roteiros.lote(pasta, o, exigir_texto=False)[0]["peca"], "B1")
+            legado = dict(doc["roteiro"])
+            ficha = legado.pop("estrategia")
+            arq.write_text(json.dumps(dict(doc, roteiro=legado)), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "estrategia"):
+                roteiros.lote(pasta, o, exigir_texto=False)
+            arq.write_text(json.dumps(dict(doc, roteiro=legado, estrategia_legado=ficha)), encoding="utf8")
+            self.assertEqual(roteiros.lote(pasta, o, exigir_texto=False)[0]["peca"], "B1")
             for k in ("oferta", "versao", "idioma", "canal"):
                 arq.write_text(json.dumps(dict(doc, **{k:"outra"})), encoding="utf8")
                 with self.assertRaises(ValueError):
@@ -210,6 +226,90 @@ class TestCriativos(unittest.TestCase):
             lote.write_text(json.dumps([b]), encoding="utf8")
             with self.assertRaisesRegex(ValueError, "versão local"):
                 roteiros.lote(pasta, o, exigir_texto=False)
+
+    def test_exemplo_publicado_do_roteiro(self):
+        guia = Path(__file__).resolve().parents[2] / "referencias/producao-hd.md"
+        exemplo = guia.read_text(encoding="utf8").split("## Validação do lote", 1)[1]
+        item, = json.loads(exemplo.split("```json", 1)[1].split("```", 1)[0])
+        item.update(fonte_hook="Abertura orgânica 1", prova="Ficha de ponto")
+        r = roteiros.conferir(item, dict(canal="whatsapp", idioma="pt"))
+        self.assertEqual(r["estrategia"]["resposta_em"], "demonstracao")
+        self.assertEqual(r["narracao"].count("Enviar mensagem"), 2)
+
+    def test_classificacao_exige_justificativa_e_provas(self):
+        a = self.anuncio()
+        for alteracao in (dict(consciencia="quente"), dict(sofisticacao=True), dict(sofisticacao=0),
+                          dict(sofisticacao=6), dict(sofisticacao="3"), dict(principio_hook="viral"),
+                          dict(sinal_publico=""), dict(sinal_mercado="<pendente>"), dict(pergunta=""),
+                          dict(resposta_em="cta_final"), dict(resposta_em="objecao"),
+                          dict(provas={"mecanismo":"p. 3"}), dict(principio_hook="historia"),
+                          dict(provas={"mecanismo":"p. 3", "pos_cta":"p. 4", "inexistente":"p. 5"})):
+            with self.subTest(alteracao=alteracao), self.assertRaises(ValueError):
+                roteiros.conferir(dict(a, estrategia=self.plano(**alteracao)), dict(canal="vsl", idioma="pt"))
+        with self.assertRaisesRegex(ValueError, "estrategia"):
+            roteiros.conferir(dict(a, estrategia=None), dict(canal="vsl", idioma="pt"))
+
+    def test_principios_e_revisao_fora_da_fala(self):
+        a = self.anuncio()
+        for nome in roteiros.PRINCIPIOS:
+            plano = self.plano(principio_hook=nome)
+            plano["provas"]["hook"] = "Exemplo autorizado na ficha 1"
+            r = roteiros.conferir(dict(a, estrategia=plano, ponte="Olha aqui. Viu a data?"), dict(canal="vsl", idioma="pt"))
+            self.assertEqual([x["frase"] for x in r["revisar"] if x["bloco"] == "ponte"],
+                             ["Olha aqui.", "Viu a data?"])
+            self.assertNotIn("Hipótese", r["narracao"])
+            self.assertNotIn("ficha 1", r["narracao"])
+            self.assertEqual(r["narracao"], " ".join(x["frase"] for x in r["revisar"]))
+
+    def test_consciencia_exige_abertura_diferente_e_mercado_fixo(self):
+        a = self.anuncio()
+        b = dict(a, hook="Na gestação, qual agenda usar?", estrategia=self.plano(consciencia="solucao"))
+        self.comparar(a, b, "consciencia")
+        with self.assertRaisesRegex(ValueError, "Preserve"):
+            self.comparar(a, b, "gancho")
+        for alteracao in (dict(hook=a["hook"]), dict(estrategia=a["estrategia"]),
+                          dict(estrategia=self.plano(consciencia="produto", sofisticacao=4)),
+                          dict(ponte="Mudou a ligação."), dict(chamada_publico="gestação")):
+            with self.subTest(alteracao=alteracao), self.assertRaises(ValueError):
+                self.comparar(a, dict(b, **alteracao), "consciencia")
+
+    def test_matriz_de_descoberta_por_estagio(self):
+        a = self.anuncio()
+        b = dict(a, peca="A2", hook="Na gestação, qual agenda usar?", ponte="Veja o calendário.")
+        def conferir(plano):
+            itens = [a, dict(b, estrategia=plano)]
+            roteiros.conferir_matriz(itens, [roteiros.conferir(x, dict(canal="vsl", idioma="pt")) for x in itens])
+        conferir(self.plano(consciencia="solucao"))
+        conferir(self.plano(sofisticacao=4))
+        with self.assertRaisesRegex(ValueError, "repetido"):
+            conferir(self.plano(principio_hook="curiosidade"))
+
+    def test_classificacao_organica_preserva_sinal_original(self):
+        video = dict(plataforma="TikTok", url="https://example.org/um", views=30,
+                     mediana_views_comparaveis=10, abertura="Uma tela", principio_hook="contraste")
+        with self.assertRaisesRegex(ValueError, "hipotese_hook"):
+            criativos.ranking([video])
+        recebido = criativos.ranking([dict(video, hipotese_hook="Mostra a diferença")])
+        self.assertIn("contraste", json.dumps(recebido))
+        with self.assertRaisesRegex(ValueError, "principio_hook"):
+            criativos.ranking([dict(video, principio_hook="viral")])
+
+    def test_legado_so_na_releitura_explicita(self):
+        from tempfile import TemporaryDirectory
+        antigo = self.anuncio()
+        del antigo["estrategia"]
+        with TemporaryDirectory() as tmp:
+            pasta = Path(tmp)
+            arq = pasta / "10-anuncios/roteiros.json"
+            arq.parent.mkdir()
+            arq.write_text(json.dumps([antigo]), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "estrategia"):
+                roteiros.lote(pasta, dict(canal="vsl", idioma="pt"), exigir_texto=False)
+            r = roteiros.lote(pasta, dict(canal="vsl", idioma="pt"), exigir_texto=False, aceitar_legado=True)
+            self.assertIsNone(r[0]["estrategia"])
+            arq.write_text(json.dumps([antigo, self.anuncio()]), encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "estrategia"):
+                roteiros.lote(pasta, dict(canal="vsl", idioma="pt"), exigir_texto=False, aceitar_legado=True)
 
     def test_minimo_50_arquivos_validos_distintos(self):
         raiz = Path(__file__).resolve().parent
