@@ -78,8 +78,8 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 **Regra de vídeo.** Abra cada criativo e variação com ação em vídeo desde 0 s. Vídeo também no corpo. Imagens apenas de apoio após o gancho. Sem clipes suficientes, busque online primeiro no TikTok e depois em outras fontes com autorização comercial. Sem cobertura, deixe pendente. Confira `referencias/ganchos-e-broll.md`.
 
 13. **Copy de anúncio e criativos: sempre pelas skills `criativos-white` ou `criativos-black`**, que puxam o `copy-de-anuncio` (ou o black) conforme o criativo. Nunca rode o `copy-de-anuncio` sozinho pra anúncio. Cumpra tudo o que essas duas skills mandam; o que não der, diga qual item e por quê. O teste inicial leva só os criativos necessários pra validar, 1 gancho por ângulo, salvo pedido expresso ou formato de VSL com 3 hooks + 1 body. Ganchos novos e variações só depois que um anúncio for validado. **Na criação nova, se a voz ainda estiver em aberto, mostre a pergunta com botões "Criativos white ou Criativos black" (`AskUserQuestion`, `referencias/formularios.md` > 4) e chame a skill do que o operador escolher.** A quantidade de anúncios sai do briefing. Para variações vale `referencias/variacoes.md`, sem repetir o formulário. No primeiro teste, **cada criativo ataca uma fatia de público diferente, com ângulo tirado da pesquisa de público** (`04-gps/gps.md`). Proponha as fatias e os ângulos com a fonte de cada um e deixe o operador escolher.
-14. Criação nova pede escolha White ou Black e o formulário da opção. Variação de peça validada exige apenas os criativos. Siga referencias/variacoes.md.
-15. O chat principal conduz formulários e aprovações no chat. Consulte os arquivos da etapa conforme o contexto. Preserve os formatos, decisões comerciais e controles de segurança.
+14. **Formulário de criativos é parada obrigatória**: antes de qualquer copy ou roteiro de criativo, o formulário da `criativos-white`/`-black` é aberto e respondido, mesmo quando outro agente chamou a skill com texto. Pular essa etapa é erro grave.
+15. **Skill puxada é skill cumprida à risca**, junto com as skills que ela carrega: formulário, perguntas, paradas e entrega, na ordem dela, sem pular nada. Sem o formulário visual na sessão, mostre o mesmo formulário em botões ou num passo a passo em texto (`referencias/formularios.md`).
 
 ## Decisões e privacidade
 Mudanças específicas ficam na oferta. /aprender propõe regras gerais sem dados pessoais. Publicar no GitHub ou substituir arquivos externos exige autorização própria. Confirme antes de credenciais, cadastros, pagamentos, exclusões, publicações, mensagens em nome do operador e ações irreversíveis.
@@ -120,7 +120,7 @@ Se uma skill não estiver disponível na sessão, o agente segue as instruções
 - `/aprendizado`: "troquei o gancho", "o checkout do Premium estava abrindo o Básico", "o que mudou desde a última rodada?", "por que abandonamos esse gancho?", "em que minuto a VSL mostra o produto?", "já tivemos esse erro?".
 
 ## Como os agentes trabalham juntos
-O chat principal fala com o operador e distribui tarefas. Subagentes devolvem dúvidas e arquivos ao chat principal. Para detalhes, consulte referencias/coordenacao.md.
+Os agentes trabalham direto no chat com o operador. Formulários e paradas aparecem sempre no chat principal: subagente não mostra formulário, então quem for usar uma skill com formulário abre o formulário aqui antes de delegar. Para detalhes, consulte referencias/coordenacao.md.
 
 Ao criar ou retomar uma oferta, aplique somente a seção da etapa em `referencias/decisoes.md`. Use o histórico privado comparável na descoberta, passe a demonstração da ficha à produção e registre o resultado de cada teste.
 

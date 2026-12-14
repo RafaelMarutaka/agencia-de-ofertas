@@ -28,14 +28,15 @@ quatro perguntas por rodada. Divida listas compridas ou permita escolher pelo n�
 sem ocultar alternativas. Aceite texto livre. Sem controles, use opções numeradas.
 Não mostre código HTML. Não envie dados para formulários externos.
 
-Mostre os dados recebidos como resumo editável. Pergunte só o que afeta a entrega.
+Mostre todas as perguntas e opções do formulário da skill, na ordem dela, sem pular
+nenhuma. Dados já recebidos entram como sugestão preenchida, nunca como pergunta omitida.
 Após a escolha registre os detalhes do lote em 00-gestao, incluindo país, idioma,
 canal e versão. Reutilize o registro no roteiro e na produção. Na rodada inicial
 de criativos ofereça White, Black ou ambos. Explique a diferença de tom. Registre
 a decisão com oferta.py decisao <id> --tema voz-criativos --valor white|black|os-dois.
 Se o operador quiser ambos, reaproveite os campos comuns e guarde as diferenças.
-Na variação validada pule todos esses formulários e
-siga referencias/variacoes.md. Para campanha use os ativos disponíveis na conta
+Na variação validada o formulário abre no modo de variar e depois
+segue referencias/variacoes.md. Para campanha use os ativos disponíveis na conta
 autorizada e confira os respectivos IDs. Uma escolha de formulário não autoriza
 gasto, gravação em conta, ativação, envio ou publicação.
 """
@@ -89,9 +90,9 @@ def formulario(s, nome):
     titulo = antes.splitlines()[0].split(" (passar")[0]
     regras = [titulo, "", "Use .agents/agencia/formularios.md e estas opções reais.", ""]
     if nome.startswith("criativos-"):
-        regras.append("Só criação nova. País específico para LATAM ou outro mercado. "
-                      "Pergunte o provedor de IA apenas no modo de geração. "
-                      "Variações de peças validadas seguem referencias/variacoes.md.")
+        regras.append("Parada obrigatória antes de qualquer copy, inclusive para variar criativo validado. "
+                      "País específico para LATAM ou outro mercado. "
+                      "Pergunte o provedor de IA apenas no modo de geração.")
     elif nome == "minerador-de-oferta":
         regras.append("Com filtros parciais, ofereça usar os valores atuais ou ajustar. "
                       "Compare canais em listas separadas. No X1 aplique referencias/whatsapp.md.")
@@ -119,6 +120,10 @@ def adaptar(s, caminho):
     nome = caminho.split("/")[0]
     if caminho.endswith("etapa-formulario.md") and "```html" in s:
         s = formulario(s, nome)
+    if nome.startswith("criativos-") and caminho.endswith("/SKILL.md") and "```html" in s:
+        a, b = s.index("## Formulário obrigatório"), s.index("## Consulta por tarefa")
+        sec = s[a:b]
+        s = s[:a] + sec.split("```html")[0] + formulario(sec, nome).split("\n", 1)[1] + "\n" + s[b:]
     if caminho.endswith("etapa-entrada.md") and "mcp__visualize" in s:
         s = entre(s, "1. Chamar", "## 1.", "Use references/etapa-formulario.md no chat principal.")
     if caminho.endswith("/etapa-materiais.md"):
@@ -188,7 +193,7 @@ def compilar():
         arquivos[nome] = conteudo if isinstance(conteudo, bytes) else conteudo.encode("utf-8")
 
     guia = texto(BASE / "referencias/formularios.md")
-    vozes = guia.split("## 4. White ou Black na criação nova", 1)
+    vozes = guia.split("## 4. White ou black (antes de qualquer criativo)", 1)
     if len(vozes) != 2:
         raise ValueError("Revise a seção de vozes do formulário.")
     tons = [l for l in vozes[1].splitlines() if l.startswith("- **Criativos ")]
