@@ -191,6 +191,8 @@ def margem_de(item, eco, compradores, gasto, fonte_vendas):
     cv = eco.get("custo_variavel_por_venda")
     if outros is None and cv is None:
         ausentes.append("custos variáveis (entrega, ferramenta por venda)")
+    if compradores is None and cv:
+        return None, ausentes + ["compradores"], avisos
     m = float(rec) - (taxas or 0) - (reemb or 0) - gasto - (outros or 0) - (cv or 0) * (compradores or 0)
     if f.get("bumps_upsells_incluidos"):
         avisos.append(f"inclui {fmt(float(f['bumps_upsells_incluidos']))} de bumps e upsells (mesmos compradores, sem contar duas vezes)")
@@ -334,7 +336,6 @@ def analisar(d):
               "Cobertura: " + (", ".join(f"{k}: {v}" for k, v in (d.get("cobertura") or {}).items()) or "não informada"),
               "Critérios: referencias/trafego.md. Decisões abaixo são recomendações: quem pausa, escala ou mexe em orçamento é o operador, no Gerenciador de Anúncios.", "",
               "| Nível | Item | Gasto | Vendas (fonte) | CPA | Receita | Margem | Decisão | Por quê |", "|---|---|---|---|---|---|---|---|---|"]
-    tot = {"gasto": 0.0, "vendas": 0, "receita": 0.0, "sem_receita": False, "sem_vendas": False}
     divergencias, saida = [], []
     for it in d.get("itens", []):
         vendas, fonte = vendas_de(it)
@@ -342,7 +343,7 @@ def analisar(d):
         cpa = (gasto / vendas) if (gasto is not None and vendas) else None
         rec = receita_de(it, vendas, fonte)
         margem = None
-        if rec is not None and gasto is not None:
+        if rec is not None and gasto is not None and vendas is not None:
             margem = rec - gasto - (eco.get("custo_variavel_por_venda") or 0) * (vendas or 0)
         dec, pq = decidir(it, eco, reg)
         ind = indicadores(it, d, eco)
@@ -353,26 +354,17 @@ def analisar(d):
         linhas.append(f"| {it.get('nivel', '')} | {it.get('nome') or it.get('id')} | {fmt(gasto, m)} | "
                       f"{fmt(vendas)}{f' ({fonte})' if fonte else ''} | {fmt(cpa, m) if cpa is not None else ('sem venda' if vendas == 0 else 'sem dado')} | "
                       f"{fmt(rec, m)} | {fmt(margem, m)} | **{dec}** | {pq} |")
-        if gasto is not None:
-            tot["gasto"] += gasto
-        if vendas is None:
-            tot["sem_vendas"] = True
-        else:
-            tot["vendas"] += vendas
-        if rec is None:
-            tot["sem_receita"] = True
-        else:
-            tot["receita"] += rec
         dv = divergencia(it)
         if dv:
             divergencias.append(f"- {it.get('nome') or it.get('id')}: {dv}")
-    linhas += ["", "## Totais do período", "",
-               f"- Gasto: {fmt(tot['gasto'], m)}",
-               f"- Vendas: {tot['vendas']}" + (" (há itens sem dado de venda: total incompleto)" if tot["sem_vendas"] else ""),
-               f"- Receita: {fmt(tot['receita'], m)}" + (" (há itens sem receita: total incompleto)" if tot["sem_receita"] else "")]
-    if not tot["sem_receita"]:
-        mg = tot["receita"] - tot["gasto"] - (eco.get("custo_variavel_por_venda") or 0) * tot["vendas"]
-        linhas.append(f"- Margem calculável: {fmt(mg, m)}")
+    linhas += ["", "## Totais do período", ""]
+    for chave, titulo in (("gasto", "Gasto"), ("vendas", "Vendas"), ("receita", "Receita")):
+        valores = [x[chave] for x in saida if x[chave] is not None]
+        parcial = " (subtotal conhecido, total incompleto)" if 0 < len(valores) < len(saida) else ""
+        total = sum(valores) if valores else None
+        linhas.append(f"- {titulo}: {fmt(total, '' if chave == 'vendas' else m)}{parcial}")
+    if saida and all(x["margem"] is not None for x in saida):
+        linhas.append(f"- Margem calculável: {fmt(sum(x['margem'] for x in saida), m)}")
     else:
         linhas.append("- Margem: não dá pra calcular inteira com os dados disponíveis")
     linhas += ["", "## Divergência entre plataformas", ""] + (divergencias or ["- nenhuma (ou só uma fonte com dado)"])
@@ -440,6 +432,12 @@ def secao_indicadores(d, saida, eco):
             tot["ok_m"] = False
         else:
             tot["margem"] += i["margem"]
+    if not saida or any(x["indicadores"]["compradores"] is None for x in saida):
+        conhecidos = [x["indicadores"]["compradores"] for x in saida
+                      if x["indicadores"]["compradores"] is not None]
+        resumo = f"{sum(conhecidos)} (subtotal conhecido, total incompleto)" if conhecidos else "sem dado"
+        out += ["", f"- Compradores atribuídos a anúncio: {resumo}", "- Cobertura de atribuição: sem dado"]
+        return out + linha_pendentes(saida)
     sem = d.get("vendas_sem_anuncio") or {}
     comp_sem = sem.get("compradores") or 0
     todos = tot["compradores"] + comp_sem
@@ -447,7 +445,7 @@ def secao_indicadores(d, saida, eco):
             + (f"; sem anúncio identificado: {comp_sem} ({sem.get('origem') or 'origem não informada'}), "
                f"somados só no total da oferta, sem distribuir entre criativos" if comp_sem else ""),
             f"- Cobertura de atribuição: {pct(tot['compradores'], todos)} dos compradores da oferta têm anúncio identificado"]
-    if todos:
+    if todos and all(x["indicadores"]["gasto"] is not None for x in saida):
         out.append(f"- Custo por comprador da oferta (gasto ÷ todos os compradores): {fmt(tot['gasto'] / todos, m)}; "
                    f"só atribuídos: {fmt(tot['gasto'] / tot['compradores'], m) if tot['compradores'] else 'sem base'}")
     if tot["ok_e"] and len(tot["defs"]) == 1 and tot["entradas"]:
@@ -458,6 +456,11 @@ def secao_indicadores(d, saida, eco):
     if tot["ok_m"] and tot["compradores"]:
         out.append(f"- Margem após mídia por comprador atribuído: {fmt(tot['margem'] / tot['compradores'], m)} "
                    f"(compara ofertas e funis; por 100 {unidade} só diagnostica este funil)")
+    return out + linha_pendentes(saida)
+
+
+def linha_pendentes(saida):
+    out = []
     pend = sum((x["indicadores"].get("pendentes") or 0) for x in saida)
     if pend:
         out.append(f"- Pagamentos pendentes no período: {pend} (não contam como venda nem como perda até a janela fechar)")

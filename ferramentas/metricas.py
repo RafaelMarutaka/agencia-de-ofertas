@@ -1938,7 +1938,7 @@ def cmd_para_leitura(a):
             it["x1"] = {"conversas": s["conversas"],"pagantes": r["compradores"]}
         itens.append(it)
     sem_anuncio = [v for v in vs if not v.get("anuncio_id") and v.get("status") == "aprovada"]
-    saida = {"oferta": oid, "canal": c.get("canal"), "destino": a.destino or c.get("destino"), "mercado": c.get("mercado"),
+    saida = {"oferta": oid, "canal": c.get("canal") or next(iter(canais)), "destino": a.destino or c.get("destino"), "mercado": c.get("mercado"),
              "periodo": {"inicio": a.de, "fim": a.ate},
              "moeda": SIMBOLO.get(c.get("moeda") or ls[0].get("moeda"), c.get("moeda") or ls[0].get("moeda")), "fuso": ls[0].get("fuso"),
              "economia": {"cpa_maximo": c.get("cpa_alvo"), "custo_variavel_por_venda": c.get("custo_variavel_por_venda")},
