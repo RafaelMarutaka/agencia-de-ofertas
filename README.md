@@ -136,6 +136,19 @@ Se já usava uma versão anterior, faça um backup antes de atualizar e consulte
 
 ---
 
+## 🗂️ Mapa do projeto
+
+| Pasta | O que você encontra |
+| --- | --- |
+| [`.claude/`](.claude/) | Agentes, responsabilidades e habilidades da equipe. |
+| [`docs/`](docs/) | Guias de instalação, atualização e uso. |
+| [`ferramentas/`](ferramentas/) | Scripts de produção, análise e testes. |
+| [`referencias/`](referencias/) | Métodos de pesquisa, copy, criativos e conversão. |
+
+As instruções de cada ambiente ficam em [AGENTS.md](AGENTS.md) para Codex e ChatGPT, [CLAUDE.md](CLAUDE.md) para Claude Code e [GEMINI.md](GEMINI.md) para Gemini e Antigravity.
+
+---
+
 ## 💬 Como pedir
 
 Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e a agência entende o que fazer:
