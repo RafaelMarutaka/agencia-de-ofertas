@@ -3,6 +3,8 @@ name: "copy-de-anuncio"
 description: "Cria copies de anúncio de produtos digitais (qualquer ticket) pra Meta Ads: narração de vídeo (15s a 3 min, em 7 movimentos ou AIDA com hook de 10s e 2 CTAs) e Texto principal com Título e Descrição (variações + uma copy geral pra todos os criativos), pra Direct Response (página em texto ou com VSL), com pesquisa de público."
 ---
 
+Consulte `referencias/cinco-classicos.md` nas seções A a D. Para nova fala use os sinais do GPS, escolha o princípio de atenção e registre `estrategia` conforme `referencias/producao-hd.md`. Conserve as escolhas do operador. Mantenha fontes e revisão fora da narração.
+
 Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
 
 
@@ -50,7 +52,7 @@ Estas regras vencem qualquer exemplo ou padrão desta skill e valem pra narraç�
 4. As regras 1 a 3 só caem se o operador pedir explicitamente, naquele pedido, pra incluir o preço, o formato ou um bônus específico. Pedido antigo ou de outra oferta não vale.
 5. **Pesquisa de público sempre antes da copy**, em toda rodada (veja "Pesquisa real obrigatória").
 6. **Duração da copy falada:** a que o operador pedir. Se ele não pedir, você escolhe a que deixa a copy melhor, de 15s até 3 minutos, e diz em meia linha qual e por quê. Dor simples pede vídeo curto; dor que precisa de cena, mais de uma objeção ou explicação do produto pede mais tempo. Sem encher linguiça.
-7. **Um ângulo por roteiro:** cada copy falada mira uma fatia do público que compra por um motivo diferente (ex.: quem compra pra si, quem dá de presente, quem quer renda extra; as fatias reais saem da pesquisa), com hook, narração e objeção próprios. Se a skill que te chamou já mandou o ângulo de cada criativo, use o dela.
+7. **Um conceito por roteiro na descoberta.** Separe quem compra do motivo de compra. Use o mapa do 28 quando disponível. Distinga os conceitos pelo conjunto de perfil, ângulo, consciência, sofisticação e voz, com cena e corpo próprios. Preserve as constantes dos testes controlados.
 
 ## Primeiro contato / briefing
 
@@ -79,7 +81,7 @@ Regras do briefing:
 
 ## Pesquisa real obrigatória antes de escrever (vale para os dois formatos)
 
-**Sempre**, antes de escrever qualquer copy (conjunto novo, "faz mais", variação, reescrita, transcriação, Título/Descrição ou copy geral), pesquise de fato o público e o nicho na web, mesmo em temas conhecidos e mesmo que a oferta já tenha sido pesquisada antes na conversa. Nesse caso, procure dores, objeções e ângulos novos pra não repetir as peças anteriores. Só dispensa pesquisa contar palavras ou devolver uma tradução fiel de copy já entregue, sem texto novo.
+Use pesquisa real antes de criar copy. Na agência, aproveite o GPS e o material do 15. Pesquise na web somente o que faltar, estiver desatualizado ou mudar de mercado. Em pedido avulso sem base, pesquise público e nicho. Para novas peças explore dúvidas e situações ainda não usadas. Contagem e tradução fiel dispensam nova coleta.
 
 1. Extraia da página: **público, dor, objeções, promessa real, produto principal (separado dos bônus), modo de acesso**. Preço, bônus e formato do arquivo você só anota pra saber que existem; não entram na copy.
 2. Procure falas espontâneas do público em Reddit, fóruns, comentários, comunidades, perguntas frequentes, avaliações e outros sites. Identifique dificuldades, tentativas frustradas, vocabulário nativo e objeções.
@@ -110,7 +112,7 @@ Depois entregue as peças, indicando claramente **FORMATO** e **DESTINO (TSL OU 
 - Faixas aproximadas: PT-BR 15s = 45–55 palavras, 30s = 90–110, 45s = 135–160; espanhol 15s = 48–58, 30s = 95–115, 45s = 145–175; inglês 15s = 40–48, 30s = 85–100, 45s = 125–145; japonês e idiomas sem espaços, contagem de caracteres e pronúncia natural. 20s, adapte proporcionalmente; de 60s a 3 min, use a tabela de durações longas. Conte antes de entregar e informe a contagem, sem exagerar o tempo.
 - Na narração, quantidades faladas por extenso, nunca +, % ou R$ como atalho visual: "mais de setenta técnicas". Sem preço, sem PDF, sem bônus (regras fixas). Frases curtas, até cerca de 15 palavras; segunda pessoa; vocabulário do público.
 - Conclua citando o botão correspondente e encaminhe para página/checkout, sem citar preço.
-- Padrão 3 roteiros, cada um com um ângulo próprio e hooks e objeções diferentes, salvo outro número pedido.
+- Padrão 3 roteiros, cada um com um conceito próprio na descoberta, salvo outro número pedido.
 - A copy falada sozinha não leva Título, Descrição nem copy geral (eles pertencem ao anúncio escrito). Se o operador pedir só narração, não gere esses itens, a menos que peça.
 
 ## Formato 2 — Texto principal do Meta Ads (+ Título + Descrição + Copy geral)
@@ -203,7 +205,7 @@ Duas seções separadas: (A) copies faladas com contagem/duração; (B) textos p
 
 Depois da leitura rápida:
 
-- **Falada:** `COPY FALADA 01 — [7 movimentos ou AIDA] | Ângulo: [fatia] | Hook: [tipo] | [duração] • [número real] palavras` + um parágrafo narrado + tradução quando necessário.
+- **Falada:** `COPY FALADA 01 — [estrutura escolhida] | Subpúblico: [grupo] | Ângulo: [motivo] | Hook: [tipo] | [duração] • [número real] palavras` + um parágrafo narrado + tradução quando necessário.
 - **Texto principal:** `TEXTO PRINCIPAL 01 — [ângulo] | Destino: [TSL/VSL]` + texto com quebras de parágrafo pronto para colar + `TÍTULO:` + `DESCRIÇÃO:` + tradução quando necessário (texto, título e descrição).
 - **Copy geral:** `TEXTO PRINCIPAL — GERAL (todos os criativos) | Destino: [TSL/VSL]` + texto + `TÍTULO:` + `DESCRIÇÃO:` + tradução quando necessário.
 
@@ -317,16 +319,16 @@ Estrutura padrão da fala nova. Para outro formato, siga a escolha expressa do o
 
 | Bloco | O que a fala faz |
 | --- | --- |
-| 1. HOOK (~10s, ~30 a 36 palavras em PT-BR, ~33 a 40 em espanhol) | Um micro público (ângulo) diferente por roteiro. Junta três forças: **contraintuitivo** (quebra uma crença do nicho), **curiosidade** (abre uma pergunta que o vídeo fecha) e **segredo antigo** (só quando a oferta tem origem tradicional ou histórica real; nunca inventar história, data ou mestre). Termina numa frase que puxa a primeira cena do body. |
+| 1. HOOK (até 10 s) | Chame o grupo pela situação. Mostre a dificuldade com uma cena familiar. Escolha um princípio adequado ao estágio e faça a ponte para uma resposta demonstrável. |
 | 2. BODY (Interesse e Desejo) | A cena da dor daquele público, o produto pelo nome e o entregável descrito por dentro, bem tangível (a fala tem que sustentar de 5 a 20s de tela do entregável no mínimo; deu bom com ~25 a 40s), e depois a cena do futuro. |
 | 3. CTA 1 | A chamada com o nome do botão do destino: "Toque em Saiba mais". |
 | 4. PÓS-CTA | "Além de você aprender [o que o produto principal ensina], você vai descobrir [mais uma coisa real do produto principal que ainda não foi dita]". Só itens do produto principal, nunca bônus. |
 | 5. CTA FINAL | Curto, com o nome do botão de novo ("Toque em Saiba mais aqui embaixo"). |
 
 - **Duração:** até 3 minutos; passar de 2 min só quando a dor, o entregável ou as objeções pedirem. O hook fica nos primeiros ~10s e o produto entra até ~40% do vídeo.
-- **Vários roteiros:** cada um com micro público e hook diferentes; o body pode variar pouco entre eles. Quando um vencer, a próxima leva é de hooks novos em cima do mesmo body.
-- **Saída:** `COPY FALADA 01 — AIDA | Ângulo: [micro público] | [duração] • [n] palavras` e a narração num parágrafo corrido (os blocos não aparecem marcados no texto).
-- **Conferir:** hook em até ~10s; micro públicos diferentes entre os roteiros; segredo antigo só com base real; pós-CTA sem bônus; CTA 1 e CTA final com o nome do botão do destino.
+- **Vários roteiros.** Um conceito por ID na descoberta, com hook, cena e corpo próprios. Pode repetir o grupo com outro motivo ou estágio justificado. Para o próximo teste, siga a decisão do 21 ou o pedido expresso em `referencias/variacoes.md`.
+- **Saída:** `COPY FALADA 01 — AIDA | Subpúblico: [grupo] | Ângulo: [motivo] | [consciência] | [sofisticação] | [duração] • [n] palavras` e a narração num parágrafo corrido (os blocos não aparecem marcados no texto).
+- **Conferir:** hook em até ~10s; conceitos distintos na descoberta; segredo antigo só com base real; pós-CTA sem bônus; CTA 1 e CTA final com o nome do botão do destino.
 
 Frases curtas, até cerca de quinze palavras, sem perder fluidez. Quantidades legíveis em voz alta (preço não entra). A moeda vem da oferta: não escolher moeda pela língua nem converter câmbio.
 
@@ -387,7 +389,7 @@ Leia a página de vendas anexada sem pedir que o usuário cole de novo. Swipes a
 2. Oferta e anexos lidos; público e entregáveis extraídos sem perguntas redundantes?
 3. Houve pesquisa real de público nesta rodada (não só na anterior) ou aviso honesto de indisponibilidade?
 4. Quantidade, acesso e funcionalidades têm base no material do operador?
-5. Hooks, objeções e ângulos realmente distintos, salvo hook fixo pedido?
+5. Conceitos distintos na descoberta e apenas a variável autorizada alterada nos testes?
 6. Narração em parágrafo natural, números falados, sem emojis ou símbolos?
 7. Contagem real e duração só estimada sem áudio cronometrado?
 8. Texto principal escaneável, com argumento e CTA, sem limite artificial de segundos?

@@ -3,6 +3,7 @@ name: "roteiro-de-vsl"
 description: "Copy de direct response pra ofertas com VSL (substitui o plugin copy-vsl). Use pra anúncio longo 3 hooks + 1 body, anúncios que levam pra VSL, roteiro de VSL, pesquisa e ficha estratégica, auditoria de copy ou campanha completa."
 ---
 
+Consulte `referencias/cinco-classicos.md` nas seções A, B e D. Ajuste a abertura ao conhecimento do público, retome o anúncio e mostre a prova. Para ads use uma abertura por corpo por padrão e a ficha `estrategia` em `referencias/producao-hd.md`.
 
 Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. O CTA prepara o clique para assistir. A apresentação completa mantém seu roteiro longo. A seção 7 só se aplica ao pedido específico de mini-VSL.
 

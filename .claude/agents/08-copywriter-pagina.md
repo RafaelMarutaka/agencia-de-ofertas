@@ -46,3 +46,5 @@ Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Regis
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Para VSL, confira também a seção VSL de referencias/estrategias/criativos.md.
 
 Siga a seção aplicável de `referencias/conversao.md`. Marque a entrega da promessa no destino, os trechos da VSL ou a consequência de cada resposta do quiz.
+
+Consulte `referencias/cinco-classicos.md` nas seções B e D. Receba do 28 a consciência do visitante por origem. Na primeira tela ou abertura da VSL, retome a pergunta do anúncio e entregue a primeira evidência. Mostre o uso real do produto antes de pedir decisão. Confira cada promessa contra a ficha e o material.

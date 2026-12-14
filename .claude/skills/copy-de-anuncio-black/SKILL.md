@@ -3,6 +3,8 @@ name: "copy-de-anuncio-black"
 description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
 ---
 
+Consulte `referencias/cinco-classicos.md` nas seções A a D. Para nova fala use os sinais do GPS, escolha o princípio de atenção e registre `estrategia` conforme `referencias/producao-hd.md`. Conserve as escolhas do operador. Mantenha fontes e revisão fora da narração.
+
 Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
 
 
@@ -42,7 +44,7 @@ Valem pra narração, Texto principal, Título, Descrição e copy geral, em qua
 4. As regras 1 a 3 só caem se o operador pedir explicitamente, naquele pedido, pra incluir preço, formato ou um bônus específico.
 5. **Pesquisa de público antes de toda rodada** de copy nova (seção 4).
 6. **Duração da falada:** a que o operador pedir. Se ele não pedir, você escolhe a que deixa a copy melhor, de 30s (mínimo nesta versão: agressividade precisa de tempo pra montar a cena) até 3 minutos, e diz em meia linha qual e por quê. Sem encher linguiça.
-7. **Um ângulo por roteiro:** cada falada mira uma fatia do público que compra por um motivo diferente (ex.: pra si, pra presente, pra renda extra; as fatias reais saem da pesquisa), com hook, cena e narração próprios. Se a skill que te chamou já mandou o ângulo de cada criativo, use o dela.
+7. **Um conceito por roteiro na descoberta.** Separe quem compra do motivo de compra. Use o mapa do 28 quando disponível. Distinga os conceitos pelo conjunto de perfil, ângulo, consciência, sofisticação e voz, com cena e corpo próprios. Preserve as constantes dos testes controlados.
 8. **Humanizar:** aplicar o roteiro anti-cara-de-IA de `referencias/escrita-humanizada.md` do repositório (a agressividade BLACK fica no ataque e na tensão, não em vocabulário de IA).
 
 ---
@@ -76,7 +78,7 @@ Campos essenciais: oferta (página de vendas colada, link, arquivo ou descritivo
 
 ## 4. Pesquisa real antes de escrever
 
-Sempre, inclusive em "faz mais" da mesma oferta (aí procure dores e cenas novas pra não repetir). Só dispensa pesquisa contar palavras ou devolver tradução fiel de copy já entregue.
+Use pesquisa real antes de criar copy. Na agência, aproveite o GPS e o material do 15. Pesquise na web somente o que faltar, estiver desatualizado ou mudar de mercado. Em pedido avulso sem base, pesquise público e nicho. Para novas peças explore dúvidas e situações ainda não usadas. Contagem e tradução fiel dispensam nova coleta.
 
 1. Da página, extraia: público, dor, objeções, promessa real, produto principal (separado dos bônus), modo de acesso.
 2. Na web (Reddit, fóruns, comentários, grupos, FAQs, avaliações, Biblioteca de Anúncios), procure falas espontâneas: o que o público faz de improviso, onde passa vergonha, o que perde, que desculpa usa, vocabulário nativo. Ideal: 3 fontes independentes, no idioma e mercado da peça.
@@ -141,15 +143,15 @@ Estrutura padrão da fala nova. Para outro formato, siga a escolha expressa do o
 
 | Bloco | O que a fala faz no BLACK |
 | --- | --- |
-| 1. HOOK (~10s, ~30 a 36 palavras em PT-BR, ~33 a 40 em espanhol) | Um micro público diferente por roteiro, chamado pelo hábito e nunca por rótulo ou atributo pessoal. Junta **contraintuitivo** (o que ele faz "certo" é o problema), **curiosidade** (pergunta que o vídeo fecha) e **segredo antigo** (só com origem tradicional ou histórica real; nunca inventar história, data ou mestre). Segunda pessoa, com o golpe na dor ou no inimigo nos primeiros 3s, terminando numa frase que puxa a primeira cena do body. |
-| 2. BODY (Interesse e Desejo) | O confronto da cena do hábito e o custo, sem consolo; o inimigo exposto; o produto pelo nome como o único atalho prático, com promessa de resultado já no próximo uso, e o entregável descrito por dentro, bem tangível (a fala sustenta de 5 a 20s de tela do entregável no mínimo; deu bom com ~25 a 40s), em ação que se vê; o futuro em contraste com a cena do começo. |
+| 1. HOOK (até 10 s) | Chame o grupo pela situação. Confronte o hábito e mostre a consequência concreta. Escolha um princípio adequado ao estágio e faça a ponte para uma resposta demonstrável. |
+| 2. BODY (Interesse e Desejo) | Mostre o custo concreto do hábito, nomeie o produto, abra o entregável e demonstre o uso que resolve a dúvida inicial. Confronte o hábito sem inventar exclusividade ou prometer resultado imediato. |
 | 3. CTA 1 | Uma linha de fricção e a chamada com o nome do botão do destino ("Toque em Saiba mais"). |
 | 4. PÓS-CTA | "Além de você aprender [o que o produto principal ensina], você vai descobrir [mais uma coisa real do produto principal que ainda não foi dita]". Só itens do produto principal, nunca bônus. |
 | 5. CTA FINAL | Curto, com o nome do botão de novo. Sem urgência falsa. |
 
 - **Duração:** até 3 minutos; passar de 2 min só quando a dor, o entregável ou as objeções pedirem. Hook nos primeiros ~10s; ~55 a 65% de tensão antes do produto continua valendo.
-- **Vários roteiros:** cada um com micro público e hook diferentes; o body pode variar pouco. Quando um vencer, a próxima leva é de hooks novos em cima do mesmo body.
-- **Saída:** `COPY BLACK 01 — AIDA | Ângulo: [micro público] | ~[duração] • [n] palavras` e a narração num parágrafo corrido.
+- **Vários roteiros.** Um conceito por ID na descoberta, com hook, cena e corpo próprios. Pode repetir o grupo com outro motivo ou estágio justificado. Para o próximo teste, siga a decisão do 21 ou o pedido expresso em `referencias/variacoes.md`.
+- **Saída:** `COPY BLACK 01 — AIDA | Subpúblico: [grupo] | Ângulo: [motivo] | [consciência] | [sofisticação] | ~[duração] • [n] palavras` e a narração num parágrafo corrido.
 
 Proibido na solução: "o guia ajuda a mudar essa relação", "permite uma jornada", "vale conhecer", "você pode ter clareza", "transforme", "desbloqueie", explicação de professor. Solução = ação que se vê ("abre, escolhe o caso, entrega a ficha pronta").
 
@@ -198,7 +200,7 @@ O produto entra **sempre** como o único atalho prático pro resultado que o lea
 Outra duração entre 30s e 180s: proporcional. Nunca prometer 45s com 180 palavras.
 
 - CTA: "toque em Saiba mais".
-- Cabeçalho: `COPY BLACK 01 — [4 blocos ou AIDA] | Ângulo: [fatia] | ~[duração] • [n] palavras`
+- Cabeçalho: `COPY BLACK 01 — [estrutura escolhida] | Subpúblico: [grupo] | Ângulo: [motivo] | ~[duração] • [n] palavras`
 - A falada sozinha não leva Título, Descrição nem copy geral, salvo pedido.
 
 ---
@@ -232,7 +234,7 @@ Um Texto principal + Título + Descrição que rode com todos os criativos da of
 
 ## 10. Nichos — onde mora a ferida
 
-Pesquise sempre; isto é direção, não roteiro pronto. Cena é exemplo plausível, não fato do produto.
+Aplique a pesquisa da seção 4. Cena é exemplo plausível, não fato do produto.
 
 - **Fisioterapia / massoterapia / saúde:** ficha genérica, mesmo protocolo pra todo mundo, procurar técnica no meio do atendimento, paciente com dúvida que você não responde na hora. Nunca atribuir piora ou falta de melhora à ausência do produto. Massoterapia: nada de sugerir ventosa/moxa ou técnica invasiva sem formação e contraindicação; sem ressalva burocrática decorativa no fechamento.
 - **Estudante (medicina veterinária, ENEM, concursos):** supervisor pergunta e dá branco, revisão de véspera no desespero, caderno que você não entende. Sem prometer aprovação.
@@ -257,10 +259,10 @@ Padrão PT-BR. Em outro idioma: pesquise naquele mercado, escreva nativo (espanh
 
 Ordem: leitura rápida → copies faladas (se pedidas) → textos do Meta Ads (variações + copy geral) → uma pergunta curta sobre próximos passos.
 
-- Falada: `COPY BLACK 01 — [4 blocos ou AIDA] | Ângulo: [fatia] | ~[duração] • [n] palavras` + parágrafo.
+- Falada: `COPY BLACK 01 — [estrutura escolhida] | Subpúblico: [grupo] | Ângulo: [motivo] | ~[duração] • [n] palavras` + parágrafo.
 - Texto: `TEXTO BLACK 01 — [ângulo] | Destino: [TSL/VSL]` + texto + `TÍTULO: ... (n caracteres)` + `DESCRIÇÃO: ... (n caracteres)`.
 - Geral: `TEXTO BLACK — GERAL (todos os criativos) | Destino: [...]` + texto + TÍTULO + DESCRIÇÃO.
-- Padrão 3 de cada formato pedido (ou o número pedido, sem teto), cada falada com um ângulo próprio. Com 5 ou mais, pode fechar com tabela Texto | Título | Descrição.
+- Padrão 3 de cada formato pedido (ou o número pedido, sem teto), cada falada com um conceito próprio na descoberta. Com 5 ou mais, pode fechar com tabela Texto | Título | Descrição.
 - Nada de "Hook:", "Fonte:", "Objeção:" dentro das peças. Fontes, avisos e `[confirmar]` ficam fora.
 - **Variedade profunda:** hooks, cenas, custos, ritmo, viradas e fechamentos diferentes. Não são três cópias do mesmo roteiro com a primeira frase trocada.
 - Nunca dizer qual vai converter sem teste.
@@ -293,8 +295,8 @@ Comandos de continuidade:
 15. Sem cara de IA: sem trinca artificial, paralelismo em série, clichê, moral da história, termo abstrato, eco de palavra nas três últimas frases?
 16. Termos técnicos do nicho corretos; tradução PT-BR presente quando for outro idioma?
 17. Houve pesquisa real nesta rodada, ou aviso honesto de que não houve?
-18. Na AIDA: hook em até ~10s, micro públicos diferentes, segredo antigo só com base real, fricção antes do CTA 1, pós-CTA sem bônus, CTA 1 e CTA final com o nome do botão, sem urgência falsa?
-19. Cada roteiro com um ângulo diferente dos outros da leva?
+18. Na AIDA: hook em até ~10s, conceitos distintos na descoberta, segredo antigo só com base real, fricção antes do CTA 1, pós-CTA sem bônus, CTA 1 e CTA final com o nome do botão, sem urgência falsa?
+19. Conceitos distintos na descoberta e apenas a variável autorizada alterada nos testes?
 20. Golpe na dor ou no inimigo já na primeira frase? Inimigo em comum atacado sem nome real? Produto como o único atalho prático, com promessa de resultado no próximo uso, sem afirmar o que ele não tem?
 21. Está agressiva de verdade, ou parece um white mais duro? Se parece, reescreve.
 22. A tensão sobe sem perder credibilidade? Dor e consequência com certeza, sem "talvez"? A solução aparece como a salvadora, sem nenhuma cena que pareça amadora ou repita o erro atacado? Alguma frase ofende sem aumentar tensão nem levar ao produto? Corta.

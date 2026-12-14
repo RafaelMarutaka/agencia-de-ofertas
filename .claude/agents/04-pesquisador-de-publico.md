@@ -15,3 +15,5 @@ Você não faz uma pesquisa paralela: a pesquisa de público da agência é o **
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.
 
 Em `referencias/copy.md`, seção 2, extraia também respostas, tentativas frustradas, causa percebida e contraexemplos, preservando fonte e anonimato.
+
+Consulte `referencias/cinco-classicos.md` nas seções A. Para cada subpúblico, separe situação, motivo de compra e nível de consciência. Guarde a fala real, fonte e dúvida que sustenta o diagnóstico. Na falta de sinal, explicite a hipótese e o que a confirmaria.

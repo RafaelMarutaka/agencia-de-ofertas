@@ -3,6 +3,7 @@ name: "producao-de-criativos"
 description: "Base de produção de criativos de vídeo em português (Brasil) pra Meta Ads: monta do zero (voz ElevenLabs), só legenda/edita vídeo pronto (HyperFrames) ou varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Normalmente carregada pelo criativos-white ou pelo criativos-black. Pra espanhol/LATAM use producao-de-criativos-latam."
 ---
 
+Consulte `referencias/cinco-classicos.md` nas seções C e D. Use a abertura pesquisada e mostre a resposta com a prova prevista no roteiro. Em variações siga a variável autorizada pelo 21 ou pelo operador. Não regenere a copy aprovada.
 
 Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
 

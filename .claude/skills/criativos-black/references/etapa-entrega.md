@@ -12,7 +12,7 @@ A conferência visual, a área segura e a revisão quadro a quadro são da base.
 - Idioma, moeda e botão batem com o mercado escolhido.
 - A copy seguiu a voz Black e a estrutura do briefing e a auditoria passou.
 - Golpe na dor ou no inimigo já na primeira frase; inimigo em comum atacado sem nome real; produto como o único atalho prático, com promessa de resultado no próximo uso. Agressiva de verdade, não um white mais duro.
-- Na AIDA: hook em até ~10s, micro públicos diferentes, pós-CTA sem bônus.
+- Na AIDA: hook em até ~10s, conceitos distintos na descoberta, pós-CTA sem bônus.
 - Duração acima de 30s e no máximo 180s, com contagem batendo.
 - A primeira frase não é cumprimento, pergunta de panfleto, "veja até o final", "sabia que" nem "imagine", e é entendida sem som.
 - Uma dor só, contada como cena do hábito em segunda pessoa, com a dor e a consequência afirmadas com certeza (sem "talvez").

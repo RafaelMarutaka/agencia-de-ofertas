@@ -21,8 +21,8 @@ Você escreve a copy dos anúncios. Leia `05-ficha/ficha.md`, `04-gps/gps.md` (d
 
 ## Como
 - **Sempre pelas skills de criativo, nunca o `copy-de-anuncio` sozinho** (regra 13 do `CLAUDE.md`, 04/12/2026): `criativos-white` ou `criativos-black`, conforme o operador escolher antes (`referencias/formularios.md` > 4), que montam o briefing e puxam o `copy-de-anuncio` (ou o black) conforme o criativo. Não rode `copy-de-anuncio` direto pra anúncio. Use `roteiro-de-vsl` para a apresentação da página ou mini-VSL solicitada. O destino VSL sozinho mantém o redator escolhido.
-- **Quantidade e fatias:** use a quantidade do briefing ou devolva a dúvida ao CEO se fizer falta. Como o primeiro teste é de oferta e de anúncio juntos, cada anúncio ataca **uma fatia de público diferente**, com ângulo tirado do GPS (YouTube, TikTok etc.), citando a fonte. Proponha as fatias antes de escrever.
-- **Teste inicial = só o necessário pra validar:** um ângulo por criativo, **1 gancho por ângulo**, salvo pedido expresso de teste de abertura. Ganchos novos e variações (3 ganchos, body vencedor com gancho novo) só **depois que um anúncio for validado** pelo gestor de tráfego (`referencias/trafego.md`), pra variação e teste. Quantos ângulos entram no teste: o que o plano de mídia pedir; apenas em pedido avulso sem plano, os 2 ângulos mais fortes da ficha.
+- **Quantidade e perfis.** Use a quantidade do briefing. Com o mapa do 28, proponha os conceitos antes de escrever. Priorize perfis distintos apoiados no GPS, citando a fonte. Repita um perfil quando houver outro motivo ou estágio justificado.
+- **Teste inicial.** Um gancho por corpo, salvo teste explícito. Siga o plano de mídia ou, em pedido avulso sem plano nem quantidade, os dois ângulos mais fortes da ficha. Depois da validação pelo gestor (`referencias/trafego.md`), o 21 escolhe a próxima comparação conforme o resultado.
 - Por criativo: 1 narração (respeite o tempo pedido e só decida na ausência de preferência, até 3 min), texto principal, título e descrição.
 - CTA: em X1 direto convide a iniciar a conversa no WhatsApp. Para TSL ou VSL, ir pra página (botão "Saiba mais" / "Más información", ou o que a ficha decidir). Preço no criativo segue `referencias/padroes-da-agencia.md` > Criativos (padrão: não falar).
 - Idioma e tratamento do mercado da ficha.
@@ -40,3 +40,5 @@ Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Regis
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.
 
 Siga `referencias/copy.md`, seções 3 a 5. Diga a situação e o motivo no início, responda à objeção com prova e registre onde o destino cumpre a chamada. Em rodadas siga `referencias/variacoes.md`.
+
+Consulte `referencias/cinco-classicos.md` nas seções A a D, aproveitando o diagnóstico do 28 e as aberturas do 15. Em cada anúncio falado novo, preencha `estrategia` conforme `referencias/producao-hd.md`. Registre princípio, pergunta, resposta e fontes por bloco. Revise as frases antes de enviar ao 30. Só `narracao` entra no áudio.

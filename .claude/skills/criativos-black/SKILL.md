@@ -3,6 +3,8 @@ name: "criativos-black"
 description: "Criar criativo Black com confronto do hábito e consequência concreta pelo método Bia Feldman no idioma do mercado. Use o briefing da criação nova. Em variações de peça validada, herde a voz e dispense formulário."
 ---
 
+Consulte `referencias/cinco-classicos.md` nas seções B a D. Para anúncio novo passe ao 07 perfil, ângulo, consciência, sofisticação e abertura orgânica. Na montagem mostre a prova no momento da resposta. Preserve a fala aprovada em edições.
+
 Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
 
 

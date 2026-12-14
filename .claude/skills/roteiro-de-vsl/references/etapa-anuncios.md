@@ -1,6 +1,6 @@
 ## 6. Modo Anúncio pra VSL (estrutura oficial)
 
-Aplique `referencias/copy.md` §§4 e 5. Onde o formato pedir 3 hooks + 1 body, leia cada abertura seguida da mesma primeira frase do corpo. A ponte deve funcionar nas três versões e o vídeo seguinte precisa entregar a pergunta anunciada.
+Aplique `referencias/copy.md` §§4 e 5. O destino VSL mantém uma abertura por corpo. Somente se o operador pedir várias aberturas ou o 21 planejar esse teste, leia cada abertura seguida da mesma primeira frase do corpo. A ponte deve funcionar nas três versões e o vídeo seguinte precisa entregar a pergunta anunciada.
 
 Criativo falado que leva o **clique qualificado** pra VSL. Vende o valor de assistir, não o produto. Sem ficha nesta conversa: fazer a Estratégia antes e mostrar só o resumo. Se a lead da VSL já existe, o anúncio casa com ela.
 
@@ -49,11 +49,11 @@ Exemplo de 1º CTA: "Gravei uma apresentação curta mostrando como funciona [m�
 
 **Fechar a leva:** plano de teste (Criativo | Hook | Ação em vídeo desde 0 s | Hipótese; primeiro e segundo a testar e por quê), checklist de aprovação e, se pedido, texto do Meta Ads: texto principal + título (~40 caracteres) + descrição (~30), sem preço, PDF ou bônus.
 
-## 7. Modo Mini-VSL: 3 hooks + 1 body (formato fixo)
+## 7. Mini-VSL com três aberturas por solicitação explícita
 
 Anúncio longo de público frio (3 a 4 min) que leva pra apresentação gratuita. Os hooks mantêm sempre as mesmas 3 ideias, adaptadas ao público; o body mantém o estilo do exemplo da massoterapia (**Apêndice B**), trocando produto, público e cenas. **Sempre inclui um estudo real.**
 
-**Hooks** (título `## 3 hooks — ângulos diferentes` + linha `Teste A/B/C`; cada um em negrito, 1 a 2 frases, ~20 a 35 palavras, funcionando sozinho como abertura do body):
+**Hooks** (título `## 3 hooks — aberturas para o mesmo ângulo` + linha `Teste A/B/C`; cada um em negrito, 1 a 2 frases, ~20 a 35 palavras, funcionando sozinho como abertura do body):
 | Hook | Ideia fixa | Molde (adaptar, nunca copiar) |
 |---|---|---|
 | HOOK 1 · CONTRARIAN | Nega a solução que o público acha que precisa e aponta o hábito que trava | "Você não precisa [mais cursos/material caro/mais horas]. Talvez só precise parar de [hábito repetido sem perceber]." |

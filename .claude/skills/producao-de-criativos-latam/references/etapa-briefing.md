@@ -44,15 +44,15 @@ Depois:
 
 ## Ângulos por público (toda oferta)
 
-Toda oferta sai com criativos de ângulos diferentes, um pra cada fatia do público que compra por um motivo diferente. Exemplos de formato: quem compra pra si, quem compra pra dar de presente, quem quer fazer renda extra com aquilo. As fatias reais saem do briefing e da pesquisa do Arquiteto (no país do mercado), não desta lista.
+Use a matriz do 28. Identifique quem compra e por qual motivo. Um grupo pode comprar por motivos distintos e o mesmo motivo pode interessar a vários grupos.
 
 - **Mapa de ângulos:** antes dos roteiros, liste as fatias (quem é, por que compra, o que quer ouvir) e qual criativo vai pra cada uma. Mostre o mapa junto com os roteiros, na mesma aprovação. Não crie uma parada a mais.
 - **Gancho e narração próprios:** cada ângulo tem roteiro inteiro escrito pra ele pelo Arquiteto (gancho, cena, benefício e CTA falando com aquela fatia), não o mesmo roteiro com outro gancho. Passe pro Arquiteto o ângulo de cada criativo.
 - **Visual do ângulo:** fundos e cenas mostram aquela fatia (quem embrulha o presente, quem atende cliente, quem usa em casa).
 - **Só ângulo que o produto sustenta.** Renda extra só quando dá pra usar o produto pra ganhar dinheiro de verdade, e sem prometer valor nem resultado (regra de nada inventado).
-- **Quantidade:** mais criativos que ângulos = dois ou mais por ângulo, com ganchos diferentes. Menos criativos que ângulos = os de mais sinal na pesquisa primeiro, e diga quais ficaram pra próxima leva.
-- **com as skills de criativos:** o ângulo é a fatia; a dor e o gancho da ficha do criativo saem de dentro dela. Na estrutura AIDA, o micro público pode ser a fatia ou um pedaço dela.
-- **Teste de gancho com o body vencedor:** o body continua igual; os ganchos novos podem variar por ângulo.
+- **Quantidade.** Respeite o lote pedido. Priorize conceitos distintos pelos sinais da pesquisa sem multiplicar combinações.
+- **Briefing.** Passe o subpúblico, o ângulo, a consciência, a sofisticação, a voz e a prova de cada ID.
+- **Teste de gancho.** Preserve perfil, ângulo, estágio e corpo. Só altere o que o plano de teste ou o pedido autorizou.
 - **Nome do arquivo:** o ângulo entra depois do número (ex.: `<produto>-<pais>-02-regalo_stories-reels_1080x1920.mp4`). Na entrega, diga o ângulo de cada criativo.
 
 ## Antes de tudo: montar do zero ou só editar?

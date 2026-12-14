@@ -17,3 +17,5 @@ Devolva ao CEO um único bloco **Tese de copy** em linguagem de comprador. Inclu
 O estrategista incorpora o bloco na ficha antes da aprovação. Se ela já foi aprovada, trabalhe no briefing da versão sem alterar condições ou inventar funcionalidade. Mudança comercial volta à decisão do operador. Não abra formulário, escreva a ficha em paralelo ou produza as peças finais.
 
 Entregue a linha de tese de `referencias/copy.md`, seção 3. Diferencie ideia central, frase de abertura e mecanismo. Ligue a objeção prioritária a uma prova localizada.
+
+Consulte `referencias/cinco-classicos.md` nas seções A e B. Antes da redação distribua os IDs pedidos numa matriz de subpúblico, ângulo, consciência, sofisticação e voz. Registre os dois sinais com origem, a dúvida a resolver e o fato demonstrável. Reuse a pesquisa e preserve duração, formato e volume aprovados. Encaminhe o mesmo argumento aos responsáveis pelo anúncio e destino.

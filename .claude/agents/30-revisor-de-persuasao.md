@@ -17,3 +17,5 @@ Devolva **trecho ou tempo | expectativa criada | evidência ou lacuna | ajuste m
 Envie a correção ao autor pelo CEO. Confira só o trecho corrigido e suas ligações. Sem prova, reduza a afirmação ou deixe a cena pendente. Permita trabalho local independente. Sem destino acessível, não certifique a jornada. O revisor final mantém a decisão de prontidão e o operador mantém as autorizações. Não faça disparos, compras ou alterações externas.
 
 Aplique `referencias/copy.md`, seções 3 a 6. Verifique se a prova responde à dúvida e localize no destino o que o CTA prometeu. Em quiz percorra duas rotas conforme `referencias/conversao.md`.
+
+Consulte `referencias/cinco-classicos.md` nas seções B, D e E. Confira se o texto executa a estratégia. Abra cada fonte das afirmações, inclusive novidade, história e pós-CTA. Em cada frase de `revisar` confira ligação, informação nova e avanço. Verifique a resposta no bloco indicado, a leitura no tempo e a entrega no destino. Devolva ao autor bloco, falha e correção. Não libere promessa pendente.

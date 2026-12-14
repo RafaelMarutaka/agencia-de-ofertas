@@ -32,3 +32,5 @@ Nunca copie texto da referência pra dentro de entregáveis. Aqui é análise.
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md.
 
 Em `referencias/copy.md`, seções 1 e 3, separe a frase inicial da explicação central. Verifique como as alternativas já resolvem o mesmo problema.
+
+Consulte `referencias/cinco-classicos.md` nas seções A e B. Na análise da oferta escolhida, registre promessas repetidas, mecanismos concorrentes e diferenças demonstráveis, com fontes do mercado. Proponha um estágio de sofisticação de 1 a 5 e justifique. Separe indícios de desempenho de vendas confirmadas.

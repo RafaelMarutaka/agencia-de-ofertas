@@ -23,3 +23,5 @@ Em `10-anuncios/organico.md`, mostre até dez referências verificadas com links
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md.
 
 Em `referencias/copy.md`, seção 2, vincule cada abertura orgânica à situação de uso, ao sinal de alcance e à frase que leva à demonstração.
+
+Consulte `referencias/cinco-classicos.md` nas seções C. Para cada abertura selecionada, registre em `organico.md` princípio, hipótese de atenção, situação, cena e referência comparável do nicho. Priorize TikTok. Diferencie alcance, retenção disponível e venda comprovada. Entregue ao 07 a lógica adaptável.

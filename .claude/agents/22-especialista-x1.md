@@ -20,3 +20,5 @@ Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste e Diag
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Encaminhe dúvidas de recuperação ao CEO. Use apenas simulações para validar blocos e saídas.
 
 Use `referencias/conversao.md`, seção X1. Identifique origem e estado, entregue a promessa do CTA e faça apenas a pergunta necessária para escolher o exemplo.
+
+Consulte `referencias/cinco-classicos.md` nas seções B e D. Preserve o contexto do anúncio na primeira resposta. Entregue a prova prometida, responda à objeção presente na conversa e proponha um próximo passo claro. Use a linguagem observada no mercado. Confira a continuidade até o pagamento.

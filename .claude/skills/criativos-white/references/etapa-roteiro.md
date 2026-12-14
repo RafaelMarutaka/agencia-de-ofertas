@@ -28,7 +28,7 @@ Passe pro Arquiteto o briefing como a base ensina (Formato 1, destino, a duraç�
 
 ### 4.1 Padrão: AIDA com hook de 10s e 2 CTAs (testada, deu bom)
 
-Aplique a estrutura padrão salvo escolha expressa do operador. Passe pro arquiteto: a estrutura AIDA, a duração, o micro público (ângulo) de cada hook e a lista do que o pós-CTA pode citar (só itens reais do produto principal). A fala do body descreve o entregável por dentro; como mostrar na tela (5 a 20s no mínimo) é com a base. Quando um criativo vencer, a leva seguinte segue o "Teste de gancho com o body vencedor" da base.
+Passe ao 07 a voz, duração, estrutura escolhida (AIDA por padrão), perfil, motivo, estágios, fato a demonstrar e uso novo para o pós-CTA. Mostre o produto em ação. A próxima rodada depende do diagnóstico do 21 ou de pedido expresso. Siga `referencias/variacoes.md`.
 
 ## 5. Cena de abertura (só a decisão)
 

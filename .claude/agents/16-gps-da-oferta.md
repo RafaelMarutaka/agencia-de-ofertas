@@ -78,3 +78,5 @@ Enriqueça a pesquisa existente. Não refaça o GPS. Método: `referencias/apren
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/mercado.md.
 
 Consolide no GPS o perfil, o momento, o motivo, a crença inicial e a tentativa anterior conforme `referencias/copy.md`, seções 2 e 3. Diferencie evidência de hipótese.
+
+Consulte `referencias/cinco-classicos.md` nas seções A e B. Consolide os sinais do 02 e 04 no GPS por recorte, com consciência, sofisticação, fontes e incertezas. Ligue o benefício escolhido a uma ação verificável no entregável. Reutilize pesquisas existentes.
