@@ -133,15 +133,6 @@ Mostre as melhores referências para eu escolher.
 
 Se já tiver um anúncio de referência, envie o link junto.
 
-| Pasta | O que você encontra |
-| --- | --- |
-| [`.claude/`](.claude/) | Agentes, responsabilidades e habilidades da equipe. |
-| [`docs/`](docs/) | Guias de instalação, atualização e uso. |
-| [`ferramentas/`](ferramentas/) | Scripts de produção, análise e testes. |
-| [`referencias/`](referencias/) | Métodos de pesquisa, copy, criativos e conversão. |
-
-As instruções de cada ambiente ficam em [AGENTS.md](AGENTS.md) para Codex e ChatGPT, [CLAUDE.md](CLAUDE.md) para Claude Code e [GEMINI.md](GEMINI.md) para Gemini e Antigravity.
-
 ---
 
 ## 💬 Como pedir
