@@ -10,7 +10,7 @@ Aplicar referencias/whatsapp.md na raiz do projeto. Em X1, finalizar com api uma
 
 A busca rende mais com **um termo de formato + um nicho + (às vezes) um termo de oferta ou um domínio de página**. Exemplos que já funcionaram: `atlas visual fisioterapia`, `moldes costura pdf`, `kit pdf alfabetização apenas 10`, `devocional vercel.app`, `fichas ilustradas enfermagem acesso imediato`, `moldes pdf para imprimir` (MX), `guía visual pdf acceso inmediato` (MX), `crochet patrones pdf` (MX, CO, AR).
 
-Montar de 8 a 15 buscas por mercado (até 20 quando o nicho é aberto). Variar os três eixos: não fazer 10 buscas com o mesmo formato. Depois aplicar a regra do `api` (5.0) conforme o canal.
+Comece com 8 a 15 combinações variadas por mercado e família de busca (página ou WhatsApp). Amplie sem teto de consultas até completar os canais. Use `python ferramentas/mineracao.py buscas pt "costura" x1 tsl vsl` para montar sugestões desta lista. Em espanhol use `es`. Para outros idiomas, localize os termos. Em low ticket aberto inclua PDF, materiais para imprimir, guias e kits nas primeiras rodadas.
 
 As buscas são sempre no idioma do país (espanhol pro México e LATAM), porque é assim que o anúncio está escrito. Localize os termos no idioma do público: tudo o que volta pro operador é traduzido pro português.
 
@@ -38,11 +38,11 @@ Benefício: rápido, simples, em casa, exclusivo.
 ## 5.5 Plataformas e domínios (servem em qualquer idioma)
 
 Plataformas: hotmart, kiwify, eduzz, lowify.
-Domínios de página feita rápido (ótimos pra achar low ticket): vercel, vercel.app, lovable, lovable.app, netlify.app, framer.website, webflow.io, pages.dev, pagina.lowify.com.br, paginas.lowify.com.br, wixsite.com, carrd.co, gamma.site, replit.app, notion.site, botix.site, bolt.host, somocreativos.app e outros `.app` de construtor.
+Domínios de página feita rápido (ótimos pra achar low ticket): erbystores.com, vercel, vercel.app, lovable, lovable.app, netlify.app, framer.website, webflow.io, pages.dev, pagina.lowify.com.br, paginas.lowify.com.br, wixsite.com, carrd.co, gamma.site, replit.app, notion.site, botix.site, bolt.host, somocreativos.app e outros `.app` de construtor.
 
 ## 5.6 Espanhol (México e LATAM)
 
-Formatos: guía, guía visual, atlas visual, manual, mapa mental, fichas ilustradas, tarjetas, plantillas, moldes, patrones, kit, paquete, colección, planificador, protocolos, PDF, material digital, para imprimir, actividades para imprimir, cuaderno de actividades, mini curso, audio.
+Formatos: guía, guía visual, atlas visual, manual, mapa mental, fichas ilustradas, tarjetas, plantillas, moldes, patrones, kit PDF, plantillas PDF, libro digital, ebook, paquete, colección, planificador, protocolos, PDF, material digital, para imprimir, actividades para imprimir, cuaderno de actividades, mini curso, audio.
 Oferta: acceso inmediato, entrega inmediata, descarga inmediata, recíbelo en tu correo, pago único, acceso de por vida, solo hoy, por solo $100, $99 MXN, barato, fácil, en casa, paso a paso, a tamaño real.
 Nichos: dinámicas, alfabetización, lectoescritura, educación infantil, estimulación cognitiva, autismo, fisioterapia, enfermería, estética, maternidad, crochet, amigurumi, fieltro, pañolenci, carpintería, costura, bordado, recetas, repostería, iglesia, oración, devocional, finanzas personales, mascotas, manualidades.
 

@@ -20,7 +20,7 @@ Pra cada busca: país do mercado, só anúncios ativos. Abrir os anunciantes que
 
 ## 2. Descartes imediatos
 
-Valem pra qualquer faixa: marca grande; app de assinatura de software; oferta de renda ou saúde com promessa absurda; anúncio com 1 dia e um único criativo (fica como "observar", não entra no top); produto físico; dropshipping; nicho que o operador mandou excluir.
+Valem pra qualquer faixa: marca grande; app de assinatura de software; oferta de renda ou saúde com promessa absurda; ofertas com menos de 3 dias, contagem insuficiente ou canal sem confirmação (ficam fora do ranking); produto físico; dropshipping; nicho que o operador mandou excluir.
 
 Só no low ticket: curso caro, mentoria, infoproduto acima da faixa sem recorte possível, oferta que depende da fama de um expert.
 
@@ -50,7 +50,7 @@ O sinal mais forte de procura: gente pedindo o material. Procurar comentários t
 
 | Sinal | Fraco | Bom | Forte |
 |---|---|---|---|
-| Anúncios ativos do mesmo produto | 1 a 3 | 4 a 14 | 15 ou mais |
+| Anúncios ativos do mesmo produto e canal | piso do canal | acima do piso até o dobro | mais do dobro |
 | Duplicação do mesmo criativo ou página | não | 2 a 4 cópias | 5 ou mais, ou páginas espelho |
 | Dias no ar do anúncio mais antigo ativo | menos de 7 | 7 a 29 | 30 ou mais (60+ é escala firme) |
 | Variações de texto e gancho | 1 | 2 a 5 | 6 ou mais, ou vários países e moedas |
@@ -61,17 +61,20 @@ O sinal mais forte de procura: gente pedindo o material. Procurar comentários t
 
 Essa régua é heurística da agência, não fato do mercado. Escrever assim no relatório.
 
-**Mid e high ticket:** a régua de volume cai. Anunciante de high ticket costuma ter menos anúncios e menos duplicação, então ali pesa: tempo no ar (30+ dias rodando o mesmo funil é forte), constância (criativo novo toda semana pro mesmo funil), vários formatos pro mesmo funil (aula, depoimento, VSL, corte de live), anúncio de remarketing visível ("última chamada", "turma fecha hoje") e expert com audiência orgânica real no nicho.
+**Mid e high ticket.** Mantenha os mesmos mínimos. Observe também constância, formatos e remarketing do funil.
 
-## 5. Nota de 1 a 5 por achado
+## 5. Nota de 0 a 10 por oferta elegível
 
-- 5: sinal forte em pelo menos 3 linhas da régua, incluindo Biblioteca e orgânico, cabe no ticket e dá pra produzir.
-- 4: sinal forte na Biblioteca (muitos ativos ou duplicação) ou sinal bom em várias linhas, produção viável.
-- 3: sinal bom em 1 ou 2 linhas, ou nicho novo com pouca concorrência e algum orgânico.
-- 2: pouco sinal ou alegação do anunciante sem nada que confirme.
-- 1: só um anúncio novo, ou cai num descarte suave (produção pesada demais, promessa arriscada).
+O comando `python ferramentas/mineracao.py conferir <arquivo.json>` aplica estes pontos depois dos critérios de `referencias/mineracao.md`. A régua qualitativa acima serve para contexto. A nota é uma heurística de prioridade.
+
+- Tempo, até 3 pontos. Some um ponto aos 7, 14 e 30 dias.
+- Volume, até 3 pontos. Some um ponto ao ultrapassar o piso, outro ao dobrá-lo e outro ao triplicá-lo.
+- Variedade, até 2 pontos. Some um ponto por duas ou mais variações reais e outro a partir de cinco. Duplicações não são variações.
+- Demonstração verificável do produto e demanda independente, até 2 pontos. Um por fonte observada e descrita em cada categoria. Sem verificação, zero naquele item.
+- Desconte um ponto por risco distinto da lista abaixo, com piso em zero. Informe a decomposição e os motivos. Nota baixa não dispensa os mínimos nem equivale a reprovação automática.
 
 ### Checagens que tiram ponto (anotar o motivo)
+- Três ou mais falhas no filtro de concepção low ticket (um único desconto).
 - Janela de data curta demais pra produzir e testar.
 - Produção pesada pro ticket (ex.: 13 ebooks em 25 dias).
 - Mercado saturado com guerra de quantidade ("+750 moldes") sem diferencial possível.

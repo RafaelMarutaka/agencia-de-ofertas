@@ -11,7 +11,7 @@
 2. Escrever uma frase curta avisando que o formulário vem a seguir.
 3. Chamar `mcp__visualize__show_widget` com o HTML abaixo exatamente como está (title `formulario_mineracao_ofertas`).
 4. Parar e esperar. As respostas chegam numa mensagem que começa com "Detalhes da mineração". Usar como briefing, sem perguntar de novo o que veio.
-5. Se vier "(Skipped the form...)", perguntar em texto, numa mensagem curta, só: país, nicho (ou "qualquer coisa boa") e faixa de ticket.
+5. Se vier "(Skipped the form...)", perguntar em texto, numa mensagem curta, país, nicho (ou "qualquer coisa boa"), canais e faixa de ticket.
 6. Se `mcp__visualize__show_widget` não existir na sessão, siga `referencias/formularios.md` > 2: perguntas com botões (`AskUserQuestion`) ou, sem elas, o passo a passo em texto, sempre com todas as perguntas, opções e condições deste formulário, na mesma ordem, sem tirar nenhuma.
 
 A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o que buscar, em que faixa de ticket, que sinal vale mais e até onde ir. Se o componente aceitar estilo inline nas pílulas, pode usar o acabamento das skills `criativos-white`/`criativos-black` (borda de 12px, ícone Tabler à esquerda, sombra leve). Perguntas e valores não mudam.
@@ -25,13 +25,13 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
   </div>
   <div class="elicit-body">
     <div class="elicit-group">
-      <label class="elicit-question">Qual canal pesquisar?</label>
-      <div class="elicit-pills" data-name="canal" data-multi="false">
-        <button type="button" class="elicit-pill" data-value="WhatsApp X1">WhatsApp X1</button>
-        <button type="button" class="elicit-pill" data-value="TSL">Página de vendas</button>
-        <button type="button" class="elicit-pill" data-value="VSL">Página com VSL</button>
-        <button type="button" class="elicit-pill" data-value="Comparar">Comparar página e WhatsApp</button>
+      <label class="elicit-question">Quais canais pesquisar? Marque um ou mais. Mínimo de 10 ofertas por canal.</label>
+      <div class="elicit-pills" data-name="canal" data-multi="true">
+        <button type="button" class="elicit-pill" data-value="WhatsApp X1">WhatsApp X1 · 5+ anúncios</button>
+        <button type="button" class="elicit-pill" data-value="TSL">TSL · compra disponível · 10+ anúncios</button>
+        <button type="button" class="elicit-pill" data-value="VSL">VSL · assistir até liberar a compra · 10+ anúncios</button>
       </div>
+      <small>Ofertas com pelo menos 3 dias no ar. Nota de 0 a 10. Vídeo de apoio em página de texto conta como TSL.</small>
       <textarea class="elicit-textarea" data-name="localidade" placeholder="País, idioma e faixa na moeda local, se necessário"></textarea>
     </div>
 
@@ -116,7 +116,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
     <div class="elicit-group">
       <label class="elicit-question">Até onde eu vou?</label>
       <div class="elicit-pills" data-name="profundidade" data-multi="false">
-        <button type="button" class="elicit-pill" data-value="Só a lista"><i class="ti ti-list-search" aria-hidden="true"></i> Só a lista com top 5</button>
+        <button type="button" class="elicit-pill" data-value="Só a lista"><i class="ti ti-list-search" aria-hidden="true"></i> Só a lista de cada canal</button>
         <button type="button" class="elicit-pill" data-value="Lista + raio-x"><i class="ti ti-x-ray" aria-hidden="true"></i> + raio-X e as 10 modelagens do que você escolher</button>
         <button type="button" class="elicit-pill" data-value="Esteira completa"><i class="ti ti-file-check" aria-hidden="true"></i> Esteira completa (/nova-oferta)</button>
       </div>
@@ -142,6 +142,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
 
 ### Como ler as respostas
 
+- **Canais de pesquisa.** Preserve cada escolha em `canais` no JSON. Normalize WhatsApp X1 para `x1`. “Todos” ou a antiga opção “Comparar página e WhatsApp” inclui `x1`, `tsl` e `vsl`. Se indicou só dois, mantenha os dois. Sem preferência e com ordem de prosseguir, pesquise os três. O canal da oferta própria é uma decisão separada. Siga `referencias/mineracao.md`.
 - País e idioma são independentes. Pesquise termos no idioma do público e traduza o relatório para PT-BR. Para canal X1 ou comparação siga referencias/whatsapp.md.
 - **Ponto de partida:**
   - Garimpo aberto: buscas pela matriz de `references/palavras-chave.md`, cruzando os formatos marcados com nichos da lista.
@@ -157,7 +158,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
 - **Sinal:** decide a ordem do ranking. "As duas separadas" = tabela de novas subindo e tabela de consolidadas.
 - **Orgânico:** quais fontes conferir na etapa 4. "Não, só a Biblioteca" pula a etapa 4 (a pesquisa de público é feita depois pelo GPS, sobre a modelagem escolhida).
 - **Profundidade:** para exatamente onde o operador pediu.
-  - Só a lista: para no top 5 (e grava o cartão da referência se ele escolher).
+  - Só a lista: para após os rankings completos por canal (e grava o cartão da referência se ele escolher).
   - Lista + raio-x: depois da escolha, segue a esteira da agência até a parada "Qual das 10 modelagens você escolhe?" (analista + gerador, `referencias/arquiteto-de-modelagem.md`).
   - Esteira completa: depois da escolha, segue o `/nova-oferta` inteiro.
 - **Excluir:** filtro duro.
@@ -165,7 +166,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
 
 ### Antes de começar o trabalho
 
-Mostrar em 2 ou 3 linhas o que entendeu (países, nicho ou modo, ticket, até onde vai) e começar na mesma resposta. Não esperar confirmação.
+Mostrar em 2 ou 3 linhas o que entendeu (países, nicho, ticket, canais, quantidade por canal, alcance do pedido) e começar na mesma resposta. Não esperar confirmação.
 
 ### Padrões quando o operador não disser
 

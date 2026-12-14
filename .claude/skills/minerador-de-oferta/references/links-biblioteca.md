@@ -1,11 +1,11 @@
 # Links da Biblioteca de Anúncios
 
-Obrigatório pra todo anunciante citado em tabela, top 5, raio-x ou base comercial de ideia.
+Obrigatório pra todo anunciante citado em tabela, ranking, raio-x ou base comercial de ideia.
 
 ## Modelos
 
 - Página inteira (todos os anúncios ativos da página):
-  `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&view_all_page_id=<PAGE_ID>`
+  `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=<PAIS>&view_all_page_id=<PAGE_ID>`
 - Anúncio específico:
   `https://www.facebook.com/ads/library/?id=<AD_ARCHIVE_ID>`
 - Busca por palavra (pra repetir a busca):
@@ -20,7 +20,7 @@ Obrigatório pra todo anunciante citado em tabela, top 5, raio-x ou base comerci
 
 ## Quando falta o page_id
 
-Escrever "não consegui ver o page_id" e dar o link da busca que achou o anúncio.
+Manter fora das cotas. Escrever "não consegui ver o page_id" e dar o link da busca que achou o anúncio.
 
 ## Formato no relatório
 

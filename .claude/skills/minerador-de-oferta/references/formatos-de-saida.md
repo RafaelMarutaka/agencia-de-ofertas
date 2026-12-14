@@ -5,6 +5,7 @@ Tudo em português do Brasil (ver regra 7 do SKILL.md). Zero travessão.
 ## 1. Onde salvar
 
 - Mineração: `ofertas/_mineracao/<AAAA-MM-DD>-<tema>.md` na área privada indicada por `python ferramentas/dados.py pasta`.
+- Evidências e progresso em JSON conforme `referencias/mineracao.md`, junto ao relatório avulso ou em `01-referencia/mineracao.json` quando houver ID.
 - Referência escolhida: `ofertas/<id>/01-referencia/referencia.md` (modelo em `ferramentas/modelos/oferta/01-referencia/referencia.md`) + material recebido em `ofertas/<id>/01-referencia/fontes/`. A escolha também vai pro `oferta.json` via `python ferramentas/oferta.py escolha <id> referencia ...`.
 - Vídeos baixados: `ofertas/<id>/10-anuncios/referencias-organicas/` (fora do que vai pra anúncio).
 - Raio-X, modelagens, GPS e ficha NÃO são desta skill (ver `OFERTA.md` da oferta pra saber onde cada um fica).
@@ -20,24 +21,17 @@ Faixa de ticket: <faixa pedida>.
 Tudo aqui é sinal comercial, não venda confirmada.
 Limites: <o que não deu pra ver e por quê; "dias no ar" é mínimo>.
 
-## Top 5 geral
-| # | Anunciante | Produto (um por linha) | Mercado | Faixa de ticket | Destino (link) | Preço | Anúncios ativos do produto | Duplicação | Dias no ar (mín.) | Orgânico | Nota |
+## Ranking por canal
 
-## Por que cada um do top 5
-1. <anunciante>: <o sinal principal, o que pesa a favor, o risco>. 2 a 3 linhas, com Observado / Alegação / Leitura quando couber.
+Repetir por canal selecionado. Informar quantidade aprovada, meta e faltantes. Com as três opções, mínimo de 30 linhas qualificadas, 10 por canal. Cada lista traz todas as suas ofertas, mesmo se a nota for baixa.
 
-## Tabelas por faixa (se pedida mais de uma faixa)
-### <faixa>
-| Anunciante | Produto | Mercado | Ativos | Dias | Nota |
+### <canal> · <aprovadas>/<meta> · <completa ou parcial>
 
-## Novas subindo (se pedido)
-| Anunciante | Produto | Mercado | Ativos | Dias | Nota |
+| ID | Produto e anunciante | País e preço | Ativos | Início e dias | Nota /10 e motivo | Biblioteca | Anúncio mais antigo | Destino verificado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <TSL-01> | <nome> | <país e preço> | <n> | <data e dias> | <nota e motivo> | <link> | <link> | <link e prova> |
 
-## Consolidadas (se pedido)
-| Anunciante | Produto | Mercado | Ativos | Dias | Nota |
-
-## Outros achados
-| Anunciante | Produto | Mercado | Sinal | Nota |
+Por ID, mostre o observado, o argumento do vendedor, a interpretação e o que não conseguiu verificar. Inclua a decomposição da nota, riscos, variações, duplicações, orgânico e as evidências de canal. Em VSL, informe o tempo do pitch e da liberação ao assistir. Em TSL, onde já se compra. Em X1, a confirmação do WhatsApp direto. Separe faixas ou sinais quando solicitado, sem contar linhas duas vezes.
 
 ## Sinais de procura no orgânico
 | Plataforma | Vídeo (link) | Perfil | Seguidores | Views | Razão | Data | Pede o material nos comentários? |
@@ -71,4 +65,4 @@ Usar o modelo `ferramentas/modelos/oferta/01-referencia/referencia.md`. Um cart�
 
 ## 4. Mensagem final no chat
 
-Curta, em português, sem relatório de passos: o top 5 (ou a referência gravada), onde salvou, o que não conseguiu ver, o que o operador precisa fazer e, se houver, o achado lateral em uma linha.
+Curta, em português, sem relatório de passos: os rankings completos por canal com links, nota de 0 a 10, ativos e dias (ou a referência gravada), onde salvou, o que não conseguiu ver, o que o operador precisa fazer e, se houver, o achado lateral em uma linha.

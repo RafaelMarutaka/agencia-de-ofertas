@@ -7,7 +7,7 @@
    - Navegador: o próprio do Claude desktop (`Claude_Browser__*`); o navegador logado do operador (`privado/config.json > operador.navegador_logado`) só quando precisar de login ou quando o navegador do Claude for bloqueado; nunca o Chrome. Página sem login e nenhum navegador do Claude: `playwright-cli`.
    - Download de vídeo: `yt-dlp` no PC do operador. Na nuvem costuma não ter.
    - A nuvem não abre `*.netlify.app` e às vezes bloqueia TikTok: abrir pelo PC dele. O que não der vira "não consegui ver". Nunca travar a mineração por uma fonte.
-4. Registro: com oferta, `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --nota "minerando <tema>"`; sem oferta, só salve em `ofertas/_mineracao/`.
+4. Registro: com oferta, registre uma vez após o briefing com `python ferramentas/oferta.py fase <id> referencia em_andamento --agente minerador --canais-mineracao x1 tsl vsl` usando apenas os canais pedidos; sem oferta, só salve em `ofertas/_mineracao/`.
 
 ## Etapa 2: plano de busca
 
@@ -15,7 +15,7 @@ Ler `references/palavras-chave.md`. Resumo do que importa:
 
 - Combinar **um termo de formato + um nicho + (às vezes) um termo de oferta ou domínio de página**.
 - Em low ticket, incluir algumas buscas só pelo termo de formato, sem nicho ("guia visual", "fichas de consulta", "fórmulas prontas", "configurações prontas", "resumos ilustrados"), pra achar concepção nova em qualquer nicho (filtro de concepção).
-- 8 a 15 buscas por mercado (até 20 quando o nicho é aberto), variando os três eixos.
+- Use a matriz da agência conforme `referencias/mineracao.md`. Execute rodadas, pagine e explore novos anunciantes enquanto faltar oferta. Uma busca de páginas pode abastecer TSL e VSL após verificar cada destino. Pesquise X1 em separado. Reutilize a aba de inspeção e salve o progresso.
 - Busca sempre no idioma do país. Localize os termos no idioma do público; tudo que volta pro operador é traduzido.
 - Mid e high ticket: trocar boa parte dos termos de formato e oferta pelos da seção 5.10 do arquivo.
 - Data no radar: somar o termo da data às buscas.
@@ -29,11 +29,11 @@ Pra cada busca: país do mercado, só anúncios ativos.
 
 **Uma oferta por linha.** Quando uma página anuncia vários produtos, separar cada oferta (produto + destino) ANTES de contar anúncios, duplicação ou dias no ar e antes de dar nota. Anúncios de produtos irmãos nunca somam pro mesmo achado; o irmão vira outra linha (ou "produto irmão" no cartão). Abrir os anunciantes que parecem da faixa pedida e consultar todos os anúncios ativos da página (`view_all_page_id`) pra contar de verdade. Anotar por anunciante os campos listados em `sinais-e-pontuacao.md` (produto separado dos irmãos, ativos, duplicação, dias no ar mínimos, variações, páginas espelho, países e moedas, botão e destino, preço, formato, nicho, público, alcance quando houver, links).
 
-Nenhum anunciante aparece em tabela, top 5, raio-x, comparável ou base sem o link da página na Biblioteca. Sem page_id: escrever "não consegui ver o page_id" e dar o link da busca que achou o anúncio.
+Nenhum anunciante aparece em tabela, ranking, raio-x, comparável ou base sem o link da página na Biblioteca. Sem page_id: escrever "não consegui ver o page_id" e dar o link da busca que achou o anúncio.
 
-Aplicar os descartes imediatos da faixa de ticket (estão em `sinais-e-pontuacao.md`).
+Abra o destino de cada oferta. Registre o percurso e a liberação da compra conforme `referencias/mineracao.md`. Use os anúncios ativos distintos desse produto, país e canal. Acompanhe os déficits com `python ferramentas/mineracao.py conferir <arquivo.json>`. Aplicar os descartes imediatos da faixa de ticket (estão em `sinais-e-pontuacao.md`).
 
-Em cada busca, olhar também a lista ordenada pelos mais recentes: anunciante com poucos dias e o selo "baixo volume de impressões" é indício de oferta começando a rodar. Entra como **Observado** (o selo e a data) e nunca como prova de que vende.
+Em cada busca, olhar também a lista ordenada pelos mais recentes: anunciante com poucos dias e o selo "baixo volume de impressões" é indício de oferta começando a rodar. Abaixo dos mínimos, fica fora da classificação e das cotas. Entra como **Observado** (o selo e a data) e nunca como prova de que vende.
 
 ## Etapa 4: sinais fora da Biblioteca
 

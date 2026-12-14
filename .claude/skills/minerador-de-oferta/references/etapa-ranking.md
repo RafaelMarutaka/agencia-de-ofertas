@@ -1,18 +1,12 @@
-## Etapa 5: validação, ranking e parada da escolha
+## Etapa 5. Validação e escolha
 
-Nota de 1 a 5 e checagens que tiram ponto: `references/sinais-e-pontuacao.md`.
+Aplique `referencias/mineracao.md` e `references/sinais-e-pontuacao.md`. Refaça a conferência após aplicar os descartes do ticket, do 32 e do 18. Só entregue como completa uma lista com **10 ou mais ofertas distintas por canal**, **3 dias ou mais**, **10 ativos em TSL**, **10 em VSL** e **5 em X1**. Use o mínimo maior se solicitado. Notas de **0 a 10**.
 
-Em low ticket, passar cada candidata pelos 7 testes do filtro de concepção. Oferta que reprova 3 ou mais perde ponto e entra com o motivo ("leitura pelo filtro de concepção: reprova em específico, fácil de começar e entrega"). Não descartar só por parecer "mais uma": julgar pela concepção. No top 5, cada linha pode levar a concepção no molde `necessidade + conteúdo organizado + forma de uso` quando couber.
+Em low ticket, aplique os sete testes do filtro de concepção. Com três ou mais reprovações, inclua um risco em `riscos` explicando os testes reprovados. Separe Observado, Alegação do anunciante, Leitura e Não consegui ver.
 
-Em todo achado separar com rótulo: **Observado**, **Alegação do anunciante**, **Leitura**, **Não consegui ver**. Sinal comercial não é venda: escrever "sinal" ou "indício", nunca "está vendendo X" ou "fatura Y".
+Salve o relatório conforme `references/formatos-de-saida.md`. Rode `python ferramentas/mineracao.py conferir <arquivo.json>`. Se faltar oferta ou houver dúvida sobre um destino, continue no canal deficitário. Registre progresso parcial em interrupção real. Não promova pendências para preencher a meta.
 
-Salvar o arquivo de mineração (formato em `references/formatos-de-saida.md`).
-
-**Parada da escolha:** mostrar o top 5 curto e parar pro operador escolher a **oferta original**. Esta escolha é dele; a da modelagem vem depois e é outra. Se ele delegar ("pode escolher"), seguir com a #1, dizer qual foi e por quê numa linha e registrar com `--delegada --motivo`.
-
-Formato da parada, tudo em português com o nome do produto traduzido, uma linha por achado (um produto por linha, nunca o anunciante inteiro somado):
-`1. <anunciante>: <produto traduzido> (<mercado>, <faixa de ticket>), <sinal principal, ex.: 35 ativos, mesmo título, 1,5 dia>, nota <n>. <link da Biblioteca> · destino: <link>`
-No fim: "Qual eu destrincho?"
+**Escolha da referência.** Mostre todos os resultados classificados em tabelas por canal com os links clicáveis, ativos, dias, nota e justificativa. Identifique as linhas como X1-01, TSL-01, VSL-01 e assim por diante. Pergunte “Qual eu destrincho?”. Se houver delegação, explique em uma linha qual escolheu e por quê, com `--delegada --motivo`. A escolha da modelagem ocorre depois.
 
 ### Trava da oferta escolhida
 
@@ -23,10 +17,10 @@ Depois que o operador escolhe (ou manda um link), a oferta original fica travada
 
 ## Etapa 6: cartão da referência escolhida
 
-Assim que o operador escolher (número do top 5, link, texto da página, prints ou transcrição da VSL):
+Assim que o operador escolher (ID da linha com canal, link, texto da página, prints ou transcrição da VSL):
 
 1. Registrar a escolha: `python ferramentas/oferta.py escolha <id> referencia "<link da Biblioteca ou do destino>" --titulo "<produto traduzido> (<anunciante>)"` (com `--delegada --motivo "<por quê>"` se ele delegou).
-2. Preencher `ofertas/<id>/01-referencia/referencia.md` (modelo em `ferramentas/modelos/oferta/01-referencia/`): identificação, **fontes** (Biblioteca da página, anúncio mais antigo ativo, busca que achou, destino, checkout público), **destino** (página TSL ou VSL, com link), **evidências só deste produto** (ativos, duplicação, dias no ar, variações, espelhos, orgânico, preço visto) com os rótulos Observado / Alegação do anunciante / Leitura / Não consegui ver, e o que o raio-X ainda precisa ver.
+2. Preencher `ofertas/<id>/01-referencia/referencia.md` (modelo em `ferramentas/modelos/oferta/01-referencia/`): identificação, **fontes** (Biblioteca da página, anúncio mais antigo ativo, busca que achou, destino, checkout público), **destino** (X1 direto, TSL ou VSL, com link e evidência do percurso), **evidências só deste produto** (ativos, duplicação, dias no ar, variações, espelhos, orgânico, preço visto) com os rótulos Observado / Alegação do anunciante / Leitura / Não consegui ver, e o que o raio-X ainda precisa ver.
 3. Material que o operador mandou (texto da página, prints, transcrição da VSL) vai pra `ofertas/<id>/01-referencia/fontes/` sem edição. Se ele estiver mandando em partes, esperar ele dizer que terminou.
 4. `python ferramentas/oferta.py fase <id> referencia concluida --nota "<produto> escolhido"` e passar a bola pro analista de oferta (raio-X).
 
@@ -34,7 +28,7 @@ Daqui em diante a esteira segue conforme a profundidade (etapa 1): só a lista p
 
 ## Mensagem final no chat
 
-Curta, em português: o top 5 (ou a referência gravada), onde salvou, o que não conseguiu ver e o que o operador precisa fazer (escolher a oferta original, abrir tal link no PC). Se houver, a linha de "Achado lateral".
+Curta, em português: as tabelas por canal (ou a referência gravada), onde salvou, o que não conseguiu ver e o que o operador precisa fazer (escolher a oferta original, abrir tal link no PC). Se houver, a linha de "Achado lateral".
 
 ---
 
@@ -63,6 +57,6 @@ Curta, em português: o top 5 (ou a referência gravada), onde salvou, o que nã
 - [ ] Observado, alegação, leitura e "não consegui ver" separados.
 - [ ] Buscas usadas listadas, incluindo as de 0 resultado.
 - [ ] Mineração na faixa de ticket pedida.
-- [ ] Top 5 com o porquê e a pergunta "Qual eu destrincho?".
+- [ ] Conferência aprovada com o mínimo por canal, notas justificadas e a pergunta "Qual eu destrincho?".
 - [ ] Depois da escolha: escolha registrada no `oferta.json`, cartão `01-referencia/referencia.md` preenchido, fontes salvas.
 - [ ] Zero travessão e nenhum molde de IA.
