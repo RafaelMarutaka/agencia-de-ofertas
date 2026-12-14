@@ -133,46 +133,6 @@ Mostre as melhores referências para eu escolher.
 
 Se já tiver um anúncio de referência, envie o link junto.
 
-### 3. Retome quando quiser
-
-Na mesma pasta, diga **“Continue a oferta de moldes para pets na Argentina”**.
-
-<details>
-<summary><strong>Atalhos e troca de ferramenta</strong></summary>
-
-| Ferramenta | Nova oferta | Retomar oferta |
-|---|---|---|
-| Claude Code | `/nova-oferta` | `/oferta` |
-| Codex | `$nova-oferta` | `$oferta` |
-| Antigravity com Gemini | “Crie uma oferta” | “Continue a oferta de…” |
-
-Ao trocar de ferramenta, mantenha `AGENCIA_DADOS` apontando para a mesma pasta privada. Edite a oferta em um ambiente por vez. Navegador, conectores e delegação dependem dos recursos disponíveis.
-
-</details>
-
-<details>
-<summary><strong>Instalação manual no Claude Code e dados privados</strong></summary>
-
-Com Git e Python 3.12 ou superior instalados, abra o terminal na pasta do projeto. Use um ambiente Python isolado e execute os comandos abaixo.
-
-```sh
-python -m pip install -r ferramentas/requirements.txt
-python -m playwright install chromium
-python ferramentas/dados.py pasta
-python ferramentas/config.py iniciar
-claude --agent ceo
-```
-
-O último comando abre o chat com o CEO. Os dados ficam em `Agencia de Ofertas - Dados`, na pasta do seu usuário. Para mudar o local, defina `AGENCIA_DADOS` antes da instalação com o caminho completo de uma pasta privada fora do Git.
-
-Se já usava uma versão anterior, faça um backup antes de atualizar e consulte o [guia de migração das ofertas](docs/ofertas.md). Confira as cópias antes de mexer nos originais. Configurações e históricos privados precisam ser transferidos separadamente.
-
-</details>
-
----
-
-## 🗂️ Mapa do projeto
-
 | Pasta | O que você encontra |
 | --- | --- |
 | [`.claude/`](.claude/) | Agentes, responsabilidades e habilidades da equipe. |
