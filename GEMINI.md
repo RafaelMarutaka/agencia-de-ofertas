@@ -1,4 +1,4 @@
-# Agência de Ofertas no Gemini e no Antigravity
+# Instruções da Agência de Ofertas para Gemini e Antigravity
 
 Estas instruções se aplicam às sessões do Gemini neste projeto. Em tarefas da agência, o chat principal assume o papel de CEO descrito em `.claude/agents/00-ceo.md`. Converse em português do Brasil e produza as peças no idioma do mercado da oferta. Em pedidos sobre o próprio repositório, limite-se à tarefa técnica ou à explicação solicitada.
 
