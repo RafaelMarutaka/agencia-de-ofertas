@@ -155,6 +155,22 @@ class Mineracao(unittest.TestCase):
             info = oferta.carregar("teste")["partes"]["referencia"]
             self.assertEqual(info["ofertas_por_canal"], dict(x1=10, tsl=10, vsl=10))
 
+    def test_ja_vistas_e_lista_rasa(self):
+        d = completo()
+        d["ja_vistas"] = ["100"]
+        r = mineracao.conferir(d)
+        self.assertEqual(r["faltam"]["tsl"], 1)
+        self.assertIn("anterior", r["excluidas"][0]["motivo"])
+        self.assertIn("aviso", r)
+        d = completo()
+        for i, item in enumerate(d["ofertas"]):
+            item["origem"] = "cabeca" if i % 3 == 0 else "anunciante"
+        self.assertNotIn("aviso", mineracao.conferir(d))
+        with TemporaryDirectory() as tmp:
+            (Path(tmp) / "_mineracao").mkdir()
+            (Path(tmp) / "_mineracao/a.json").write_text(json.dumps(completo()), encoding="utf8")
+            self.assertIn("100", mineracao.vistas(Path(tmp)))
+
     def test_exemplo_documentado_cli_parcial(self):
         guia = (BASE / "referencias/mineracao.md").read_text(encoding="utf8")
         amostra = guia.split("```json")[1].split("```")[0]

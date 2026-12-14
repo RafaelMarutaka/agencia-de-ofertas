@@ -1,6 +1,6 @@
 ## Etapa 0: preparação (silenciosa, antes da busca)
 
-1. Ler o `CLAUDE.md` do repositório e `python ferramentas/oferta.py lista` + `ofertas/_mineracao/`, pra saber o que já foi minerado, que ofertas já rodam e o que foi descartado. Achado repetido só entra marcado "já minerado em <data>" e com o que mudou.
+1. Ler o `CLAUDE.md` do repositório e `python ferramentas/oferta.py lista` + `ofertas/_mineracao/`, pra saber o que já foi minerado, que ofertas já rodam e o que foi descartado. Rode `python ferramentas/mineracao.py vistas` e ponha a lista em `ja_vistas` no JSON: o que já foi apresentado não volta, salvo pedido do operador (aí marcado "já minerado em <data>" com o que mudou).
 2. Oferta da agência: se veio de `/nova-oferta`, já existe `ofertas/<id>/` (o id vem no pedido). Se a skill foi chamada sozinha e o operador escolher uma referência, criar a oferta na hora da escolha: `python ferramentas/oferta.py nova <slug> --entrada nicho "<nicho>" --mercado <BR|MX|...>`.
 3. Ferramentas:
    - Biblioteca de Anúncios: `ads_library_search` do conector Meta Ads. Sem ela, navegador.
@@ -15,6 +15,7 @@ Ler `references/palavras-chave.md`. Resumo do que importa:
 
 - Combinar **um termo de formato + um nicho + (às vezes) um termo de oferta ou domínio de página**.
 - Em low ticket, incluir algumas buscas só pelo termo de formato, sem nicho ("guia visual", "fichas de consulta", "fórmulas prontas", "configurações prontas", "resumos ilustrados"), pra achar concepção nova em qualquer nicho (filtro de concepção).
+- A lista é só partida. No máximo 1/3 do ranking vem de busca de cabeça; o resto da busca funda de `referencias/mineracao.md` (cauda longa, bola de neve por anunciante e domínio, construtores sem nicho, exterior, orgânico). Registre `origem` em cada oferta.
 - Use a matriz da agência conforme `referencias/mineracao.md`. Execute rodadas, pagine e explore novos anunciantes enquanto faltar oferta. Uma busca de páginas pode abastecer TSL e VSL após verificar cada destino. Pesquise X1 em separado. Reutilize a aba de inspeção e salve o progresso.
 - Busca sempre no idioma do país. Localize os termos no idioma do público; tudo que volta pro operador é traduzido.
 - Mid e high ticket: trocar boa parte dos termos de formato e oferta pelos da seção 5.10 do arquivo.

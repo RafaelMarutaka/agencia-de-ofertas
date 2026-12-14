@@ -8,9 +8,9 @@ Aplicar referencias/whatsapp.md na raiz do projeto. Em X1, finalizar com api uma
 
 ## 5.1 Como combinar
 
-A busca rende mais com **um termo de formato + um nicho + (às vezes) um termo de oferta ou um domínio de página**. Exemplos que já funcionaram: `atlas visual fisioterapia`, `moldes costura pdf`, `kit pdf alfabetização apenas 10`, `devocional vercel.app`, `fichas ilustradas enfermagem acesso imediato`, `moldes pdf para imprimir` (MX), `guía visual pdf acceso inmediato` (MX), `crochet patrones pdf` (MX, CO, AR).
+A busca rende mais com **um termo de formato + um nicho + (às vezes) um termo de oferta ou um domínio de página**. Esta lista é só o ponto de partida e é igual pra todo mundo: o que sai dela na primeira página é o que todos os concorrentes já viram. No máximo 1/3 do ranking pode vir daqui; o resto sai da busca funda (`referencias/mineracao.md` > Busca funda).
 
-Comece com 8 a 15 combinações variadas por mercado e família de busca (página ou WhatsApp). Amplie sem teto de consultas até completar os canais. Use `python ferramentas/mineracao.py buscas pt "costura" x1 tsl vsl` para montar sugestões desta lista. Em espanhol use `es`. Para outros idiomas, localize os termos. Em low ticket aberto inclua PDF, materiais para imprimir, guias e kits nas primeiras rodadas.
+Comece com 5 a 8 combinações variadas por mercado e família de busca (página ou WhatsApp). Amplie sem teto de consultas até completar os canais. Use `python ferramentas/mineracao.py buscas pt "costura" x1 tsl vsl` para montar sugestões desta lista. Em espanhol use `es`. Para outros idiomas, localize os termos. Em low ticket aberto inclua PDF, materiais para imprimir, guias e kits nas primeiras rodadas.
 
 As buscas são sempre no idioma do país (espanhol pro México e LATAM), porque é assim que o anúncio está escrito. Localize os termos no idioma do público: tudo o que volta pro operador é traduzido pro português.
 

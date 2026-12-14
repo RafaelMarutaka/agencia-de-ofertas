@@ -11,6 +11,8 @@ from operacao import busca
 MATRIZ = (Path(__file__).resolve().parents[1] / ".claude/skills/minerador-de-oferta"
           / "references/palavras-chave.md")
 MINIMOS = {"x1": 5, "tsl": 10, "vsl": 10}
+# De onde a oferta saiu. "cabeca" = termo da lista de palavras-chave na primeira página de resultados.
+ORIGENS = ("cabeca", "profunda", "anunciante", "dominio", "organico", "exterior")
 
 
 def termos():
@@ -205,6 +207,10 @@ def conferir(doc):
     buscas = validar_buscas(doc.get("buscas"))
     if not isinstance(doc.get("ofertas"), list):
         raise ValueError("Liste as ofertas.")
+    ja = doc.get("ja_vistas", [])
+    if not isinstance(ja, list):
+        raise ValueError("ja_vistas é uma lista de page_id ou chaves.")
+    ja = {str(v).casefold() for v in ja}
     ranking = {c: [] for c in canais}
     excluidas, vistos, anuncios = [], set(), set()
     aceitas = []
@@ -212,6 +218,8 @@ def conferir(doc):
         try:
             if not isinstance(item, dict):
                 raise ValueError("Oferta inválida.")
+            if {str(item.get("page_id", "")).casefold(), str(item.get("chave", "")).casefold()} & ja:
+                raise ValueError("Já apresentada em mineração anterior.")
             r = candidato(item, coleta, buscas)
             if r["canal"] not in ranking:
                 raise ValueError("Canal fora do pedido.")
@@ -237,8 +245,36 @@ def conferir(doc):
         anuncios.update(item["ativos"])
         ranking[canal].append({"linha": pos, **r})
     faltam = {c: max(0, alvo - len(lista)) for c, lista in ranking.items()}
-    return {"completa": not any(faltam.values()), "minimo_por_canal": alvo, "faltam": faltam,
-            "ranking": ranking, "excluidas": excluidas}
+    origens = {}
+    for lista in ranking.values():
+        for r in lista:
+            o = doc["ofertas"][r["linha"] - 1].get("origem")
+            o = o if o in ORIGENS else "sem_origem"
+            r["origem"] = o
+            origens[o] = origens.get(o, 0) + 1
+    total = sum(origens.values())
+    rasas = origens.get("cabeca", 0) + origens.get("sem_origem", 0)
+    saida = {"completa": not any(faltam.values()), "minimo_por_canal": alvo, "faltam": faltam,
+             "ranking": ranking, "excluidas": excluidas, "origens": origens}
+    if total and rasas * 3 > total:
+        saida["aviso"] = (f"Lista rasa: {rasas} de {total} ofertas vieram de busca de cabeça ou sem origem. "
+                          "Vá fundo (referencias/mineracao.md > Busca funda) antes de mostrar.")
+    return saida
+
+
+def vistas(base):
+    """page_id e chaves de minerações anteriores na pasta privada, para não repetir ofertas."""
+    arquivos = list(base.glob("_mineracao/*.json")) + list(base.glob("*/01-referencia/mineracao.json"))
+    achados = set()
+    for arq in arquivos:
+        try:
+            doc = json.loads(arq.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        for item in doc.get("ofertas", []) if isinstance(doc, dict) else []:
+            if isinstance(item, dict):
+                achados.update(str(item[k]) for k in ("page_id", "chave") if item.get(k))
+    return sorted(achados)
 
 
 def ler(arquivo):
@@ -263,10 +299,14 @@ def main(argv=None):
     gerar.add_argument("canais", nargs="+", choices=tuple(MINIMOS))
     gerar.add_argument("--faixa", choices=("low", "mid-high"), default="low")
     comandos.add_parser("conferir").add_argument("arquivo", type=Path)
+    comandos.add_parser("vistas", help="lista page_id e chaves já mineradas (vão em ja_vistas)")
     args = parser.parse_args(argv)
     try:
         if args.cmd == "buscas":
             saida = plano(args.idioma, args.nicho, args.canais, args.faixa)
+        elif args.cmd == "vistas":
+            import dados
+            saida = vistas(dados.raiz() / "ofertas")
         else:
             saida = ler(args.arquivo)
     except (ValueError, OSError) as exc:

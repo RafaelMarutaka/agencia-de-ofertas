@@ -27,12 +27,11 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
     <div class="elicit-group">
       <label class="elicit-question">Quais canais pesquisar? Marque um ou mais. Mínimo de 10 ofertas por canal.</label>
       <div class="elicit-pills" data-name="canal" data-multi="true">
-        <button type="button" class="elicit-pill" data-value="WhatsApp X1">WhatsApp X1 · 5+ anúncios</button>
-        <button type="button" class="elicit-pill" data-value="TSL">TSL · compra disponível · 10+ anúncios</button>
-        <button type="button" class="elicit-pill" data-value="VSL">VSL · assistir até liberar a compra · 10+ anúncios</button>
+        <button type="button" class="elicit-pill" data-value="WhatsApp X1"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp X1 · 5+ anúncios</button>
+        <button type="button" class="elicit-pill" data-value="TSL"><i class="ti ti-file-text" aria-hidden="true"></i> TSL · compra disponível · 10+ anúncios</button>
+        <button type="button" class="elicit-pill" data-value="VSL"><i class="ti ti-player-play" aria-hidden="true"></i> VSL · assistir até liberar a compra · 10+ anúncios</button>
       </div>
       <small>Ofertas com pelo menos 3 dias no ar. Nota de 0 a 10. Vídeo de apoio em página de texto conta como TSL.</small>
-      <textarea class="elicit-textarea" data-name="localidade" placeholder="País, idioma e faixa na moeda local, se necessário"></textarea>
     </div>
 
     <div class="elicit-group">
@@ -96,7 +95,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
     <div class="elicit-group">
       <label class="elicit-question">Que sinal pesa mais pra você?</label>
       <div class="elicit-pills" data-name="sinal" data-multi="false">
-        <button type="button" class="elicit-pill" data-value="Novas subindo"><i class="ti ti-rocket" aria-hidden="true"></i> Novas subindo (poucos dias, muita duplicação)</button>
+        <button type="button" class="elicit-pill" data-value="Novas subindo"><i class="ti ti-rocket" aria-hidden="true"></i> Novas subindo (3 a 14 dias, muita duplicação)</button>
         <button type="button" class="elicit-pill" data-value="Consolidadas"><i class="ti ti-shield-check" aria-hidden="true"></i> Consolidadas (30+ dias no ar)</button>
         <button type="button" class="elicit-pill" data-value="As duas separadas"><i class="ti ti-layout-columns" aria-hidden="true"></i> As duas, em tabelas separadas</button>
       </div>
@@ -145,7 +144,7 @@ A ordem das perguntas segue a ordem em que a mineração decide: onde buscar, o 
 - **Canais de pesquisa.** Preserve cada escolha em `canais` no JSON. Normalize WhatsApp X1 para `x1`. “Todos” ou a antiga opção “Comparar página e WhatsApp” inclui `x1`, `tsl` e `vsl`. Se indicou só dois, mantenha os dois. Sem preferência e com ordem de prosseguir, pesquise os três. O canal da oferta própria é uma decisão separada. Siga `referencias/mineracao.md`.
 - País e idioma são independentes. Pesquise termos no idioma do público e traduza o relatório para PT-BR. Para canal X1 ou comparação siga referencias/whatsapp.md.
 - **Ponto de partida:**
-  - Garimpo aberto: buscas pela matriz de `references/palavras-chave.md`, cruzando os formatos marcados com nichos da lista.
+  - Garimpo aberto: a matriz de `references/palavras-chave.md` só dá a partida; a maior parte vem da busca funda de `referencias/mineracao.md` (cauda longa, bola de neve, construtores sem nicho, exterior), com nichos fora da lista.
   - Nicho definido: todas as buscas giram em torno do nicho digitado, variando formato e termo de oferta.
   - Concorrente: o link dele já é a oferta escolhida. Pular a mineração ampla, montar o cartão da referência (etapa 6) e passar pro raio-X da agência.
   - Vizinho de oferta minha: ler a ficha da oferta (`ofertas/<id>/05-ficha/ficha.md`, ou `ofertas/<id>/ficha.md` em oferta antiga) e minerar públicos vizinhos, conteúdos próximos e datas seguintes do mesmo motor.
