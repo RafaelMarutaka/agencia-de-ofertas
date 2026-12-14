@@ -9,8 +9,14 @@
 
 <br>
 
-![Claude Code](https://img.shields.io/badge/feito_para-Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-[![Codex](https://img.shields.io/badge/Codex-ChatGPT-13795b?style=for-the-badge)](docs/codex.md)
+<p>
+  <a href="CLAUDE.md"><img src="docs/icones/claudecode.svg" height="32" width="32" align="middle" alt="Claude Code"> <strong>Claude Code</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="docs/codex.md"><img src="docs/icones/codex.svg" height="32" width="32" align="middle" alt="Codex"> <strong>Codex</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="GEMINI.md"><img src="docs/icones/antigravity.svg" height="32" width="32" align="middle" alt="Antigravity"> <strong>Antigravity</strong></a>
+</p>
+
 ![Agentes](https://img.shields.io/badge/agentes-34-1f6feb?style=for-the-badge)
 ![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
 ![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
@@ -30,9 +36,9 @@ Quero montar uma oferta de curso de confeitaria pra iniciantes, no Brasil
 
 ## 🤔 O que é isso, em português claro
 
-Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. Este projeto é essa agência, feita de agentes de IA que rodam no **Claude Code** ou no **Codex com acesso à pasta**.
+Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. A agência funciona no **Claude Code**, no **Codex** e no **Antigravity com Gemini**. Abra a pasta do projeto no ambiente que preferir. Os três usam os mesmos agentes, regras e scripts de trabalho.
 
-Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa pra uma página de vendas, e a página leva ao checkout. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
+Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa a uma página de vendas ou ao WhatsApp. A agência acompanha o caminho até o pagamento. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
 
 | | |
 |---|---|
@@ -74,6 +80,17 @@ preserve a configuração existente e verifique a instalação.
 
 [Como instalar e conferir no Codex](docs/codex.md)
 
+**Antigravity com Gemini** · Abra a raiz do repositório no Antigravity, selecione o Gemini e envie o pedido abaixo. Se ainda não tiver o projeto, abra uma pasta vazia e peça para clonar [a agência](https://github.com/RafaelMarutaka/agencia-de-ofertas) nela primeiro.
+
+```text
+Leia GEMINI.md na raiz e siga as instruções da Agência de Ofertas.
+Confira o Python 3.12 ou superior e as dependências de ferramentas/requirements.txt.
+Verifique a pasta privada com python ferramentas/dados.py pasta.
+Preserve os dados e a configuração existente. Diga quais integrações estão disponíveis.
+```
+
+[Como o Gemini coordena a agência](GEMINI.md) · O chat pode seguir os papéis dos especialistas diretamente pelos arquivos da pasta. Navegador, conectores e delegação dependem dos recursos habilitados no ambiente.
+
 **Já instalou?** Peça “Atualize a agência” no chat da pasta. Em um clone oficial com a nova ferramenta, ela confere as mudanças, cria um backup local e atualiza o projeto. Depois abra uma conversa nova. [Veja como atualizar uma versão antiga](docs/atualizacao.md).
 
 **Claude Code** · Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
@@ -96,7 +113,7 @@ O CEO aproveita o que você já informou, pergunta o que falta e chama os agente
 
 ### 3. Continue de onde parou
 
-Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. No Claude, use `/nova-oferta` ou `/oferta`. No Codex, use `$nova-oferta` ou `$oferta`.
+Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. No Claude, use `/nova-oferta` ou `/oferta`. No Codex, use `$nova-oferta` ou `$oferta`. No Antigravity, peça em linguagem natural para criar ou retomar a oferta seguindo `GEMINI.md`. Ao trocar de ambiente, confira se `AGENCIA_DADOS` aponta para a mesma pasta privada e evite editar a mesma oferta simultaneamente.
 
 <details>
 <summary><strong>Instalação manual no Claude Code e configuração da pasta de dados</strong></summary>
@@ -137,7 +154,9 @@ Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e
 | Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
 | Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
 | Pesquisar hooks | "Quais vídeos de costura pet mais chamaram atenção no TikTok argentino? Adapte as aberturas para minha oferta." |
-| Encontrar B-rolls | "Busque cenas de costura no Pexels para cada fala do roteiro. Mostre os cortes e as fontes." |
+| Encontrar fundos | "Busque no TikTok 50 fundos orgânicos de costura autorizados em 1080p ou mais. Mostre quais cenas combinam com cada fala." |
+| Testar uma variação | "Use o anúncio A1 como controle e mude só a ponte entre o gancho e a demonstração." |
+| Conferir o funil | "Compare a chegada à oferta, a aprovação no checkout e a margem por visitante das duas versões." |
 | Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
 | Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
 | Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
@@ -162,13 +181,13 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 🧭 **GPS da oferta** | Identifica as dores, os desejos e as palavras que orientam a copy. |
 | | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
 | | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
-| **Estratégia** | 🎯 **Diretor de copy** | Escolhe o argumento da oferta e mostra como demonstrar a promessa. |
+| **Estratégia** | 🎯 **Diretor de copy** | Liga o motivo de compra e a principal objeção a uma prova concreta. |
 | | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
 | | 📱 **Especialista em experiência de produto** | Compara apps do nicho e testa a primeira tarefa na prévia. |
 | | 💎 **Estrategista de monetização** | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
 | | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
 | **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
-| | ✍️ **Copywriter de anúncio** | Escreve hooks, roteiros, títulos e chamadas para ação no tom White ou Black. |
+| | ✍️ **Copywriter de anúncio** | Escreve por subpúblico e ângulo. Respeita duração, estilo White ou Black e estrutura escolhida. |
 | | 🎞️ **Diretor de B-rolls** | Confere os vídeos disponíveis. Quando falta cena, pesquisa primeiro no TikTok e depois em outras redes e bancos como o Pexels. Verifica a autorização de uso. |
 | | 🎬 **Criativos** | Abre cada anúncio com vídeo em movimento, mantém vídeo no corpo e usa imagens só como apoio depois do gancho. |
 | | 🎧 **Diretor de qualidade audiovisual** | Confere imagem, voz e vídeo completo e aponta em qual segundo corrigir. |
@@ -177,12 +196,12 @@ Você fala com o **CEO** durante toda a operação. Ele chama os especialistas c
 | | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
 | | 💬 **Analista de comportamento X1** | Compara dúvidas de quem comprou e de quem saiu da conversa. |
 | | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
-| | 📊 **Especialista em CRO** | Descobre onde a venda trava e qual mudança testar primeiro. |
+| | 📊 **Especialista em CRO** | Localiza a perda por etapa na página, VSL, quiz ou checkout e propõe o próximo teste. |
 | | 🔄 **Especialista em recuperação** | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |
 | **Revisão** | 🧐 **Revisor de persuasão** | Confere se o anúncio, a página ou o WhatsApp entregam o que foi prometido antes de gastar com produção. |
 | **Campanha** | ✅ **Revisor** | Confere a oferta, os criativos, os preços e os links antes da publicação. |
 | | 📈 **Gestor de tráfego** | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
-| **Próximo teste** | 🧪 **Experimentos** | Escolhe o que variar e qual métrica usar para comparar as versões. |
+| **Próximo teste** | 🧪 **Experimentos** | Confere o controle e isola o que muda entre as versões, como gancho, subpúblico, ponte ou cena inicial. |
 | | 📚 **Curador de aprendizados** | Registra o que funcionou, em quais condições e o que vale repetir. |
 
 ---
@@ -209,7 +228,7 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 | **Google Drive** | Ler materiais de apoio |
 | **Higgsfield / Google Flow** | Vídeos com IA (pago, sempre com o seu ok) |
 
-**Extras recomendados:** peça pro Claude instalar o **humanizer** (tira a "cara de IA" dos textos), o **hyperframes** (monta e legenda os vídeos) e o **playwright-cli** (navega na internet gastando menos).
+**Extras recomendados:** peça ao assistente para instalar o **humanizer** (tira a "cara de IA" dos textos), o **hyperframes** (monta e legenda os vídeos) e o **playwright-cli** (navega na internet gastando menos).
 
 </details>
 

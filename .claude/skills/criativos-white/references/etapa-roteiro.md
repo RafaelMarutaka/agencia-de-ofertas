@@ -1,3 +1,9 @@
+Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+
+Se o operador escolher 7 movimentos, use o roteiro de sete movimentos White em `referencias/producao-hd.md`. Siga os dois CTAs da etapa de fechamento. Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21.
+
+A seção 4 só se aplica a pedido expresso. Nesse caso, complete a saída com pós-CTA e CTA final.
+
 ## 4. Roteiro em 4 blocos (pelo Arquiteto de Copy)
 
 **Duração:** se ele pediu uma, use a dele. Se não pediu, você decide a que deixa a copy e o criativo melhores, de 15s até 3 minutos, como a base manda. Anote na ficha a duração e o porquê em meia linha. Mais tempo só quando a dor precisa de cena, de mais de uma objeção ou de uma dica de reciprocidade; nunca pra encher.
@@ -20,9 +26,9 @@ Passe pro Arquiteto o briefing como a base ensina (Formato 1, destino, a duraç�
 - **Loops:** se o gancho abriu uma pergunta, responda antes do CTA. Loop que não fecha vira clickbait e queima a confiança.
 - A copy do anúncio (Texto principal, Título, Descrição), quando ele pedir, usa a mesma dor única da ficha e o mesmo idioma do criativo.
 
-### 4.1 Opção: AIDA com hook de 10s e 2 CTAs (testada, deu bom)
+### 4.1 Padrão: AIDA com hook de 10s e 2 CTAs (testada, deu bom)
 
-Estrutura alternativa aos 4 blocos, que deu bom no Atlas 120 · Massoterapia Chinesa (nov/2026): o criativo vencedor saiu dela e virou o body dos testes de gancho. Os blocos, a duração e a contagem estão no arquiteto (seção "Estrutura AIDA com hook de 10s e 2 CTAs" do `copy-de-anuncio`). Aqui você só decide: use quando ele pedir ("AIDA", "hook de 10 segundos", "micro públicos", "2 CTAs") ou ofereça junto com os 4 blocos no briefing; se ele não estiver acompanhando, siga a que ele usou por último naquela oferta. Passe pro arquiteto: a estrutura AIDA, a duração, o micro público (ângulo) de cada hook e a lista do que o pós-CTA pode citar (só itens reais do produto principal). A fala do body descreve o entregável por dentro; como mostrar na tela (5 a 20s no mínimo) é com a base. Quando um criativo vencer, a leva seguinte segue o "Teste de gancho com o body vencedor" da base.
+Aplique a estrutura padrão salvo escolha expressa do operador. Passe pro arquiteto: a estrutura AIDA, a duração, o micro público (ângulo) de cada hook e a lista do que o pós-CTA pode citar (só itens reais do produto principal). A fala do body descreve o entregável por dentro; como mostrar na tela (5 a 20s no mínimo) é com a base. Quando um criativo vencer, a leva seguinte segue o "Teste de gancho com o body vencedor" da base.
 
 ## 5. Cena de abertura (só a decisão)
 

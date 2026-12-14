@@ -78,14 +78,15 @@ PARTES = {
     "modelagem-escolhida": {"nome": "Modelagem escolhida", "caminhos": ["03-modelagens/escolhida.md"], "agente": "gerador-de-ideias", "deps": ["modelagens"], "decisao": True},
     "gps":                 {"nome": "GPS do público", "caminhos": ["04-gps/"], "agente": "gps-da-oferta", "deps": ["modelagem-escolhida"]},
     "ficha":               {"nome": "Ficha comercial", "caminhos": ["05-ficha/ficha.md"], "agente": "estrategista-de-oferta", "deps": ["gps"], "decisao": True},
+    "plano-de-midia":      {"nome": "Plano de mídia", "caminhos": ["11-campanha/plano-de-midia.md"], "agente": "gestor-de-trafego", "deps": ["ficha"]},
     "produto":             {"nome": "Material (produção do operador)", "caminhos": ["06-produto/"], "agente": OPERADOR, "deps": ["ficha"], "manual": True},
     "checkout":            {"nome": "Cadastro e checkout", "caminhos": ["08-checkout/checkout.md"], "agente": "cadastro-de-produto", "deps": ["ficha"]},
     "pagina":              {"nome": "Página de vendas", "caminhos": ["07-pagina/"], "agente": "construtor-de-pagina", "deps": ["ficha", "gps", "checkout"]},
     "organico":            {"nome": "Pesquisa de ganchos", "caminhos": ["10-anuncios/organico.md", "10-anuncios/organico.json"], "agente": "pesquisador-organico", "deps": ["ficha"]},
-    "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps", "organico"]},
-    "broll":               {"nome": "Cenas de apoio", "caminhos": ["10-anuncios/broll/"], "agente": "diretor-de-brolls", "deps": ["copy-anuncios"]},
-    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios", "broll"]},
-    "plano-de-midia":      {"nome": "Plano de mídia", "caminhos": ["11-campanha/plano-de-midia.md"], "agente": "gestor-de-trafego", "deps": ["ficha"]},
+    "copy-anuncios":       {"nome": "Copy dos anúncios", "caminhos": ["10-anuncios/copy-anuncios.md", "10-anuncios/roteiros.json"], "agente": "copywriter-anuncio", "deps": ["ficha", "gps", "organico", "plano-de-midia"]},
+    "fundos-tiktok":       {"nome": "Fundos orgânicos do TikTok", "caminhos": ["10-anuncios/fundos-tiktok.json"], "agente": "criativos", "deps": ["copy-anuncios"]},
+    "broll":               {"nome": "Montagem das cenas e apoios", "caminhos": ["10-anuncios/broll/"], "agente": "diretor-de-brolls", "deps": ["copy-anuncios", "fundos-tiktok"]},
+    "criativos":           {"nome": "Criativos", "caminhos": ["10-anuncios/criativos/"], "agente": "criativos", "deps": ["copy-anuncios", "fundos-tiktok", "broll"]},
     "revisao":             {"nome": "Revisão", "caminhos": ["12-revisao/revisao.md"], "agente": "revisor", "deps": ["checkout", "pagina", "copy-anuncios", "criativos", "plano-de-midia"]},
     "montagem":            {"nome": "Pacote de montagem manual (Meta)", "caminhos": ["11-campanha/anuncios.json", "11-campanha/montagem-manual.md"],
                             "agente": "gestor-de-trafego", "deps": ["plano-de-midia", "revisao"]},
@@ -188,10 +189,13 @@ def normalizar(o):
     for nome in list(partes):
         if nome in PARTES_ANTIGAS:
             antigas[nome] = partes.pop(nome)
+    sem_fundos = "fundos-tiktok" not in partes
     legado_sem_broll = "broll" not in partes
     for nome, info in PARTES.items():
         if nome not in partes:
             partes[nome] = {"estado": "pendente", "versao": 1, "aprovada": None, "agente": info["agente"], "versoes": []}
+    if sem_fundos and (partes["broll"]["estado"] in FEITO or partes["criativos"]["estado"] != "pendente"):
+        partes["fundos-tiktok"].update(estado="nao_se_aplica", nota="Lote anterior à pesquisa separada de fundos.")
     if legado_sem_broll and partes["criativos"]["estado"] != "pendente":
         partes["broll"].update(estado="nao_se_aplica", nota="Criação iniciada antes da etapa de B-roll.")
     if partes["montagem"]["estado"] == "pendente" and antigas.get("campanha", {}).get("estado") not in (None, "pendente"):
@@ -258,21 +262,54 @@ def dependentes(parte):
 
 
 def proxima(o):
-    """De onde continuar: primeiro o que espera o operador, depois o primeiro bloqueio, depois a primeira parte aberta.
-
-    O material (produção manual do operador) nunca é "de onde continuar": ele anda em paralelo."""
-    for estado in ("aguardando_operador", "bloqueada", "em_andamento", "desatualizada"):
-        for p in ORDEM:
-            if p not in MANUAIS and o["partes"][p]["estado"] == estado:
-                return p
+    """Priorize tarefas liberadas. Exiba o bloqueio quando esgotar o trabalho independente."""
+    espera = []
+    prontas = []
+    prioridade = ("em_andamento", "desatualizada", "pendente")
     for p in ORDEM:
-        if p in MANUAIS:
+        estado = o["partes"][p]["estado"]
+        if p in MANUAIS or estado in FEITO:
             continue
-        info = o["partes"][p]
-        if info["estado"] in FEITO:
-            continue
-        if all(o["partes"][d]["estado"] in FEITO for d in PARTES[p]["deps"]):
-            return p
+        if estado in ("aguardando_operador", "bloqueada"):
+            espera.append(p)
+        elif all(o["partes"][d]["estado"] in FEITO for d in PARTES[p]["deps"]):
+            prontas.append(p)
+    if prontas:
+        return min(prontas, key=lambda p: prioridade.index(o["partes"][p]["estado"]))
+    return next((p for p in espera if o["partes"][p]["estado"] == "aguardando_operador"),
+                espera[0] if espera else None)
+
+
+MAPA_LOCAL = "00-gestao/mercado.md"
+COMPARACAO = "01-referencia/arbitragem.md"
+
+
+def invalidar_mercado(o):
+    """Preserve os arquivos para consulta, mas não aceite o conteúdo anterior como nova análise."""
+    o["mercado_anterior"] = {rel: assinatura_texto(pasta(o["id"]) / rel)
+                            for rel in (MAPA_LOCAL, COMPARACAO)}
+
+
+def passagem_mercado(o):
+    """Orientação entre o raio-X e as modelagens. País estrangeiro por si só não é gatilho."""
+    if o["partes"]["raio-x"]["estado"] not in FEITO or o["partes"]["modelagens"]["estado"] in FEITO:
+        return None
+    def atualizado(rel):
+        assinatura = assinatura_texto(pasta(o["id"]) / rel)
+        return assinatura and assinatura != o.get("mercado_anterior", {}).get(rel)
+
+    origem = (o.get("origem") or "").strip().upper()
+    destino = (o.get("mercado") or "").strip().upper()
+    if not destino:
+        if o.get("comparar_destinos"):
+            if not atualizado(COMPARACAO):
+                return ("cacador-de-oportunidades-internacionais", "Comparar destinos em 01-referencia/arbitragem.md")
+            return (OPERADOR, "Definir o destino da comparação e registrar com dados --mercado")
+        if o.get("localizar"):
+            return (OPERADOR, "Definir o destino da adaptação com dados --mercado")
+    elif o.get("localizar") or (origem and origem != destino):
+        if not atualizado(MAPA_LOCAL):
+            return ("expansao-internacional", f"Adaptar para {destino} em 00-gestao/mercado.md")
     return None
 
 
@@ -296,7 +333,10 @@ def escrever_indice_oferta(o):
               f"| Criada / atualizada | {o.get('criada', '')[:16].replace('T', ' ')} / {o.get('atualizada', '')[:16].replace('T', ' ')} |",
               ""]
     linhas += ["## De onde continuar", ""]
-    if p == "resultados" and not campanhas_vinculadas(o) and o["partes"]["resultados"]["estado"] == "pendente":
+    passagem = passagem_mercado(o) if p == "modelagens" else None
+    if passagem:
+        linhas.append(f"**{passagem[1]}** (antes das modelagens, dono: `{passagem[0]}`)")
+    elif p == "resultados" and not campanhas_vinculadas(o) and o["partes"]["resultados"]["estado"] == "pendente":
         linhas.append("**Pacote pronto. Próximo passo é seu:** criar a campanha no Gerenciador de Anúncios com "
                       "`11-campanha/montagem-manual.md` e mandar o ID (\"já subi a campanha, esse é o ID\"). "
                       "Aí o `gestor-de-trafego` vincula e lê os resultados.")
@@ -310,6 +350,8 @@ def escrever_indice_oferta(o):
     linhas.append("")
 
     d = o.get("decisoes", {})
+    if o.get("origem"):
+        linhas.append(f"Mercado de origem da referência: {o['origem']}")
     linhas += ["## Decisões do operador", ""]
     r = d.get("referencia")
     linhas.append("- Oferta original (referência): " + (
@@ -440,6 +482,10 @@ def resumo_para_indice(o):
          "total": sum(1 for k in ORDEM if k not in MANUAIS),
          "material_falta": [rot for _t, rot, _s in material_faltando(o)],
          "campanhas": [c["id"] for c in campanhas_vinculadas(o)]}
+    if p == "modelagens" and (passagem := passagem_mercado(o)):
+        r["agente"], r["fase"] = passagem
+        if r["agente"] == OPERADOR:
+            r["estado"] = "aguardando_operador"
     try:
         import aprendizado
         ap = aprendizado.resumo(o["id"])
@@ -528,8 +574,11 @@ def cmd_nova(a):
             ZoneInfo(a.fuso)
         except (ValueError, KeyError):
             raise SystemExit("Fuso IANA inválido ou tzdata ausente.")
+    if a.comparar_destinos and (not a.origem or a.mercado):
+        raise SystemExit("Para comparar destinos, indique --origem e deixe --mercado para a escolha.")
     o = nova_estrutura(oid, a.nome, a.entrada[0], a.entrada[1], a.mercado, a.idioma)
-    o.update(moedas, fuso=a.fuso, canal=a.canal)
+    o.update(moedas, fuso=a.fuso, canal=a.canal, origem=a.origem,
+             comparar_destinos=a.comparar_destinos, localizar=a.localizar)
     if a.canal == "whatsapp":
         o["partes"]["pagina"].update(estado="nao_se_aplica", nota="WhatsApp direto")
         o["partes"]["checkout"].update(caminhos=["09-whatsapp/fluxo.md"], agente="especialista-x1")
@@ -654,6 +703,8 @@ def exigir_dependencias(o, parte, *, inicio=False):
             faltam.append(d)
     if faltam:
         raise SystemExit("Dependências pendentes: " + ", ".join(faltam))
+    if parte == "modelagens" and (passagem := passagem_mercado(o)):
+        raise SystemExit(f"{passagem[0]}: {passagem[1]} antes das modelagens.")
     if parte == "gps" and not o.get("legado"):
         escolhida = pasta(o["id"]) / "03-modelagens/escolhida.md"
         assinatura = assinatura_texto(escolhida)
@@ -687,6 +738,40 @@ def cmd_fase(a):
             raise SystemExit("Use aprovar <id> ficha após o aceite do operador.")
         exigir_dependencias(o, a.parte)
         conferir_saida(o, a.parte)
+        if a.parte in ("copy-anuncios", "fundos-tiktok", "criativos"):
+            import criativos
+            import fundos
+            import roteiros
+            import video_hd
+            base = pasta(o["id"])
+            try:
+                if a.parte == "copy-anuncios":
+                    roteiros.lote(base, o)
+                elif a.parte == "fundos-tiktok":
+                    resumo = fundos.ler(base)
+                    if resumo["faltam"]:
+                        a.estado = "em_andamento"
+                        a.bloqueio = ""
+                        a.nota = (f"TikTok: {resumo['aprovados']}/{resumo['meta']} aprovados. "
+                                  f"Agente 12, continue a busca. Faltam {resumo['faltam']}. "
+                                  f"{resumo['proxima_busca']}")
+                        print(a.nota)
+                    else:
+                        a.nota = f"TikTok: {resumo['aprovados']} fundos aprovados em 1080p ou superior. {a.nota or ''}".strip()
+                else:
+                    if o["partes"]["fundos-tiktok"]["estado"] != "nao_se_aplica":
+                        fundos.exigir_banco(base)
+                        textos = roteiros.lote(base, o)
+                    else:
+                        textos = []  # Lote legado já iniciado.
+                    cortes = criativos.executar("conferir", o["id"])["cortes"]
+                    finais = video_hd.entregas(base)
+                    sem_fontes = set(finais) - {c["peca"] for c in cortes}
+                    sem_render = {r["peca"] for r in textos} - set(finais)
+                    if sem_fontes or sem_render:
+                        raise ValueError(f"Sem fontes: {sorted(sem_fontes)}. Sem exportação: {sorted(sem_render)}.")
+            except (OSError, ValueError) as erro:
+                raise SystemExit(f"{a.parte}: {erro}") from None
     elif a.estado in ("em_andamento", "aguardando_operador") and not PARTES[a.parte].get("manual"):
         exigir_dependencias(o, a.parte, inicio=True)
     if info["estado"] in FEITO and a.estado not in FEITO:
@@ -804,9 +889,13 @@ def arquivar(o, parte, motivo):
 
 
 def marcar_dependentes(o, parte, motivo):
+    if parte in ("referencia", "raio-x") and (o.get("origem") or o.get("localizar")):
+        invalidar_mercado(o)
     afetadas = []
     for d in dependentes(parte):
         info = o["partes"][d]
+        if d == "fundos-tiktok" and info["estado"] == "nao_se_aplica":
+            info.update(estado="pendente", nota="Nova produção após lote anterior.")
         if info["estado"] in ("concluida", "aprovada", "em_andamento", "aguardando_operador"):
             info["estado"] = "desatualizada"
             info["nota"] = f"revisar: {motivo}"
@@ -877,7 +966,7 @@ def cmd_preco(a):
             if r.get("tipo") in ("produto", "oferta", "checkout", "upsell", "order_bump", "link_pagamento"):
                 o["pendencias"].append({"texto": f"conferir preço em {r.get('plataforma', '')} {r['tipo']} {r.get('id', '')} ({r.get('nome', '')})",
                                         "origem": "troca de preço", "quando": agora()})
-        for parte in ("pagina", "checkout", "copy-anuncios", "broll", "criativos", "revisao", "montagem", "plano-de-midia"):
+        for parte in ("pagina", "checkout", "copy-anuncios", "fundos-tiktok", "broll", "criativos", "revisao", "montagem", "plano-de-midia"):
             if o["partes"][parte]["estado"] in ("concluida", "aprovada"):
                 o["partes"][parte].update(estado="desatualizada", nota=f"revisar: {msg}")
     salvar(o, msg)
@@ -1181,6 +1270,7 @@ def cmd_migrar(a):
     (p / "historico.md").write_text(f"# Histórico: {oid}\n\n", encoding="utf-8") if not (p / "historico.md").exists() else None
     if o["partes"]["broll"]["estado"] == "pendente":
         o["partes"].pop("broll")
+    o["partes"].pop("fundos-tiktok", None)
     normalizar(o)
     salvar(o, "migrada do formato antigo (arquivos continuam onde estavam)")
     print(f"{oid} migrada. Arquivos antigos continuam nos mesmos caminhos.")
@@ -1202,12 +1292,30 @@ def cmd_dados(a):
     """Acerta nome, mercado ou idioma (útil em oferta migrada do formato antigo, que vem sem eles)."""
     o = carregar(a.id)
     mud = {k: v for k, v in (("nome", a.nome), ("mercado", a.mercado), ("idioma", a.idioma)) if v}
+    if a.origem:
+        mud["origem"] = a.origem
+    if a.localizar:
+        mud["localizar"] = True
+    if a.comparar_destinos:
+        origem = a.origem or o.get("origem")
+        if a.mercado or not origem:
+            raise SystemExit("Para comparar, indique --origem e deixe --mercado para a escolha.")
+        if o.get("mercado") and o["mercado"].casefold() != origem.casefold():
+            raise SystemExit("Destino de venda já escolhido. Faça uma comparação avulsa para outros países.")
+        mud.update(comparar_destinos=True, mercado="", idioma="")
     if not mud:
         print(f"nome: {o.get('nome')}\tmercado: {o.get('mercado')}\tidioma: {o.get('idioma')}")
         return
-    if a.mercado and not a.idioma and not o.get("idioma"):
+    mudou_pais = a.mercado and (o.get("mercado") or "").casefold() != a.mercado.casefold()
+    if a.mercado and not a.idioma and (not o.get("idioma") or (mudou_pais and o.get("mercado"))):
         mud["idioma"] = IDIOMA_POR_MERCADO.get(a.mercado.upper(), "")
+    mudou_rota = any(k != "nome" and str(o.get(k) or "").casefold() != str(v).casefold()
+                     for k, v in mud.items())
     o.update(mud)
+    if mudou_rota and (o.get("origem") or o.get("localizar")):
+        if o["partes"]["ficha"]["estado"] == "aprovada":
+            raise SystemExit("Preserve a ficha aprovada. Use outro ID para a nova versão de mercado.")
+        marcar_dependentes(o, "raio-x", "mercado ou idioma alterado")
     salvar(o, "dados da oferta: " + ", ".join(f"{k} {v}" for k, v in mud.items()))
     print(f"{o['id']}: " + ", ".join(f"{k} = {v}" for k, v in mud.items()))
 
@@ -1281,10 +1389,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
 
+    def parametros_mercado(parser):
+        parser.add_argument("--origem", default="", type=str.strip, help="Mercado da referência no mesmo padrão do destino")
+        parser.add_argument("--comparar-destinos", action="store_true", help="Comparação solicitada após o raio-X")
+        parser.add_argument("--localizar", action="store_true", help="Adaptação explícita de idioma, moeda ou pagamento")
+
     s = sp.add_parser("nova"); s.add_argument("id"); s.add_argument("--nome", default="")
     s.add_argument("--entrada", nargs=2, metavar=("TIPO", "VALOR"), default=["nicho", ""],
                    help="nicho | link | material | continuacao")
-    s.add_argument("--mercado", default="")
+    s.add_argument("--mercado", default="", type=str.strip, help="Destino de venda definido")
+    parametros_mercado(s)
     s.add_argument("--idioma", default="", help="padrão pelo mercado: BR pt-BR, MX es-MX, LATAM es")
     s.add_argument("--canal", choices=["direct", "tsl", "vsl", "whatsapp"], default="direct")
     for campo in ("moeda", "moeda-midia", "moeda-recebimento", "fuso"):
@@ -1341,7 +1455,8 @@ def main(argv=None):
     s = sp.add_parser("decisao"); s.add_argument("id"); s.add_argument("--tema", required=True); s.add_argument("--valor", required=True)
     s.add_argument("--motivo"); s.set_defaults(f=cmd_decisao)
     s = sp.add_parser("decisoes"); s.add_argument("id"); s.set_defaults(f=cmd_decisoes)
-    s = sp.add_parser("dados"); s.add_argument("id"); s.add_argument("--nome"); s.add_argument("--mercado"); s.add_argument("--idioma")
+    s = sp.add_parser("dados"); s.add_argument("id"); s.add_argument("--nome"); s.add_argument("--mercado", type=str.strip); s.add_argument("--idioma")
+    parametros_mercado(s)
     s.set_defaults(f=cmd_dados)
     s = sp.add_parser("exportar"); s.add_argument("id"); s.add_argument("--saida"); s.set_defaults(f=cmd_exportar)
     s = sp.add_parser("importar"); s.add_argument("zip"); s.add_argument("--substituir", action="store_true"); s.set_defaults(f=cmd_importar)

@@ -1,5 +1,8 @@
 # Vídeo e imagem com IA (Higgsfield e Google Flow) gastando pouco
 
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+
+
 Usado por: criativos e diretor-de-brolls.
 Só usar se o operador tiver assinatura ativa. Se não tiver crédito, use material próprio, a biblioteca privada ou bancos de vídeos com uso verificado conforme `referencias/ganchos-e-broll.md`.
 
@@ -15,7 +18,7 @@ Total do lote: X créditos. Saldo atual: Y. Teto da oferta: Z.
 Mostra isso pro operador e espera o "pode gerar". Sem resposta, não gera. Vale pra Higgsfield (usar `estimate_video_cost` e `balance`) e pro Google Flow (calcular pelo preço de créditos da tela do Flow antes de clicar). Depois de gerar, anota o gasto real no `status.md` ao lado do estimado.
 
 ## Regras de economia (valem sempre)
-1. **720p por padrão.** Nunca gerar em 1080p/4K direto. Se um clipe for aprovado e precisar de mais qualidade, fazer upscale só dele.
+1. **720p apenas na geração com créditos.** Se a geração não consumir créditos, exija pelo menos 1080p. Não conte cenas geradas como fundos orgânicos.
 2. **Duração por cena: até 15 s.** Escolher a duração que a cena precisa (b-roll e fundo costumam pedir 5 a 10 s; cena com ação contínua ou UGC até 15 s). Nunca passar de 15 s por cena. Um criativo longo é montado juntando cenas.
 3. **Estimar antes de gerar** (ver regra nº 1). Se passar do teto da oferta, propor cortes antes de pedir o ok.
 4. **Rascunho barato, final caro.** Testar prompt e enquadramento em imagem (ChatGPT ou modelo de imagem barato) ou no modelo de vídeo mais barato/rápido. Só depois que o enquadramento estiver certo, gerar a versão final.

@@ -19,6 +19,8 @@ O CEO registra no resumo da etapa **recomendação, melhor argumento contrário,
 
 ## Arbitragem entre mercados
 
+Antes de distribuir, consulte a linha aplicável em `referencias/rotas.md` para gatilho, entrada, entrega e destinatário. Mineração em país definido começa pelo 01. Só compare países antes da busca se o pedido for escolher onde minerar. Para adaptar uma referência, resolva o mercado depois do raio-X e antes do 03. Para escolher onde minerar, use o nicho e os critérios recebidos, indique os limites e encaminhe o país escolhido ao 01. O 19 só adapta uma oferta concreta.
+
 - Fixe a tarefa comprada e um mercado de origem. Se houver países definidos, respeite-os. Em pedido aberto, proponha até três destinos iniciais com justificativa e registre as premissas. Pesquise também se a direção inversa parece mais promissora. Separe cada país, idioma e canal. Em X1 siga `referencias/whatsapp.md`.
 - Compare o mesmo período e profundidade de busca. Traduza a intenção em expressões que um comprador local usaria. Verifique anúncios, soluções alternativas, reclamações e perguntas de compra em fontes independentes. Guarde link, data, idioma, consulta e cobertura. Diferencie origem observada de nacionalidade presumida.
 - Cruze demanda local e repetição dos quatro eixos. Poucos anúncios com pesquisa limitada significam incerteza. Sem demanda observável, recomende descoberta antes de investir. Se houver muita oferta, identifique um trabalho mal atendido.

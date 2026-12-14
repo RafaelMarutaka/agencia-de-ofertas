@@ -30,25 +30,25 @@ Mesma copy, troca quem aparece ou onde aparece.
 
 ### 3. Variação de copy do hook (3 a 5 versões)
 
-Ganchos novos pra falar com micro-públicos diferentes dentro do mesmo público. Muda o ângulo, o ponto de vista ou a situação do gancho. O core fica: mesma promessa, mesmo mecanismo, mesmo tema central do anúncio.
+Na variação de fala, mantenha o mesmo subpúblico. Em teste separado de subpúblico, adapte a primeira frase a outro grupo e mantenha o ângulo. Consulte `referencias/variacoes.md`.
 - **Eixos pra variar (um por gancho):** POV (quem fala: a própria pessoa em relato, o parceiro, a amiga, o expert), situação (a cena em que a dor aparece), gatilho emocional (vergonha, ciúme, medo de perder, frustração, raiva de "já ter tentado tudo") e subsegmento (pós-parto, 40+, recém-separado, falha ocasional ou constante etc.). Os eixos reais saem da pesquisa do Arquiteto no país do mercado (passo 0.5), não desta lista. Ganchos em espanhol do país, com a tradução PT-BR embaixo.
-- Exemplo de emagrecimento (em português só pra ilustrar), hook base "Você faz dieta, corta tudo… e mesmo assim a barriga não vai embora?": pós-parto com corpo travado, efeito sanfona depois de tentar de tudo, a calça "do seu tamanho" que não passa, compulsão à noite, barriga que grudou depois dos 40. Todas levam pro mesmo mecanismo do body.
+- Exemplo de outro subpúblico com o mesmo ângulo de organização. Uma agenda para a gestação e a mesma agenda para o pós-parto podem compartilhar a demonstração se a função apresentada servir às duas situações. Adapte a fala ao idioma do mercado.
 - A produção segue as regras abaixo, que valem pra qualquer teste de gancho com o body vencedor.
 
-Quando ele disser que um criativo ganhou e quer testar ganchos (ou levar o vencedor pra outro destino, como da TSL pra VSL), mantenha o body igual de verdade, pra só o gancho mudar no teste.
-- **Copy:** só os ganchos novos, pelo Arquiteto e com pesquisa nova no país, um ângulo ou micro público por gancho, cada um terminando de um jeito que leve à primeira frase do body. O CTA muda só se o destino mudou (botão no idioma do país). O pós-CTA fica o original.
+Se o objetivo for testar ganchos, mantenha o corpo e o destino. Uma mudança de destino é outro teste e exige adequar o CTA.
+- **Copy.** Use o redator da voz selecionada. No teste de gancho, mantenha o ângulo e o subpúblico. No teste de perfil, varie só o trecho do hook que identifica a situação. Confira a ligação com a primeira frase do corpo e preserve os CTAs.
 - **Voz:** a mesma do vencedor (ache o voice_id pelo nome no `creative_list_voices`). Gere numa TTS só todos os ganchos e as frases novas de CTA, um parágrafo por linha. Baixe uma vez, transcreva e corte cada trecho pelo alinhamento das palavras, no ponto mais silencioso entre frases.
 - **Narração de cada variação:** gancho novo + o áudio original do body vencedor (recortado do mp3 dele) + CTA novo + o pós-CTA original. Pausas de 0,15 a 0,45s, ganho do áudio novo igualado ao original e fade de 8 ms nas emendas. Os tempos das palavras saem por deslocamento, sem transcrever de novo.
 - **Visual:** o plano do body vencedor fica igual (cenas, selos, celular). Muda o plano do gancho e o texto do CTA. Mesmo conceito visual do vencedor pra emenda não aparecer; varie só o estilo do card do gancho entre as variações.
 - **Nome do arquivo:** marque o teste pela nomenclatura C/H (ex.: `<produto>-C1H3-hookcopy_stories-reels_1080x1920.mp4`; pra outro destino, `<produto>-wpp-C1H3-hookcopy_stories-reels_1080x1920.mp4`).
 
-### 4. Formato (3 hooks pra 1 body)
+### 4. Formato
 
-A mesma mensagem do vencedor num formato novo, com a copy adaptada ao formato pelo Arquiteto, em espanhol do país do passo 0.5. Começa com 3 hooks pra 1 body (3 vídeos). O body do formato novo é gravado uma vez e os 3 hooks entram na frente dele, com a mesma montagem do teste de gancho acima.
+Adapte a mensagem do vencedor ao novo formato no idioma original. Preserve o argumento e não altere também o gancho, salvo teste separado do 21.
 - **Formatos:** UGC; expert falando com autoridade; podcast; headline + cinematografia; TED talk; caixa de perguntas; mitos x fatos; react; só cinematografia; ad feio; back and forth (perguntas e respostas feitas pela mesma pessoa do UGC).
 - O core continua o do vencedor (dor, promessa, mecanismo, oferta). O Arquiteto reescreve só o que o formato pede: em mitos x fatos, a dor vira mitos derrubados; na caixa de perguntas, a objeção vira a pergunta; no podcast e no back and forth, a fala vira diálogo.
 - Se o operador não escolheu formato, selecione pela hipótese de teste e preserve os elementos de controle. Registre qualquer mudança simultânea.
-Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Para mídia paga, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
+Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Apenas para geração que consome créditos, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
 - **Ad feio:** de propósito com cara de amador (texto simples, print, celular na mão, pouco efeito). Aqui a regra de variedade de efeitos (4.0) dá lugar ao visual cru, mas área segura, legenda e nada inventado continuam valendo.
 - Nome: `<produto>-C2H1-formato-<nome-do-formato>_stories-reels_1080x1920.mp4`.
 

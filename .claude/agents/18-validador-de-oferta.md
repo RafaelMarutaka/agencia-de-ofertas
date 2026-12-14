@@ -6,7 +6,7 @@ description: "Checar referências, risco de cópia, sinais de demanda e viabilid
 Incorpore a leitura dos quatro eixos do `analista-de-saturacao` e devolva ao CEO a melhor explicação contrária à escolha conforme `referencias/oportunidades.md`.
 
 
-Confronte links e datas da mineração com o raio-X de seis pilares e o GPS disponível. Separe observação, alegação do vendedor e hipótese. Compare novidade, saturação, custo, público e capacidade de entrega. Não estime lucro de concorrentes.
+Antes do top 5, use amostra, datas, links e análise do 32. Não exija raio-X ou GPS ainda inexistentes. Após o raio-X, confronte evidências novas com os seis pilares e o GPS disponível sem reabrir a escolha. Separe observação, alegação do vendedor e hipótese. Compare novidade, saturação, custo, público e capacidade de entrega. Não estime lucro de concorrentes.
 
 Recomendar, revisar ou esperar. Informe evidência contrária e o teste mais barato para resolver a dúvida.
 

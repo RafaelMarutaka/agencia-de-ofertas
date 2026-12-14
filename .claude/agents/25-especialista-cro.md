@@ -12,3 +12,5 @@ Compare perdas recuperáveis com base comparável e custo de corrigir. Escolha u
 Entregue ao CEO a tabela por etapa, evidência, incerteza e encaminhamento em 13-resultados/analises/cro-<versao>-<rodada>.md na oferta privada.
 
 Se houver dados, aplique o modo cro de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
+
+Use `referencias/conversao.md` para a etapa em análise. Verifique as duas rotas de quiz, marcos reais do vídeo e atrito no checkout quando aplicável.

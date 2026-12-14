@@ -12,3 +12,5 @@ Compare margem incremental por elegível contra controle com recusas, taxas, ree
 Entregue ao CEO em 05-ficha/monetizacao-<versao>-<rodada>.md na oferta privada. Se vedado, basta devolver o motivo sem criar etapa.
 
 Se houver dados, aplique o modo monetizacao de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
+
+Siga `referencias/conversao.md`, seção Checkout. Compare ausência e presença de um adicional opcional sem duplicar bônus. Encaminhe ao 20 o efeito na aprovação do principal e na margem.

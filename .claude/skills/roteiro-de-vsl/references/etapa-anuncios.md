@@ -4,7 +4,7 @@ Aplique `referencias/copy.md` §§4 e 5. Onde o formato pedir 3 hooks + 1 body, 
 
 Criativo falado que leva o **clique qualificado** pra VSL. Vende o valor de assistir, não o produto. Sem ficha nesta conversa: fazer a Estratégia antes e mostrar só o resumo. Se a lead da VSL já existe, o anúncio casa com ela.
 
-**Padrão de leva:** 3 anúncios de ângulos diferentes (ex.: quebra de crença, rotina/identificação, oportunidade/demonstração), cada um com 3 hooks e body único = 9 aberturas pra teste. Duração padrão ~70 a 110s; compacta (45 a 60s) só se pedir: hook → identificação → mecanismo → produto → prova curta → CTA único.
+**Anúncio com destino VSL.** Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. Respeite a quantidade, a voz, o tempo e a estrutura do briefing. Adapte os dois CTAs ao conteúdo real da página. O detalhamento longo abaixo é referência opcional.
 
 **Ângulos pedidos com frequência:**
 - Dor/vergonha: cena de constrangimento em terceira pessoa ou situação ("aquela hora de escrever o cartão na frente de todo mundo"); bater forte na cena, nunca no atributo; sem humilhar.
@@ -15,7 +15,7 @@ Criativo falado que leva o **clique qualificado** pra VSL. Vende o valor de assi
 **Blocos (tempo de referência num anúncio de ~90s):**
 | # | Bloco | Função | Tempo |
 |---|---|---|---|
-| 1 | Hooks A/B/C | Parar o scroll e segmentar (ângulos diferentes) | 0 a 5s |
+| 1 | Hook | Mostrar o subpúblico ou a situação em cena | 0 a 5s |
 | 2 | Ponte | Ligar o hook ao body mantendo a mesma pergunta | 5 a 10s |
 | 3 | Identificação | Situação → comportamento → consequência → pergunta emocional | 10 a 25s |
 | 4 | Amplificação | Custo de continuar igual, sem medo artificial | 25 a 32s |
@@ -35,10 +35,8 @@ Hook: até ~15 palavras faladas + texto de tela em até 7 palavras. Ritmo ~150 a
 **Formato de entrega:**
 ```
 ANÚNCIO 0X: [ângulo] | Formato: [UGC + demonstração] | Duração estimada: [X s, N palavras] | Destino: VSL (Saiba mais)
-HOOK A [tipo]: "..." | Tela: "..."
-HOOK B [tipo]: "..." | Tela: "..."
-HOOK C [tipo]: "..." | Tela: "..."
-BODY (único) ...
+SUBPÚBLICO [...] | HOOK [tipo] "..." | Tela "..."
+CORPO ...
 [INSERIR DEPOIMENTO REAL...]
 PRIMEIRO CTA ... | TRANSIÇÃO + BULLETS ... | SEGUNDO CTA ...
 ANÁLISE CIRÚRGICA ... | DIREÇÃO PARA EDITOR E DESIGNER ...

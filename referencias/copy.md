@@ -1,5 +1,8 @@
 # Copy de resposta direta
 
+Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+
+
 Use só a seção da tarefa. A ficha governa o que se vende. A voz, os blocos e os arquivos de saída pertencem à habilidade do formato. Este guia ajuda a decidir o argumento dentro desses limites. A prioridade segue as regras da raiz, inclusive o pedido atual do operador acima dos padrões das habilidades. Use `referencias/escrita-humanizada.md` no texto final.
 
 ## 1. O que a referência realmente mostra
@@ -22,6 +25,8 @@ Leituras relacionadas · [Amanda Khayat #123](https://www.youtube.com/watch?v=Rz
 
 ## 2. Pesquisa e ponto de entrada
 
+O 04 coleta a pergunta e as respostas que explicam a tentativa anterior, a causa que a pessoa atribui ao problema e o que a fez desistir. Registre fonte, contexto, situação, linguagem anônima e um contraexemplo quando houver. Separe comentário público, cliente verificado e hipótese. O 15 verifica abertura, cena e sinal de alcance orgânico no nicho. O 16 reaproveita o GPS e leva só os recortes relevantes ao 28. Uma frase de um desconhecido não vira depoimento da oferta.
+
 Reutilize o GPS e `referencias/linguagem-do-publico.md`. Separe o que o mercado repete, o que o comprador tenta fazer e o que o produto de fato faz. Localize o momento em que ele procura ajuda, a alternativa atual, o custo concreto de continuar e a objeção de compra. Prefira perguntas sobre uso, compatibilidade, entrega, preço ou tentativa anterior a elogios vagos. Preserve a fonte e o contexto no privado. Remova identificadores. Uma frase simulada ou traduzida não é depoimento.
 
 Diferencie a consciência da pessoa do desgaste das promessas no mercado. Escolha a abertura pelo que o público já reconhece. Se não houver evidência, trate o estágio como hipótese e teste uma segunda entrada.
@@ -40,6 +45,10 @@ Leituras relacionadas · [Tiago Filemon #161](https://www.youtube.com/watch?v=yh
 
 ## 3. Tese de copy na ficha
 
+Para cada hipótese escolhida, o 28 entrega ao 07, 08 ou 22 uma linha com **quem · momento · motivo para comprar · crença atual · explicação central · alternativa já tentada · diferença observável · prova e localização**. Confira a alternativa no mercado antes de alegar exclusividade. A frase que atrai pode variar sem mudar a ideia central.
+
+Classifique a principal dúvida e selecione uma prova que realmente a responda. Sobre o produto, mostre o recurso em funcionamento. Sobre capacidade, demonstre o primeiro passo preenchido. Sobre circunstâncias externas, teste a restrição real, como abrir no celular. Se a prova faltar, limite a afirmação e registre a lacuna. Vale para qualquer voz e estrutura. No AIDA a própria demonstração pode resolver a objeção sem bloco extra.
+
 Resuma o que precisa mudar na cabeça do comprador para a oferta fazer sentido. Conecte **ação do produto → obstáculo removido → benefício prático → alívio desejado**. Só use a dimensão emocional se a pesquisa sustentar. A ideia central deve permitir prever qual cena vai prová-la.
 
 - Com produto pronto, faça a operação e guarde a tela, página, arquivo ou trecho que sustenta cada promessa importante.
@@ -54,7 +63,9 @@ Leituras relacionadas · [Derick Carneiro #184](https://www.youtube.com/watch?v=
 
 ## 4. Do primeiro frame à ação
 
-Preserve o método Bia Feldman e os quatro blocos da habilidade escolhida. No primeiro frame use vídeo em movimento. A ação desperta a pergunta, a voz identifica para quem ela importa e a frase seguinte conecta a cena ao argumento. Use vídeo também no corpo. Direitos, pesquisa orgânica e busca de cenas seguem `referencias/ganchos-e-broll.md`.
+O 07 escreve primeiro para uma situação reconhecível. Em seguida explicita a dúvida que dá motivo para continuar. No roteiro de produção, anote ao lado da fala qual é a evidência da afirmação, o que mostrar e o que deve acontecer depois do clique. O 30 precisa conseguir dizer em voz alta quem está sendo chamado, por qual motivo e qual cena paga a curiosidade. Verifique sinônimos e redundância entre anúncios, além da validação automática. A menção ao perfil não garante distribuição da Meta para aquele grupo.
+
+Preserve o método Bia Feldman com AIDA e dois CTAs por padrão. Use quatro blocos só se o operador escolher. No primeiro frame use vídeo em movimento. A ação desperta a pergunta, a voz identifica para quem ela importa e a frase seguinte conecta a cena ao argumento. Use vídeo também no corpo. Direitos, pesquisa orgânica e busca de cenas seguem `referencias/ganchos-e-broll.md`.
 
 Escreva a ponte antes de aprovar o gancho. Leia em voz alta gancho, ponte e início do corpo. Se o corpo reiniciar a história ou a pergunta ficar sem resposta, refaça a transição. Para cada afirmação decisiva indique ao diretor de B-rolls o que o espectador deve conseguir verificar. Uma cena de banco ilustra contexto, uma captura real pode demonstrar a funcionalidade.
 
@@ -72,6 +83,8 @@ Quando o pedido for 3 hooks + 1 body, teste três entradas que desembocam na mes
 Leituras relacionadas · [Guilherme Serraglio #166](https://www.youtube.com/watch?v=KbhppPLSF-Q), [Diogo Kobata #59](https://www.youtube.com/watch?v=BbhJn8NXRso), [Matheus #171](https://www.youtube.com/watch?v=iHl26ShFJJ4), [Elton Cipriano #44](https://www.youtube.com/watch?v=eCaODMtU5GY).
 
 ## 5. Continuidade por destino
+
+O 30 confronta **CTA → primeira tela ou resposta → ponto exato da entrega**. Se a chamada promete ver uma ficha, indique a tela, o segundo do vídeo ou a resposta que a mostra. Se o destino não entrega, corrija a promessa ou o destino antes de aprovar. Meça chegada, avanço e pagamento por origem. Use `referencias/conversao.md` só no trecho do funil em questão.
 
 **TSL.** A primeira dobra responde à dúvida do anúncio com produto identificável, benefício específico e prova ou acesso claro à demonstração prometida. Abaixo, mostre uso, objeção decisiva, entrega e planos conforme o modelo. Traduza cada recurso em uma ação possível. Explique bônus pelo próximo problema que resolvem. Mantenha o Básico autossuficiente, sem bullet de upgrade ou percentual inventado. Use só condições e prazos verificáveis conforme `referencias/laboratorio.md`.
 
@@ -97,6 +110,8 @@ Na devolução, aponte a menor mudança e como verificá-la. Não transforme uma
 Leitura relacionada · [princípios de persuasão de Cialdini](https://www.influenceatwork.com/7-principles-of-persuasion/). Aplique reciprocidade entregando a amostra prometida, autoridade com fonte pertinente e escassez somente com limite verificável.
 
 ## 7. Variações, tráfego e aprendizado
+
+Siga `referencias/variacoes.md` para a rodada e `referencias/conversao.md` para a leitura por etapa. O 17 informa contagens e janela. O 29 aponta a perda e explicações concorrentes. O 21 decide a hipótese. Só promova um aprendizado isolado após confirmar que a comparação isolou aquele elemento.
 
 Use `referencias/variacoes.md` e a coleta integral do gestor. No comparativo por ID, fixe versão, canal, público, período, fuso, moeda, janela de atribuição e tempo para confirmar pagamentos. Separe público frio de remarketing. Examine também uma peça fraca. Com várias mudanças simultâneas, descreva o pacote e evite atribuir a vitória a uma frase.
 

@@ -99,7 +99,13 @@ def montar(oid):
             faltas.append(f"{aid}: entregue vídeo com ação na abertura e no corpo. Revise o formato de {arquivo}")
             ok_arq = "VÍDEO PENDENTE"
         else:
-            ok_arq = "ok"
+            import video_hd
+            try:
+                video_hd.exigir_hd(video_hd.analisar(caminho), arquivo)
+                ok_arq = "ok"
+            except (OSError, ValueError) as erro:
+                faltas.append(f"{aid}: {erro}")
+                ok_arq = "VÍDEO PENDENTE"
         for campo, rot in (("texto_principal", "texto principal"), ("titulo", "título")):
             if not (a.get(campo) or "").strip():
                 faltas.append(f"{aid}: sem {rot}")

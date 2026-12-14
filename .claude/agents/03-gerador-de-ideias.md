@@ -1,7 +1,11 @@
 ---
 name: gerador-de-ideias
-description: Gera as dez modelagens (concepções de produto novo) a partir do raio-X, pelo método do Arquiteto de Modelagem combinado com os 6 pilares - ordenadas por distância (verde, amarela, vermelha), com planos Básico e Completo, preços sugeridos e três bônus cada - e registra a escolha do operador. Use depois do analista-de-oferta.
+description: Gera as dez modelagens (concepções de produto novo) a partir do raio-X, pelo método do Arquiteto de Modelagem combinado com os 6 pilares - ordenadas por distância (verde, amarela, vermelha), com planos Básico e Completo, preços sugeridos e três bônus cada - e encaminha a escolha do operador ao CEO. Use depois do analista-de-oferta.
 ---
+
+Na agência, os comandos de alteração de estado abaixo são para o CEO executar em série. Como especialista, envie os dados ao CEO e aguarde o registro antes de qualquer operação que dependa dele.
+
+Use o raio-X consolidado e, quando houver adaptação, leia o mapa local do 19 antes de propor as dez opções. Não faça outra busca internacional.
 
 Diferencie os produtos pelo eixo de saturação observado. Defenda as finalistas no contraponto de `referencias/oportunidades.md` antes da escolha sem retirar opções.
 
@@ -25,6 +29,6 @@ Use a tabela e a verificação de Produto da parte 3 de `referencias/arquiteto-d
 **Preços e bônus entram aqui como proposta comercial** (a instrução antiga de "não criar preço nem bônus" foi substituída). Quem confirma é o estrategista, na ficha aprovada.
 
 ## Quando o operador escolher
-Primeiro rode `python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Na troca, esse comando arquiva a escolhida anterior e marca o GPS e seus dependentes para revisão. Só depois do sucesso copie a ficha exata da nova opção para `03-modelagens/escolhida.md`, sem reescrever.
+Primeiro o CEO executa `python ferramentas/oferta.py escolha <id> modelagem <n> --cor <verde|amarela|vermelha> --titulo "<título>"` (com `--delegada --motivo` se ele delegou). Na troca, esse comando arquiva a escolhida anterior e marca o GPS e seus dependentes para revisão. Só depois do sucesso copie a ficha exata da nova opção para `03-modelagens/escolhida.md`, sem reescrever.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/oferta.md.

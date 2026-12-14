@@ -1,14 +1,16 @@
 """Apoio local à pesquisa de ganchos e à seleção de clipes da oferta."""
 import argparse
 from datetime import date
-import hashlib
 import json
 import math
-from pathlib import Path
 import subprocess
 from urllib.parse import parse_qs, quote, urlsplit
 
 import oferta
+import fundos
+import roteiros
+import video_hd
+from video_hd import numero
 
 
 def buscar(termo):
@@ -57,8 +59,11 @@ def ranking(itens):
         interacoes = [item.get(k) for k in ("likes", "comentarios", "compartilhamentos")]
         total = None if None in interacoes else sum(interacoes)
         views = item.get("views")
+        referencia = item.get("mediana_views_comparaveis")
+        if referencia is not None and (type(referencia) not in (int, float) or not math.isfinite(referencia) or referencia < 0):
+            raise ValueError("mediana_views_comparaveis deve ser número não negativo ou null.")
         grupos.setdefault(plataforma, []).append({
-            **item, "curtidas_pct": taxa(item.get("likes"), views, 100),
+            **item, "multiplo_views": taxa(views, referencia), "curtidas_pct": taxa(item.get("likes"), views, 100),
             "views_por_seguidor": taxa(views, item.get("seguidores")),
             "interacao_pct": taxa(total, views, 100),
         })
@@ -68,40 +73,16 @@ def ranking(itens):
         for chave in ("views", "likes", "views_por_seguidor"):
             validas = [x for x in linhas if x.get(chave) is not None]
             resumo[chave] = sorted(validas, key=lambda x: (-x[chave], x["url"]))[:10]
+        observados = [x for x in linhas if (x.get("multiplo_views") or 0) > 1
+                      and isinstance(x.get("abertura"), str) and x["abertura"].strip()
+                      and not x["abertura"].strip().startswith("<")]
+        resumo["aberturas_acima_da_mediana"] = sorted(
+            observados, key=lambda x: (-x["multiplo_views"], x["url"]))[:10]
         saida[plataforma] = resumo
     return {"plataformas": saida, "repetidos": repetidos}
 
 
-def numero(n):
-    if type(n) not in (float, int) or not math.isfinite(n) or n < 0:
-        raise ValueError("Use segundos numéricos não negativos.")
-    return n
-
-
-def analisar(arquivo):
-    cmd = ["ffprobe", "-v", "error", "-protocol_whitelist", "file",
-           "-select_streams", "V:0", "-show_entries",
-           "stream=width,height,duration:format=duration", "-of", "json", str(arquivo)]
-    try:
-        p = subprocess.run(cmd, capture_output=True, check=True, timeout=30)
-    except FileNotFoundError:
-        raise ValueError("ffprobe indisponível. Confira os clipes manualmente.") from None
-    info = json.loads(p.stdout)
-    if not info.get("streams"):
-        raise ValueError(f"Não há vídeo em {arquivo.name}")
-    video = info["streams"][0]
-    tempos = [numero(float(d)) for d in (video.get("duration"), info.get("format", {}).get("duration"))
-              if d not in (None, "N/A")]
-    if not tempos or not video.get("width") or not video.get("height"):
-        raise ValueError(f"Duração ou dimensão ausente em {arquivo.name}")
-    with arquivo.open("rb") as f:
-        sha = hashlib.file_digest(f, "sha256").hexdigest()
-    return {"sha256": sha, "largura": video["width"], "altura": video["height"],
-            "duracao_s": min(tempos)}
-
-
 def conferir(itens, raiz, pasta):
-    biblioteca = raiz / "biblioteca-cenas"
     vistos, cache, cortes = {}, {}, []
     for item in itens:
         for k in ("peca", "fala", "origem", "autor", "licenca"):
@@ -109,18 +90,13 @@ def conferir(itens, raiz, pasta):
         date.fromisoformat(campo(item, "conferido_em"))
         if item.get("uso_comercial") is not True:
             raise ValueError("Permissão de uso comercial pendente.")
-        rel = Path(campo(item, "arquivo"))
-        if rel.anchor or ".." in rel.parts or ":" in str(rel):
-            raise ValueError("Use caminho relativo à raiz privada.")
-        f = (raiz / rel).resolve()
-        if not (f.is_relative_to(pasta) or f.is_relative_to(biblioteca)):
-            raise ValueError("Arquivo fora da oferta ou biblioteca privada.")
-        if f.suffix.lower() not in (".mp4", ".mov", ".webm", ".mkv", ".m4v") or not f.is_file():
-            raise ValueError(f"Vídeo local ausente ou formato inválido: {rel}")
+        rel = campo(item, "arquivo")
+        f = video_hd.localizar(rel, raiz, pasta)
         inicio, fim = numero(item.get("inicio_s")), numero(item.get("fim_s"))
         if f not in cache:
-            cache[f] = analisar(f)
+            cache[f] = video_hd.analisar(f)
         dados = cache[f]
+        video_hd.exigir_hd(dados, rel, fonte=item)
         if inicio >= fim or fim > dados["duracao_s"]:
             raise ValueError(f"Trecho fora da duração ou invertido: {rel}")
         anterior = vistos.setdefault(dados["sha256"], str(rel))
@@ -136,6 +112,18 @@ def executar(acao, valor):
     pasta = oferta.pasta(valor).resolve()
     if not (pasta / "oferta.json").is_file():
         raise ValueError("Oferta não encontrada.")
+    if acao == "copy":
+        return roteiros.lote(pasta, oferta.carregar(valor), exigir_texto=False)
+    if acao == "entregas":
+        return video_hd.entregas(pasta)
+    if acao == "rodada-fundos":
+        o = oferta.carregar(valor)
+        oferta.exigir_dependencias(o, "fundos-tiktok")
+        if o["partes"]["fundos-tiktok"]["estado"] in oferta.FEITO:
+            raise ValueError("Para alterar um banco finalizado, reabra a fase de fundos.")
+        return fundos.rodada(pasta)
+    if acao == "fundos":
+        return fundos.ler(pasta)
     nome = "organico.json" if acao == "ranking" else "broll/manifesto.json"
     arquivo = (pasta / "10-anuncios" / nome).resolve()
     if not arquivo.is_relative_to(pasta):
@@ -150,7 +138,7 @@ def executar(acao, valor):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("acao", choices=("buscar", "ranking", "conferir"))
+    parser.add_argument("acao", choices=("buscar", "ranking", "fundos", "rodada-fundos", "conferir", "entregas", "copy"))
     parser.add_argument("valor", help="termo de busca ou ID da oferta")
     args = parser.parse_args()
     try:

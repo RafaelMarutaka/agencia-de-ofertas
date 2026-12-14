@@ -29,7 +29,7 @@ No BLACK, procure especialmente ganchos de **quebra de crença**, **erro inocent
 ```
 CRIATIVO NN
 MERCADO: [Brasil | LATAM + país]
-ESTRUTURA: [4 blocos BLACK (padrão) | AIDA com hook de 10s (4.1)] + micro público, se for AIDA
+ESTRUTURA: AIDA por padrão, hook até 10 s, micro público e dois CTAs. Registre a escolha do operador se mudar.
 DURAÇÃO: [escolhida, >30s e ≤180s, e por quê em meia linha]
 DOR ÚNICA: [uma só]
 NÍVEL: [0 a 5] + a fala do público que sustenta

@@ -12,3 +12,5 @@ Grave na pasta privada da oferta em `13-resultados/analises/financeiro.md`. Devo
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/resultado.md. Compare o ganho por elegível com ferramentas/diagnostico.py quando houver grupos equivalentes.
+
+Conforme `referencias/conversao.md`, compare margem por entrada no checkout ou por visitante da VSL na mesma janela de maturação. Informe o efeito da mudança sobre a venda principal.

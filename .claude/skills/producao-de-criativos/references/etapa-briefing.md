@@ -20,7 +20,7 @@ Regras do briefing:
 
 ## Copy: sempre pelo Arquiteto de Copy (obrigatório)
 
-Respeite a rota recebida. Use `criativos-white` com `copy-de-anuncio` ou `criativos-black` com `copy-de-anuncio-black`. Para VSL ou anúncio longo específico de VSL use `roteiro-de-vsl`. Não refaça um roteiro aprovado para trocar de ferramenta. Quando faltar texto, aplique a rota correspondente nos casos abaixo.
+Respeite a rota recebida. Use `criativos-white` com `copy-de-anuncio` ou `criativos-black` com `copy-de-anuncio-black`. O destino VSL mantém essa escolha. Para a apresentação da página ou mini-VSL solicitada use `roteiro-de-vsl`. Não refaça um roteiro aprovado para trocar de ferramenta. Quando faltar texto, aplique a rota correspondente nos casos abaixo.
 - Modo montar do zero sem roteiro dele (o roteiro de cada criativo).
 - Vídeo mudo, opção (b) do passo 1 (você escreve o roteiro).
 - Variação de gancho, roteiro novo pra teste A/B, regravar a voz com outro texto, encurtar ou alongar a fala.

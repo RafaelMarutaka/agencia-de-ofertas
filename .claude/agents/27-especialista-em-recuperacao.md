@@ -12,3 +12,5 @@ Simule confirmação duplicada, pagamento tardio, recusa de contato reimportada,
 Entregue ao CEO os estados, saídas, rascunhos, testes e lacunas em 13-resultados/analises/recuperacao-<versao>-<rodada>.md na oferta privada.
 
 Se houver dados, aplique o modo recuperacao de ferramentas/diagnostico.py conforme referencias/decisoes.md. Informe as lacunas e não altere o índice da oferta.
+
+Aplique a seção X1 de `referencias/conversao.md`. Confirme o último evento, elegibilidade e conciliação antes da recuperação. Visita sem identificação não gera cobrança. Pagamento aprovado encerra a recuperação.

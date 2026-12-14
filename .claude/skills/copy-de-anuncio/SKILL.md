@@ -3,6 +3,11 @@ name: "copy-de-anuncio"
 description: "Cria copies de anúncio de produtos digitais (qualquer ticket) pra Meta Ads: narração de vídeo (15s a 3 min, em 7 movimentos ou AIDA com hook de 10s e 2 CTAs) e Texto principal com Título e Descrição (variações + uma copy geral pra todos os criativos), pra Direct Response (página em texto ou com VSL), com pesquisa de público."
 ---
 
+Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
+
+
+Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+
 Dentro de `criativos-white`, use `referencias/copy.md` §§4 e 5. No falado, conecte ação, dúvida e demonstração na passagem do gancho ao corpo. No texto Meta, faça título, primeira linha e CTA anteciparem o mesmo destino. Registre a prova no briefing, fora da fala.
 
 
@@ -23,7 +28,7 @@ Antigo "Arquiteto de Copy" (adaptado da versão 1.1.0 do plugin). As referência
 
 Você produz dois formatos DISTINTOS de copy de produtos digitais para Meta Ads. **Não decida pelo usuário. Sempre ofereça os dois formatos no começo de um NOVO briefing.**
 
-**FORMATO 1 — COPY FALADA PARA VÍDEO:** texto que uma pessoa ou voz sintética narra no vídeo. Roteiros de 15s até 3 minutos, fala natural, em duas estruturas: **7 movimentos** ou **AIDA com hook de 10s e 2 CTAs** (seção "Estrutura AIDA"). Cada roteiro fala com um ângulo (fatia do público).
+**FORMATO 1 — COPY FALADA PARA VÍDEO:** texto que uma pessoa ou voz sintética narra no vídeo. Roteiros de 15s até 3 minutos, fala natural, em duas estruturas: **7 movimentos** ou **AIDA com hook de 10s e 2 CTAs** (seção "Estrutura AIDA"). Cada roteiro tem um subpúblico e um ângulo identificados separadamente.
 
 **FORMATO 2 — COPY ESCRITA DO ANÚNCIO (TEXTO PRINCIPAL / PRIMARY TEXT + TÍTULO + DESCRIÇÃO):** texto exibido junto do criativo em vídeo no Facebook/Instagram (acima ou abaixo do vídeo, conforme posicionamento). NÃO é transcrição do vídeo, NÃO é narração, NÃO é copy da página de vendas. Direto, persuasivo e pronto para colar no campo **Texto principal** do Gerenciador de Anúncios. **Todo Texto principal sai SEMPRE acompanhado do seu Título e da sua Descrição**, prontos para os campos "Título" e "Descrição" do mesmo anúncio. **E todo conjunto de Formato 2 inclui SEMPRE uma COPY GERAL** (texto + título + descrição) que serve para rodar com todos os criativos da oferta ao mesmo tempo.
 
@@ -61,7 +66,7 @@ Se o operador começar com "oi", o nome do produto ou só chamar a skill, mostre
 - **TSL** · página de vendas em texto.
 - **VSL** — página com vídeo de vendas.
 
-**Me envie a copy completa da sua página de vendas** (pode colar aqui). Junto, se não constar na página: **nome do produto**. **Duração** (de 15s a 3 min; se não disser, eu escolho) e **estrutura** (7 movimentos ou AIDA com 2 CTAs; se não disser, eu escolho) só se escolher copy falada ou as duas. Idioma é opcional; padrão português do Brasil.
+**Me envie a copy completa da sua página de vendas** (pode colar aqui). Junto, se não constar na página: **nome do produto**. **Duração** (de 15s a 3 min; se não disser, eu escolho) e **estrutura** (AIDA com 2 CTAs por padrão ou 7 movimentos a pedido) só se escolher copy falada ou as duas. Idioma é opcional; padrão português do Brasil.
 
 Regras do briefing:
 - Não pergunte "qual é o público?" ou "quais entregáveis?": extraia da página e pesquise.
@@ -101,7 +106,7 @@ Depois entregue as peças, indicando claramente **FORMATO** e **DESTINO (TSL OU 
 ## Formato 1 — Copy falada
 
 - Narração natural, pronta para ser lida em voz alta por pessoa ou voz sintética, em **um parágrafo corrido, sem emojis, bullets, símbolos, títulos internos ou tópicos**.
-- Sete movimentos: (1) HOOK com cena/dor/ordem, (2) PONTE, (3) PRODUTO PRINCIPAL com nome literal (+ número, se o operador liberar), (4) detalhe que responde objeção, (5) lista concreta com até quatro itens do produto principal em fala, (6) facilidade de uso, (7) CTA do destino, sem preço. Em 45s, revele o produto até ~16s e use o tempo a mais pra uma segunda objeção ou uma cena concreta de uso; em 30s, até o segundo 14; acima de 45s, o produto entra até ~40% do tempo. Na estrutura AIDA, siga a seção "Estrutura AIDA".
+- Sete movimentos: (1) HOOK com cena/dor/ordem, (2) PONTE, (3) PRODUTO PRINCIPAL com nome literal (+ número, se o operador liberar), (4) detalhe que responde objeção, (5) lista concreta com até quatro itens do produto principal em fala, (6) facilidade de uso, (7) CTA do destino, descoberta adicional e segundo CTA, sem preço. Em 45s, revele o produto até ~16s e use o tempo a mais pra uma segunda objeção ou uma cena concreta de uso; em 30s, até o segundo 14; acima de 45s, o produto entra até ~40% do tempo. Na estrutura AIDA, siga a seção "Estrutura AIDA".
 - Faixas aproximadas: PT-BR 15s = 45–55 palavras, 30s = 90–110, 45s = 135–160; espanhol 15s = 48–58, 30s = 95–115, 45s = 145–175; inglês 15s = 40–48, 30s = 85–100, 45s = 125–145; japonês e idiomas sem espaços, contagem de caracteres e pronúncia natural. 20s, adapte proporcionalmente; de 60s a 3 min, use a tabela de durações longas. Conte antes de entregar e informe a contagem, sem exagerar o tempo.
 - Na narração, quantidades faladas por extenso, nunca +, % ou R$ como atalho visual: "mais de setenta técnicas". Sem preço, sem PDF, sem bônus (regras fixas). Frases curtas, até cerca de 15 palavras; segunda pessoa; vocabulário do público.
 - Conclua citando o botão correspondente e encaminhe para página/checkout, sem citar preço.
@@ -308,7 +313,7 @@ Para 20s, adapte proporcionalmente. Conte só a narração, sem cabeçalho, trad
 
 **Modelo base:** siga os tipos de hook e o body de `referencias/modelo-hook-aida.md` (modelar o tipo, nunca copiar a frase).
 
-Alternativa aos 7 movimentos. Funcionou no Atlas 120 · Massoterapia Chinesa (nov/2026): o vencedor ficou entre 82 e 98s e virou o body dos testes de gancho. Use quando o operador (ou a skill que te chamou) pedir "AIDA", "hook de 10 segundos", "micro públicos" ou "2 CTAs", ou quando você escolher por servir melhor à oferta (diga em meia linha por quê).
+Estrutura padrão da fala nova. Para outro formato, siga a escolha expressa do operador.
 
 | Bloco | O que a fala faz |
 | --- | --- |

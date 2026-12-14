@@ -1,5 +1,8 @@
 ## 6. Conferir
 
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior. Confira `criativos.py conferir <id>` e `criativos.py entregas <id>` antes do aceite.
+
+
 Depois do render, antes da entrega, aplique a Revisão audiovisual de `referencias/ganchos-e-broll.md` com o `diretor-de-qualidade-audiovisual`. Confira o corte inteiro mudo, o som isolado e o conjunto por ID e versão. Snapshots isolados não substituem a reprodução.
 
 - `npx hyperframes lint` e depois `npx hyperframes check`. Tem que passar; avisos de texto pequeno, sobreposição, overflow e contraste se corrigem.

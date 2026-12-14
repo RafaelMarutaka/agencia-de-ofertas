@@ -19,3 +19,7 @@ Nesta etapa aplique também “Plano de teste” de `referencias/decisoes.md`.
 ## Revisão local do X1
 
 Use `referencias/laboratorio-x1.md`. O 22 prepara o mapa e executa `python ferramentas/x1.py simular CAMINHO` para cada versão nova ou alterada antes de entregar. Em análise de abandono, o 35 usa `python ferramentas/x1.py laboratorio CAMINHO` sobre a coleta conciliada. Separe falha de rota, hipótese de objeção e integração ainda não verificada.
+
+### Origem da conversa
+
+Na entrada e na retomada aplique a seção X1 de `referencias/conversao.md`. Use origem real, último estado conciliado e duas bases distintas de conversão. O 22 trata entradas novas e o 27 só assume recuperação após verificar elegibilidade. Uma visita não cria cobrança.

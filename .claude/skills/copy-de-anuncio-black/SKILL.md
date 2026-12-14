@@ -3,6 +3,11 @@ name: "copy-de-anuncio-black"
 description: "Copy BLACK muito agressiva de direct response pra Meta Ads (narração de 30s a 3 min, em 4 blocos BLACK ou AIDA com hook de 10s e 2 CTAs, e Texto principal + Título + Descrição + copy geral): golpe direto em 2ª pessoa, ataque ao inimigo em comum e promessa de atalho, com tensão até o CTA."
 ---
 
+Na criação inicial, cada anúncio tem subpúblico, ângulo, uma abertura e corpo próprio para X1, TSL ou VSL. Identifique o grupo ou sua situação na fala e na cena inicial. Não atribua condições pessoais a quem assiste. Aplique `referencias/producao-hd.md`. Múltiplos hooks com corpo comum só por pedido expresso ou teste de abertura do 21. AIDA, quatro blocos e sete movimentos estão disponíveis nas duas vozes. Nos sete movimentos siga a sequência específica de `referencias/producao-hd.md`, incluindo os dois CTAs.
+
+
+Para anúncio falado novo, aplique `referencias/producao-hd.md` e `referencias/modelo-hook-aida.md` antes das alternativas abaixo. Padrão White e Black obrigatório quando o operador não indicar outra estrutura: AIDA, hook de até 10 s, demonstração, CTA 1, nova descoberta do produto principal sem bônus e CTA final. Os dois CTAs usam o botão do destino. O 07 registra `10-anuncios/roteiros.json` e confere com `python ferramentas/criativos.py copy <id>`. O 30 revisa a fala e a prova antes dos gastos.
+
 Dentro de `criativos-black`, use `referencias/copy.md` §§4 e 5. Localize o custo demonstrável do hábito e a ação possível. Sem dado real, mostre o retrabalho observável. Não atribua perda ou diagnóstico ao espectador. Entregue a ponte para o corpo e confira o destino nos dois formatos.
 
 
@@ -59,7 +64,7 @@ TSL e VSL são o destino, não o formato.
 
 ## 3. Briefing
 
-Campos essenciais: oferta (página de vendas colada, link, arquivo ou descritivo), formato e destino. Opcionais: quantidade (padrão 3 de cada formato), duração (de 30s a 3 min; sem pedido, você escolhe), estrutura (4 blocos BLACK ou AIDA com 2 CTAs; sem pedido, você escolhe), idioma (padrão PT-BR), observações.
+Campos essenciais: oferta (página de vendas colada, link, arquivo ou descritivo), formato e destino. Opcionais: quantidade (padrão 3 de cada formato), duração (de 30s a 3 min; sem pedido, você escolhe), estrutura (AIDA com 2 CTAs por padrão ou 4 blocos BLACK a pedido), idioma (padrão PT-BR), observações.
 
 - Se formato ou destino estiverem faltando para esta oferta, pergunte só o que falta (pode usar AskUserQuestion com as opções). Não escreva antes.
 - Briefing completo: vá direto pra pesquisa e produção, sem formulário e sem perguntar de novo o que já veio.
@@ -132,7 +137,7 @@ Em vídeo mais longo que 45s, escale os tempos e use o tempo a mais pra aprofund
 
 **Modelo base:** siga os tipos de hook e o body de `referencias/modelo-hook-aida.md` (modelar o tipo, nunca copiar a frase).
 
-Alternativa à progressão acima. Funcionou no Atlas 120 · Massoterapia Chinesa (nov/2026), nas versões normal e BLACK; os vencedores ficaram entre 82 e 98s. Use quando o operador (ou a skill que te chamou) pedir "AIDA", "hook de 10 segundos", "micro públicos" ou "2 CTAs", ou quando você escolher por servir melhor à oferta (diga em meia linha por quê).
+Estrutura padrão da fala nova. Para outro formato, siga a escolha expressa do operador.
 
 | Bloco | O que a fala faz no BLACK |
 | --- | --- |

@@ -40,7 +40,8 @@ Vale só quando a skill é chamada sem nenhum texto junto. Qualquer texto junto,
 | Pedido | Modo |
 |---|---|
 | Pesquisa, ficha, avatar, dor, nicho oculto, mecanismo, grande ideia, "estuda o público" | **Estratégia** (seção 4) |
-| "3 hooks e 1 body", anúncio longo de 3 a 4 min, formato UGC/Expert da massoterapia, form "Anúncio longo" | **Mini-VSL** (seção 7) |
+| Pedido específico de mini-VSL longa no formato de três aberturas | **Mini-VSL** (seção 7) |
+| Testar três hooks no mesmo corpo de um anúncio comum | **Teste de abertura** em `referencias/variacoes.md` |
 | Anúncios/criativos que levam pra VSL, leva de anúncios, hooks, análise cirúrgica, anúncio de dor, renda extra, UGC, form "Anúncios Meta Ads" | **Anúncio pra VSL** (seção 6) |
 | Roteiro de VSL, lead, oxigenar lead, VSL em outro idioma, form "VSL completa" ou "Mini VSL" | **Roteiro VSL** (seção 8; "Mini VSL" = duração curta da tabela) |
 | "Destrói esse anúncio", revisar, nota, checklist, por que não vendeu, métricas, form "Auditoria" | **Auditoria** (seção 9) |
@@ -58,6 +59,6 @@ Pedido ideal (mostrar quando perguntarem como pedir): nicho; mecanismo da soluç
 **Campanha completa (ordem do Fael: estratégia → VSL → anúncios):**
 1. Estratégia: pesquisa + ficha (mostrar resumo e seguir; parar só se houver dúvida que muda a oferta).
 2. Roteiro da VSL: 3 leads + blocos até o fechamento.
-3. Anúncios: 3 bodies de ângulos diferentes × 3 hooks = 9 criativos, cada ângulo casando com uma lead.
+3. Anúncios conforme o plano, com um hook por corpo, subpúblico e ângulo próprios. Mantenha a promessa alinhada à abertura real da VSL.
 4. Plano de teste (seção 10) e checklist de aprovação (provas pendentes, alegações a confirmar, congruência anúncio → lead → oferta).
 Passou de umas 2.500 palavras: entregar ficha e VSL primeiro e oferecer salvar tudo num documento.

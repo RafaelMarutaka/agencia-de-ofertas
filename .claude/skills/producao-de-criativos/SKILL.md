@@ -3,6 +3,11 @@ name: "producao-de-criativos"
 description: "Base de produção de criativos de vídeo em português (Brasil) pra Meta Ads: monta do zero (voz ElevenLabs), só legenda/edita vídeo pronto (HyperFrames) ou varia criativo validado (hook visual, avatar, copy do hook, formato, empilhamento). Normalmente carregada pelo criativos-white ou pelo criativos-black. Pra espanhol/LATAM use producao-de-criativos-latam."
 ---
 
+
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+
+Para montagem do zero, abra primeiro `references/etapa-materiais.md`. Em toda produção do zero, o gerador (12) pesquisa primeiro no TikTok com mínimo de 50 fundos orgânicos distintos, autorizados e verificados em 1080p por oferta, mesmo com biblioteca pronta. Siga a seção 2 de `referencias/ganchos-e-broll.md`. O 12 acumula os aprovados em `10-anuncios/fundos-tiktok.json` com `python ferramentas/criativos.py rodada-fundos <id>`. Enquanto a ação for `continuar_busca`, pesquise outra rodada no TikTok na mesma execução, sem pedir confirmação. Com 49, procure o que falta. Só passe ao 24 com pelo menos 50 aprovados. O 24 sincroniza os fundos permitidos e só complementa lacunas. Preserve a peça nas edições e variações que não trocam o fundo.
+
 Aplique estas rotas antes das instruções específicas de página. Use o canal da ficha ou pergunte se faltar. WhatsApp X1 usa chamada para conversar no idioma local, com a mensagem de entrada coerente. Dispense URL, copy de página e botão Saiba mais em X1 direto. TSL e VSL usam os respectivos destinos. Para idioma além de português e espanhol, use a mecânica de edição da base e adapte pesquisa, áudio, textos, moeda e revisão à localidade da ficha, sem forçar espanhol. Para toda narração consulte referencias/voz.md.
 
 Ao variar uma peça validada, execute referencias/variacoes.md antes do formulário. Peça apenas os criativos validados se ainda faltarem. Preserve o tom, use a análise integral e escolha automaticamente as variações. Formulário completo e escolha de voz abaixo valem para criação nova. Reutilize as respostas já confirmadas pelo CEO.
@@ -22,7 +27,7 @@ O que vai em todo criativo: legenda sincronizada, **CTA adaptado ao destino e ao
 
 Responda sempre em português do Brasil. Todo texto que você escrever na tela (selos, cards, gancho, CTA) e todo roteiro segue o roteiro anti-cara-de-IA em `referencias/escrita-humanizada.md` do repositório (seções 0 a 4). Se o operador pedir o criativo em espanhol ou pra algum país da América Latina, avise que isso é com a skill producao-de-criativos-latam e siga por ela.
 
-Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Para mídia paga, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
+Confira saldo e custo atual da ferramenta selecionada. Preserve música aprovada, área segura e ângulos por público. Apenas para geração que consome créditos, 720p, até 15 segundos por cena, modelo caro só para UGC, estimativa e aceite prévios.
 
 **Roteiro e voz.** Preserve a copy aprovada. Quando precisar redigir, use a rota do briefing em `references/etapa-briefing.md`. White usa `copy-de-anuncio`, Black usa `copy-de-anuncio-black` e roteiro de VSL usa `roteiro-de-vsl`. Confira `referencias/copy.md` §6 antes de gerar voz ou mídia paga. Só editar não pede nova copy.
 

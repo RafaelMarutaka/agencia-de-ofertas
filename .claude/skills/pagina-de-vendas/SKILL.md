@@ -3,6 +3,9 @@ name: pagina-de-vendas
 description: Cria ou refaz a página de vendas (TSL, com espaço pra VSL quando a ficha pedir) a partir do briefing de oferta (Título, Nicho, Comunicação, Entrega, Público, Mecanismo, Diferencial, Planos, Bônus), com cores e visual pensados pro produto e pro público, e confere no navegador (celular, desktop e botão de cada plano). Sai um index.html pronto pra Netlify. Na agência, lê a ficha aprovada, o GPS, as páginas reais do produto, os mockups e os links de checkout da oferta.
 ---
 
+
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+
 Confira a continuidade com o anúncio em `referencias/copy.md` §§5 e 6. Use a tese da ficha na primeira dobra e identifique onde se vê a prova. Guarde o parecer de revisão fora do JSON e da página pública. Em X1 direto não crie uma página por padrão.
 
 

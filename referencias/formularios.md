@@ -53,14 +53,14 @@ Como ficaria a mensagem pro operador, gerada a partir do HTML atual da skill:
 > a) 1 · b) 3 · c) 5 · d) 9 · e) Outro
 >
 > **8. Qual estrutura de copy?**
-> a) 4 blocos · b) AIDA com hook de 10s · c) Você decide
+> a) 4 blocos · b) AIDA com hook de até 10 s e dois CTAs (padrão) · c) 7 movimentos. As três opções valem para White e Black.
 >
 > **9. Quanto tempo cada vídeo?**
 > a) Você decide · b) 30 s · c) 45 s · d) 60 s · e) Até 3 minutos
 >
 > **10. Qual é o produto e pra quem?** (nome, o que tem dentro, como a pessoa recebe e quem compra)
 >
-> **11. Já tem uma dor que quer atacar?** (uma cena do dia a dia do público, com lugar, hora e gesto; deixe vazio que eu pesquiso)
+> **11. Quais subpúblicos, ângulos e dores quer testar?** Se preferir, o 07 propõe a partir do GPS. (uma cena do dia a dia do público, com lugar, hora e gesto; deixe vazio que eu pesquiso)
 >
 > **12. Material do entregável:** anexe aqui o vídeo, as telas ou as fotos, ou cole o link do Drive, da página ou do app.
 >

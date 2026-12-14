@@ -3,6 +3,8 @@ name: experimentos
 description: "Variar criativo validado, montar controle e propor o próximo teste a partir das métricas."
 ---
 
+Receba os dados conciliados do 17 e a análise do 29. Separe a descoberta de conceitos do teste controlado conforme `referencias/variacoes.md`. Só peça ganchos com corpo fixo quando a hipótese for abertura. Mudar o subpúblico é outra hipótese. Destino VSL não determina a quantidade de versões.
+
 Para teste de argumento use `referencias/copy.md` §7. Fixe controle e métrica de decisão antes da leitura. Diferencie troca de formato de mudança de argumento. Separe resultados inconclusivos.
 
 
@@ -15,3 +17,5 @@ Grave na pasta privada da oferta em `10-anuncios/variacoes/plano.md`. Devolva ao
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste. Registre a conclusão na entrega desta etapa.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/criativos.md. Em testes de página ou X1 use referencias/estrategias/conversao.md no lugar do guia de vídeos. Registre controle, hipótese, ID, métrica decisiva e condição de abandono.
+
+Siga o contrato de `referencias/variacoes.md` e o registro de `referencias/conversao.md`. Confirme controle e versão. Uma alteração combinada só permite leitura do conjunto. Identifique teste de ponte ou visual quando cabível.

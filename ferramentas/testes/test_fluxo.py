@@ -2,6 +2,8 @@
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import os
+import re
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -10,6 +12,10 @@ from unittest.mock import patch
 
 BASE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE / "ferramentas"))
+import criativos
+import codex_agencia
+import roteiros
+import video_hd
 import jornada
 import montagem
 import oferta
@@ -154,12 +160,94 @@ class Fluxo(unittest.TestCase):
             self.assertNotIn("entrega_verificada", o["entrega"])
             self.assertFalse(any(l["nome"] == "entrega" and l["status"] == "ativo" for l in o["links"]))
 
+    def copy_pronta(self):
+        item = dict(peca="A1", voz="white", micro_publico="primeiro lote", angulo="teste do ponto",
+                    chamada_publico="primeiro lote", fonte_hook="amostra local",
+                    prova="página 3", botao="Saiba mais", botao_confirmado_na_ficha="teste",
+                    duracao_s=45, hook_s=6, hook="O doce do primeiro lote endureceu?", ponte="Olhe a colher.",
+                    dor="O doce já passou do ponto.", produto="Guia", mecanismo="O Guia mostra o ponto.",
+                    demonstracao="Compare as duas fotos.", futuro="Veja a hora de tirar a panela do fogo.",
+                    cta1="Toque em Saiba mais.", pos_cta="Confira também o rendimento.", cta_final="Saiba mais.")
+        self.gravar("10-anuncios/roteiros.json", json.dumps([item]))
+        self.gravar("10-anuncios/copy-anuncios.md", "A1 " + roteiros.conferir(item, {})["narracao"])
+        self.cmd("fase", "copy-anuncios", "concluida")
+
+    def fundos_prontos(self):
+        banco = dict(buscas=[dict(data="2026-12-01", termo="doce", resultado="simulação")],
+                     videos=[], lacuna="TikTok indisponível na simulação")
+        self.gravar("10-anuncios/fundos-tiktok.json", json.dumps(banco))
+        self.cmd("fase", "fundos-tiktok", "concluida")
+        self.assertEqual(oferta.carregar("local")["partes"]["fundos-tiktok"]["estado"], "em_andamento")
+        self.enterContext(patch.object(video_hd, "analisar", side_effect=lambda f: dict(
+            sha256=f.name, largura=1080, altura=1920, duracao_s=5)))
+        for i in range(50):
+            rel = f"10-anuncios/clip-{i}.mp4"
+            self.gravar(rel)
+            banco["videos"].append(dict(url=f"https://www.tiktok.com/@exemplo/video/{i}", acao="cozinha",
+                angulo="A1", conferido=True, uso_comercial=True, licenca="simulação", limpo=True,
+                qualidade_aprovada=True, arquivo=f"ofertas/local/{rel}", inicio_s=0, fim_s=3))
+        self.gravar("10-anuncios/fundos-tiktok.json", json.dumps(banco))
+        self.cmd("fase", "fundos-tiktok", "concluida")
+        self.gravar("10-anuncios/broll/manifesto.json", json.dumps([dict(banco["videos"][0], peca="A1",
+                    fala="doce", origem="TikTok", autor="teste", conferido_em="2026-12-01")]))
+        self.gravar("10-anuncios/criativos/entregas.json", json.dumps([dict(peca="A1", arquivo=rel)]))
+
+    def test_busca_continua_ate_50_sem_perder_aprovados(self):
+        self.preparar()
+        self.gravar("05-ficha/ficha.md")
+        self.cmd("aprovar", "ficha")
+        self.concluir("organico", "10-anuncios/organico.md")
+        self.concluir("plano-de-midia", "11-campanha/plano-de-midia.md")
+        self.copy_pronta()
+        self.cmd("fase", "fundos-tiktok", "em_andamento")
+        self.enterContext(patch.object(video_hd, "analisar", side_effect=lambda f: dict(
+            sha256=f.name, largura=720 if f.name == "49.mp4" else 1080, altura=1920, duracao_s=5)))
+        def video(i):
+            rel = f"10-anuncios/{i}.mp4"
+            self.gravar(rel)
+            return dict(url=f"https://www.tiktok.com/@exemplo/video/{i}", acao="preparo",
+                angulo="A1", conferido=True, uso_comercial=True, licenca="simulação", limpo=True,
+                qualidade_aprovada=True, arquivo=f"ofertas/local/{rel}", inicio_s=0, fim_s=3)
+        def rodada(termo, videos):
+            self.gravar("10-anuncios/rodada-fundos.json", json.dumps(dict(
+                buscas=[dict(termo=termo, data="2026-12-01", resultado="simulado")], videos=videos)))
+            return criativos.executar("rodada-fundos", "local")
+        r = rodada("doce", [video(i) for i in range(49)])
+        self.assertEqual((r["acao"], r["aprovados"], r["faltam"]), ("continuar_busca", 49, 1))
+        self.cmd("fase", "fundos-tiktok", "concluida")
+        fase = oferta.carregar("local")["partes"]["fundos-tiktok"]
+        self.assertEqual((fase["estado"], fase["bloqueio"]), ("em_andamento", ""))
+        self.assertIn("49/50", fase["nota"])
+        with self.assertRaisesRegex(SystemExit, "fundos-tiktok"):
+            self.cmd("fase", "broll", "concluida")
+        repetido = video(1)
+        repetido["url"] += "?outro=1"
+        r2 = rodada("cozinha", [repetido, video(49), dict(video(50), uso_comercial=False),
+                               dict(video(51), arquivo=video(1)["arquivo"])])
+        self.assertEqual((r2["repetidos"], r2["novos"], r2["aprovados"]), (1, 0, 49))
+        self.assertNotEqual(r["proxima_busca"], r2["proxima_busca"])
+        self.assertEqual(criativos.executar("rodada-fundos", "local")["rodadas"], 2)
+        self.assertEqual(rodada("sweet", [])["acao"], "continuar_busca")
+        with self.assertRaises(ValueError):
+            rodada("erro", [{"url": "invalida"}])
+        self.assertEqual(criativos.executar("fundos", "local")["aprovados"], 49)
+        final = rodada("dulce", [video(50)])
+        self.assertEqual((final["acao"], final["aprovados"], final["faltam"]), ("concluir", 50, 0))
+        self.cmd("fase", "fundos-tiktok", "concluida")
+        self.concluir("broll", "10-anuncios/broll/plano.md")
+
     def test_material_tardio_e_plano_de_cenas(self):
         self.preparar()
         self.gravar("05-ficha/ficha.md")
         self.cmd("aprovar", "ficha")
         self.concluir("organico", "10-anuncios/organico.md")
-        self.concluir("copy-anuncios", "10-anuncios/copy-anuncios.md")
+        self.concluir("plano-de-midia", "11-campanha/plano-de-midia.md")
+        self.copy_pronta()
+        with self.assertRaisesRegex(SystemExit, "fundos-tiktok"):
+            self.cmd("fase", "broll", "concluida")
+        with self.assertRaisesRegex(SystemExit, "fundos-tiktok.json"):
+            self.cmd("fase", "fundos-tiktok", "concluida")
+        self.fundos_prontos()
         with self.assertRaisesRegex(SystemExit, "broll/plano.md"):
             self.cmd("fase", "broll", "concluida")
         self.concluir("broll", "10-anuncios/broll/plano.md")
@@ -223,12 +311,133 @@ class Fluxo(unittest.TestCase):
         (self.base / "07-pagina/site").mkdir()
         self.concluir("pagina", "07-pagina/site/index.html")
         self.concluir("organico", "10-anuncios/organico.md")
-        self.concluir("copy-anuncios", "10-anuncios/copy-anuncios.md")
+        self.concluir("plano-de-midia", "11-campanha/plano-de-midia.md")
+        self.copy_pronta()
+        self.fundos_prontos()
         self.cmd("fase", "broll", "nao_se_aplica", "--nota", "Vídeo próprio")
         self.concluir("criativos", "10-anuncios/criativos/criativos.md")
+        # Oferta produzida no fluxo anterior, em que a copy podia vir antes do plano.
+        antiga = oferta.carregar("local")
+        antiga["partes"]["plano-de-midia"]["estado"] = "pendente"
+        oferta.salvar(antiga)
         with self.assertRaisesRegex(SystemExit, "plano-de-midia"):
             self.concluir("revisao", "12-revisao/revisao.md")
         self.concluir("plano-de-midia", "11-campanha/plano-de-midia.md")
         self.cmd("fase", "revisao", "concluida")
         self.cmd("versao", "plano-de-midia", "--motivo", "novo orçamento")
         self.assertEqual(oferta.carregar("local")["partes"]["revisao"]["estado"], "desatualizada")
+
+    def test_matriz_cobre_agentes_do_claude_e_codex(self):
+        texto = (BASE / "referencias/rotas.md").read_text("utf8")
+        linhas = [l.split("|")[1:-1] for l in texto.splitlines() if re.match(r"^\| (?:\d\d|—) `", l)]
+        arquivos, agentes, _ = codex_agencia.compilar()
+        self.assertCountEqual([l[0].split("`")[1] for l in linhas], agentes)
+        for linha in linhas:
+            self.assertEqual(len(linha), 5)
+            self.assertTrue(all(c.strip() for c in linha))
+        for caminho in (".agents/agencia/coordenacao.md", ".codex/agents/ceo.toml"):
+            self.assertIn("referencias/rotas.md", arquivos[caminho].decode())
+
+    def test_mercados_locais_e_link_nao_abrem_comparacao(self):
+        for pais in ("BR", "AR", "MX"):
+            oid = pais.lower()
+            oferta.main(["nova", oid, "--mercado", pais, "--entrada", "nicho", "costura"])
+            self.assertEqual(oferta.proxima(oferta.carregar(oid)), "referencia")
+            oferta.main(["escolha", oid, "referencia", "A"])
+            (oferta.pasta(oid) / "02-raio-x/raio-x.md").write_text("análise", "utf8")
+            oferta.main(["fase", oid, "raio-x", "concluida"])
+            self.assertEqual(oferta.resumo_para_indice(oferta.carregar(oid))["agente"], "gerador-de-ideias")
+        oferta.main(["nova", "link", "--entrada", "link", "https://example.invalid", "--mercado", "AR"])
+        self.assertEqual(oferta.proxima(oferta.carregar("link")), "raio-x")
+
+    def test_destino_fixo_so_localiza_apos_raio_x(self):
+        for oid, args in (("fora", ["--origem", "BR", "--mercado", "MX"]),
+                          ("localizar", ["--mercado", "CA", "--localizar"])):
+            oferta.main(["nova", oid, "--entrada", "material", "prints", *args])
+            base = oferta.pasta(oid)
+            self.assertIsNone(oferta.passagem_mercado(oferta.carregar(oid)))
+            (base / "02-raio-x/raio-x.md").write_text("análise", "utf8")
+            oferta.main(["fase", oid, "raio-x", "concluida"])
+            (base / "03-modelagens/modelagens.md").write_text("dez", "utf8")
+            with self.assertRaisesRegex(SystemExit, "expansao-internacional"):
+                oferta.main(["fase", oid, "modelagens", "concluida"])
+            (base / "00-gestao/mercado.md").write_text("termos locais", "utf8")
+            oferta.main(["fase", oid, "modelagens", "concluida"])
+            self.assertEqual(oferta.proxima(oferta.carregar(oid)), "modelagem-escolhida")
+
+    def test_comparacao_apenas_a_pedido_e_retomada(self):
+        with self.assertRaises(SystemExit):
+            oferta.main(["nova", "conflito", "--origem", "BR", "--mercado", "MX", "--comparar-destinos"])
+        oferta.main(["nova", "aberta", "--origem", "BR", "--comparar-destinos"])
+        base = oferta.pasta("aberta")
+        def dono(esperado):
+            oferta.main(["estado", "aberta"])
+            resumo = oferta.resumo_para_indice(oferta.carregar("aberta"))
+            self.assertEqual(resumo["agente"], esperado)
+            self.assertIn("dono: `" + esperado + "`", (base / "OFERTA.md").read_text("utf8"))
+        dono("minerador")
+        oferta.main(["escolha", "aberta", "referencia", "A"])
+        dono("analista-de-oferta")
+        (base / "02-raio-x/raio-x.md").write_text("análise", "utf8")
+        oferta.main(["fase", "aberta", "raio-x", "concluida"])
+        dono("cacador-de-oportunidades-internacionais")
+        (base / "01-referencia/arbitragem.md").write_text("destinos", "utf8")
+        dono("operador")
+        oferta.main(["dados", "aberta", "--mercado", "MX", "--idioma", "es-MX"])
+        dono("expansao-internacional")
+        (base / "00-gestao/mercado.md").write_text("adaptação", "utf8")
+        dono("gerador-de-ideias")
+        oferta.main(["escolha", "aberta", "referencia", "B"])
+        dono("analista-de-oferta")
+        (base / "02-raio-x/raio-x.md").write_text("análise B", "utf8")
+        oferta.main(["fase", "aberta", "raio-x", "concluida"])
+        dono("expansao-internacional")
+
+    def test_plano_antes_de_fechar_copy_e_bloqueios_independentes(self):
+        self.preparar()
+        self.gravar("05-ficha/ficha.md")
+        self.cmd("aprovar", "ficha")
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "plano-de-midia")
+        self.cmd("fase", "checkout", "bloqueada", "--bloqueio", "indisponível")
+        self.cmd("fase", "plano-de-midia", "aguardando_operador", "--bloqueio", "orçamento")
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "organico")
+        self.concluir("organico", "10-anuncios/organico.md")
+        self.cmd("fase", "copy-anuncios", "em_andamento")
+        with self.assertRaisesRegex(SystemExit, "plano-de-midia"):
+            self.concluir("copy-anuncios", "10-anuncios/copy-anuncios.md")
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "plano-de-midia")
+        self.concluir("plano-de-midia", "11-campanha/plano-de-midia.md")
+        self.copy_pronta()
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "fundos-tiktok")
+        self.fundos_prontos()
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "broll")
+
+    def test_escolha_internacional_depois_da_mineracao(self):
+        for oid in ("decidida", "comparar"):
+            oferta.main(["nova", oid, "--mercado", "BR"])
+            oferta.main(["escolha", oid, "referencia", "A"])
+            (oferta.pasta(oid) / "02-raio-x/raio-x.md").write_text("análise", "utf8")
+            oferta.main(["fase", oid, "raio-x", "concluida"])
+        oferta.main(["dados", "decidida", "--origem", "BR", "--mercado", "MX"])
+        o = oferta.carregar("decidida")
+        self.assertEqual(o["idioma"], "es-MX")
+        self.assertEqual(oferta.passagem_mercado(o)[0], "expansao-internacional")
+        self.assertEqual(o["decisoes"]["referencia"]["valor"], "A")
+        oferta.main(["dados", "comparar", "--origem", "BR", "--comparar-destinos"])
+        self.assertEqual(oferta.passagem_mercado(oferta.carregar("comparar"))[0],
+                         "cacador-de-oportunidades-internacionais")
+        oferta.main(["dados", "comparar", "--mercado", "BR"])
+        self.assertIsNone(oferta.passagem_mercado(oferta.carregar("comparar")))
+
+    def test_oferta_antiga_sem_parametros_internacionais(self):
+        self.preparar()
+        o = oferta.carregar("local")
+        for chave in ("origem", "localizar", "comparar_destinos"):
+            o.pop(chave)
+        oferta.salvar(o)
+        self.gravar("05-ficha/ficha.md")
+        self.cmd("aprovar", "ficha")
+        self.assertEqual(oferta.proxima(oferta.carregar("local")), "plano-de-midia")
+        with self.assertRaisesRegex(SystemExit, "ficha aprovada"):
+            self.cmd("dados", "--origem", "BR", "--mercado", "MX")
+        self.assertEqual(oferta.carregar("local")["partes"]["ficha"]["estado"], "aprovada")

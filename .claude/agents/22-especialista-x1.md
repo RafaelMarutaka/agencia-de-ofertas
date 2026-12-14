@@ -18,3 +18,5 @@ Grave na pasta privada da oferta em `09-whatsapp/fluxo.md`. Devolva ao CEO o cam
 Consulte em `referencias/decisoes.md` a parte aplicável a Plano de teste e Diagnóstico. Registre a conclusão na entrega desta etapa.
 
 Para comparar alternativas, consulte só a seção pertinente de referencias/estrategias/conversao.md. Encaminhe dúvidas de recuperação ao CEO. Use apenas simulações para validar blocos e saídas.
+
+Use `referencias/conversao.md`, seção X1. Identifique origem e estado, entregue a promessa do CTA e faça apenas a pergunta necessária para escolher o exemplo.

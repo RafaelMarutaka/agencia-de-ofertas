@@ -1,5 +1,8 @@
 # Padrões da agência
 
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+
+
 Este arquivo existe pra que qualquer conta, com memória vazia, tome as mesmas decisões que o operador espera. Ele separa três tipos de coisa:
 
 | Tipo | Onde fica | Quem pode mudar | Como muda |

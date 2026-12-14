@@ -1,5 +1,37 @@
 # Variações de criativos validados
 
+## Como decidir a variação
+
+A inspiração vem dos episódios [179, Marconi Romulo](https://segredosdaescala.com.br/episodios/179-marconi-romulo/) e [159, mesa de low ticket](https://segredosdaescala.com.br/episodios/159-davi-kaue-slender/). O procedimento abaixo é a aplicação da agência. O 17 reconcilia resultados, o 29 identifica perfil, motivação e argumento do controle, o 21 registra a hipótese e a variável, o 07 escreve, o 12 edita e o 33 confere. Compare com o original, sem substituí-lo.
+
+| Hipótese | Alteração permitida | O que preservar |
+|---|---|---|
+| O início perde atenção | Varie primeiro só a cena ou só a fala do gancho | Subpúblico, ângulo e corpo |
+| A mensagem pode servir a outro grupo | Adapte a chamada ao novo perfil, com o mesmo motivo de compra | Oferta, ângulo, demonstração e corpo quando servirem aos dois |
+| O formato está cansado | Experimente outra forma de apresentar a mesma ação | Público, argumento e abertura sempre que possível |
+
+Se mudar a demonstração ou o corpo para atender a outro perfil, registre novo conceito e evite atribuir o efeito apenas à chamada. Formato novo sozinho não exige três aberturas. Nas comparações controladas, use IDs diferentes, janela comparável e critério financeiro definido antes. Não selecione por CTR isolado.
+
+### Contrato de comparação em `10-anuncios/roteiros.json`
+
+Na descoberta use uma abertura por corpo e uma peça por conceito. Em rodadas, escolha a perda observada. Evite criar versões extras de uma peça só porque o destino é VSL. No plano do 21 grave controle, versão, ID de cada corte, hipótese, métrica principal, condição de abandono e janela. Registre formato, destino e motivo em todos os cortes. Canal e idioma são da oferta. O 33 verifica a equivalência semântica e o arquivo realmente usado.
+
+Para comparar, registre `"teste_abertura":{"grupo":"G1","origem":"agente-21","controle":"A1","variavel":"gancho"}` em cada membro, inclusive A1. Cada peça tem ID distinto. Em pedido direto de versões, use `"origem":"pedido"` com `"pedido"` contendo a instrução no lugar de `"controle"`. O texto do pedido não comprova que existe um vencedor.
+
+| Variável | O que pode mudar | O que comprovar |
+|---|---|---|
+| `gancho` | Fala inicial e sua chamada | Mesma situação e ângulo. Abertura distinta além de caixa, espaços e pontuação. |
+| `subpublico` | Perfil e trecho que identifica a situação no hook | Trocar `micro_publico`, `chamada_publico` e a abertura. Mesmo motivo, ponte, prova e demonstração. O 33 rejeita sinônimos do mesmo recorte. |
+| `ponte` | Somente a transição escrita | Gancho igual, retomada e fechamento iguais. Medir chegada ao fim da ponte entre quem iniciou a ponte e conferir vendas. |
+| `visual` | Cena inicial e respectiva família | Mesma fala e `audio_id` verificado. Informar `cena_inicial` e `familia_visual` em cada corte. Trocar só o nome do arquivo não vale. |
+
+Mantenha duração-alvo, formato, produto, destino, ângulo, motivo, voz, estrutura e botão. Confira tempo real e elementos visuais na edição. Para uma versão histórica, acrescente `"versao":"v3"` ao teste e consulte `10-anuncios/variacoes/controles/v3.json` na mesma oferta, com `oferta` (nome da pasta), `versao`, `idioma`, `canal` e `roteiro` completo do controle. Use a versão arquivada antes da rodada. Preserve o arquivo. Nesse caso o lote contém apenas os novos IDs. Se a referência não puder ser recuperada, deixe a comparação pendente. Só avance como exploração identificada.
+
+Para ângulo, narrativa, corpo ou duração, use roteiros próprios e IDs separados em rodadas distintas no plano do 21, sem forçar um teste de abertura. Uma nova duração depende da escolha do operador. Mudanças combinadas são um teste do conjunto. Registre quantidade de pessoas, mercado, versão, datas, hipóteses alternativas, janela de conversão e resultado financeiro. Marque inconclusivo com evidência insuficiente. Se FAQ, garantia e prova mudaram juntos, uma melhora não demonstra efeito isolado da garantia.
+
+Siga `referencias/producao-hd.md`. Exija no mínimo 1080p nas fontes e nas entregas de qualquer vídeo, inclusive VSL. Apenas cenas geradas com créditos autorizados podem nascer em 720p. A exportação final continua em 1080p ou superior.
+
+
 Pedido de variação tem prioridade sobre o formulário de criação e sobre a escolha de White ou Black. Se faltar material, diga somente “Envie os criativos validados.” Aceite um ou vários vídeos, imagens ou links autorizados. Se já enviados, comece imediatamente. Não pedir CPA, CTR, tipo, quantidade, briefing, país nem voz. Se duas veiculações não puderem ser distinguidas, pedir apenas o desempate indispensável.
 
 Em qualquer variação entregue um vídeo que comece em movimento e tenha vídeo no corpo. Se a referência for estática, adapte o argumento e busque ação do nicho primeiro no TikTok, conforme `referencias/ganchos-e-broll.md`. Registre a mudança de formato separadamente.

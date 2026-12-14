@@ -26,7 +26,7 @@ def variar(peca):
     base = peca.get("referencia") or {}
     if not isinstance(base, dict):
         raise ValueError("Referência inválida.")
-    campos = ("gancho", "retencao", "conversa_pagamento")
+    campos = ("gancho", "ponte", "retencao", "conversa_pagamento")
     for d in (peca, base):
         for k in campos:
             x = d.get(k)
@@ -40,6 +40,8 @@ def variar(peca):
             acao, n, k = "auditar atendimento, pagamento e atribuição antes de variar", 0, "conversa_pagamento"
         elif pior("gancho"):
             acao, n, k = "testar 3 hooks com 1 body fixo", 3, "gancho"
+        elif pior("ponte"):
+            acao, n, k = "testar só a ponte com gancho e demonstração fixos", 2, "ponte"
         elif pior("retencao"):
             acao, n, k = "mudar só o momento da demonstração", 2, "retencao"
     return dict(controle=peca["id"], hipotese=acao, quantidade=n, metrica=k,

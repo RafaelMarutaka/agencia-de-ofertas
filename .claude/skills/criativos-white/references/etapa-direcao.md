@@ -25,7 +25,7 @@ Esta skill orquestra; a base escolhida no passo 0 executa. Sem sobreposição:
 | Escolha da estrutura (4 blocos ou AIDA) e da skill de copy pelo destino | Área segura, revisão quadro a quadro, render e metadados |
 | Conferência da copy e resumo da estratégia na entrega | Criativo de IA (roteiro de cenas, personagem, geração) e entrega do arquivo |
 
-- **Skill de copy pelo destino, em qualquer modo (inclusive criativo de IA):** página de vendas sem VSL (TSL) → `copy-de-anuncio`; página com VSL, a própria VSL ou Mini-VSL → `roteiro-de-vsl`. Carregue com a ferramenta Skill antes de qualquer linha. Esta skill não escreve copy por fora. Ela entrega pro Arquiteto uma ficha (passo 3) que decide dor, gancho e ordem. Na LATAM, passe também o idioma e o país, e o Arquiteto entrega a tradução PT-BR embaixo.
+- Para X1, TSL e página com VSL, use `copy-de-anuncio`, inclusive em histórias com IA. Preserve a voz White, a duração pedida e a estrutura escolhida. Em VSL, apresente um motivo real para assistir. Reserve `roteiro-de-vsl` para a apresentação da página ou mini-VSL solicitada. Passe a ficha completa, a cena, o gesto e o idioma local ao redator.
 - **Como passar pra base:** carregue **só** a base escolhida com a ferramenta Skill, siga o briefing e a aprovação de roteiros dela e entregue o roteiro aprovado + a ficha de cada criativo (com o ângulo e a cena de abertura). A partir daí, a base faz tudo o que é produção do jeito dela.
 - **VSL (LATAM):** o método é pra criativo de anúncio. VSL longa segue o fluxo de VSL da base LATAM sem a camada do método, a não ser que ele peça pra aplicar.
 - Se uma das skills não carregar, avise numa frase e pergunte se segue mesmo assim.
