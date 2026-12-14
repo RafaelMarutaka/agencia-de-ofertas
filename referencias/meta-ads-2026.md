@@ -27,8 +27,8 @@ A exigência de registrar o trecho literal do hook é uma decisão editorial da 
 - **Mude a mensagem, não a oferta.** O mesmo produto pra situações diferentes: iniciante / quem já faz / quem quer escalar. Tire as fatias do `04-gps/gps.md`.
 - Identifique no hook o grupo ou o contexto, como “na troca de plantão da enfermagem”. Em temas sensíveis, trate o contexto sem inferir características pessoais.
 - **Assunto claro nos 3 primeiros segundos:** fala + texto na tela + produto em quadro dizendo o benefício. Curiosidade sem ligação com a oferta atrai a pessoa errada. Criativo vago ou "artístico" chega no público errado.
-- **Teste os argumentos em vídeo.** Cada ângulo começa com uma ação do nicho e mantém clipes em movimento no corpo. Imagens são complementares após o gancho.
-- Na descoberta use um gancho por corpo. Quando o 21 investigar perda na abertura, compare ganchos com o corpo fixo. Confira retenção inicial, compras por mil impressões e margem.
+- **Teste os argumentos em vídeo.** Cada ângulo começa com uma ação do nicho e mantém clipes em movimento no corpo. Imagens são complementares após o gancho. Estático só se o operador pedir pra validar argumento rápido (ex.: 4 ângulos × 3 imagens); o argumento que vender vira vídeo.
+- **Ganchos:** testar 3 a 5 primeiras frases com o resto da copy igual. Escolher o vencedor por retenção inicial + CTR de link + conversão, não só CTR (clique mais caro pode dar venda mais barata).
 - **Criativo cansado:** preserve a ideia. Primeiro imagens/cenas novas com a mesma copy, depois headlines novas com a imagem vencedora, só então a copy inteira. Um anúncio novo por variação; o original segue rodando enquanto der lucro.
 - **IA da Meta** (tamanhos, fundos, versão em vídeo) só pra multiplicar um vencedor. Conceito novo é nosso.
 - **Remarketing:** não repita o mesmo anúncio. Prova social real, resposta a uma objeção, demonstração.
