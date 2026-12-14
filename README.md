@@ -67,56 +67,91 @@ A agência faz quase tudo, mas três coisas são suas, de propósito:
 
 ## 🚀 Como começar
 
-### 1. Instale a agência uma vez
+### 1. Instale a agência
 
-**Codex ou ChatGPT com acesso à pasta** · Selecione uma pasta vazia no Codex e cole o pedido abaixo.
+Abra uma **pasta vazia**. Clique na sua ferramenta e copie a mensagem para o chat.
 
-```text
-Instale a Agência de Ofertas nesta pasta vazia usando a versão principal de
-https://github.com/RafaelMarutaka/agencia-de-ofertas.git
-Leia AGENTS.md e docs/codex.md, prepare as dependências e os dados privados,
-preserve a configuração existente e verifique a instalação.
-```
-
-[Como instalar e conferir no Codex](docs/codex.md)
-
-**Antigravity com Gemini** · Abra a raiz do repositório no Antigravity, selecione o Gemini e envie o pedido abaixo. Se ainda não tiver o projeto, abra uma pasta vazia e peça para clonar [a agência](https://github.com/RafaelMarutaka/agencia-de-ofertas) nela primeiro.
+<details>
+<summary><img src="docs/icones/claudecode.svg" width="24" height="24" align="middle" alt=""> &nbsp;<strong>Claude Code</strong></summary>
 
 ```text
-Leia GEMINI.md na raiz e siga as instruções da Agência de Ofertas.
-Confira o Python 3.12 ou superior e as dependências de ferramentas/requirements.txt.
-Verifique a pasta privada com python ferramentas/dados.py pasta.
-Preserve os dados e a configuração existente. Diga quais integrações estão disponíveis.
+Instale a Agência de Ofertas nesta pasta vazia.
+Clone a main de https://github.com/RafaelMarutaka/agencia-de-ofertas.git
+Confira Git e Python 3.12+, leia CLAUDE.md e instale as dependências.
+Prepare a pasta privada, preserve os dados existentes e verifique a instalação.
 ```
 
-[Como o Gemini coordena a agência](GEMINI.md) · O chat pode seguir os papéis dos especialistas diretamente pelos arquivos da pasta. Navegador, conectores e delegação dependem dos recursos habilitados no ambiente.
+[Abrir o site do Claude Code](https://claude.com/claude-code) · [Guia da agência](CLAUDE.md)
 
-**Já instalou?** Peça “Atualize a agência” no chat da pasta. Em um clone oficial com a nova ferramenta, ela confere as mudanças, cria um backup local e atualiza o projeto. Depois abra uma conversa nova. [Veja como atualizar uma versão antiga](docs/atualizacao.md).
+</details>
 
-**Claude Code** · Abra o [Claude Code](https://claude.com/claude-code) em uma pasta vazia e cole esta mensagem no chat.
+<details>
+<summary><img src="docs/icones/codex.svg" width="24" height="24" align="middle" alt=""> &nbsp;<strong>Codex</strong> ou ChatGPT</summary>
+
+No ChatGPT, use o Codex com acesso à pasta e ao terminal.
 
 ```text
-Instale a Agência de Ofertas nesta pasta.
-https://github.com/RafaelMarutaka/agencia-de-ofertas
-
-Confira se tenho Git e Python 3.12 ou superior, instale as dependências
-e prepare a pasta privada das ofertas. No final, me diga qual pasta abrir.
+Instale a Agência de Ofertas nesta pasta vazia.
+Clone a main de https://github.com/RafaelMarutaka/agencia-de-ofertas.git
+Confira Git e Python 3.12+. Siga AGENTS.md e a instalação de docs/codex.md.
+Prepare as dependências e a pasta privada, preserve meus dados e rode a verificação.
 ```
+
+[Guia de instalação do Codex](docs/codex.md)
+
+</details>
+
+<details>
+<summary><img src="docs/icones/antigravity.svg" width="24" height="24" align="middle" alt=""> &nbsp;<strong>Antigravity</strong> com Gemini</summary>
+
+Selecione o **Gemini** no Antigravity.
+
+```text
+Instale a Agência de Ofertas nesta pasta vazia.
+Clone a main de https://github.com/RafaelMarutaka/agencia-de-ofertas.git
+Leia GEMINI.md e confira Git e Python 3.12+.
+Instale as dependências de ferramentas/requirements.txt.
+Preserve meus dados e confira a pasta privada com python ferramentas/dados.py pasta.
+Mostre quais integrações estão disponíveis.
+```
+
+[Guia do Gemini](GEMINI.md)
+
+</details>
+
+**Já instalou?** Na pasta da agência, peça [“Atualize a agência”](docs/atualizacao.md).
 
 ### 2. Faça seu primeiro pedido
 
-Abra a pasta da agência na ferramenta escolhida e inicie uma nova conversa. O **CEO** já vem configurado para coordenar a equipe. Experimente este pedido.
+Abra uma nova conversa na pasta da agência e diga o que quer vender e onde.
 
-> Quero vender moldes de roupas para pets na Argentina. Pesquise anúncios em espanhol e compare página de vendas com WhatsApp X1. Me mostre as melhores referências para eu escolher.
+```text
+Quero vender moldes de roupas para pets na Argentina.
+Pesquise anúncios em espanhol e compare página de vendas com WhatsApp.
+Mostre as melhores referências para eu escolher.
+```
 
-O CEO aproveita o que você já informou, pergunta o que falta e chama os agentes de cada etapa. Se você já tem um anúncio de referência, pode mandar o link direto.
+Se já tiver um anúncio de referência, envie o link junto.
 
-### 3. Continue de onde parou
+### 3. Retome quando quiser
 
-Na próxima vez, abra a mesma pasta e diga **“Continua a oferta de moldes da Argentina”**. No Claude, use `/nova-oferta` ou `/oferta`. No Codex, use `$nova-oferta` ou `$oferta`. No Antigravity, peça em linguagem natural para criar ou retomar a oferta seguindo `GEMINI.md`. Ao trocar de ambiente, confira se `AGENCIA_DADOS` aponta para a mesma pasta privada e evite editar a mesma oferta simultaneamente.
+Na mesma pasta, diga **“Continue a oferta de moldes para pets na Argentina”**.
 
 <details>
-<summary><strong>Instalação manual no Claude Code e configuração da pasta de dados</strong></summary>
+<summary><strong>Atalhos e troca de ferramenta</strong></summary>
+
+| Ferramenta | Nova oferta | Retomar oferta |
+|---|---|---|
+| Claude Code | `/nova-oferta` | `/oferta` |
+| Codex | `$nova-oferta` | `$oferta` |
+| Antigravity com Gemini | “Crie uma oferta” | “Continue a oferta de…” |
+
+Ao trocar de ferramenta, mantenha `AGENCIA_DADOS` apontando para a mesma pasta privada. Edite a oferta em um ambiente por vez. Navegador, conectores e delegação dependem dos recursos disponíveis.
+
+</details>
+
+<details>
+<summary><strong>Instalação manual no Claude Code e dados privados</strong></summary>
 
 Com Git e Python 3.12 ou superior instalados, abra o terminal na pasta do projeto. Use um ambiente Python isolado e execute os comandos abaixo.
 
