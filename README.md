@@ -137,28 +137,12 @@ Se já tiver um anúncio de referência, envie o link junto.
 
 ## 💬 Como pedir
 
-Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e a agência entende o que fazer:
+Escreva do seu jeito, sem decorar comandos.
 
-| Você quer | Mande algo como |
-|---|---|
-| Começar uma oferta do zero | "Quero montar uma oferta de planner de casamento pro México" |
-| Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
-| Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
-| Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
-| Revisar a conversão | "Chega muita gente ao checkout e pouca gente paga. Onde trava?" |
-| Recuperar vendas | "Confira os pedidos pendentes e prepare respostas sem enviar." |
-| Avaliar um upsell | "O que posso oferecer depois da compra sem tirar nada do Básico?" |
-| Simular compradores | "Simule as objeções desta oferta e me mostre o que testar primeiro." |
-| Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
-| Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
-| Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
-| Pesquisar hooks | "Quais vídeos de costura pet mais chamaram atenção no TikTok argentino? Adapte as aberturas para minha oferta." |
-| Encontrar fundos | "Busque no TikTok 50 fundos orgânicos de costura autorizados em 1080p ou mais. Mostre quais cenas combinam com cada fala." |
-| Testar uma variação | "Use o anúncio A1 como controle e mude só a ponte entre o gancho e a demonstração." |
-| Conferir o funil | "Compare a chegada à oferta, a aprovação no checkout e a margem por visitante das duas versões." |
-| Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
-| Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
-| Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
+- “Quero vender moldes de roupa para pets na Argentina.”
+- “Crie dois anúncios em espanhol para essa oferta.”
+- “Vamos continuar a oferta de moldes de onde paramos?”
+- “Qual anúncio vendeu mais nos últimos 3 dias?”
 
 ---
 
