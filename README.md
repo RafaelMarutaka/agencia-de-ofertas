@@ -1,75 +1,28 @@
 <div align="center">
 
-# 🏭 Agência de Ofertas
-
-### Uma equipe de 34 agentes de IA que monta ofertas de direct response pra você vender com anúncios na Meta
-
-**Você dá a ideia. A agência pesquisa, planeja, escreve, cria a página e os anúncios.**
-**Você aprova, produz o seu produto e sobe a campanha.**
-
-<br>
+<img src="docs/icones/guia/capa.svg" width="100%" alt="Agência de Ofertas — 34 agentes de IA para vender com Meta Ads">
 
 <p>
-  <a href="CLAUDE.md"><img src="docs/icones/claudecode.svg" height="32" width="32" align="middle" alt="Claude Code"> <strong>Claude Code</strong></a>
+  <a href="CLAUDE.md"><img src="docs/icones/claudecode.svg" height="28" width="28" align="middle" alt=""> <strong>Claude Code</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="docs/codex.md"><img src="docs/icones/codex.svg" height="32" width="32" align="middle" alt="Codex"> <strong>Codex</strong></a>
+  <a href="docs/codex.md"><img src="docs/icones/codex.svg" height="28" width="28" align="middle" alt=""> <strong>Codex</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="GEMINI.md"><img src="docs/icones/antigravity.svg" height="32" width="32" align="middle" alt="Antigravity"> <strong>Antigravity</strong></a>
+  <a href="GEMINI.md"><img src="docs/icones/antigravity.svg" height="28" width="28" align="middle" alt=""> <strong>Antigravity</strong></a>
 </p>
 
-![Agentes](https://img.shields.io/badge/agentes-34-1f6feb?style=for-the-badge)
-![Direct response](https://img.shields.io/badge/direct_response-TSL_·_VSL-2ea043?style=for-the-badge)
-![Qualquer ticket](https://img.shields.io/badge/ticket-low_·_mid_·_high-f0b72f?style=for-the-badge)
-![Licença](https://img.shields.io/badge/licença-MIT-8b949e?style=for-the-badge)
-
-<br>
-
-```
-Quero montar uma oferta de curso de confeitaria pra iniciantes, no Brasil
-```
-
-*Uma frase. O resto é com a agência.*
+**[Como começar](#inicio)** &nbsp; · &nbsp; [Etapas](#etapas) &nbsp; · &nbsp; [Exemplos](#exemplos) &nbsp; · &nbsp; [Equipe](#equipe) &nbsp; · &nbsp; [Guias](#guias)
 
 </div>
 
----
+Você escolhe o produto e o mercado. A agência pesquisa referências, escreve os anúncios e prepara a venda por **página, vídeo ou WhatsApp**. Depois, acompanha os resultados até o pagamento e sugere o próximo teste.
 
-## 🤔 O que é isso, em português claro
+<a name="inicio"></a>
 
-Imagine contratar uma agência de marketing inteira: alguém pra achar produtos que já vendem, um estrategista, um redator, um designer de página, um editor de vídeo e um gestor de tráfego. A agência funciona no **Claude Code**, no **Codex** e no **Antigravity com Gemini**. Abra a pasta do projeto no ambiente que preferir. Os três usam os mesmos agentes, regras e scripts de trabalho.
+## <img src="docs/icones/guia/inicio.svg" width="32" height="32" align="middle" alt=""> Como começar
 
-Ela trabalha com **ofertas de direct response**: o anúncio leva a pessoa a uma página de vendas ou ao WhatsApp. A agência acompanha o caminho até o pagamento. Serve pra qualquer faixa de preço, do produto de R$10 ao de R$2.000.
+### 1. Escolha onde instalar
 
-| | |
-|---|---|
-| 🔎 **Pesquisa referências** | Compara anúncios, páginas e conversas X1. Tempo em veiculação é um sinal, sem comprovar lucro. |
-| 💡 **Cria a sua versão** | Mostra 10 produtos com o que a pessoa recebe, diferencial e preços dos dois planos. |
-| 🧭 **Entende o público** | Pesquisa as dores, os desejos e o jeito de falar de quem compra. |
-| ✍️ **Escreve tudo** | Página de vendas em texto (TSL) ou roteiro de vídeo (VSL), e os textos dos anúncios. |
-| 🎬 **Faz os anúncios** | Vídeos e imagens prontos pra Meta, no idioma do seu mercado. |
-| 📦 **Entrega o pacote** | Uma lista anúncio por anúncio: qual vídeo, qual texto, qual botão, qual link. Você só copia e cola no Gerenciador. |
-| 🚀 **Monta a campanha pra você** | Se você quiser, sobe tudo na Meta em **rascunho**: você escolhe conta, página, pixel e estrutura num formulário e só revisa e publica. |
-| 📈 **Analisa os resultados** | Depois que a campanha roda, diz o que manter, pausar ou escalar, e guarda o que aprendeu. |
-
----
-
-## ✋ O que fica com você
-
-A agência faz quase tudo, mas três coisas são suas, de propósito:
-
-1. **Escolher.** Ela para e pergunta nos momentos certos: em qual oferta se inspirar, qual das 10 versões seguir, se a ficha do produto está boa.
-2. **Produzir o produto.** A agência diz exatamente o que fazer (formato, quantidade, bônus). Você cria e coloca os arquivos numa pasta.
-3. **Publicar a campanha.** A agência te entrega o pacote e, se você quiser, já deixa a campanha montada **em rascunho** na Meta. Ela só ativa se você pedir com todas as letras.
-
-> 🛡️ Nada que custa dinheiro (créditos de IA, cadastro de produto, campanha) acontece sem o seu "pode".
-
----
-
-## 🚀 Como começar
-
-### 1. Instale a agência
-
-Abra uma **pasta vazia**. Clique na sua ferramenta e copie a mensagem para o chat.
+Abra uma **pasta vazia**. Escolha uma das opções abaixo e cole a mensagem no chat.
 
 <details>
 <summary><img src="docs/icones/claudecode.svg" width="24" height="24" align="middle" alt=""> &nbsp;<strong>Claude Code</strong></summary>
@@ -121,7 +74,7 @@ Mostre quais integrações estão disponíveis.
 
 **Já instalou?** Na pasta da agência, peça [“Atualize a agência”](docs/atualizacao.md).
 
-### 2. Faça seu primeiro pedido
+### 2. Faça o primeiro pedido
 
 Abra uma nova conversa na pasta da agência e diga o que quer vender e onde.
 
@@ -133,12 +86,12 @@ Mostre as melhores referências para eu escolher.
 
 Se já tiver um anúncio de referência, envie o link junto.
 
-### 3. Retome quando quiser
+### 3. Continue de onde parou
 
-Na mesma pasta, diga **“Continue a oferta de moldes para pets na Argentina”**.
+Na próxima conversa, abra a mesma pasta e diga **“Continue a oferta de moldes para pets na Argentina”**.
 
 <details>
-<summary><strong>Atalhos e troca de ferramenta</strong></summary>
+<summary><img src="docs/icones/guia/atalhos.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Atalhos e troca de ferramenta</strong></summary>
 
 | Ferramenta | Nova oferta | Retomar oferta |
 |---|---|---|
@@ -151,7 +104,7 @@ Ao trocar de ferramenta, mantenha `AGENCIA_DADOS` apontando para a mesma pasta p
 </details>
 
 <details>
-<summary><strong>Instalação manual no Claude Code e dados privados</strong></summary>
+<summary><img src="docs/icones/guia/terminal.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Instalação manual no Claude Code e dados privados</strong></summary>
 
 Com Git e Python 3.12 ou superior instalados, abra o terminal na pasta do projeto. Use um ambiente Python isolado e execute os comandos abaixo.
 
@@ -169,9 +122,172 @@ Se já usava uma versão anterior, faça um backup antes de atualizar e consulte
 
 </details>
 
----
+<a name="etapas"></a>
 
-## 🗂️ Mapa do projeto
+## <img src="docs/icones/guia/fluxo.svg" width="32" height="32" align="middle" alt=""> Da pesquisa à primeira venda
+
+Você fala com o **CEO**, que coordena os especialistas. Se já tiver uma referência, mande o link para ir direto à análise. Os três ambientes usam a mesma equipe e as mesmas regras.
+
+| Etapa | O que você recebe |
+| --- | --- |
+| <img src="docs/icones/guia/pesquisa.svg" width="24" height="24" align="middle" alt="">&nbsp;**Pesquisa** | Anúncios, páginas e conversas X1 do mercado escolhido. Tempo em veiculação é um sinal de interesse, sem comprovar lucro. |
+| <img src="docs/icones/guia/ideias.svg" width="24" height="24" align="middle" alt="">&nbsp;**Modelagem** | Dez versões da oferta com entregáveis, diferenciais e preços dos planos Básico e Premium. |
+| <img src="docs/icones/guia/publico.svg" width="24" height="24" align="middle" alt="">&nbsp;**Público** | Dores, desejos, objeções e frases de quem compra, organizados no GPS da oferta. |
+| <img src="docs/icones/guia/estrategia.svg" width="24" height="24" align="middle" alt="">&nbsp;**Estratégia** | Ficha do produto com promessa, provas, bônus, margem e custo máximo por venda. |
+| <img src="docs/icones/guia/criativos.svg" width="24" height="24" align="middle" alt="">&nbsp;**Anúncios** | Roteiros por subpúblico e ângulo, vídeos e imagens no idioma do mercado. Você escolhe duração, estrutura e estilo White ou Black. |
+| <img src="docs/icones/guia/funil.svg" width="24" height="24" align="middle" alt="">&nbsp;**Funil** | Página de vendas em texto (TSL), roteiro de vídeo (VSL) ou conversa de venda pelo WhatsApp (X1). |
+| <img src="docs/icones/guia/campanha.svg" width="24" height="24" align="middle" alt="">&nbsp;**Campanha** | Vídeo, texto, botão e link de cada anúncio. Se você pedir, a agência prepara o rascunho na Meta com a conta, página, pixel e estrutura escolhidos. |
+| <img src="docs/icones/guia/resultados.svg" width="24" height="24" align="middle" alt="">&nbsp;**Resultados** | Análise de vendas e margem, recomendações sobre o que manter, pausar ou escalar e registro do próximo teste. |
+
+> [!IMPORTANT]
+> **O que fica com você**
+>
+> Você escolhe a referência e a versão da oferta, aprova a ficha e produz os arquivos do produto. A agência pede autorização para usar créditos, cadastrar produtos ou preparar campanhas. A ativação de anúncios exige um pedido explícito.
+
+<a name="exemplos"></a>
+
+## <img src="docs/icones/guia/pedidos.svg" width="32" height="32" align="middle" alt=""> Como pedir
+
+Fale em português e indique o país e o idioma da oferta. Abra um grupo para ver exemplos de pedidos.
+
+<details>
+<summary><img src="docs/icones/guia/pesquisa.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Pesquisar e criar uma oferta</strong></summary>
+
+| Objetivo | Mensagem para o chat |
+| --- | --- |
+| **Começar do zero** | Quero montar uma oferta de planner de casamento para o México. |
+| **Analisar uma referência** | Analise este anúncio e proponha versões para o meu mercado. Vou mandar o link. |
+| **Minerar ofertas** | Procure anúncios de receitas fit no Brasil e explique quais sinais de demanda encontrou. |
+| **Conhecer o público** | Pesquise as principais dificuldades de quem cuida de idosos em casa. |
+| **Retomar** | Abra minha oferta do planner. Onde paramos? |
+| **Revisar uma parte** | Refaça só a página do planner e mantenha os preços dos dois planos. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/criativos.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Criar anúncios e montar a campanha</strong></summary>
+
+| Objetivo | Mensagem para o chat |
+| --- | --- |
+| **Pesquisar ganchos** | Quais vídeos de costura pet mais chamaram atenção no TikTok argentino? Adapte as aberturas para minha oferta. |
+| **Encontrar fundos** | Busque no TikTok 50 fundos orgânicos de costura autorizados em 1080p ou mais. Mostre quais cenas combinam com cada fala. |
+| **Testar uma variação** | Use o anúncio A1 como controle e mude só a ponte entre o gancho e a demonstração. |
+| **Simular compradores** | Simule as objeções desta oferta e me mostre o que testar primeiro. |
+| **Preparar a campanha** | Monte a campanha do planner em rascunho na Meta para eu revisar. |
+| **Registrar uma mudança** | Troquei o gancho do anúncio 1 hoje. Registre a mudança. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/resultados.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Analisar vendas e melhorar o funil</strong></summary>
+
+| Objetivo | Mensagem para o chat |
+| --- | --- |
+| **Ver resultados** | Como foi a campanha do planner nos últimos três dias? |
+| **Revisar a conversão** | Muita gente chega ao checkout e pouca gente paga. Onde trava? |
+| **Comparar versões** | Compare a chegada à oferta, a aprovação no checkout e a margem por visitante das duas versões. |
+| **Recuperar vendas** | Confira os pedidos pendentes e prepare respostas sem enviar. |
+| **Avaliar um upsell** | O que posso oferecer depois da compra sem tirar nada do Básico? |
+| **Definir uma regra** | A partir de agora, use garantia de 30 dias nas minhas ofertas. |
+
+</details>
+
+<a name="equipe"></a>
+
+## <img src="docs/icones/guia/equipe.svg" width="32" height="32" align="middle" alt=""> Conheça os 34 agentes
+
+O CEO chama os especialistas conforme o pedido. Depois que você aprova a ficha, anúncios e funil podem avançar em paralelo. Veja [quando cada agente entra em ação](referencias/rotas.md) ou clique em um nome para ler suas instruções.
+
+<details>
+<summary><img src="docs/icones/guia/pesquisa.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Coordenação e pesquisa · 5</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [CEO](.claude/agents/00-ceo.md) | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
+| [Minerador](.claude/agents/01-minerador.md) | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
+| [Caçador de oportunidades internacionais](.claude/agents/31-cacador-de-oportunidades-internacionais.md) | Quando você quer escolher onde minerar, compara países e procura sinais de demanda local. |
+| [Analista de saturação](.claude/agents/32-analista-de-saturacao.md) | Mostra o que os concorrentes repetem no produto, na promessa, no mecanismo e no anúncio. |
+| [Validador de oferta](.claude/agents/18-validador-de-oferta.md) | Confere os sinais de demanda e mostra o que ainda falta validar. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/ideias.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Modelagem e público · 7</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [Analista de oferta](.claude/agents/02-analista-de-oferta.md) | Faz o raio-X da referência escolhida pelos seis pilares. |
+| [Analista de copy vencedora](.claude/agents/29-analista-de-copy-vencedora.md) | Desmonta o argumento de um anúncio e aponta o que vale testar na sua oferta. |
+| [Gerador de ideias](.claude/agents/03-gerador-de-ideias.md) | Propõe 10 modelagens e explica o que muda em cada uma. |
+| [Pesquisador de público](.claude/agents/04-pesquisador-de-publico.md) | Reúne dúvidas, objeções e relatos de quem pode comprar. |
+| [GPS da oferta](.claude/agents/16-gps-da-oferta.md) | Identifica as dores, os desejos e as palavras que orientam a copy. |
+| [Expansão internacional](.claude/agents/19-expansao-internacional.md) | Adapta a referência escolhida ao idioma, à moeda, ao preço e aos meios de pagamento do novo mercado. |
+| [Simulador de público](.claude/agents/simulador-de-publico.md) | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/estrategia.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Estratégia e produto · 5</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [Diretor de copy](.claude/agents/28-diretor-de-copy.md) | Liga o motivo de compra e a principal objeção a uma prova concreta. |
+| [Estrategista](.claude/agents/05-estrategista-de-oferta.md) | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
+| [Especialista em experiência de produto](.claude/agents/34-especialista-em-experiencia-de-produto.md) | Compara apps do nicho e testa a primeira tarefa na prévia. |
+| [Estrategista de monetização](.claude/agents/26-estrategista-de-monetizacao.md) | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
+| [Financeiro](.claude/agents/20-financeiro.md) | Calcula a margem e o CPA máximo para a oferta se pagar. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/criativos.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Anúncios e produção · 5</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [Pesquisador orgânico](.claude/agents/15-pesquisador-organico.md) | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
+| [Copywriter de anúncio](.claude/agents/07-copywriter-anuncio.md) | Escreve por subpúblico, ângulo e nível de consciência, respeitando a duração, a voz e a estrutura escolhidas. |
+| [Diretor de B-rolls](.claude/agents/24-diretor-de-brolls.md) | Confere os vídeos disponíveis. Quando falta cena, pesquisa primeiro no TikTok e depois em outras redes e bancos como o Pexels. Verifica a autorização de uso. |
+| [Criativos](.claude/agents/12-criativos.md) | Abre cada anúncio com vídeo em movimento, mantém vídeo no corpo e usa imagens só como apoio depois do gancho. |
+| [Diretor de qualidade audiovisual](.claude/agents/33-diretor-de-qualidade-audiovisual.md) | Confere imagem, voz e vídeo completo e aponta em qual segundo corrigir. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/funil.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Página, WhatsApp e checkout · 7</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [Copywriter de página](.claude/agents/08-copywriter-pagina.md) | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
+| [Construtor de página](.claude/agents/09-construtor-de-pagina.md) | Monta a página e confere como ela aparece no celular e no computador. |
+| [Especialista X1](.claude/agents/22-especialista-x1.md) | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
+| [Analista de comportamento X1](.claude/agents/35-analista-de-comportamento-x1.md) | Compara dúvidas de quem comprou e de quem saiu da conversa. |
+| [Cadastro de produto](.claude/agents/10-cadastro-de-produto.md) | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
+| [Especialista em CRO](.claude/agents/25-especialista-cro.md) | Localiza a perda por etapa na página, VSL, quiz ou checkout e propõe o próximo teste. |
+| [Especialista em recuperação](.claude/agents/27-especialista-em-recuperacao.md) | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |
+
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/resultados.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Revisão, tráfego e testes · 5</strong></summary>
+
+| Agente | Responsabilidade |
+| --- | --- |
+| [Revisor de persuasão](.claude/agents/30-revisor-de-persuasao.md) | Confere se o anúncio, a página ou o WhatsApp entregam o que foi prometido antes de gastar com produção. |
+| [Revisor](.claude/agents/14-revisor.md) | Confere a oferta, os criativos, os preços e os links antes da publicação. |
+| [Gestor de tráfego](.claude/agents/17-gestor-de-trafego.md) | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
+| [Experimentos](.claude/agents/21-experimentos.md) | Compara o controle com uma variação de gancho, subpúblico, nível de consciência, ponte ou cena inicial. |
+| [Curador de aprendizados](.claude/agents/23-curador-de-aprendizados.md) | Registra o que funcionou, em quais condições e o que vale repetir. |
+
+</details>
+
+<a name="guias"></a>
+
+## <img src="docs/icones/guia/arquivos.svg" width="32" height="32" align="middle" alt=""> Guias e arquivos
+
+[Instalação](docs/README.md) &nbsp; · &nbsp; [Atualização](docs/atualizacao.md) &nbsp; · &nbsp; [Ofertas](docs/ofertas.md) &nbsp; · &nbsp; [Cenas](docs/cenas.md) &nbsp; · &nbsp; [Novidades](docs/CHANGELOG.md)
+
+<details>
+<summary><img src="docs/icones/guia/arquivos.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Mapa do projeto</strong></summary>
 
 | Pasta | O que você encontra |
 | --- | --- |
@@ -182,90 +298,19 @@ Se já usava uma versão anterior, faça um backup antes de atualizar e consulte
 
 As instruções de cada ambiente ficam em [AGENTS.md](AGENTS.md) para Codex e ChatGPT, [CLAUDE.md](CLAUDE.md) para Claude Code e [GEMINI.md](GEMINI.md) para Gemini e Antigravity.
 
----
-
-## 💬 Como pedir
-
-Não tem comando pra decorar. Fale normal, como falaria com alguém da equipe, e a agência entende o que fazer:
-
-| Você quer | Mande algo como |
-|---|---|
-| Começar uma oferta do zero | "Quero montar uma oferta de planner de casamento pro México" |
-| Partir de um concorrente | "Monta uma oferta parecida com esta: <link>" |
-| Só achar o que está vendendo | "Acha ofertas de receitas fit que estão vendendo no Brasil" |
-| Retomar de onde parou | "Abre minha oferta do Planner, onde a gente parou?" |
-| Revisar a conversão | "Chega muita gente ao checkout e pouca gente paga. Onde trava?" |
-| Recuperar vendas | "Confira os pedidos pendentes e prepare respostas sem enviar." |
-| Avaliar um upsell | "O que posso oferecer depois da compra sem tirar nada do Básico?" |
-| Simular compradores | "Simule as objeções desta oferta e me mostre o que testar primeiro." |
-| Mudar uma parte | "Refaz só a página do Planner" ou "troca o preço do Premium" |
-| Subir a campanha | "Sobe a campanha do Planner pra mim" (fica em rascunho na Meta) |
-| Ver os resultados | "Como tá a campanha do Planner nos últimos 3 dias?" |
-| Pesquisar hooks | "Quais vídeos de costura pet mais chamaram atenção no TikTok argentino? Adapte as aberturas para minha oferta." |
-| Encontrar fundos | "Busque no TikTok 50 fundos orgânicos de costura autorizados em 1080p ou mais. Mostre quais cenas combinam com cada fala." |
-| Testar uma variação | "Use o anúncio A1 como controle e mude só a ponte entre o gancho e a demonstração." |
-| Conferir o funil | "Compare a chegada à oferta, a aprovação no checkout e a margem por visitante das duas versões." |
-| Contar uma mudança | "Troquei o gancho do anúncio 1 hoje" |
-| Ensinar uma regra nova | "A partir de agora, toda oferta tem garantia de 30 dias" |
-| Entender um público | "Pesquisa as dores de quem cuida de idoso em casa" |
-
----
-
-## 👥 A equipe
-
-Você fala com o **CEO** durante toda a operação. Ele chama os especialistas conforme o pedido. Depois que você aprova a ficha, a equipe pode trabalhar nos anúncios e no funil ao mesmo tempo.
-
-| Etapa | Agente | O que faz |
-|---|---|---|
-| **Coordenação** | 👑 **CEO** | Conduz o chat, apresenta as escolhas e acompanha cada entrega até a próxima decisão. |
-| **Mineração** | 🔎 **Minerador** | Encontra anúncios no mercado escolhido e separa os que levam para página ou WhatsApp. |
-| | 🌎 **Caçador de oportunidades internacionais** | Compara a mesma tarefa em outros países e procura sinais de demanda local. |
-| | 🔎 **Analista de saturação** | Mostra o que os concorrentes repetem no produto, na promessa, no mecanismo e no anúncio. |
-| | 🔍 **Validador de oferta** | Confere os sinais de demanda e mostra o que ainda falta validar. |
-| **Modelagem** | 🧬 **Analista de oferta** | Faz o raio-X da referência escolhida pelos seis pilares. |
-| | 🔬 **Analista de copy vencedora** | Desmonta o argumento de um anúncio e aponta o que vale testar na sua oferta. |
-| | 💡 **Gerador de ideias** | Propõe 10 modelagens e explica o que muda em cada uma. |
-| **Público e mercado** | 🗂️ **Pesquisador de público** | Reúne dúvidas, objeções e relatos de quem pode comprar. |
-| | 🧭 **GPS da oferta** | Identifica as dores, os desejos e as palavras que orientam a copy. |
-| | 🌍 **Expansão internacional** | Adapta linguagem, moeda, preço e forma de pagamento ao país escolhido. |
-| | 🧠 **Simulador de público** | Antecipa dúvidas de compra, revisa a jornada e confere as previsões com as vendas reais. |
-| **Estratégia** | 🎯 **Diretor de copy** | Liga o motivo de compra e a principal objeção a uma prova concreta. |
-| | 📋 **Estrategista** | Monta a ficha com a promessa, o produto, os planos, os preços e os bônus. |
-| | 📱 **Especialista em experiência de produto** | Compara apps do nicho e testa a primeira tarefa na prévia. |
-| | 💎 **Estrategista de monetização** | Compara manter os planos com oferecer complementos ou upgrades opcionais. |
-| | 🧮 **Financeiro** | Calcula a margem e o CPA máximo para a oferta se pagar. |
-| **Anúncios** | 📱 **Pesquisador orgânico** | Compara views, curtidas e os primeiros três segundos no TikTok, Reels e Shorts. |
-| | ✍️ **Copywriter de anúncio** | Escreve por subpúblico e ângulo. Respeita duração, estilo White ou Black e estrutura escolhida. |
-| | 🎞️ **Diretor de B-rolls** | Confere os vídeos disponíveis. Quando falta cena, pesquisa primeiro no TikTok e depois em outras redes e bancos como o Pexels. Verifica a autorização de uso. |
-| | 🎬 **Criativos** | Abre cada anúncio com vídeo em movimento, mantém vídeo no corpo e usa imagens só como apoio depois do gancho. |
-| | 🎧 **Diretor de qualidade audiovisual** | Confere imagem, voz e vídeo completo e aponta em qual segundo corrigir. |
-| **Funil de vendas** | 📝 **Copywriter de página** | Escreve a página de vendas (TSL) ou o roteiro do vídeo (VSL). |
-| | 🖥️ **Construtor de página** | Monta a página e confere como ela aparece no celular e no computador. |
-| | 📲 **Especialista X1** | No WhatsApp, organiza a conversa desde a primeira mensagem até o pagamento e a entrega. |
-| | 💬 **Analista de comportamento X1** | Compara dúvidas de quem comprou e de quem saiu da conversa. |
-| | 🛒 **Cadastro de produto** | Prepara os planos e os links de checkout e pede autorização antes do cadastro. |
-| | 📊 **Especialista em CRO** | Localiza a perda por etapa na página, VSL, quiz ou checkout e propõe o próximo teste. |
-| | 🔄 **Especialista em recuperação** | Separa pendências, desistências e problemas de acesso. Prepara respostas sem enviar. |
-| **Revisão** | 🧐 **Revisor de persuasão** | Confere se o anúncio, a página ou o WhatsApp entregam o que foi prometido antes de gastar com produção. |
-| **Campanha** | ✅ **Revisor** | Confere a oferta, os criativos, os preços e os links antes da publicação. |
-| | 📈 **Gestor de tráfego** | Planeja a mídia, prepara a campanha em rascunho quando você pede e analisa os resultados. |
-| **Próximo teste** | 🧪 **Experimentos** | Confere o controle e isola o que muda entre as versões, como gancho, subpúblico, ponte ou cena inicial. |
-| | 📚 **Curador de aprendizados** | Registra o que funcionou, em quais condições e o que vale repetir. |
-
----
-
-## 🔒 Seus dados
-
-O código fica no GitHub. Ofertas, configurações privadas e exportações ficam em uma pasta local separada. Mantenha um backup privado dessa pasta. Veja os guias de [ofertas](docs/ofertas.md) e [biblioteca de cenas](docs/cenas.md).
-
----
+</details>
 
 <details>
-<summary><b>🔌 Conectores e ferramentas extras (opcional)</b></summary>
+<summary><img src="docs/icones/guia/privado.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Dados e backup</strong></summary>
 
-<br>
+O código fica no GitHub. As ofertas, as configurações privadas e as exportações ficam em uma pasta local separada. Mantenha uma cópia de segurança dessa pasta fora do repositório. Consulte o [guia de dados das ofertas](docs/ofertas.md).
 
-Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega o material pronto e avisa o que faltou.
+</details>
+
+<details>
+<summary><img src="docs/icones/guia/extras.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Conectores e ferramentas opcionais</strong></summary>
+
+A agência usa as integrações disponíveis e avisa quando algo precisa ser configurado.
 
 | Conector | Pra quê |
 |---|---|
@@ -276,36 +321,42 @@ Quanto mais coisa conectada, mais a agência faz sozinha. Sem elas, ela entrega 
 | **Google Drive** | Ler materiais de apoio |
 | **Higgsfield / Google Flow** | Vídeos com IA (pago, sempre com o seu ok) |
 
-**Extras recomendados:** peça ao assistente para instalar o **humanizer** (tira a "cara de IA" dos textos), o **hyperframes** (monta e legenda os vídeos) e o **playwright-cli** (navega na internet gastando menos).
+**Ferramentas opcionais**
+
+O `humanizer` ajuda a revisar a linguagem, o `hyperframes` monta e legenda os vídeos e o `playwright-cli` automatiza a navegação.
 
 </details>
 
 <details>
-<summary><b>❓ Perguntas comuns</b></summary>
-
-<br>
+<summary><img src="docs/icones/guia/ajuda.svg" width="26" height="26" align="middle" alt=""> &nbsp;<strong>Perguntas frequentes</strong></summary>
 
 **Preciso saber programar?**
-Não. Você conversa com o CEO em português, do jeito que falaria com uma pessoa.
 
-**Funciona pra produto caro?**
-Sim. A agência serve pra qualquer ticket. Em produto mais caro, ela costuma sugerir página com vídeo (VSL) e ajusta os números de tráfego pela margem da sua oferta.
+Você conversa com o CEO em português. A instalação por mensagem exige acesso à pasta do projeto e ao terminal.
 
-**Ela vai gastar meu dinheiro sozinha?**
-Não. Créditos de IA, cadastro de produto e campanha só acontecem com o seu "pode". E na sua conta de anúncios ela deixa rascunho e só ativa se você pedir.
+**Funciona para produtos de qualquer preço?**
+
+Sim. A equipe considera a margem e o custo de aquisição. Para produtos de maior valor, pode sugerir uma apresentação em vídeo.
+
+**A agência pode gastar dinheiro sozinha?**
+
+O uso de créditos, o cadastro de produtos e a campanha dependem da sua autorização. A campanha fica em rascunho até você pedir a ativação.
 
 **E se eu fechar o chat no meio?**
-A agência guarda onde cada oferta parou. É só pedir "continua a oferta do Planner".
 
-**Funciona em outros idiomas?**
-Sim, em qualquer um. Você diz o país e o idioma do mercado e a agência pesquisa, escreve e produz nele, do jeito que o público de lá fala.
+A agência registra o andamento de cada oferta. Na mesma pasta, peça “Continue a oferta do planner”.
+
+**Posso vender em outros idiomas?**
+
+Sim. Informe o país e o idioma para a equipe adaptar a pesquisa, os textos e os criativos ao mercado escolhido.
 
 </details>
 
 ---
 
-<div align="center">
-
-Licença **MIT** (veja [LICENSE](LICENSE))
-
-</div>
+<p align="center">
+  <a href="#inicio">Voltar ao início</a> &nbsp; · &nbsp;
+  <a href="LICENSE">Licença MIT</a> &nbsp; · &nbsp;
+  <a href="docs/icones/guia/LICENSE.txt">Ícones Lucide</a> &nbsp; · &nbsp;
+  <a href="docs/icones/LICENSE.txt">Lobe Icons</a>
+</p>
