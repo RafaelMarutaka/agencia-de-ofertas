@@ -4,7 +4,7 @@ O CEO consulta a linha da tarefa e as passagens que ela exige. Os números ident
 
 ## Escolha de mercado
 
-- Pesquisa em país definido, inclusive Argentina ou México, começa pelo 01 com os filtros locais. Use 32 e 18 antes de mostrar o top 5. Pare para a escolha. Com link ou material já escolhido, vá ao raio-X sem refazer a busca nem a escolha.
+- Pesquisa em país definido, inclusive Argentina ou México, começa pelo 01 com os filtros locais. Aplique `referencias/mineracao.md`. O 01 amplia a coleta até validar 10 ou mais ofertas por canal. Use 32 e 18 antes de exibir os rankings de 0 a 10. Pare para a escolha. Com link ou material já escolhido, vá ao raio-X sem refazer a busca nem a escolha.
 - A única entrada do 31 antes da busca é o pedido explícito de comparar onde minerar. Faça a comparação avulsa em `_mineracao/` com o recorte informado. Devolva ao operador e, com o mercado definido, passe os termos ao 01. Sem uma tarefa concreta, não afirme que uma oferta está validada.
 - Com oferta escolhida, o 02 incorpora o 29. O 18 reavalia só novos riscos. Antes das dez modelagens, aplique os gatilhos abaixo. Não deduza mercado da língua, domínio, moeda ou nacionalidade. Use o mesmo padrão de códigos de país nos dois campos.
 - Registre os parâmetros na criação com `python ferramentas/oferta.py nova <id>`. O CEO conserva a origem na mineração e o mercado de venda para a produção. Consulte `estado <id>` após a devolução de cada arquivo. Uma comparação avulsa não exige criar oferta. Não repita uma decisão já fornecida.

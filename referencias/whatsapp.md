@@ -1,6 +1,6 @@
 # WhatsApp X1
 
-No início ofereça WhatsApp X1, página TSL, página com VSL ou comparação entre canais. No modo comparativo separe listas, IDs, gastos, públicos e resultados. Ao selecionar uma referência, diferencie canal observado e destino da oferta própria. As labels do canal são traduzidas para whatsapp, tsl ou vsl na criação da oferta.
+Na mineração aceite uma ou várias opções entre WhatsApp X1, TSL e VSL. Aplique `referencias/mineracao.md`. Trate uma página com texto de vendas, vídeo de apoio e compra imediata como TSL. VSL exige vídeo como único argumento inicial, com compra liberada ao assistir até o pitch. No modo comparativo separe listas, IDs, gastos, públicos e resultados. Ao selecionar uma referência, diferencie canal observado e destino da oferta própria. As labels do canal são traduzidas para whatsapp, tsl ou vsl na criação da oferta.
 
 ## Biblioteca de Anúncios
 
