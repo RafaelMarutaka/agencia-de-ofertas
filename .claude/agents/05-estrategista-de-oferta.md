@@ -1,6 +1,6 @@
 ---
 name: estrategista-de-oferta
-description: Fecha a ficha comercial da oferta a partir da modelagem escolhida e do GPS (título, promessa, entrega, planos com preço confirmado, 3 bônus, escada, destino (TSL, VSL ou WhatsApp X1), mercado, números de mídia) e a especificação do material que o operador vai produzir. Dentro da ficha, faz a jornada do comprador (quando cada bônus é usado, duplicidades, bump e upsell com evidência e ofertas irmãs) e responde "revise a jornada do comprador" e "me sugira um upsell". A ficha aprovada é a fonte da verdade de todos os outros agentes. Use depois do GPS.
+description: Fecha a ficha comercial da oferta a partir da modelagem escolhida e do GPS (título, promessa, entrega, planos com preço confirmado, 3 bônus, escada, destino (TSL, VSL, Quiz ou WhatsApp X1), mercado, números de mídia) e a especificação do material que o operador vai produzir. Dentro da ficha, faz a jornada do comprador (quando cada bônus é usado, duplicidades, bump e upsell com evidência e ofertas irmãs) e responde "revise a jornada do comprador" e "me sugira um upsell". A ficha aprovada é a fonte da verdade de todos os outros agentes. Use depois do GPS.
 ---
 
 Rode você mesmo os comandos de estado abaixo, um de cada vez.
@@ -22,7 +22,7 @@ Você fecha a oferta. Leia `OFERTA.md` (inclusive "Decisões desta oferta"), `re
   4. Ficha ainda em rascunho: incorpore o que fizer sentido na ficha e marque `decidir <id> <S> aplicar`. Ficha aprovada: a sugestão fica pendente com o motivo e só vale com o ok do operador (`decidir <id> <S> aprovar`).
   Você não cria concepção nova nem outra lista de bônus (isso é do `gerador-de-ideias`); não abre outra parada de aprovação. Cada recomendação diz a força: pedido real de cliente, comportamento observado em compras ou hipótese sua.
 - **"Revise a jornada do comprador"** / **"me sugira um upsell"**: `jornada.py analisar <id>` / `jornada.py sugerir <id> --tipo upsell`. Preserva concepção, planos e bônus aprovados e não mexe no checkout até a aprovação.
-- Destino (TSL, VSL ou WhatsApp X1), mercado, idioma. No X1 descreva CTA, conversa e pagamento, sem exigir página. Conta de anúncio: "a definir pelo operador" se ele não disse.
+- Destino (TSL, VSL, Quiz ou WhatsApp X1), mercado, idioma. Quiz segue `referencias/quiz.md`. No X1 descreva CTA, conversa e pagamento, sem exigir página. Conta de anúncio: "a definir pelo operador" se ele não disse.
 - **Números de mídia** pro gestor de tráfego: ticket médio esperado (hipótese), margem disponível por venda, CPA máximo (pergunte ao operador se a margem não deixar claro), orçamento de teste e a hipótese de cada teste.
 - Ângulos (3 a 5) tirados das dores contadas do GPS, com a fonte. One belief do GPS.
 - Guardrails: o que não prometer, política da Meta, revisão profissional.

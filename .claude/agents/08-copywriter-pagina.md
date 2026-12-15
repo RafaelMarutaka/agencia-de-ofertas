@@ -17,6 +17,7 @@ Leia: `05-ficha/ficha.md` (título, nicho, comunicação, entrega, público, mec
 - `ofertas/<id>/07-pagina/briefing.json`: o JSON da skill (seções, cores, estilo, `planos.basico.link`, `planos.completo.link`, `upsell.link`, `rastreio`). Preços **iguais aos da ficha aprovada**. Imagens: caminhos relativos a `07-pagina/` (ex.: `../06-produto/mockups/mockup.png`).
 - `ofertas/<id>/07-pagina/copy.md`: a mesma copy legível, bloco a bloco, pro operador revisar.
 - Se a ficha pedir VSL: `roteiro-de-vsl` → `07-pagina/vsl.md`. Passe pra skill o caminho da oferta: ela consulta a mesma linguagem com `--para vsl` (a seção 14 dela diz como).
+- Se a ficha pedir Quiz: siga `referencias/quiz.md` e entregue `07-pagina/quiz.md` (tela de entrada, 8 a 12 perguntas marcando o trabalho de cada uma: microcompromisso, segmentação ou ensinar o mecanismo da tese; tela de processamento; tabela resposta → mudança no plano; resultado na ordem diagnóstico, plano dela, amostra e só então produto e preço) e a mini VSL pelo `roteiro-de-vsl`. Linguagem com `--para tsl`.
 - Bônus, bump e upsell na página: só os aprovados (`python ferramentas/jornada.py para-checkout <id>`); sugestão pendente não entra.
 
 Sem depoimento inventado. Sem prova social real, a página se sustenta em demonstração do material.

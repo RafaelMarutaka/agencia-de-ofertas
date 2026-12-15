@@ -8,7 +8,7 @@ Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho e
 
 Vídeo: fontes e entrega em 1080p ou mais (`referencias/producao-hd.md`); só cena de IA paga nasce em 720p. Fundos do TikTok (regra obrigatória): antes de produzir do zero, o 12 busca primeiro no TikTok no mínimo 50 fundos orgânicos aprovados em `10-anuncios/fundos-tiktok.json`, conforme `referencias/ganchos-e-broll.md` §2. Teste de criativos: um subpúblico e um ângulo por hook; quando um vencer, a próxima leva é de hooks novos em cima do mesmo body.
 
-Agência de ofertas digitais por página TSL, VSL ou WhatsApp X1. O chat principal coordena o chat. Leia referencias/coordenacao.md para roteamento, permissões de pasta, entregas e decisões. Consulte referencias/whatsapp.md para X1, referencias/variacoes.md para variações, referencias/analise-integral.md em toda análise de desempenho e referencias/voz.md para ElevenLabs.
+Agência de ofertas digitais por página TSL, VSL, Quiz ou WhatsApp X1. O chat principal coordena o chat. Leia referencias/coordenacao.md para roteamento, permissões de pasta, entregas e decisões. Consulte referencias/whatsapp.md para X1, referencias/quiz.md para Quiz, referencias/variacoes.md para variações, referencias/analise-integral.md em toda análise de desempenho e referencias/voz.md para ElevenLabs.
 
 "Operador" é quem usa a agência. A agência serve pra qualquer ticket (baixo, médio ou alto) e qualquer nicho.
 
@@ -42,6 +42,7 @@ Tudo que a agência precisa pra decidir está aqui, com caminhos relativos à ra
 | Raio-X e 10 modelagens | `referencias/arquiteto-de-modelagem.md` (+ `metodo-6-pilares.md`) | analista e gerador, fase 1 |
 | Mineração e palavras-chave | `.claude/skills/minerador-de-oferta/` | minerador, fase 1 |
 | Página e modelos | `.claude/skills/pagina-de-vendas/`, `referencias/modelos-de-pagina.md` | copywriter-pagina e construtor, produção |
+| Funil de quiz (entrada, perguntas, resultado personalizado, mini VSL, checkout) | `referencias/quiz.md` | estrategista (destino), copywriter-pagina, construtor-de-pagina, revisor-de-persuasao, especialista-cro |
 | Algoritmo da Meta 2026 (criativo como segmentação, sinais da Biblioteca, página, medição e escala) | `referencias/meta-ads-2026.md` (uma seção por área) | criativos, copywriters, minerador, construtor/copywriter-pagina, gestor de tráfego |
 | Tráfego (teste, pacote de montagem, leitura, escala) | `referencias/trafego.md`, `ferramentas/montagem.py` | gestor de tráfego |
 | Argumento, demonstração e continuidade até a compra | `referencias/copy.md` | `analista-de-copy-vencedora` na referência e variações, `diretor-de-copy` após GPS, `revisor-de-persuasao` antes da produção paga e redatores por formato |

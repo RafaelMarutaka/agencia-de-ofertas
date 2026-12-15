@@ -1416,7 +1416,7 @@ def main(argv=None):
     s.add_argument("--mercado", default="", type=str.strip, help="Destino de venda definido")
     parametros_mercado(s)
     s.add_argument("--idioma", default="", help="padrão pelo mercado: BR pt-BR, MX es-MX, LATAM es")
-    s.add_argument("--canal", choices=["direct", "tsl", "vsl", "whatsapp"], default="direct")
+    s.add_argument("--canal", choices=["direct", "tsl", "vsl", "quiz", "whatsapp"], default="direct")
     for campo in ("moeda", "moeda-midia", "moeda-recebimento", "fuso"):
         s.add_argument("--" + campo, default="")
     s.add_argument("--nao-marcar-atual", action="store_true"); s.set_defaults(f=cmd_nova)

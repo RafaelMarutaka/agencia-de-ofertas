@@ -43,7 +43,7 @@ Antes da copy, o 15 procura hooks de vídeos que viralizaram no próprio nicho e
 | 17 `gestor-de-trafego` | Após aprovação, antes da revisão, montagem e leitura | Ficha, depois peças, revisão ou campanha vinculada | Plano inicial, IDs conciliados, pacote manual ou dados deduplicados | 07 e 12, depois 14, operador ou 20 |
 | 21 `experimentos` | Teste comparativo ou decisão pós-tráfego | Hipótese, controle e limite de mídia | Uma variável, métrica, janela e critério de parada | 17 e responsável pela mudança |
 | 15 `pesquisador-organico` | Antes dos novos ganchos ou análise avulsa | Nicho, idioma e canal | Hooks virais com comparação e lacunas | 07 e pistas ao 12 |
-| 08 `copywriter-pagina` | TSL ou VSL | Ficha, GPS e tese | Briefing da página e roteiro se VSL | 09 e 30 |
+| 08 `copywriter-pagina` | TSL, VSL ou Quiz | Ficha, GPS e tese | Briefing da página, roteiro se VSL, perguntas e resultado se Quiz (`referencias/quiz.md`) | 09 e 30 |
 | 09 `construtor-de-pagina` | Briefing de site disponível | Texto e recursos reais, links para finalizar | Prévia e caminho conferido | 25 e 14 |
 | 10 `cadastro-de-produto` | Pagamento ou cadastro necessário | Planos, destino e plataforma | Rascunho, IDs e links quando autorizados | chat principal, 09 ou 22 |
 | 22 `especialista-x1` | WhatsApp direto ou correção técnica | Ficha, CTA e formas de pagamento | Fluxo e ensaio local das rotas | 27, 30, 25 e 14 |
