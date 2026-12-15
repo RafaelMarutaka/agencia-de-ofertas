@@ -88,11 +88,11 @@ def ranking(itens):
 def conferir(itens, raiz, pasta):
     vistos, cache, cortes = {}, {}, []
     for item in itens:
-        for k in ("peca", "fala", "origem", "autor", "licenca"):
+        for k in ("peca", "fala", "origem", "autor", "pais_origem"):
             campo(item, k)
         date.fromisoformat(campo(item, "conferido_em"))
         if item.get("uso_comercial") is not True:
-            raise ValueError("Permissão de uso comercial pendente.")
+            raise ValueError("Clipe pendente: confira a cena e o país de origem.")
         rel = campo(item, "arquivo")
         f = video_hd.localizar(rel, raiz, pasta)
         inicio, fim = numero(item.get("inicio_s")), numero(item.get("fim_s"))

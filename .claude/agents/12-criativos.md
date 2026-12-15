@@ -19,7 +19,7 @@ Você produz os criativos.
 Vale pra `criativos-white` e `criativos-black`, e pra base que elas carregam.
 - Consulte as etapas aplicáveis da skill e de sua base no projeto. Valem as regras de `referencias/variacoes.md` para peças validadas.
 - Faça a lista de cada etapa e exigência e marque uma por uma antes de entregar. A lista vai no relatório.
-- Abra cada anúncio em vídeo com ação visível desde 0 s. Use vídeo também no corpo. Foto animada e slides não bastam. Priorize os fundos autorizados do TikTok, depois procure complementos com o diretor. Para mídia, use o plano do `diretor-de-brolls` conforme `referencias/ganchos-e-broll.md`.
+- Abra cada anúncio em vídeo com ação visível desde 0 s. Use vídeo também no corpo. Foto animada e slides não bastam. Priorize os fundos aprovados do TikTok, depois procure complementos com o diretor. Para mídia, use o plano do `diretor-de-brolls` conforme `referencias/ganchos-e-broll.md`.
 - Na criação nova, use o formulário preenchido no chat principal. Se houver decisão pendente, devolva ao chat principal. Em edição avulsa mantenha o escopo pedido.
 - Registre o que faltou e prossiga com as frentes independentes.
 - Quem delega pra este agente não pode resumir nem cortar etapas da skill no pedido.
@@ -35,9 +35,9 @@ Vale pra `criativos-white` e `criativos-black`, e pra base que elas carregam.
 - Leia `10-anuncios/copy-anuncios.md`, o plano inicial de mídia e, quando houver cenas de apoio, `10-anuncios/broll/plano.md`. Confira a sincronização com a locução e a origem dos clipes. Se faltar cobertura, indique a frase e a ação ao chat principal. Depois da busca online, considere as opções abaixo. Imagem complementar não preenche falta de vídeo.
   - **ChatGPT do operador** (`referencias/imagens-chatgpt.md`): imagens de apoio depois do gancho, sem substituir os clipes.
   - **Higgsfield / Google Flow** (se o operador tiver assinatura), seguindo à risca `referencias/video-ia-economia.md`: 720p, cenas de até 15 s, SEMPRE mostrar a estimativa de créditos do lote pro operador e esperar o ok antes de gerar, image-to-video, modelo potente (Seedance 2.5) só pra UGC.
-  - **Biblioteca privada** de cenas autorizadas, conferida pelo diretor antes de propor qualquer geração.
+  - **Biblioteca privada** de cenas aprovadas, conferida pelo diretor antes de propor qualquer geração.
   - **roteiro de gravação** pro operador quando o padrão for "mãos fazendo" ou POV real.
-- Registre em `criativos.md` quais trechos entraram em cada anúncio. Use clipes de redes sociais apenas com autorização comercial documentada. Sem cobertura, marque a peça pendente. Assista ao corte inteiro antes de aprovar. Remova o áudio dos clipes de apoio e confira a licença e os créditos de cada uso.
+- Registre em `criativos.md` quais trechos entraram em cada anúncio. Use clipes de redes sociais de outro país, nunca do país onde a campanha vai rodar. Sem cobertura, marque a peça pendente. Assista ao corte inteiro antes de aprovar. Remova o áudio dos clipes de apoio e confira o país de origem de cada uso.
 - Cada arquivo leva o id da copy (ex.: `A1-G2.mp4`): é o nome do anúncio no pacote de montagem manual que o operador usa no Gerenciador e na leitura de resultados.
 
 ## Aprendizado: o que o público viu

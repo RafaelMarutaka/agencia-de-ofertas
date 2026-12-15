@@ -57,9 +57,10 @@ def resumir(dados):
         if v is not None and (type(v) is not int or v < 0):
             raise ValueError("views deve ser inteiro não negativo ou null.")
         if video.get("conferido") is not True or type(video.get("uso_comercial")) is not bool:
-            raise ValueError("Verifique a cena e registre uso_comercial como true ou false.")
+            raise ValueError("Verifique a cena e registre uso_comercial como true ou false. "
+                             "Use true só para vídeo de outro país, fora o da campanha.")
         if video["uso_comercial"]:
-            texto(video, "licenca")
+            texto(video, "pais_origem")
             autorizados += 1
     return {"meta": META, "selecionados": len(vistos), "autorizados": autorizados,
             "faltam": max(0, META - len(vistos)), "lacuna": dados.get("lacuna") or ""}

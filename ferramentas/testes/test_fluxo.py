@@ -189,7 +189,7 @@ class Fluxo(unittest.TestCase):
             rel = f"10-anuncios/clip-{i}.mp4"
             self.gravar(rel)
             banco["videos"].append(dict(url=f"https://www.tiktok.com/@exemplo/video/{i}", acao="cozinha",
-                angulo="A1", conferido=True, uso_comercial=True, licenca="simulação", limpo=True,
+                angulo="A1", conferido=True, uso_comercial=True, pais_origem="Brasil", limpo=True,
                 qualidade_aprovada=True, arquivo=f"ofertas/local/{rel}", inicio_s=0, fim_s=3))
         self.gravar("10-anuncios/fundos-tiktok.json", json.dumps(banco))
         self.cmd("fase", "fundos-tiktok", "concluida")
@@ -211,7 +211,7 @@ class Fluxo(unittest.TestCase):
             rel = f"10-anuncios/{i}.mp4"
             self.gravar(rel)
             return dict(url=f"https://www.tiktok.com/@exemplo/video/{i}", acao="preparo",
-                angulo="A1", conferido=True, uso_comercial=True, licenca="simulação", limpo=True,
+                angulo="A1", conferido=True, uso_comercial=True, pais_origem="Brasil", limpo=True,
                 qualidade_aprovada=True, arquivo=f"ofertas/local/{rel}", inicio_s=0, fim_s=3)
         def rodada(termo, videos):
             self.gravar("10-anuncios/rodada-fundos.json", json.dumps(dict(

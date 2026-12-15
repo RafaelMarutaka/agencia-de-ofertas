@@ -29,12 +29,12 @@ class TestCriativos(unittest.TestCase):
         videos = [dict(url=f"https://www.tiktok.com/@perfil/video/{i}", acao="bolo", angulo="A1",
                        conferido=True, uso_comercial=False) for i in range(50)]
         lote = dict(buscas=[busca], videos=videos)
-        videos[0].update(uso_comercial=True, licenca="registro local")
+        videos[0].update(uso_comercial=True, pais_origem="Brasil")
         resumo = fundos.resumir(lote)
         self.assertEqual((resumo["selecionados"], resumo["autorizados"], resumo["faltam"]), (50, 1, 0))
         with self.assertRaisesRegex(ValueError, "repetido"):
             fundos.resumir(dict(lote, videos=videos + [dict(videos[0], url=videos[0]["url"] + "?ref=outro")]))
-        for alteracao in ({"url": "https://www.pexels.com/video/1"}, {"licenca": ""},
+        for alteracao in ({"url": "https://www.pexels.com/video/1"}, {"pais_origem": ""},
                           {"url": "https://www.tiktok.com.example.org/@x/video/123"}, {"conferido":False}):
             with self.subTest(alteracao=alteracao), self.assertRaises(ValueError):
                 fundos.resumir(dict(lote, videos=[dict(videos[0], **alteracao)], lacuna="teste"))
@@ -315,7 +315,7 @@ class TestCriativos(unittest.TestCase):
         raiz = Path(__file__).resolve().parent
         banco = dict(buscas=[dict(termo="molde", data="2026-12-01", resultado="simulação")],
             videos=[dict(url=f"https://www.tiktok.com/@teste/video/{i}", acao="corte", angulo="A",
-                conferido=True, uso_comercial=True, licenca="teste", limpo=True, qualidade_aprovada=True,
+                conferido=True, uso_comercial=True, pais_origem="Brasil", limpo=True, qualidade_aprovada=True,
                 arquivo=f"biblioteca-cenas/{i}.mp4", inicio_s=0, fim_s=1) for i in range(50)])
         def medir(f):
             return dict(sha256=f.name, largura=1080, altura=1920, duracao_s=2)
@@ -404,7 +404,7 @@ class TestCriativos(unittest.TestCase):
         raiz = Path(__file__).resolve().parent
         pasta = raiz / "ofertas" / "teste"
         a = dict(peca="A1", fala="agulha", arquivo="biblioteca-cenas/a.mp4", autor="Equipe",
-                 origem="próprio", licenca="autorização local", uso_comercial=True,
+                 origem="próprio", pais_origem="Brasil", uso_comercial=True,
                  conferido_em="2026-12-01", inicio_s=1, fim_s=4)
         with patch.object(Path, "is_file", return_value=True), patch.object(
             video_hd, "analisar", return_value=dict(sha256="x", duracao_s=4, largura=1080, altura=1920)
@@ -413,7 +413,7 @@ class TestCriativos(unittest.TestCase):
             self.assertEqual(r["arquivos_unicos"], 1)
             self.assertTrue(r["cortes"][1]["duplicado_de"])
             for mod in (dict(arquivo="../a.mp4"), dict(arquivo="ofertas/outra/a.mp4"),
-                        dict(uso_comercial=False), dict(licenca=""), dict(inicio_s=4),
+                        dict(uso_comercial=False), dict(pais_origem=""), dict(inicio_s=4),
                         dict(fim_s=4.1), dict(inicio_s=-1), dict(fim_s=float("nan"))):
                 with self.assertRaises(ValueError):
                     criativos.conferir([dict(a, **mod)], raiz, pasta)
