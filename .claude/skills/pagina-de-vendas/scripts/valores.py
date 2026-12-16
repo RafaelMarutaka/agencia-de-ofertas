@@ -25,6 +25,8 @@ def numero(v):
     return Decimal(s)
 
 def moeda(valor):
+    if valor is None or str(valor).strip()=="":
+        return None  # sem valor não há moeda (senão "NONE" vira "NON")
     s=str(valor).strip().upper()
     for prefix,codigo in [("MX$","MXN"),("AR$","ARS"),("US$","USD"),("R$","BRL"),("€","EUR"),("£","GBP")]:
         if s.startswith(prefix) or s.endswith(prefix):

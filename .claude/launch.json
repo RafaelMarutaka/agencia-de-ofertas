@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pagina-obra-na-medida",
+      "runtimeExecutable": "C:/Users/RafaelMarutaka/AppData/Local/Python/bin/python.exe",
+      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "D:/ClaudeCode/Agencia de Ofertas - Dados/ofertas/pedreiro-residencial-tsl/07-pagina/previa"],
+      "port": 8765
+    }
+  ]
+}

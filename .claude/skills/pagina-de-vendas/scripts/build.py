@@ -459,6 +459,8 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 
 JS = r"""
 (function(){"use strict";
+var hoje=document.getElementById("hoje-local");
+if(hoje){var d=new Date();hoje.textContent=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");hoje.dateTime=d.toISOString().slice(0,10);}
 var faixa=document.getElementById("oferta-com-prazo");
 if(faixa){
   var padrao=document.getElementById("beneficio-permanente");
@@ -629,6 +631,10 @@ class Pagina:
                    f'data-fim="{int(fim.timestamp()*1000)}">{t(prazo["beneficio"])} '
                    f'{t(ate)} {t(limite)}</span>')
         estilo = self.V.get("topo", "solido")
+        # {hoje} vira a data local do visitante, preenchida no load pelo relógio dele
+        from datetime import date as _d
+        if "{hoje}" in txt:
+            txt = txt.replace("{hoje}", f'<time id="hoje-local" datetime="{_d.today().isoformat()}">{_d.today().strftime("%d/%m")}</time>')
         if estilo == "listrado":
             txt = f'<span class="tb">{txt}</span>'
         return f'<div class="topbar topbar--{estilo}">{txt}</div>'

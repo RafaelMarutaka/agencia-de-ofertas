@@ -157,7 +157,7 @@ def main():
         print("PRÉVIA LOCAL. Uso exclusivo para conferência.")
         briefing_arq=base/"07-pagina"/"briefing-previa.json"
         for plano in [*planos.values(),cfg.get("upsell")]:
-            if plano:
+            if isinstance(plano,dict):  # "planos" também guarda pill, título e rodapé da seção
                 plano["link"]=""
         cfg["rastreio"]={}
     briefing_arq.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
