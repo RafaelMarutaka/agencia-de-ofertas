@@ -165,4 +165,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
         raise SystemExit("Entrada inválida. Confira o esquema de laboratorio-x1.md. " +
-                         (str(exc) if type(exc) is ValueError else type(exc).__name))
+                         (str(exc) if type(exc) is ValueError else type(exc).__name__))
